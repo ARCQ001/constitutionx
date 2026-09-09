@@ -133,7 +133,13 @@ jobs:
       - name: "5 - dependency vulnerability scan"
         run: |
           pip install pip-audit
-          pip-audit --strict --progress-spinner=off
+          # Audit the declared dependency tree from pyproject.toml, not the
+          # installed environment. In environment mode --strict aborts on the
+          # editable first-party package ("not found on PyPI"), which has no
+          # advisory record and is not a third-party dependency. Project mode
+          # still audits every declared dependency and its transitives under
+          # --strict, so the gate is unchanged in strength (REQ-CI-006).
+          pip-audit --strict --progress-spinner=off .
 
       - name: "6 - tests"
         run: pytest -v
