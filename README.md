@@ -102,7 +102,7 @@ weakened or suppressed to go green (REQ-CI-002, REQ-AGT-012).
 ## Branching
 
 ```
-main       production-ready, protected, always green
+main       production-ready, always green
 develop    integration branch for completed phases
 feature/*  feature/<phase>-<slug>
 fix/*  chore/*
@@ -110,6 +110,25 @@ fix/*  chore/*
 
 Never commit directly to `main`. Commits use Conventional Commits with the module
 slug as the scope, and the body lists the requirement IDs implemented (REQ-GIT-008).
+
+### These rules are not enforced by GitHub
+
+REQ-GIT-004 requires `main` and `develop` to be protected — pull request required,
+CI green before merge, no force-push, no history rewrite. **That protection is not
+active.** GitHub refuses it for a private repository on a personal account under
+the current plan:
+
+```
+403 Upgrade to GitHub Pro or make this repository public to enable this feature.
+```
+
+So the rules above are **process controls, honoured by contributors, not
+guarantees enforced by the platform**. A direct push or a force-push to `main`
+would currently succeed. Treat the discipline as load-bearing.
+
+The constraint, the substitute controls and the three ways to resolve it are
+recorded in [ADR 0004](docs/adr/0004-branch-protection-platform-constraint.md).
+REQ-GIT-004 is tracked as unsatisfied; it has not been waived or rewritten.
 
 ## Secrets
 
