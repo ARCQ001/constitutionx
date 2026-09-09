@@ -1,4 +1,4 @@
-package com.constitutionx.constitutionx
+package com.constitutionx.app
 
 import io.flutter.embedding.android.FlutterActivity
 

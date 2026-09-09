@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.constitutionx.constitutionx"
+    namespace = "com.constitutionx.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,10 +20,9 @@ android {
     }
 
     defaultConfig {
-        // NOT YET CONFIRMED. The Play application ID is permanent once the first
-        // build is uploaded; confirm it before the first closed-test upload
-        // (REQ-PLAY-002, section 52.2 Day 6-7).
-        applicationId = "com.constitutionx.constitutionx"
+        // Confirmed 2026-09-10. Permanent once the first build reaches Play
+        // Console; it cannot be changed after that (REQ-PLAY-002).
+        applicationId = "com.constitutionx.app"
 
         // REQ-PLAY-006: new apps must target Android 16 (API 36), pinned here
         // from the first build rather than inherited.
