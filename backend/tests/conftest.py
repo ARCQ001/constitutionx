@@ -1,0 +1,45 @@
+"""Shared test fixtures.
+
+Tests build ``Settings`` explicitly rather than reading a ``.env``, so a
+developer machine's environment can never change a test outcome.
+"""
+
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+
+from app.core.config import Environment, LogLevel, Settings
+from app.core.deps import get_readiness_registry
+from app.core.readiness import ReadinessRegistry
+from app.main import create_app
+
+TEST_BASE_PATH = "/api/v1"
+
+
+@pytest.fixture
+def settings() -> Settings:
+    return Settings(
+        app_env=Environment.DEVELOPMENT,
+        log_level=LogLevel.INFO,
+        api_base_path=TEST_BASE_PATH,
+    )
+
+
+@pytest.fixture
+def readiness_registry() -> ReadinessRegistry:
+    """An empty registry, isolated per test. Never the process-wide one."""
+    return ReadinessRegistry()
+
+
+@pytest.fixture
+async def client(
+    settings: Settings, readiness_registry: ReadinessRegistry
+) -> AsyncIterator[AsyncClient]:
+    app = create_app(settings)
+    app.dependency_overrides[get_readiness_registry] = lambda: readiness_registry
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as async_client:
+        yield async_client

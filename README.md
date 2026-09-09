@@ -1,0 +1,125 @@
+# ConstitutionX
+
+Makes the Constitution of India understandable, visual, searchable, conversational,
+applicable, practisable and measurable.
+
+> **[`docs/purpose.md`](docs/purpose.md) (CX-SPEC v3.1) is the normative specification.**
+> It binds every contributor and every AI coding agent working in this repository.
+> Where this README and the specification disagree, the specification wins.
+
+Educational tool. Not a legal service, and not a source of legal advice.
+
+---
+
+## Status
+
+**Phase 0 — repository, layout, CI skeleton and environment separation.**
+Phases are defined with their exit gates in section 42 of the specification.
+
+## Layout
+
+The structure below is fixed by REQ-ARCH-001 and must not drift.
+
+```
+.github/workflows/ci.yml    quality gates (section 38)
+docs/purpose.md             the specification
+docs/adr/                   architecture decision records
+docs/video-scripts/         approved video scripts (REQ-VPR-006)
+backend/                    FastAPI. api -> service -> repository -> adapter
+  app/api/v1/<module>/      thin routes: validate, delegate, map errors
+  app/services/             business logic
+  app/repositories/         database access only
+  app/domain/               entities, Rule Engine, XP table, scoring rubric
+  app/ai/                   the ONLY place Gemini and Pinecone are reached
+  app/media/                object storage adapter and signed URLs
+  app/db/                   models and migrations
+  app/workers/              background jobs
+  data/                     source documents and processed chunks
+  scripts/                  ingestion, embedding, media, verification
+  tests/                    unit, integration, eval
+mobile/                     Flutter. the only frontend
+  lib/core/                 config, network, security, routing, theme, cache
+  lib/features/<feature>/   each with data, domain, application, presentation
+  lib/shared/               design-system components, widgets, models
+  test/                     unit, widget, integration
+```
+
+## Requirements
+
+| Tool | Version used |
+|---|---|
+| Python | 3.12 |
+| Flutter | 3.41.6 (stable) |
+| Dart | 3.11.4 |
+
+## Backend
+
+```bash
+cd backend
+python -m venv .venv && . .venv/Scripts/activate   # Windows
+pip install -e ".[dev]"
+
+cp .env.example .env        # then fill in the values; never commit .env
+uvicorn app.main:create_app --factory --reload
+```
+
+Health probes: `GET /api/v1/health/live` and `GET /api/v1/health/ready`.
+
+```bash
+ruff format --check .        # stage 1
+ruff check .                 # stage 2
+mypy                         # stage 3
+pytest --cov=app             # stages 6 and 7
+```
+
+## Mobile
+
+Configuration is supplied at build time and contains no secrets (REQ-FE-008).
+
+```bash
+cd mobile
+flutter pub get
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000 --dart-define=APP_ENV=development
+
+dart format --set-exit-if-changed .
+flutter analyze --fatal-infos --fatal-warnings
+flutter test --coverage
+```
+
+## Quality gates
+
+CI runs the section 38 stages on every push to `main`, `develop` and `feature/**`,
+and on every pull request. A red pipeline blocks merge. Tests are never skipped,
+weakened or suppressed to go green (REQ-CI-002, REQ-AGT-012).
+
+| Area | Coverage floor |
+|---|---|
+| `backend/app/domain/` | 90% |
+| Backend overall | 80% |
+| Flutter `domain/` + `application/` | 80% |
+| Flutter overall | 70% |
+
+## Branching
+
+```
+main       production-ready, protected, always green
+develop    integration branch for completed phases
+feature/*  feature/<phase>-<slug>
+fix/*  chore/*
+```
+
+Never commit directly to `main`. Commits use Conventional Commits with the module
+slug as the scope, and the body lists the requirement IDs implemented (REQ-GIT-008).
+
+## Secrets
+
+Nothing in this list may ever be committed, in any form, at any time
+(REQ-SEC-015, REQ-GIT-015): `.env` files, API keys, Gemini or Pinecone
+credentials, the JWT secret, database passwords, object-storage credentials,
+signing keystores, private certificates.
+
+If a secret does reach the remote: **stop, rotate the secret, then clean history,
+then report** (REQ-SEC-018). Deleting the file in a later commit is not a fix.
+
+Media binaries are never committed either. Video lives in object storage behind a
+CDN, never in git and never in PostgreSQL (REQ-VID-002, REQ-GIT-016).

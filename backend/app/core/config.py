@@ -1,0 +1,148 @@
+"""Application configuration — §39 (REQ-ENV-001, REQ-ENV-002, REQ-ENV-004).
+
+Every configuration name in §39 is declared here. Values NEVER live in source
+(REQ-SEC-015); they come from the environment or a secret manager and are
+rotatable without a code change (REQ-SEC-017).
+
+Required vs optional
+--------------------
+A field declared without a default is required, and a missing value aborts
+startup with a readable message (REQ-ENV-004). A field declared ``| None`` is
+owned by a subsystem that is not wired yet; it becomes required in the phase
+that activates it (§42). This keeps fail-fast honest instead of demanding
+credentials for services the running process does not touch.
+"""
+
+from __future__ import annotations
+
+import sys
+from enum import StrEnum
+from functools import lru_cache
+
+from pydantic import Field, ValidationError, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Environment(StrEnum):
+    """Deployment environments — §39. Separate credentials, never shared data."""
+
+    DEVELOPMENT = "development"
+    STAGING = "staging"
+    PRODUCTION = "production"
+
+
+class LogLevel(StrEnum):
+    DEBUG = "DEBUG"
+    INFO = "INFO"
+    WARNING = "WARNING"
+    ERROR = "ERROR"
+    CRITICAL = "CRITICAL"
+
+
+class Settings(BaseSettings):
+    """Typed configuration surface. See ``.env.example`` for the full list."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    # --- Phase 0: active ------------------------------------------------
+    app_env: Environment
+    log_level: LogLevel
+    api_base_path: str
+
+    # --- Phase 3: PostgreSQL --------------------------------------------
+    database_url: str | None = None
+    db_pool_size: int | None = None
+    db_max_overflow: int | None = None
+
+    # --- Phase 2/4: Redis and auth --------------------------------------
+    redis_url: str | None = None
+    jwt_secret: str | None = None
+    jwt_access_ttl_seconds: int | None = None
+    jwt_refresh_ttl_seconds: int | None = None
+
+    # --- Phase 11/12: Gemini (backend only, REQ-FE-008) -----------------
+    gemini_api_key: str | None = None
+    gemini_model: str | None = None
+    gemini_temperature: float | None = None
+    gemini_max_output_tokens: int | None = None
+    gemini_timeout_seconds: int | None = None
+
+    # --- Phase 11: embeddings and Pinecone (REQ-RAG-006) ----------------
+    embedding_model: str | None = None
+    embedding_dim: int | None = None
+    pinecone_api_key: str | None = None
+    pinecone_index: str | None = None
+    pinecone_namespace: str | None = None
+
+    # --- Phase 8: media storage and CDN (REQ-VID-035) -------------------
+    media_storage_provider: str | None = None
+    media_bucket: str | None = None
+    media_region: str | None = None
+    media_access_key: str | None = None
+    media_secret_key: str | None = None
+    media_cdn_base_url: str | None = None
+    media_signed_url_ttl_seconds: int | None = Field(default=None, le=900)
+
+    # --- Phase 11/14: retrieval tuning ----------------------------------
+    retrieval_top_k: int | None = None
+    retrieval_min_score: float | None = None
+    rag_context_token_budget: int | None = None
+
+    # --- Phase 2: transport and limits ----------------------------------
+    cors_allowed_origins: str | None = None
+    rate_limit_enabled: bool | None = None
+
+    @field_validator("api_base_path")
+    @classmethod
+    def _base_path_shape(cls, value: str) -> str:
+        """§9.1 — the base path is absolute and carries no trailing slash."""
+        if not value.startswith("/"):
+            raise ValueError("must start with '/'")
+        if len(value) > 1 and value.endswith("/"):
+            raise ValueError("must not end with '/'")
+        return value
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env is Environment.PRODUCTION
+
+
+class ConfigurationError(RuntimeError):
+    """Raised when configuration is missing or invalid — REQ-ENV-004."""
+
+
+def _format_failure(error: ValidationError) -> str:
+    """Render a validation failure as an operator-readable message.
+
+    Only variable NAMES are echoed. Values are never included, so a bad secret
+    cannot leak into logs or a crash report (REQ-OBS-003).
+    """
+    lines = ["Invalid configuration. Fix these environment variables:"]
+    for item in error.errors():
+        name = ".".join(str(part) for part in item["loc"]) or "<root>"
+        lines.append(f"  - {name.upper()}: {item['msg']}")
+    lines.append("See backend/.env.example for the full variable list.")
+    return "\n".join(lines)
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Load and cache settings. Aborts startup on a missing required value."""
+    try:
+        return Settings()  # type: ignore[call-arg]  # values come from the environment
+    except ValidationError as exc:
+        raise ConfigurationError(_format_failure(exc)) from exc
+
+
+def load_settings_or_exit() -> Settings:
+    """Entry-point helper: print the failure plainly and exit non-zero."""
+    try:
+        return get_settings()
+    except ConfigurationError as exc:
+        print(str(exc), file=sys.stderr)
+        raise SystemExit(78) from exc  # EX_CONFIG

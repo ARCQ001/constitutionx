@@ -1,0 +1,78 @@
+# ConstitutionX — REQ-GIT-015 / REQ-SEC-015 / REQ-GIT-016
+# Nothing in this file may be relaxed without a spec change (§0.5).
+
+# ---------------------------------------------------------------- secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+key.properties
+secrets.json
+
+# ---------------------------------------------------------------- python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# ---------------------------------------------------------------- flutter / dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+*.iml
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+android/.gradle/
+android/local.properties
+android/key.properties
+android/app/upload-keystore.jks
+*.apk
+*.aab
+
+# ---------------------------------------------------------------- editors / os
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------- source documents
+# REQ-CNT-007 / REQ-GIT-015 — originals are not redistributed unless the licence permits it.
+backend/data/source_documents/*
+!backend/data/source_documents/.gitkeep
+
+# ---------------------------------------------------------------- media
+# REQ-VID-002 / REQ-GIT-016 — media lives in object storage. Never in git, never in PostgreSQL.
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m3u8
+*.ts
+*.mp3
+*.wav
+*.m4a
+
+# ---------------------------------------------------------------- misc
+node_modules/
+*.log

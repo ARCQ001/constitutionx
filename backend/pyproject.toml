@@ -1,0 +1,104 @@
+[project]
+name = "constitutionx-backend"
+version = "0.1.0"
+description = "ConstitutionX backend — FastAPI. See docs/purpose.md (CX-SPEC v3.1)."
+requires-python = ">=3.12"
+
+# Versions resolved and verified at implementation time (REQ-AGT-014, §0.6).
+# Adding a dependency outside §8.2 is a stop-and-ask condition (REQ-AGT-011).
+dependencies = [
+  "fastapi==0.141.1",
+  "uvicorn[standard]==0.52.4",
+  "pydantic==2.13.5",
+  "pydantic-settings==2.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.1.1",
+  "pytest-asyncio==1.4.0",
+  "pytest-cov==7.1.0",
+  "httpx==0.28.1",
+  "ruff==0.16.6",
+  "mypy==2.3.1",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# --------------------------------------------------------------------------
+# ruff — CI stages 1 and 2 (§38). Zero warnings is the gate.
+# --------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",    # pycodestyle
+  "F",         # pyflakes
+  "I",         # import order
+  "B",         # bugbear
+  "C90",       # mccabe complexity — REQ-ARCH-003
+  "UP",        # pyupgrade
+  "S",         # bandit security rules
+  "ASYNC",     # async correctness — REQ-PERF-004
+  "T20",       # no print/pprint left in application code (§41.5)
+  "RET", "SIM", "ARG", "PTH",
+]
+ignore = [
+  "S101",  # pytest relies on assert; narrowed to tests below where it matters
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The config loader prints its failure to stderr before exiting (REQ-ENV-004);
+# there is no logger configured at that point in startup.
+"app/core/config.py" = ["T201"]
+"tests/**" = ["S101", "ARG001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10  # REQ-ARCH-003
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+# --------------------------------------------------------------------------
+# mypy — CI stage 3 (§38). Zero errors is the gate.
+# --------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+disallow_any_generics = true
+no_implicit_reexport = true
+show_error_codes = true
+files = ["app", "tests"]
+
+# --------------------------------------------------------------------------
+# pytest + coverage — CI stages 6 and 7 (§38, §36.1)
+# --------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers --strict-config"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+# §36.1 backend overall floor. The 90% domain/ floor is enforced separately in
+# CI once backend/app/domain/ carries logic (Phase 13+).
+fail_under = 80
+exclude_lines = [
+  "pragma: no cover",
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+]

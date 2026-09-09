@@ -1,0 +1,21 @@
+# Normalise line endings so a Windows checkout and a Linux CI runner see the
+# same bytes. Shell steps in .github/workflows must never reach a runner with
+# CRLF endings.
+* text=auto eol=lf
+
+# Binary assets are never normalised or diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.keystore binary
+
+# Generated lockfiles are reviewed as data, not line by line.
+pubspec.lock linguist-generated=true

@@ -1,0 +1,365 @@
+# ConstitutionX CI - section 38 (REQ-CI-001)
+#
+# The blocking stages of section 38 run in the order the specification lists
+# them. Stages whose subject does not exist yet (Flutter test suites, Alembic
+# migrations, seed content) are wired here and become blocking in the phase that
+# creates their subject (section 42). This is the "CI skeleton" that Phase 0
+# calls for, on the way to "all section 38 gates blocking" at Phase 22.
+#
+# Weakening a gate requires a specification change (REQ-CI-006, REQ-AGT-012).
+# Secrets belong in GitHub Actions secrets, never in this file (REQ-CI-005).
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**", "fix/**", "chore/**"]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  FLUTTER_VERSION: "3.41.6"
+
+jobs:
+  # -------------------------------------------------------------------- 4
+  # The secret scan runs first and independently: a leaked credential must be
+  # caught even when every other stage is failing (section 32.3, section 43.2).
+  secret-scan:
+    name: "4 - secret scan"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Refuse committed environment files
+        run: |
+          set -euo pipefail
+          # REQ-GIT-015: .env.example is the only permitted env file.
+          if git ls-files | grep -E '(^|/)[.]env($|[.])' | grep -v '[.]env[.]example$'; then
+            echo "::error::A .env file is tracked in git (REQ-SEC-015)."
+            exit 1
+          fi
+          echo "OK: no tracked .env file"
+
+      - name: Refuse committed keys and keystores
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '[.](pem|key|jks|keystore|p12|pfx)$'; then
+            echo "::error::A key or keystore is tracked in git (REQ-SEC-019)."
+            exit 1
+          fi
+          echo "OK: no tracked key material"
+
+      - name: Scan tracked content for secret patterns
+        run: |
+          set -euo pipefail
+          # Section 43.2 pattern list. Matches an assignment carrying a
+          # real-looking value; empty placeholders in .env.example are expected.
+          NAMES='GEMINI_API_KEY|PINECONE_API_KEY|JWT_SECRET|MEDIA_SECRET_KEY|MEDIA_ACCESS_KEY|DATABASE_URL'
+          VALUE='[[:space:]]*[:=][[:space:]]*["]?[A-Za-z0-9_./+-]{8,}'
+          EXCLUDE='^([.]github/workflows/|docs/purpose[.]md$|backend/[.]env[.]example$)'
+          if git ls-files | grep -Ev "$EXCLUDE" | tr '\n' '\0' \
+             | xargs -0 -r grep -nEI "($NAMES)$VALUE" ; then
+            echo "::error::A credential-shaped value is committed (REQ-SEC-015, REQ-SEC-018)."
+            exit 1
+          fi
+          echo "OK: no credential-shaped values found"
+
+      - name: Refuse committed media binaries
+        run: |
+          set -euo pipefail
+          # REQ-VID-002 / REQ-GIT-016: media lives in object storage only.
+          if git ls-files | grep -E '[.](mp4|mov|mkv|avi|webm|m3u8|ts|mp3|wav|m4a)$'; then
+            echo "::error::A media binary is tracked in git (REQ-GIT-016)."
+            exit 1
+          fi
+          echo "OK: no media binaries tracked"
+
+      - name: Refuse oversized files
+        run: |
+          set -euo pipefail
+          # 2 MiB ceiling. Large binaries do not belong in this repository.
+          fail=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            size=$(wc -c < "$f")
+            if [ "$size" -gt 2097152 ]; then
+              echo "::error file=$f::$f is $size bytes (limit 2097152)."
+              fail=1
+            fi
+          done < <(git ls-files)
+          if [ "$fail" -eq 0 ]; then echo "OK: no oversized files"; fi
+          exit "$fail"
+
+  # -------------------------------------------------------------- 1,2,3,5,6,7
+  backend:
+    name: "1-3,5-7 - backend format, lint, types, deps, tests, coverage"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: "1 - format check"
+        run: ruff format --check .
+
+      - name: "2 - lint, zero warnings"
+        run: ruff check --output-format=github .
+
+      - name: "3 - static types, zero errors"
+        run: mypy
+
+      - name: "5 - dependency vulnerability scan"
+        run: |
+          pip install pip-audit
+          pip-audit --strict --progress-spinner=off
+
+      - name: "6 - tests"
+        run: pytest -v
+
+      - name: "7 - coverage gate (section 36.1)"
+        run: pytest --cov=app --cov-report=term-missing --cov-report=xml
+
+      - name: "7b - domain coverage gate 90 percent (section 36.1)"
+        run: |
+          set -euo pipefail
+          # backend/app/domain/ carries the Rule Engine, XP table and scoring
+          # rubric (Phase 13+). The 90% floor applies as soon as it has code.
+          if [ -z "$(find app/domain -name '*.py' -not -name '__init__.py' -print -quit)" ]; then
+            echo "app/domain/ has no logic yet - gate activates with Phase 13."
+            exit 0
+          fi
+          coverage report --include='app/domain/*' --fail-under=90
+
+  # ------------------------------------------------------------------ 1,2,8,9
+  mobile:
+    name: "1-2,8-9 - flutter format, analyze, tests, coverage"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install
+        run: flutter pub get
+
+      - name: "1 - format check"
+        run: dart format --set-exit-if-changed .
+
+      - name: "2 - analyze, zero warnings"
+        run: flutter analyze --fatal-infos --fatal-warnings
+
+      - name: "8 - tests"
+        run: flutter test
+
+      - name: "9 - coverage gate (section 36.1)"
+        run: |
+          set -euo pipefail
+          flutter test --coverage
+          # Flutter overall floor is 70 percent; domain/ + application/ is 80.
+          # Both apply from Phase 1, which adds the design system and screens.
+          if [ ! -f coverage/lcov.info ]; then
+            echo "no coverage produced yet - gate activates with Phase 1."
+            exit 0
+          fi
+          total=$(awk -F: '/^LF:/{f+=$2} /^LH:/{h+=$2} END{if(f==0) print 0; else printf "%.2f", h*100/f}' coverage/lcov.info)
+          echo "Flutter line coverage: ${total} percent"
+          if ! awk -v t="$total" 'BEGIN{exit !(t+0 >= 70)}'; then
+            echo "::error::Flutter coverage ${total} percent is below the 70 percent floor."
+            exit 1
+          fi
+
+  # ------------------------------------------------------------------- 10
+  boundaries:
+    name: "10 - architecture boundary checks"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "REQ-AI-004 - Gemini and Pinecone confined to app/ai/"
+        run: |
+          set -euo pipefail
+          PROVIDERS='google[.]generativeai|google[.]genai|import[[:space:]]+pinecone|from[[:space:]]+pinecone'
+          offenders=$(grep -rlEI "$PROVIDERS" backend/app --include='*.py' | grep -v '^backend/app/ai/' || true)
+          if [ -n "$offenders" ]; then
+            echo "::error::LLM or vector-DB client used outside app/ai/ (REQ-AI-003, REQ-AI-004):"
+            echo "$offenders"
+            exit 1
+          fi
+          echo "OK: providers confined to backend/app/ai/"
+
+      - name: "REQ-AI-004 - no provider credentials in Dart"
+        run: |
+          set -euo pipefail
+          if [ -d mobile/lib ] && grep -rniEI '(gemini|pinecone|api_key|apikey|secret_key)' mobile/lib --include='*.dart'; then
+            echo "::error::Provider name or credential in Dart source (REQ-AI-004, REQ-FE-008)."
+            exit 1
+          fi
+          echo "OK: no provider credentials in Dart"
+
+      - name: "REQ-FE-005 - tokens never in SharedPreferences"
+        run: |
+          set -euo pipefail
+          if [ -d mobile/lib ] && grep -rnEI 'SharedPreferences' mobile/lib --include='*.dart'; then
+            echo "::error::SharedPreferences found; tokens belong in flutter_secure_storage (REQ-FE-005)."
+            exit 1
+          fi
+          echo "OK: no SharedPreferences usage"
+
+      - name: "REQ-TECH-002 - one solution per concern"
+        run: |
+          set -euo pipefail
+          # Section 8.1 freezes Riverpod, GoRouter and Dio. A competing package
+          # is a merge blocker, not a preference.
+          DUPES='^[[:space:]]+(flutter_bloc|bloc|provider|get|get_it|mobx|redux|http|auto_route):'
+          if [ -f mobile/pubspec.yaml ] && grep -nE "$DUPES" mobile/pubspec.yaml; then
+            echo "::error::A package duplicating a frozen section 8.1 concern is declared."
+            exit 1
+          fi
+          echo "OK: no duplicate-concern packages"
+
+      - name: "REQ-DS-005 - no raw Material components in feature code"
+        run: |
+          set -euo pipefail
+          RAW='(ElevatedButton|OutlinedButton|TextButton|TextField|TextFormField|AlertDialog|SnackBar|BottomSheet|Chip)[(]'
+          if [ -d mobile/lib/features ] && grep -rnEI "$RAW" mobile/lib/features --include='*.dart'; then
+            echo "::error::Raw Material component in feature code (REQ-DS-005). Use shared/components."
+            exit 1
+          fi
+          echo "OK: no raw Material components in features"
+
+      - name: "REQ-ARCH-003 - file and module size limits"
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r f; do
+            lines=$(wc -l < "$f")
+            if [ "$lines" -gt 400 ]; then
+              echo "::error file=$f::Dart file is $lines lines (limit 400)."
+              fail=1
+            fi
+          done < <(git ls-files '*.dart')
+          while IFS= read -r f; do
+            lines=$(wc -l < "$f")
+            if [ "$lines" -gt 500 ]; then
+              echo "::error file=$f::Python module is $lines lines (limit 500)."
+              fail=1
+            fi
+          done < <(git ls-files '*.py')
+          if [ "$fail" -eq 0 ]; then echo "OK: all files within size limits"; fi
+          exit "$fail"
+
+      - name: "REQ-ARCH-002 - feature folders carry the four layers"
+        run: |
+          set -euo pipefail
+          fail=0
+          if [ -d mobile/lib/features ]; then
+            for feature in mobile/lib/features/*/; do
+              [ -d "$feature" ] || continue
+              for layer in data domain application presentation; do
+                if [ ! -d "$feature$layer" ]; then
+                  echo "::error::$feature is missing $layer/ (REQ-ARCH-002)."
+                  fail=1
+                fi
+              done
+            done
+          fi
+          if [ "$fail" -eq 0 ]; then echo "OK: feature layering intact"; fi
+          exit "$fail"
+
+  # ------------------------------------------------------------------ 11,12
+  data-gates:
+    name: "11-12 - migrations and seed validation"
+    runs-on: ubuntu-latest
+    needs: [backend]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "11 - migration up and down on a clean database"
+        run: |
+          set -euo pipefail
+          # Activates with Phase 3, which creates the section 10 schema.
+          if [ ! -f backend/alembic.ini ]; then
+            echo "no Alembic configuration yet - gate activates with Phase 3."
+            exit 0
+          fi
+          echo "::error::alembic.ini exists but this gate is not implemented yet."
+          exit 1
+
+      - name: "12 - seed and content validation"
+        run: |
+          set -euo pipefail
+          # Activates with Phase 3+: every rule cited (REQ-RULE-005), every
+          # next_node_id valid (REQ-RP-001), every text_alternative non-empty
+          # (REQ-A11Y-004), every JSONB row valid against its model (sec 11).
+          if [ ! -d backend/app/db/migrations/versions ]; then
+            echo "no seed data yet - gate activates with Phase 3."
+            exit 0
+          fi
+          echo "::error::migrations exist but seed validation is not implemented yet."
+          exit 1
+
+  # ------------------------------------------------------------------- 13
+  build:
+    name: "13 - build verification"
+    runs-on: ubuntu-latest
+    needs: [backend, mobile, boundaries, secret-scan]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Backend builds and starts
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          pip install -e .
+          APP_ENV=development LOG_LEVEL=INFO API_BASE_PATH=/api/v1 \
+            python -c "from app.main import create_app; create_app(); print('backend app builds')"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Flutter release build
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter build apk --release
