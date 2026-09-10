@@ -79,12 +79,37 @@ Configuration is supplied at build time and contains no secrets (REQ-FE-008).
 ```bash
 cd mobile
 flutter pub get
+dart run build_runner build          # Freezed output; not committed
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000 --dart-define=APP_ENV=development
 
-dart format --set-exit-if-changed .
+dart format --set-exit-if-changed $(git ls-files '*.dart')
 flutter analyze --fatal-infos --fatal-warnings
 flutter test --coverage
 ```
+
+Generated `*.freezed.dart` files are git-ignored and rebuilt by `build_runner`,
+so run it after a clean checkout or a model change.
+
+## Design system
+
+All colour, type, spacing, radius, elevation, motion and opacity values live in
+`mobile/lib/core/theme/`; the components that consume them live in
+`mobile/lib/shared/components/`. Feature code composes those components and
+never sets a raw style value (REQ-FE-012), and never uses a raw Material
+`ElevatedButton`, `TextField`, `Card`, `Chip`, `AlertDialog`, `BottomSheet` or
+`SnackBar` (REQ-DS-005, enforced in CI).
+
+A debug-only gallery at `/_gallery` shows every component in every state, for
+the visual review at each phase gate (REQ-DS-006). It is not registered in
+release builds.
+
+Contrast is verified rather than eyeballed: `test/unit/core/theme/contrast_test.dart`
+computes the WCAG ratio for every colour pair in both themes against the
+REQ-A11Y-002 floors.
+
+Two components in the section 28 table are deferred to the phases that create
+their subjects — `AppDiagramCanvas` (Phase 7) and `AppVideoPlayer` (Phase 8).
+See [ADR 0005](docs/adr/0005-design-system-component-sequencing.md).
 
 ## Quality gates
 
