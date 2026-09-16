@@ -10,12 +10,16 @@
 /// fabricated to make the screen look populated (REQ-AGT-003, section 41.5).
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/components/app_badge.dart';
+import '../../../shared/components/app_button.dart';
 import '../../../shared/components/app_card.dart';
 import '../../../shared/components/app_empty_state.dart';
 import '../../../shared/components/app_error_state.dart';
@@ -47,7 +51,21 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(articlesControllerProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Articles')),
+      appBar: AppBar(
+        title: const Text('Articles'),
+        actions: [
+          // The only way into the component gallery on a device. REQ-DS-006
+          // wants it used for visual review at each phase gate, which needs a
+          // reachable entry point. Debug builds only, like the route itself
+          // (REQ-ENV-003).
+          if (kDebugMode)
+            AppIconButton(
+              icon: Icons.palette_outlined,
+              semanticLabel: 'Open component gallery',
+              onPressed: () => context.push(AppRoutes.gallery),
+            ),
+        ],
+      ),
       body: SafeArea(
         child: switch (state) {
           ViewInitial<List<ArticleSummary>>() => const SizedBox.shrink(),

@@ -118,6 +118,24 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('opens from the Articles app bar in debug builds', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_app());
+      await tester.pumpAndSettle();
+
+      expect(find.bySemanticsLabel('Open component gallery'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.palette_outlined));
+      // The gallery's skeleton shimmer repeats forever, so pump a fixed span
+      // rather than waiting for the tree to settle.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.byType(ComponentGalleryScreen), findsOneWidget);
+      handle.dispose();
+    });
+
     testWidgets('scrolls through its sections without overflowing', (
       tester,
     ) async {
