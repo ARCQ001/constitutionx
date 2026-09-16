@@ -394,7 +394,21 @@ jobs:
 
       - name: Flutter release build
         working-directory: mobile
+        # AppConfig fails fast on a missing or malformed API_BASE_URL, which is
+        # intended (client-side counterpart of REQ-ENV-004). Building without
+        # these defines produced an APK that compiled and went green here but
+        # launched to a black screen. Passing them means the artifact this
+        # stage verifies is a correctly configured one.
+        #
+        # Placeholder values, not secrets: staging requires https, and the
+        # .invalid TLD (RFC 2606) can never resolve, so this build cannot reach
+        # a real backend. Real endpoints are injected by the release pipeline.
+        env:
+          CI_API_BASE_URL: https://api.constitutionx.invalid
+          CI_APP_ENV: staging
         run: |
           flutter pub get
           dart run build_runner build
-          flutter build apk --release
+          flutter build apk --release \
+            --dart-define=API_BASE_URL="$CI_API_BASE_URL" \
+            --dart-define=APP_ENV="$CI_APP_ENV"
