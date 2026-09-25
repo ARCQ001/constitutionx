@@ -1,6 +1,6 @@
 # Phase 1 — physical-device evidence
 
-Recorded 2026-09-10 and 2026-09-17. This file is also the Phase 1 performance baseline that
+Recorded 2026-09-10, 2026-09-17 and 2026-09-25. This file is also the Phase 1 performance baseline that
 REQ-OBS-013 requires later phase gates to compare against.
 
 ## Device
@@ -88,20 +88,17 @@ Captured in `instrumented-fixture/states/`: `loading-{light,dark}`,
 `success-{light,dark}`, `error-{light,dark}`, `error-nonretryable-light`. All
 ten on-device test cases passed their assertions, in two separate runs.
 
-### Debug build: component gallery (partial)
+### Debug build: component gallery (partial on 17 Sep — completed 25 Sep)
 
-Opened through the real app-bar entry point (an in-process tap, not adb), light
-and dark. Verified on device: buttons (all variants, loading, disabled, icon),
-text fields (helper, error), empty and error states, citation chips, overlay
-triggers, nav bar.
+On 17 Sep the "Cards, tiles, chips and badges" and "Progress and skeletons"
+sections were skipped by the scroll step, and the full-resolution frames of
+that run were deleted before a replacement was secured. The surviving reduced
+sheet is kept as `debug-build/gallery-2026-09-17-before-loading-fix-reduced.png`
+— it is also the only device image of the pre-fix, dimmed loading button.
 
-**Not captured on device:** the "Cards, tiles, chips and badges" and "Progress
-and skeletons" sections — the scroll step skipped them, and the re-run to
-capture them stalled. The full-resolution gallery frames were deleted before a
-replacement was secured, and that replacement run failed; only
-`debug-build/gallery-contact-sheet-reduced-resolution.png` survives.
+The gallery was re-captured in full on 25 Sep — see Session 3.
 
-### Capture reliability
+### Capture reliability (17 Sep)
 
 Of five on-device capture runs, two completed and three stalled at `loading`
 until timeout: the debug app never connected back to the test runner. Stale
@@ -109,6 +106,66 @@ adb port forwards from earlier runs were present; clearing them and adding
 `--no-dds` allowed one complete run, but the next run stalled again. Under
 `--no-dds` the runner also reports one tool-side golden-listener error at load
 time, which is not one of the test cases.
+
+## Session 3 — 2026-09-25
+
+### Debug build: loading button after the contrast fix — real device pixels
+
+`AppButton` no longer dims itself while loading (only a genuinely disabled
+button is dimmed). Each variant was rendered loading, centred on an empty
+screen, captured with `adb exec-out screencap`, and measured from the actual
+pixels: the fill is the most common colour around the centre, the spinner core
+is the pixel within 45 px of the centre with the highest contrast against it.
+Evidence: `debug-build/loading-button/` (8 captures plus
+`loading-button-centre-crops.png`).
+
+| Theme | Variant | Fill (device) | Spinner core (device) | Contrast | Spinner pixels ≥ 3:1 |
+|---|---|---|---|---|---|
+| light | primary | (17, 72, 95) | (255, 255, 255) | 9.92:1 | 365 |
+| light | secondary | (251, 252, 253) | (17, 72, 95) | 9.66:1 | 437 |
+| light | tertiary | (251, 252, 253) | (17, 72, 95) | 9.66:1 | 497 |
+| light | destructive | (164, 19, 27) | (255, 255, 255) | 7.81:1 | 435 |
+| dark | primary | (142, 204, 232) | (0, 50, 63) | 7.82:1 | 473 |
+| dark | secondary | (15, 20, 23) | (142, 204, 232) | 10.55:1 | 560 |
+| dark | tertiary | (15, 20, 23) | (142, 204, 232) | 10.55:1 | 582 |
+| dark | destructive | (255, 180, 170) | (85, 16, 9) | 8.44:1 | 517 |
+
+Before the fix (device pixels on 17 Sep, and the composited widget test run
+against the unfixed code): 2.01–2.11:1 light, 2.31–2.53:1 dark — under the
+REQ-A11Y-002 3:1 floor for every variant. After: 7.81–10.55:1.
+
+In this harness the button fills the whole screen (see the `AppButton` width
+finding below); the spinner-vs-fill measurement is unaffected.
+
+### Debug build: component gallery, complete
+
+`debug-build/gallery/` — seven frames per theme plus `gallery-contact-sheet.png`,
+opened through the app-bar entry point with an in-process tap. All seven
+sections are captured on device in light and dark, including the two missed on
+17 Sep. Frames 4–7 are identical because the list ends.
+
+### Capture reliability (25 Sep)
+
+The gallery-only run (`--plain-name "gallery"`) stalled at `loading` again.
+The full-file run with `--no-dds` completed, as did the loading-button run.
+Every completed run reports the same single tool-side error at load time
+(`streamListen ... GoldenFileComparator`), which is not a test case.
+
+### Not measurable: screen transition to first content (§30.1, ≤ 400 ms)
+
+Articles is the start route, and nothing in a profile or release build
+navigates into it. The only navigation is the debug-only gallery push, and
+debug timings are not valid for §30.1. There is no legitimate path to measure
+until a later phase adds navigation between screens. The launch-to-first-frame
+figures above are a different metric and are not substituted for it.
+
+### Not possible: literal TalkBack walkthrough
+
+Checked once on 25 Sep: adb input injection is still refused
+(`SecurityException: INJECT_EVENTS`), and TalkBack — which is installed —
+cannot be enabled from adb (`WRITE_SECURE_SETTINGS` refused). A gesture
+walkthrough would have to be performed by a person on the device. The semantics
+trees remain the accessibility evidence; no walkthrough is claimed.
 
 ## Findings
 
@@ -133,29 +190,54 @@ defines, so the artifact CI verifies is one that launches.
 unchanged. Stage 13 still only builds the APK — it does not launch it — so a
 launch is verified on a device, not in CI.
 
-### Non-retryable error state offers no next action
+### Non-retryable error state offers no next action — DEFERRED (ADR 0007)
 
 `instrumented-fixture/states/error-nonretryable-light.png`: for a non-retryable
 failure (here `authSessionExpired`) the Articles screen shows the message and
-**no action at all**. REQ-UIX-010 requires "a retry or alternative action" and
-REQ-ERR-003 "Every error state offers a next action". The widget test
-`a non-retryable error offers no retry button` asserts only the absence of the
-retry, so it does not catch this. Not reachable in the Phase 1 binary (its
-repository never fails), and the right alternative for an expired session is
-"Sign in", which needs Phase 4. Not fixed — awaiting a decision.
+**no action at all**, so REQ-UIX-010 and REQ-ERR-003 are unmet for this state.
 
-### Loading button spinner is barely visible in light theme
+Deferred to Phase 4 by decision on 2026-09-25 and recorded in
+`docs/adr/0007-non-retryable-error-next-action.md`: the right action
+("Sign in") needs authentication, and every Phase 1 alternative is dishonest or
+dead. Not reachable in the Phase 1 binary. The widget test is renamed to state
+the deferral and fails as soon as any action is added; replacing it with an
+action-required test is a Phase 4 exit condition.
 
-`AppButton` applies the disabled opacity while loading, so in light theme the
-white spinner sits at 38% opacity on a pale fill (visible in the gallery contact
-sheet). Dark theme is legible. Not fixed — awaiting a decision.
+### Loading button spinner contrast — FIXED
+
+`AppButton` dimmed its whole layer to the disabled opacity while loading, so the
+spinner reached only 2.01–2.53:1 against its fill in every variant and **both**
+themes (the 17 Sep note said dark was legible; measured, it also failed). Fixed
+on 2026-09-25 by dimming only a genuinely disabled button; loading stays
+non-interactive and still reports disabled to assistive technology. Composited
+contrast tests now cover the rendered component state. Device re-measurement
+above: 7.81–10.55:1.
+
+### `AppButton` ignores `isFullWidth` and fills its bounds — OPEN
+
+The button's inner `Container` sets `alignment: Alignment.center`, which makes
+it expand to the maximum bounded constraints it receives. `isFullWidth: false`
+therefore has no effect, and under a bounded height (for example `Center` on a
+`Scaffold` body) the button fills the whole screen. Seen in
+`debug-build/loading-button/`, and it is why "Check again" and "Try again" span
+the full width on device. Pre-existing, unrelated to the contrast fix, not
+changed.
+
+### Debug gallery hard-codes a real constitutional reference — OPEN
+
+The gallery's sample list tile reads "Right to Equality · Article 14 · Part III"
+(`debug-build/gallery/gallery-light-2.png`). It is debug-only and cannot ship,
+but it is constitutional content written into `lib/` rather than served from a
+verified source, and it contradicts the earlier note that the gallery uses only
+shape placeholders (true of its citation samples, not this tile). Not changed.
 
 ### adb input injection is blocked by MIUI
 
 `adb shell input tap|swipe` fails with `SecurityException: ... INJECT_EVENTS`.
 Unblocking needs Developer Options → "USB debugging (Security settings)". The
-setting had not taken effect on 2026-09-10; after the device was reconnected on
-2026-09-17 injection was still refused. It was checked once and not retried.
+setting had not taken effect on 2026-09-10; on 2026-09-17 and again on
+2026-09-25 injection was still refused. Each time it was checked once and not
+retried.
 Anything that needs adb-driven input — including a literal TalkBack gesture
 walkthrough, which also needs TalkBack enabled — remains outstanding. The
 semantics trees in `shipped-binary/ui-tree.xml` and
