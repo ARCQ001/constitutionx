@@ -1,6 +1,6 @@
 # Phase 1 — physical-device evidence
 
-Recorded 2026-09-10, 2026-09-17 and 2026-09-25. This file is also the Phase 1 performance baseline that
+Recorded 2026-09-10, 2026-09-17, 2026-09-25 and 2026-09-26. This file is also the Phase 1 performance baseline that
 REQ-OBS-013 requires later phase gates to compare against.
 
 ## Device
@@ -93,10 +93,11 @@ ten on-device test cases passed their assertions, in two separate runs.
 On 17 Sep the "Cards, tiles, chips and badges" and "Progress and skeletons"
 sections were skipped by the scroll step, and the full-resolution frames of
 that run were deleted before a replacement was secured. The surviving reduced
-sheet is kept as `debug-build/gallery-2026-09-17-before-loading-fix-reduced.png`
+sheet is kept as `debug-build/gallery/superseded/2026-09-17-pre-loading-fix-reduced.png`
 — it is also the only device image of the pre-fix, dimmed loading button.
 
-The gallery was re-captured in full on 25 Sep — see Session 3.
+The gallery was re-captured in full on 25 Sep and again, after the code fixes,
+on 26 Sep — see Session 4 for the current evidence.
 
 ### Capture reliability (17 Sep)
 
@@ -139,19 +140,15 @@ width defect (see Findings — since fixed); the spinner-vs-fill measurement is
 unaffected, because the width fix changed neither the fill, the spinner colour
 nor the layer opacity. The composited contrast tests still pass after it.
 
-### Debug build: component gallery, complete
+### Debug build: component gallery, complete — SUPERSEDED
 
-`debug-build/gallery/` — seven frames per theme plus `gallery-contact-sheet.png`,
-opened through the app-bar entry point with an in-process tap. All seven
-sections are captured on device in light and dark, including the two missed on
-17 Sep. Frames 4–7 are identical because the list ends.
-
-**Superseded by later code changes (25 Sep):** these frames predate the
-`AppButton` width fix and the removal of constitutional content from the
-gallery. They show buttons stretched to full width, the old sample tile
-("Right to Equality · Article 14 · Part III"), the old search hint, and the
-citation chip "Article 00". The code no longer renders any of that. The device
-was not connected after the fixes, so a fresh gallery capture is outstanding.
+All seven sections were captured on device in light and dark, including the two
+missed on 17 Sep. These frames were then **superseded** by the width fix and the
+gallery content cleanup: they showed buttons stretched to full width, the old
+sample tile ("Right to Equality · Article 14 · Part III"), the old search hint,
+and the citation chip "Article 00". They have been replaced by the Session 4
+capture; the old contact sheet is kept only as
+`debug-build/gallery/superseded/2026-09-25-pre-fix-contact-sheet.png`.
 
 ### Capture reliability (25 Sep)
 
@@ -160,23 +157,71 @@ The full-file run with `--no-dds` completed, as did the loading-button run.
 Every completed run reports the same single tool-side error at load time
 (`streamListen ... GoldenFileComparator`), which is not a test case.
 
-### Not measurable: screen transition to first content (§30.1, ≤ 400 ms)
+### Screen transition to first content (§30.1, ≤ 400 ms) — DEFERRED (ADR 0008)
 
 Articles is the start route, and nothing in a profile or release build
 navigates into it. The only navigation is the debug-only gallery push, and
-debug timings are not valid for §30.1. There is no legitimate path to measure
-until a later phase adds navigation between screens. No navigation path is
-created just to measure it; the budget stays open until a real one exists. The
-launch-to-first-frame figures above are a different metric and are not
-substituted for it.
+debug timings are not valid for §30.1. No navigation path was created just to
+measure it, and the launch-to-first-frame figures above — a different metric —
+are not substituted for it.
 
-### Not possible: literal TalkBack walkthrough
+Formally accepted at the Phase 1 gate review (2026-09-26) as not measurable in
+Phase 1. Verification is deferred, not waived, to the first phase gate that
+ships a real in-app navigation into a content screen (expected Phase 4 or 5),
+which must measure it on a physical device — see
+`docs/adr/0008-screen-transition-measurement-deferred.md`.
+
+### Literal TalkBack walkthrough — PENDING the project owner's manual run
 
 Checked once on 25 Sep: adb input injection is still refused
 (`SecurityException: INJECT_EVENTS`), and TalkBack — which is installed —
-cannot be enabled from adb (`WRITE_SECURE_SETTINGS` refused). A gesture
-walkthrough would have to be performed by a person on the device. The semantics
-trees remain the accessibility evidence; no walkthrough is claimed.
+cannot be enabled from adb (`WRITE_SECURE_SETTINGS` refused). It cannot be
+driven from this workstation.
+
+At the gate review on 2026-09-26 the project owner took on the walkthrough
+manually on the POCO M4 Pro. **No result is recorded yet, and no walkthrough is
+claimed.** Until then the accessibility evidence is the semantics trees and the
+automated semantics tests. The result is to be recorded here, against:
+
+1. Articles screen (empty state): swipe order is the "Articles" screen title →
+   "No Articles yet" → the explanatory line → "Check again"; "No Articles yet"
+   is announced as a heading and "Check again" as a button; double-tap on
+   "Check again" activates it.
+2. Debug build: the app-bar gallery button is announced as "Open component
+   gallery, button" and opens the gallery.
+3. Gallery: section headings are announced as headings; the loading button is
+   announced as "…, loading" and not activatable; the disabled button is
+   announced as disabled; badges read as their words; the progress bar reads
+   its value.
+4. Nothing is announced twice, nothing interactive is skipped, and nothing
+   decorative (skeletons, the sheet handle) is announced.
+
+If the walkthrough cannot be completed on the device, that is recorded here as a
+device limitation instead.
+
+## Session 4 — 2026-09-26
+
+### Debug build: component gallery after the width and content fixes
+
+`debug-build/gallery/` — seven frames per theme plus `gallery-contact-sheet.png`,
+captured from a debug build of the committed code at `f131786` (no overrides,
+no production-code change for this task), opened through the app-bar entry
+point with an in-process tap. All seven sections in light and dark; frames 4–7
+are identical because the list ends. Every frame differs from the superseded
+one it replaces.
+
+What the current gallery shows, and the earlier captures did not:
+
+- Buttons sized to their labels and wrapping, plus an explicit **Full width**
+  example; the loading button at full strength; the disabled button dimmed.
+- Sample tile "Sample list item · Secondary line · Category"; search hint
+  "Try a keyword"; citation chip "Article N · v1.0" — no constitutional content.
+- Empty and error actions still full width, as on the Articles screen.
+- Overlay trigger buttons sized to their labels.
+
+The run passed all ten on-device test cases; as in every `--no-dds` run it also
+reported the single tool-side golden-listener error at load time, which is not a
+test case. The capture harness was removed from the repository afterwards.
 
 ## Findings
 
