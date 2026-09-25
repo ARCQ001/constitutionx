@@ -114,8 +114,9 @@ class GallerySourcesSection extends StatelessWidget {
   }
 
   /// Shape-only fixtures for visual review. They carry no constitutional claim:
-  /// the document and version are placeholders for layout, and this screen is
-  /// debug-only, so nothing here can reach a user (REQ-AGT-003).
+  /// the document and version are placeholders for layout, and the Article is
+  /// the letter "N" rather than a number, so the chip still shows its Article
+  /// form without inventing one (REQ-AGT-003). This screen is debug-only.
   static final List<Citation> _sampleCitations = [
     const Citation(
       citationId: 'c1',
@@ -124,7 +125,7 @@ class GallerySourcesSection extends StatelessWidget {
       document: 'Sample document',
       authority: 'Sample authority',
       version: '1.0',
-      article: '00',
+      article: 'N',
     ),
     const Citation(
       citationId: 'c2',

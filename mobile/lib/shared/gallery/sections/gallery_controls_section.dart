@@ -97,7 +97,7 @@ class GalleryInputsSection extends StatelessWidget {
             children: [
               AppTextField(
                 label: 'Search',
-                hint: 'Try "freedom of speech"',
+                hint: 'Try a keyword',
                 prefixIcon: Icons.search,
                 helper: 'Searches verified Articles only',
               ),
@@ -129,8 +129,11 @@ class GalleryContainersSection extends StatelessWidget {
           child: AppCard(
             padding: EdgeInsets.zero,
             child: AppListTile(
-              title: 'Right to Equality',
-              subtitle: 'Article 14 · Part III',
+              // Generic sample labels only. Constitutional text belongs in
+              // verified content, never in lib/ (REQ-AGT-003, REQ-CNT-003);
+              // test/widget/gallery_content_test.dart enforces this.
+              title: 'Sample list item',
+              subtitle: 'Secondary line · Category',
               trailing: const AppBadge(kind: AppBadgeKind.verifiedSource),
               onTap: () {},
             ),
