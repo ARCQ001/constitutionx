@@ -134,8 +134,10 @@ Before the fix (device pixels on 17 Sep, and the composited widget test run
 against the unfixed code): 2.01–2.11:1 light, 2.31–2.53:1 dark — under the
 REQ-A11Y-002 3:1 floor for every variant. After: 7.81–10.55:1.
 
-In this harness the button fills the whole screen (see the `AppButton` width
-finding below); the spinner-vs-fill measurement is unaffected.
+In this harness the button fills the whole screen. That was the `AppButton`
+width defect (see Findings — since fixed); the spinner-vs-fill measurement is
+unaffected, because the width fix changed neither the fill, the spinner colour
+nor the layer opacity. The composited contrast tests still pass after it.
 
 ### Debug build: component gallery, complete
 
@@ -143,6 +145,13 @@ finding below); the spinner-vs-fill measurement is unaffected.
 opened through the app-bar entry point with an in-process tap. All seven
 sections are captured on device in light and dark, including the two missed on
 17 Sep. Frames 4–7 are identical because the list ends.
+
+**Superseded by later code changes (25 Sep):** these frames predate the
+`AppButton` width fix and the removal of constitutional content from the
+gallery. They show buttons stretched to full width, the old sample tile
+("Right to Equality · Article 14 · Part III"), the old search hint, and the
+citation chip "Article 00". The code no longer renders any of that. The device
+was not connected after the fixes, so a fresh gallery capture is outstanding.
 
 ### Capture reliability (25 Sep)
 
@@ -156,8 +165,10 @@ Every completed run reports the same single tool-side error at load time
 Articles is the start route, and nothing in a profile or release build
 navigates into it. The only navigation is the debug-only gallery push, and
 debug timings are not valid for §30.1. There is no legitimate path to measure
-until a later phase adds navigation between screens. The launch-to-first-frame
-figures above are a different metric and are not substituted for it.
+until a later phase adds navigation between screens. No navigation path is
+created just to measure it; the budget stays open until a real one exists. The
+launch-to-first-frame figures above are a different metric and are not
+substituted for it.
 
 ### Not possible: literal TalkBack walkthrough
 
@@ -213,23 +224,47 @@ non-interactive and still reports disabled to assistive technology. Composited
 contrast tests now cover the rendered component state. Device re-measurement
 above: 7.81–10.55:1.
 
-### `AppButton` ignores `isFullWidth` and fills its bounds — OPEN
+### `AppButton` ignored `isFullWidth` and filled its bounds — FIXED
 
-The button's inner `Container` sets `alignment: Alignment.center`, which makes
-it expand to the maximum bounded constraints it receives. `isFullWidth: false`
-therefore has no effect, and under a bounded height (for example `Center` on a
-`Scaffold` body) the button fills the whole screen. Seen in
-`debug-build/loading-button/`, and it is why "Check again" and "Try again" span
-the full width on device. Pre-existing, unrelated to the contrast fix, not
-changed.
+The button's inner `Container` set `alignment: Alignment.center`, which made it
+expand to the maximum bounded constraints it received, so `isFullWidth` had no
+effect and under a bounded height the button filled the screen (seen in
+`debug-build/loading-button/`).
 
-### Debug gallery hard-codes a real constitutional reference — OPEN
+Fixed on 2026-09-25. Measured by widget test on the 800×600 test surface:
 
-The gallery's sample list tile reads "Right to Equality · Article 14 · Part III"
-(`debug-build/gallery/gallery-light-2.png`). It is debug-only and cannot ship,
-but it is constitutional content written into `lib/` rather than served from a
-verified source, and it contradicts the earlier note that the gallery uses only
-shape placeholders (true of its citation samples, not this tile). Not changed.
+| Case | Before | After |
+|---|---|---|
+| Default, centred with room to grow | 800 × 600 (the whole surface) | content width × 48 dp |
+| `isFullWidth: true` in a 320 px slot | 320 × 600 | 320 × 48 dp |
+| Starts loading | size unchanged, but only because it always filled its bounds | size unchanged by design — the label is hidden, not removed, and the spinner slot is always reserved |
+
+`AppEmptyState` and `AppErrorState` relied on the defect for their full-width
+action ("Check again", "Try again"). They now set `isFullWidth: true`
+explicitly, so the Articles screen looks exactly as captured on device; a test
+asserts the action spans the content width (752 px; 138.6 px without the
+opt-in). `AppDialog` actions, the section-header action and the gallery's
+button row now size to their content, as the default always intended.
+
+### Debug gallery hard-coded constitutional content — FIXED
+
+A scan of every gallery string literal found three items, not one:
+
+| Was | Now |
+|---|---|
+| List tile "Right to Equality" / "Article 14 · Part III" | "Sample list item" / "Secondary line · Category" |
+| Search hint `Try "freedom of speech"` | `Try a keyword` |
+| Citation sample `article: '00'`, rendered as "Article 00 · v1.0" — an invented Article number | `article: 'N'`, rendered "Article N · v1.0" — the chip keeps its Article form without a number |
+
+`test/widget/gallery_content_test.dart` now fails on constitutional content in
+the gallery, in two layers: a scan of the gallery source, and a scan of every
+text the rendered gallery shows (which catches text a component builds, like
+the citation chip's "Article <n>"). Run against the old gallery it flagged all
+three. The gallery stays debug-only.
+
+Outside the gallery, `lib/` still carries "Article 21" as a format example in
+two doc comments (`article_summary.dart`, `articles_screen.dart`). They are
+never rendered and make no claim; left unchanged as outside this scope.
 
 ### adb input injection is blocked by MIUI
 
