@@ -7,9 +7,12 @@
 // breaks contrast fails CI instead of shipping.
 
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:constitutionx/core/theme/app_colors.dart';
+import 'package:constitutionx/core/theme/app_motion.dart';
+import 'package:constitutionx/core/theme/app_theme.dart';
+import 'package:constitutionx/shared/components/app_button.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Relative luminance, per the WCAG definition.
@@ -116,4 +119,110 @@ void main() {
       }
     });
   }
+
+  // Token pairs alone missed a real defect: AppButton dimmed its whole layer
+  // while loading, so the spinner reached only ~2:1 against its own fill on
+  // the device. These tests measure the rendered component instead — the
+  // opacity actually applied, and the colours actually painted — composited
+  // over the page the way the device composites them.
+  group('composited AppButton states (REQ-A11Y-002, REQ-DS-003)', () {
+    for (final (mode, brightness) in [
+      ('light', Brightness.light),
+      ('dark', Brightness.dark),
+    ]) {
+      for (final variant in AppButtonVariant.values) {
+        testWidgets('$mode ${variant.name} loading spinner reaches 3:1', (
+          tester,
+        ) async {
+          await tester.pumpWidget(
+            _host(
+              AppButton(
+                label: 'Save',
+                variant: variant,
+                isLoading: true,
+                onPressed: () {},
+              ),
+              brightness,
+            ),
+          );
+
+          final state = _renderedButton(tester);
+          final spinner = tester.widget<CircularProgressIndicator>(
+            find.byType(CircularProgressIndicator),
+          );
+          final ratio = contrastRatio(
+            _composite(spinner.color!, state.fill, state.page, state.opacity),
+            _composite(state.fill, state.page, state.page, state.opacity),
+          );
+
+          expect(
+            ratio,
+            greaterThanOrEqualTo(3.0),
+            reason:
+                '$mode ${variant.name} loading spinner is '
+                '${ratio.toStringAsFixed(2)}:1 at opacity ${state.opacity}',
+          );
+        });
+      }
+
+      testWidgets('$mode loading is not rendered as disabled', (tester) async {
+        await tester.pumpWidget(
+          _host(
+            AppButton(label: 'Save', isLoading: true, onPressed: () {}),
+            brightness,
+          ),
+        );
+        final loading = _renderedButton(tester).opacity;
+
+        await tester.pumpWidget(
+          _host(const AppButton(label: 'Save', onPressed: null), brightness),
+        );
+        final disabled = _renderedButton(tester).opacity;
+
+        expect(loading, 1.0);
+        expect(disabled, AppOpacity.disabled);
+      });
+    }
+  });
+}
+
+Widget _host(Widget child, Brightness brightness) => MaterialApp(
+  theme: brightness == Brightness.light ? AppTheme.light() : AppTheme.dark(),
+  home: Scaffold(body: Center(child: child)),
+);
+
+/// The opacity, fill and page colour actually used to paint the button.
+({double opacity, Color fill, Color page}) _renderedButton(
+  WidgetTester tester,
+) {
+  final button = find.byType(AppButton);
+  final opacity = tester
+      .widgetList<Opacity>(
+        find.descendant(of: button, matching: find.byType(Opacity)),
+      )
+      .fold<double>(1, (product, o) => product * o.opacity);
+  final fill = tester
+      .widget<Material>(
+        find.descendant(of: button, matching: find.byType(Material)).first,
+      )
+      .color!;
+  final page = Theme.of(tester.element(button)).scaffoldBackgroundColor;
+  return (opacity: opacity, fill: fill, page: page);
+}
+
+/// [paint] drawn over [under] inside a layer, and that layer composited at
+/// [opacity] over [page] — sRGB source-over, as the device renders it.
+Color _composite(Color paint, Color under, Color page, double opacity) {
+  double channel(double p, double u, double pg) {
+    final inLayer =
+        paint.a * p + (1 - paint.a) * (under.a * u + (1 - under.a) * pg);
+    return opacity * inLayer + (1 - opacity) * pg;
+  }
+
+  return Color.from(
+    alpha: 1,
+    red: channel(paint.r, under.r, page.r),
+    green: channel(paint.g, under.g, page.g),
+    blue: channel(paint.b, under.b, page.b),
+  );
 }

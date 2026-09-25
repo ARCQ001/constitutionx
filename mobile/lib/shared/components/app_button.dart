@@ -40,6 +40,12 @@ class AppButton extends StatelessWidget {
 
   bool get _isEnabled => onPressed != null && !isLoading;
 
+  /// Only a genuinely disabled button is dimmed. A loading button is also
+  /// non-interactive, but stays at full strength: it reads as "working" rather
+  /// than "unavailable" (REQ-DS-003), and dimming it dropped the spinner to
+  /// about 2:1 against its own fill, under the REQ-A11Y-002 3:1 floor.
+  bool get _isDimmed => onPressed == null && !isLoading;
+
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
@@ -75,7 +81,7 @@ class AppButton extends StatelessWidget {
       label: isLoading ? '$label, loading' : label,
       excludeSemantics: true,
       child: Opacity(
-        opacity: _isEnabled ? 1 : AppOpacity.disabled,
+        opacity: _isDimmed ? AppOpacity.disabled : 1,
         child: Material(
           color: background,
           borderRadius: BorderRadius.circular(AppRadius.md),

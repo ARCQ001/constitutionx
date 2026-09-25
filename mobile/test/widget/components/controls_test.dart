@@ -64,6 +64,38 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('loading and disabled both stay non-interactive to assistive '
+        'technology', (tester) async {
+      final handle = tester.ensureSemantics();
+
+      await tester.pumpWidget(
+        _host(AppButton(label: 'Save', isLoading: true, onPressed: () {})),
+      );
+      expect(
+        tester.getSemantics(find.byType(AppButton)),
+        matchesSemantics(
+          label: 'Save, loading',
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: false,
+        ),
+      );
+
+      await tester.pumpWidget(
+        _host(const AppButton(label: 'Save', onPressed: null)),
+      );
+      expect(
+        tester.getSemantics(find.byType(AppButton)),
+        matchesSemantics(
+          label: 'Save',
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: false,
+        ),
+      );
+      handle.dispose();
+    });
+
     testWidgets('is inert when disabled', (tester) async {
       var taps = 0;
       await tester.pumpWidget(_host(AppButton(label: 'Go', onPressed: null)));
