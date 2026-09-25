@@ -16,7 +16,11 @@ enum AppButtonVariant { primary, secondary, tertiary, destructive }
 
 /// A button whose colour, size and motion come entirely from tokens.
 ///
-/// While [isLoading] the button keeps its width and shows a spinner in place of
+/// By default the button sizes to its content (at least the 48 dp touch
+/// target); with [isFullWidth] it stretches to the available width. It never
+/// grows vertically beyond its content.
+///
+/// While [isLoading] the button keeps its size and shows a spinner in place of
 /// the label, so pressing it does not make the layout jump (REQ-UIX-008).
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -36,6 +40,9 @@ class AppButton extends StatelessWidget {
   final AppButtonVariant variant;
   final IconData? icon;
   final bool isLoading;
+
+  /// Stretches the button to the available width. Needs a bounded width, as
+  /// any full-width layout does; off, the button sizes to its content.
   final bool isFullWidth;
 
   bool get _isEnabled => onPressed != null && !isLoading;
@@ -51,14 +58,20 @@ class AppButton extends StatelessWidget {
     final colors = AppColors.of(context);
     final (background, foreground) = _palette(colors);
 
-    final child = isLoading
-        ? SizedBox(
-            height: AppIconSize.md,
-            width: AppIconSize.md,
-            child: CircularProgressIndicator(strokeWidth: 2, color: foreground),
-          )
-        : Row(
-            mainAxisSize: MainAxisSize.min,
+    // The label is always laid out — hidden, not removed, while loading — and
+    // the spinner always has its slot reserved, so both states measure the
+    // same and the button does not resize when it starts loading.
+    final child = Stack(
+      alignment: Alignment.center,
+      children: [
+        Visibility(
+          visible: !isLoading,
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: Row(
+            mainAxisSize: isFullWidth ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
                 Icon(icon, size: AppIconSize.sm, color: foreground),
@@ -72,7 +85,16 @@ class AppButton extends StatelessWidget {
                 ),
               ),
             ],
-          );
+          ),
+        ),
+        SizedBox.square(
+          dimension: AppIconSize.md,
+          child: isLoading
+              ? CircularProgressIndicator(strokeWidth: 2, color: foreground)
+              : null,
+        ),
+      ],
+    );
 
     return Semantics(
       button: true,
@@ -95,7 +117,6 @@ class AppButton extends StatelessWidget {
                 minHeight: AppTouchTarget.minimum,
                 minWidth: AppTouchTarget.minimum,
               ),
-              width: isFullWidth ? double.infinity : null,
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.lg,
                 vertical: AppSpacing.sm,
@@ -106,7 +127,9 @@ class AppButton extends StatelessWidget {
                       border: Border.all(color: colors.outline),
                     )
                   : null,
-              alignment: Alignment.center,
+              // No `alignment` here: it made the Container expand to every
+              // bounded constraint it was offered, so the button filled its
+              // parent in both axes and isFullWidth had no effect.
               child: child,
             ),
           ),

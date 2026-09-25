@@ -25,7 +25,7 @@ class GalleryButtonsSection extends StatelessWidget {
       children: [
         const AppSectionHeader(
           title: 'Buttons',
-          subtitle: 'Variants, loading and disabled',
+          subtitle: 'Variants, loading, disabled and full width',
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -66,6 +66,15 @@ class GalleryButtonsSection extends StatelessWidget {
                 onPressed: () {},
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: AppButton(
+            label: 'Full width',
+            isFullWidth: true,
+            onPressed: () {},
           ),
         ),
       ],

@@ -192,22 +192,47 @@ Widget _host(Widget child, Brightness brightness) => MaterialApp(
 );
 
 /// The opacity, fill and page colour actually used to paint the button.
+///
+/// Only [Opacity] widgets that sit between the button and its fill count:
+/// those fade the whole painted layer. An Opacity elsewhere inside the button
+/// (for example on the label hidden while loading) paints nothing over the
+/// fill or the spinner and must not be multiplied in.
 ({double opacity, Color fill, Color page}) _renderedButton(
   WidgetTester tester,
 ) {
   final button = find.byType(AppButton);
-  final opacity = tester
-      .widgetList<Opacity>(
-        find.descendant(of: button, matching: find.byType(Opacity)),
-      )
-      .fold<double>(1, (product, o) => product * o.opacity);
-  final fill = tester
-      .widget<Material>(
-        find.descendant(of: button, matching: find.byType(Material)).first,
-      )
-      .color!;
+  final fillFinder = find
+      .descendant(of: button, matching: find.byType(Material))
+      .first;
+  final opacity = _opacityBetween(tester, button, fillFinder);
+
+  // The composite model assumes the spinner is painted at full strength
+  // inside that layer. Fail loudly if something fades it separately.
+  final spinner = find.byType(CircularProgressIndicator);
+  if (spinner.evaluate().isNotEmpty) {
+    expect(
+      _opacityBetween(tester, fillFinder, spinner),
+      1.0,
+      reason: 'the spinner is faded independently of its fill',
+    );
+  }
+
+  final fill = tester.widget<Material>(fillFinder).color!;
   final page = Theme.of(tester.element(button)).scaffoldBackgroundColor;
   return (opacity: opacity, fill: fill, page: page);
+}
+
+/// Product of the [Opacity] widgets below [outer] that are ancestors of
+/// [inner] — the fade actually applied to what [inner] paints.
+double _opacityBetween(WidgetTester tester, Finder outer, Finder inner) {
+  return tester
+      .widgetList<Opacity>(
+        find.ancestor(
+          of: inner,
+          matching: find.descendant(of: outer, matching: find.byType(Opacity)),
+        ),
+      )
+      .fold<double>(1, (product, o) => product * o.opacity);
 }
 
 /// [paint] drawn over [under] inside a layer, and that layer composited at

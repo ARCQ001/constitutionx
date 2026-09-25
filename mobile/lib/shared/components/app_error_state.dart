@@ -71,6 +71,7 @@ class AppErrorState extends StatelessWidget {
                 label: retryLabel,
                 onPressed: onRetry,
                 icon: Icons.refresh,
+                isFullWidth: true,
               ),
             ],
           ],

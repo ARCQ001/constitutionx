@@ -4,7 +4,9 @@
 // Split from the component suite to stay inside the 400-line limit
 // (REQ-ARCH-003).
 
+import 'package:constitutionx/core/theme/app_spacing.dart';
 import 'package:constitutionx/core/theme/app_theme.dart';
+import 'package:constitutionx/shared/components/app_button.dart';
 import 'package:constitutionx/shared/components/app_citation_list.dart';
 import 'package:constitutionx/shared/components/app_empty_state.dart';
 import 'package:constitutionx/shared/components/app_error_state.dart';
@@ -142,6 +144,33 @@ void main() {
         expect(find.text('Try again'), findsOneWidget);
       },
     );
+
+    testWidgets('empty and error actions span the content width', (
+      tester,
+    ) async {
+      // These states opt in to a full-width action explicitly. Before
+      // isFullWidth was honoured they got it only through an AppButton layout
+      // bug; this keeps the appearance verified on device.
+      const contentWidth =
+          800 - 2 * AppSpacing.lg; // test surface minus padding
+
+      await tester.pumpWidget(
+        _host(
+          AppEmptyState(
+            title: 'Nothing here',
+            message: 'It will appear once loaded.',
+            actionLabel: 'Reload',
+            onAction: () {},
+          ),
+        ),
+      );
+      expect(tester.getSize(find.byType(AppButton)).width, contentWidth);
+
+      await tester.pumpWidget(
+        _host(AppErrorState(message: 'Please try again.', onRetry: () {})),
+      );
+      expect(tester.getSize(find.byType(AppButton)).width, contentWidth);
+    });
 
     testWidgets('the error state omits retry when none is offered', (
       tester,

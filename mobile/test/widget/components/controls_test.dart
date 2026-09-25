@@ -96,6 +96,94 @@ void main() {
       handle.dispose();
     });
 
+    group('width (isFullWidth)', () {
+      testWidgets('sizes to its content by default, even with room to grow', (
+        tester,
+      ) async {
+        // _host centres the button on an 800x600 surface, so it is offered
+        // bounded width and height. It must not take either.
+        await tester.pumpWidget(
+          _host(AppButton(label: 'Save', onPressed: () {})),
+        );
+
+        final size = tester.getSize(find.byType(AppButton));
+        expect(size.width, lessThan(200));
+        expect(size.height, AppTouchTarget.minimum);
+      });
+
+      testWidgets(
+        'fills the available width, not the height, when full width',
+        (tester) async {
+          for (final loading in [false, true]) {
+            await tester.pumpWidget(
+              _host(
+                SizedBox(
+                  width: 320,
+                  child: AppButton(
+                    label: 'Save',
+                    isFullWidth: true,
+                    isLoading: loading,
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+            );
+
+            final size = tester.getSize(find.byType(AppButton));
+            expect(size.width, 320, reason: 'loading: $loading');
+            expect(
+              size.height,
+              AppTouchTarget.minimum,
+              reason: 'loading: $loading',
+            );
+          }
+        },
+      );
+
+      testWidgets('keeps its size when it starts loading', (tester) async {
+        // The documented contract: pressing a button must not make the layout
+        // jump, so the spinner takes the label's place without resizing.
+        for (final fullWidth in [false, true]) {
+          Widget button({required bool loading}) => _host(
+            SizedBox(
+              width: 320,
+              child: Align(
+                child: AppButton(
+                  label: 'Save changes',
+                  isFullWidth: fullWidth,
+                  isLoading: loading,
+                  onPressed: () {},
+                ),
+              ),
+            ),
+          );
+
+          await tester.pumpWidget(button(loading: false));
+          final idle = tester.getSize(find.byType(AppButton));
+          await tester.pumpWidget(button(loading: true));
+          final loading = tester.getSize(find.byType(AppButton));
+
+          expect(loading, idle, reason: 'fullWidth: $fullWidth');
+        }
+      });
+
+      testWidgets('lays out inside a Row, where width is unbounded', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          _host(
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [AppButton(label: 'Save', onPressed: () {})],
+            ),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+        expect(tester.getSize(find.byType(AppButton)).width, lessThan(200));
+      });
+    });
+
     testWidgets('is inert when disabled', (tester) async {
       var taps = 0;
       await tester.pumpWidget(_host(AppButton(label: 'Go', onPressed: null)));
