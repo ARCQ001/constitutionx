@@ -15,6 +15,8 @@ import 'package:constitutionx/features/articles/domain/article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_summary.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/shared/components/app_badge.dart';
+import 'package:constitutionx/shared/components/app_button.dart';
+import 'package:constitutionx/shared/components/app_error_state.dart';
 import 'package:constitutionx/shared/components/app_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -163,17 +165,43 @@ void main() {
     expect(find.byIcon(Icons.error_outline), findsOneWidget);
   });
 
-  testWidgets('a non-retryable error offers no retry button', (tester) async {
-    await tester.pumpWidget(
-      _harness(
-        _StubRepository(error: const AppError(AppErrorCode.authSessionExpired)),
-      ),
-    );
-    await tester.pumpAndSettle();
+  // REQ-UIX-010 and REQ-ERR-003 are NOT yet satisfied for this state: it has no
+  // next action. The action ("Sign in") needs authentication, which is Phase 4,
+  // and every Phase 1 alternative is dishonest or dead — see ADR 0007.
+  //
+  // This test describes exactly what ships and is a tripwire: it fails as soon
+  // as any action is added. Phase 4 exit condition: replace it with a test that
+  // REQUIRES a real next action, and supersede ADR 0007.
+  testWidgets(
+    'non-retryable error has no next action yet — DEFERRED to Phase 4 '
+    '(ADR 0007)',
+    (tester) async {
+      await tester.pumpWidget(
+        _harness(
+          _StubRepository(
+            error: const AppError(AppErrorCode.authSessionExpired),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text(AppErrorCode.authSessionExpired.message), findsOneWidget);
-    expect(find.text('Try again'), findsNothing);
-  });
+      final errorState = find.byType(AppErrorState);
+      expect(errorState, findsOneWidget);
+      expect(
+        find.text(AppErrorCode.authSessionExpired.message),
+        findsOneWidget,
+      );
+      // The documented gap, asserted precisely rather than implied.
+      expect(
+        find.descendant(of: errorState, matching: find.byType(AppButton)),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: errorState, matching: find.byType(InkWell)),
+        findsNothing,
+      );
+    },
+  );
 
   testWidgets('no error code appears as the headline (REQ-UIX-010)', (
     tester,
