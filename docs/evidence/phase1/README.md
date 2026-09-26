@@ -1,5 +1,24 @@
 # Phase 1 — physical-device evidence
 
+## Phase 1 closure
+
+**Closed on 2026-09-26 by explicit project-owner decision, with approved
+governance exceptions.** `docs/purpose.md` has no waiver mechanism (§0.1, §0.5,
+§40), so these are owner-approved exceptions recorded in ADRs — not items the
+Definition of Done permits, and not PASS results. The specification is
+unchanged.
+
+| # | Approved exception | Record |
+|---|---|---|
+| 1 | `AppDiagramCanvas` deferred to Phase 7 | ADR 0005 |
+| 2 | `AppVideoPlayer` deferred to Phase 8 | ADR 0005 |
+| 3 | Non-retryable error next action (REQ-UIX-010, REQ-ERR-003) deferred to Phase 4 | ADR 0007 |
+| 4 | Screen-transition performance verification deferred until the first real in-app navigation exists | ADR 0008 |
+| 5 | Literal TalkBack walkthrough — accepted device-verification limitation (MIUI). **Remains NOT PASS** | ADR 0009 |
+| 6 | GitHub branch protection (REQ-GIT-004) not enforced — repository/account constraint | ADR 0004 |
+
+Everything else in the Phase 1 §40 matrix passed with the evidence below.
+
 Recorded 2026-09-10, 2026-09-17, 2026-09-25 and 2026-09-26. This file is also the Phase 1 performance baseline that
 REQ-OBS-013 requires later phase gates to compare against.
 

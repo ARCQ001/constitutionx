@@ -13,8 +13,16 @@ Educational tool. Not a legal service, and not a source of legal advice.
 
 ## Status
 
-**Phase 0 — repository, layout, CI skeleton and environment separation.**
 Phases are defined with their exit gates in section 42 of the specification.
+
+| Phase | Status |
+|---|---|
+| 0 — repository, layout, CI skeleton, environment separation | Conditionally closed: REQ-GIT-004 branch protection not platform-enforced ([ADR 0004](docs/adr/0004-branch-protection-platform-constraint.md)) |
+| 1 — Flutter architecture and design system | **Closed 2026-09-26 with approved governance exceptions** — see the [Phase 1 closure record](docs/evidence/phase1/README.md#phase-1-closure) |
+| 2 — FastAPI foundation | Not started |
+
+Closure with exceptions is a project-owner decision recorded in ADRs; it does not
+change `docs/purpose.md` and does not turn any exception into a PASS.
 
 ## Layout
 
