@@ -11,6 +11,12 @@ dependencies = [
   "uvicorn[standard]==0.52.4",
   "pydantic==2.13.5",
   "pydantic-settings==2.15.0",
+  # §8.2 ORM / migrations + the async PostgreSQL driver (Phase 3, P3-D1).
+  # SQLAlchemy stays on the maintained 2.0 line: 2.1.0 reached GA on
+  # 2026-09-24, after Alembic 1.20.0 was released (ADR 0010).
+  "sqlalchemy[asyncio]==2.0.54",
+  "alembic==1.20.0",
+  "asyncpg==0.31.0",
 ]
 
 [project.optional-dependencies]
