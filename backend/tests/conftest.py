@@ -18,6 +18,11 @@ from app.main import create_app
 
 TEST_BASE_PATH = "/api/v1"
 
+# A well-formed DSN that is never connected to: building the app opens no
+# connection, and tests that need a real database use TEST_DATABASE_URL
+# (tests/database/). Port 9 is the discard port.
+PLACEHOLDER_DSN = "postgresql+asyncpg://placeholder@127.0.0.1:9/unused"
+
 
 @pytest.fixture
 def settings() -> Settings:
@@ -25,6 +30,9 @@ def settings() -> Settings:
         app_env=Environment.DEVELOPMENT,
         log_level=LogLevel.INFO,
         api_base_path=TEST_BASE_PATH,
+        database_url=PLACEHOLDER_DSN,
+        db_pool_size=1,
+        db_max_overflow=0,
     )
 
 

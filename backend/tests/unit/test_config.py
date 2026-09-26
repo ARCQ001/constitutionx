@@ -1,4 +1,5 @@
-"""Configuration tests — REQ-ENV-001, REQ-ENV-003, REQ-ENV-004, REQ-SEC-009, REQ-SEC-010."""
+"""Configuration tests — REQ-ENV-001, REQ-ENV-003, REQ-ENV-004, REQ-SEC-009, REQ-SEC-010,
+REQ-PERF-004 (async driver, explicit pool)."""
 
 from __future__ import annotations
 
@@ -14,25 +15,39 @@ from app.core.config import (
     load_settings_or_exit,
 )
 
+# Never connected to; only its shape matters here.
+_DSN = "postgresql+asyncpg://placeholder@127.0.0.1:9/unused"
+
 
 def _base_kwargs() -> dict[str, object]:
     return {
         "app_env": Environment.DEVELOPMENT,
         "log_level": LogLevel.INFO,
         "api_base_path": "/api/v1",
+        "database_url": _DSN,
+        "db_pool_size": 5,
+        "db_max_overflow": 0,
     }
 
 
 def test_required_variable_missing_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     """REQ-ENV-004: a missing required variable aborts, it does not default."""
-    for name in ("APP_ENV", "LOG_LEVEL", "API_BASE_PATH"):
+    required = (
+        "APP_ENV",
+        "LOG_LEVEL",
+        "API_BASE_PATH",
+        "DATABASE_URL",
+        "DB_POOL_SIZE",
+        "DB_MAX_OVERFLOW",
+    )
+    for name in required:
         monkeypatch.delenv(name, raising=False)
 
     with pytest.raises(ValidationError) as excinfo:
         Settings(_env_file=None)  # type: ignore[call-arg]
 
     reported = {".".join(str(part) for part in err["loc"]) for err in excinfo.value.errors()}
-    assert {"app_env", "log_level", "api_base_path"} <= reported
+    assert {name.lower() for name in required} <= reported
 
 
 def test_get_settings_reports_names_not_values(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -81,9 +96,10 @@ def test_signed_url_ttl_ceiling_is_enforced() -> None:
 
 
 def test_unwired_subsystems_stay_unset() -> None:
-    """Phase 0 wires no provider; those variables must not acquire defaults."""
+    """Unwired providers must not acquire defaults. PostgreSQL is wired in Phase 3
+    (ADR 0003), so JWT — still unwired until Phase 4 — takes its place here."""
     settings = Settings(**_base_kwargs())  # type: ignore[arg-type]
-    assert settings.database_url is None
+    assert settings.jwt_secret is None
     assert settings.gemini_api_key is None
     assert settings.pinecone_api_key is None
     assert settings.media_secret_key is None
@@ -159,6 +175,59 @@ def test_cors_allows_http_origins_in_development() -> None:
     )
 
     assert settings.cors_origins == ("http://localhost:3000",)
+
+
+@pytest.mark.parametrize(
+    "scheme",
+    ["postgresql://", "postgres://", "postgresql+psycopg://", "sqlite+aiosqlite://"],
+)
+def test_database_url_must_use_the_asyncpg_driver(scheme: str) -> None:
+    """P3-D1 / REQ-PERF-004: only the async asyncpg driver is accepted."""
+    secret = "".join(["pw", "-", "not", "-", "echoed"])
+    with pytest.raises(ValidationError) as excinfo:
+        Settings(**{**_base_kwargs(), "database_url": f"{scheme}u:{secret}@db/cx"})  # type: ignore[arg-type]
+
+    # The failure names the field and never repeats the value (REQ-OBS-003).
+    rendered = str([err["msg"] for err in excinfo.value.errors()])
+    assert "postgresql+asyncpg" in rendered
+    assert secret not in rendered
+
+
+def test_database_failure_message_names_the_variable_not_its_value(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    secret = "".join(["pw", "-", "not", "-", "echoed"])
+    monkeypatch.setenv("APP_ENV", "development")
+    monkeypatch.setenv("LOG_LEVEL", "INFO")
+    monkeypatch.setenv("API_BASE_PATH", "/api/v1")
+    monkeypatch.setenv("DATABASE_URL", f"postgresql://u:{secret}@db/cx")
+    monkeypatch.setenv("DB_POOL_SIZE", "5")
+    monkeypatch.setenv("DB_MAX_OVERFLOW", "0")
+    get_settings.cache_clear()
+    try:
+        with pytest.raises(ConfigurationError) as excinfo:
+            get_settings()
+    finally:
+        get_settings.cache_clear()
+
+    assert "DATABASE_URL" in str(excinfo.value)
+    assert secret not in str(excinfo.value)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("db_pool_size", 0), ("db_pool_size", -1), ("db_max_overflow", -1)],
+)
+def test_pool_sizes_are_bounded(field: str, value: int) -> None:
+    """REQ-PERF-004: the pool is configured explicitly, and sensibly."""
+    with pytest.raises(ValidationError):
+        Settings(**{**_base_kwargs(), field: value})  # type: ignore[arg-type]
+
+
+def test_pool_settings_are_read() -> None:
+    settings = Settings(**{**_base_kwargs(), "db_pool_size": 7, "db_max_overflow": 3})  # type: ignore[arg-type]
+
+    assert (settings.db_pool_size, settings.db_max_overflow) == (7, 3)
 
 
 class _AlwaysInvalidSettings(Settings):
