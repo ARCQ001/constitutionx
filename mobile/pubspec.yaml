@@ -27,24 +27,44 @@ environment:
 # dependencies can be manually updated by changing the version numbers below to
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
+# Section 8.1 freezes one choice per concern. Every version is exact:
+# REQ-TECH-003 forbids `any` and floating carets. Adding anything outside
+# section 8.1 is a stop-and-ask condition (REQ-TECH-002, REQ-AGT-011).
+# Versions verified against pub.dev at implementation time (REQ-AGT-014).
 dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
+  cupertino_icons: 1.0.8
+
+  # State management - the only one (REQ-FE-002).
+  flutter_riverpod: 3.3.2
+
+  # Routing, with a single auth redirect guard (REQ-FE-009).
+  go_router: 17.5.0
+
+  # Sealed unions and immutable models (REQ-FE-003).
+  freezed_annotation: 3.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  # Section 36.3 requires integration tests and a profile-mode performance
+  # smoke test on a device. Provided by the Flutter SDK, so it carries no
+  # version of its own and adds nothing to the shipped app.
+  integration_test:
+    sdk: flutter
+
+  build_runner: 2.15.1
+  freezed: 3.2.5
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^6.0.0
+  flutter_lints: 6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

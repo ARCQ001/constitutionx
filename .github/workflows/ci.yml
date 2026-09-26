@@ -177,8 +177,16 @@ jobs:
       - name: Install
         run: flutter pub get
 
+      - name: Generate code
+        # Freezed output is not committed (see .gitignore): it is generated,
+        # not authored, so it is not reviewed and not measured by the
+        # REQ-ARCH-003 size gate. Regenerating here also proves the build is
+        # reproducible from a clean checkout.
+        run: dart run build_runner build
+
       - name: "1 - format check"
-        run: dart format --set-exit-if-changed .
+        # Excludes generated output, which the generator formats itself.
+        run: dart format --set-exit-if-changed $(git ls-files '*.dart')
 
       - name: "2 - analyze, zero warnings"
         run: flutter analyze --fatal-infos --fatal-warnings
@@ -201,6 +209,24 @@ jobs:
           if ! awk -v t="$total" 'BEGIN{exit !(t+0 >= 70)}'; then
             echo "::error::Flutter coverage ${total} percent is below the 70 percent floor."
             exit 1
+          fi
+          # Section 36.1 sets a separate 80 percent floor for domain/ and
+          # application/ - the layers that carry decisions, not pixels.
+          layered=$(awk -F: '
+            # CI runs on Linux, so lcov paths use forward slashes.
+            /^SF:/ { keep = ($2 ~ /\/(domain|application)\//) }
+            /^LF:/ { if (keep) found+=$2 }
+            /^LH:/ { if (keep) hit+=$2 }
+            END { if (found==0) print "none"; else printf "%.2f", hit*100/found }
+          ' coverage/lcov.info)
+          if [ "$layered" = "none" ]; then
+            echo "no domain/ or application/ code yet - floor applies once it exists."
+          else
+            echo "Flutter domain+application coverage: ${layered} percent"
+            if ! awk -v t="$layered" 'BEGIN{exit !(t+0 >= 80)}'; then
+              echo "::error::domain+application coverage ${layered} percent is below the 80 percent floor."
+              exit 1
+            fi
           fi
 
   # ------------------------------------------------------------------- 10
@@ -255,7 +281,9 @@ jobs:
       - name: "REQ-DS-005 - no raw Material components in feature code"
         run: |
           set -euo pipefail
-          RAW='(ElevatedButton|OutlinedButton|TextButton|TextField|TextFormField|AlertDialog|SnackBar|BottomSheet|Chip)[(]'
+          # The word boundary matters: without it 'AppChip(' contains
+          # 'Chip(' and every correct use of the design system fails.
+          RAW='\b(ElevatedButton|OutlinedButton|TextButton|TextField|TextFormField|AlertDialog|SnackBar|BottomSheet|Chip)\('
           if [ -d mobile/lib/features ] && grep -rnEI "$RAW" mobile/lib/features --include='*.dart'; then
             echo "::error::Raw Material component in feature code (REQ-DS-005). Use shared/components."
             exit 1
@@ -366,6 +394,21 @@ jobs:
 
       - name: Flutter release build
         working-directory: mobile
+        # AppConfig fails fast on a missing or malformed API_BASE_URL, which is
+        # intended (client-side counterpart of REQ-ENV-004). Building without
+        # these defines produced an APK that compiled and went green here but
+        # launched to a black screen. Passing them means the artifact this
+        # stage verifies is a correctly configured one.
+        #
+        # Placeholder values, not secrets: staging requires https, and the
+        # .invalid TLD (RFC 2606) can never resolve, so this build cannot reach
+        # a real backend. Real endpoints are injected by the release pipeline.
+        env:
+          CI_API_BASE_URL: https://api.constitutionx.invalid
+          CI_APP_ENV: staging
         run: |
           flutter pub get
-          flutter build apk --release
+          dart run build_runner build
+          flutter build apk --release \
+            --dart-define=API_BASE_URL="$CI_API_BASE_URL" \
+            --dart-define=APP_ENV="$CI_APP_ENV"

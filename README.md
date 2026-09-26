@@ -13,8 +13,16 @@ Educational tool. Not a legal service, and not a source of legal advice.
 
 ## Status
 
-**Phase 0 — repository, layout, CI skeleton and environment separation.**
 Phases are defined with their exit gates in section 42 of the specification.
+
+| Phase | Status |
+|---|---|
+| 0 — repository, layout, CI skeleton, environment separation | Conditionally closed: REQ-GIT-004 branch protection not platform-enforced ([ADR 0004](docs/adr/0004-branch-protection-platform-constraint.md)) |
+| 1 — Flutter architecture and design system | **Closed 2026-09-26 with approved governance exceptions** — see the [Phase 1 closure record](docs/evidence/phase1/README.md#phase-1-closure) |
+| 2 — FastAPI foundation | Not started |
+
+Closure with exceptions is a project-owner decision recorded in ADRs; it does not
+change `docs/purpose.md` and does not turn any exception into a PASS.
 
 ## Layout
 
@@ -79,12 +87,37 @@ Configuration is supplied at build time and contains no secrets (REQ-FE-008).
 ```bash
 cd mobile
 flutter pub get
+dart run build_runner build          # Freezed output; not committed
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000 --dart-define=APP_ENV=development
 
-dart format --set-exit-if-changed .
+dart format --set-exit-if-changed $(git ls-files '*.dart')
 flutter analyze --fatal-infos --fatal-warnings
 flutter test --coverage
 ```
+
+Generated `*.freezed.dart` files are git-ignored and rebuilt by `build_runner`,
+so run it after a clean checkout or a model change.
+
+## Design system
+
+All colour, type, spacing, radius, elevation, motion and opacity values live in
+`mobile/lib/core/theme/`; the components that consume them live in
+`mobile/lib/shared/components/`. Feature code composes those components and
+never sets a raw style value (REQ-FE-012), and never uses a raw Material
+`ElevatedButton`, `TextField`, `Card`, `Chip`, `AlertDialog`, `BottomSheet` or
+`SnackBar` (REQ-DS-005, enforced in CI).
+
+A debug-only gallery at `/_gallery` shows every component in every state, for
+the visual review at each phase gate (REQ-DS-006). It is not registered in
+release builds.
+
+Contrast is verified rather than eyeballed: `test/unit/core/theme/contrast_test.dart`
+computes the WCAG ratio for every colour pair in both themes against the
+REQ-A11Y-002 floors.
+
+Two components in the section 28 table are deferred to the phases that create
+their subjects — `AppDiagramCanvas` (Phase 7) and `AppVideoPlayer` (Phase 8).
+See [ADR 0005](docs/adr/0005-design-system-component-sequencing.md).
 
 ## Quality gates
 
