@@ -1,6 +1,9 @@
 """Health endpoint tests — §9.7 (REQ-API-012), §9.2 (REQ-API-002), REQ-OBS-005.
 
-These cover the Phase 0 exit gate in §42: ``/health/live`` green.
+These cover the Phase 0 exit gate in §42 (``/health/live`` green) and the Phase 2
+envelope decisions: success ``meta`` does not repeat the request id (it is in
+the ``X-Request-ID`` header), and a failed readiness check is the §9.2 error
+envelope with code ``UPSTREAM_UNAVAILABLE``.
 """
 
 from __future__ import annotations
@@ -28,25 +31,56 @@ async def test_readiness_is_ready_with_no_dependencies(
     response = await client.get(READY)
 
     assert response.status_code == 200
-    assert response.json()["data"]["status"] == "ready"
-    assert response.json()["data"]["checks"] == []
+    assert response.json() == {"data": {"status": "ready", "checks": []}, "meta": {}}
+
+
+async def test_readiness_lists_checks_that_are_up(
+    client: AsyncClient, readiness_registry: ReadinessRegistry
+) -> None:
+    async def healthy() -> None:
+        return None
+
+    readiness_registry.register("postgres", healthy)
+    response = await client.get(READY)
+
+    assert response.status_code == 200
+    assert response.json()["data"]["checks"] == [{"name": "postgres", "status": "up"}]
 
 
 async def test_readiness_returns_503_when_a_dependency_is_down(
     client: AsyncClient, readiness_registry: ReadinessRegistry
 ) -> None:
-    """REQ-API-004: a dependency outage is 503, never a 200 with a sad payload."""
+    """REQ-API-004: a dependency outage is 503 UPSTREAM_UNAVAILABLE in the error envelope.
+
+    Every check is listed in ``details`` — up and down — so the probe keeps
+    reporting which dependency failed.
+    """
 
     async def broken() -> None:
         raise ConnectionError("password=hunter2 host=db.internal")
 
+    async def healthy() -> None:
+        return None
+
     readiness_registry.register("postgres", broken)
-    response = await client.get(READY)
+    readiness_registry.register("cache", healthy)
+    response = await client.get(READY, headers={REQUEST_ID_HEADER: "trace-503"})
 
     assert response.status_code == 503
-    data = response.json()["data"]
-    assert data["status"] == "not_ready"
-    assert data["checks"] == [{"name": "postgres", "status": "down"}]
+    assert response.headers[REQUEST_ID_HEADER] == "trace-503"
+    assert response.json() == {
+        "error": {
+            "code": "UPSTREAM_UNAVAILABLE",
+            "message": (
+                "The learning service is temporarily unavailable. Please try again shortly."
+            ),
+            "request_id": "trace-503",
+            "details": [
+                {"field": "cache", "issue": "up"},
+                {"field": "postgres", "issue": "down"},
+            ],
+        }
+    }
 
 
 async def test_readiness_never_leaks_provider_detail(
@@ -92,12 +126,14 @@ async def test_oversized_request_id_is_replaced(client: AsyncClient) -> None:
     assert len(response.headers[REQUEST_ID_HEADER]) == 36
 
 
-async def test_readiness_reports_the_request_id(
+async def test_readiness_reports_the_request_id_in_the_header_only(
     client: AsyncClient, readiness_registry: ReadinessRegistry
 ) -> None:
+    """Success ``meta`` does not repeat the id; the ``X-Request-ID`` header carries it."""
     response = await client.get(READY, headers={REQUEST_ID_HEADER: "trace-1"})
 
-    assert response.json()["meta"]["request_id"] == "trace-1"
+    assert response.headers[REQUEST_ID_HEADER] == "trace-1"
+    assert response.json()["meta"] == {}
 
 
 async def test_unregistered_route_is_404(client: AsyncClient) -> None:

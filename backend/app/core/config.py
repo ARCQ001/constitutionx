@@ -18,8 +18,10 @@ from __future__ import annotations
 import sys
 from enum import StrEnum
 from functools import lru_cache
+from typing import Self
+from urllib.parse import urlsplit
 
-from pydantic import Field, ValidationError, field_validator
+from pydantic import Field, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -94,7 +96,10 @@ class Settings(BaseSettings):
     rag_context_token_budget: int | None = None
 
     # --- Phase 2: transport and limits ----------------------------------
+    # Comma-separated browser origins, e.g. "https://app.example.org". Empty
+    # means no browser origin is allowed (§0.4: there is no web client).
     cors_allowed_origins: str | None = None
+    # Rate limiting is deferred to Phase 4 (it needs Redis and auth keys).
     rate_limit_enabled: bool | None = None
 
     @field_validator("api_base_path")
@@ -107,9 +112,41 @@ class Settings(BaseSettings):
             raise ValueError("must not end with '/'")
         return value
 
+    @field_validator("cors_allowed_origins")
+    @classmethod
+    def _cors_origin_shape(cls, value: str | None) -> str | None:
+        """REQ-SEC-010 — an explicit allow-list of bare origins; never ``*``."""
+        for origin in _split_origins(value):
+            if origin == "*":
+                raise ValueError("'*' is not allowed; list each origin explicitly")
+            parts = urlsplit(origin)
+            if parts.scheme not in {"http", "https"} or not parts.hostname:
+                raise ValueError("each origin must be scheme://host[:port]")
+            if parts.path or parts.query or parts.fragment or "@" in parts.netloc:
+                raise ValueError("an origin has no path, query, fragment or credentials")
+        return value
+
+    @model_validator(mode="after")
+    def _cors_https_outside_development(self) -> Self:
+        """REQ-SEC-009 — staging and production accept only https origins."""
+        if self.app_env is not Environment.DEVELOPMENT and any(
+            not origin.startswith("https://") for origin in self.cors_origins
+        ):
+            raise ValueError("CORS_ALLOWED_ORIGINS must use https outside development")
+        return self
+
     @property
     def is_production(self) -> bool:
         return self.app_env is Environment.PRODUCTION
+
+    @property
+    def cors_origins(self) -> tuple[str, ...]:
+        """The parsed CORS allow-list; empty when none is configured."""
+        return _split_origins(self.cors_allowed_origins)
+
+
+def _split_origins(value: str | None) -> tuple[str, ...]:
+    return tuple(part.strip() for part in (value or "").split(",") if part.strip())
 
 
 class ConfigurationError(RuntimeError):

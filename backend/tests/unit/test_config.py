@@ -1,4 +1,4 @@
-"""Configuration tests — REQ-ENV-001, REQ-ENV-003, REQ-ENV-004."""
+"""Configuration tests — REQ-ENV-001, REQ-ENV-003, REQ-ENV-004, REQ-SEC-009, REQ-SEC-010."""
 
 from __future__ import annotations
 
@@ -92,6 +92,73 @@ def test_unwired_subsystems_stay_unset() -> None:
 def test_is_production_flag() -> None:
     assert Settings(**{**_base_kwargs(), "app_env": Environment.PRODUCTION}).is_production  # type: ignore[arg-type]
     assert not Settings(**_base_kwargs()).is_production  # type: ignore[arg-type]
+
+
+def test_cors_defaults_to_no_origins() -> None:
+    """§0.4: no browser client, so nothing is allowed unless configured."""
+    assert Settings(**_base_kwargs()).cors_origins == ()  # type: ignore[arg-type]
+    blank = Settings(**{**_base_kwargs(), "cors_allowed_origins": " , "})  # type: ignore[arg-type]
+    assert blank.cors_origins == ()
+
+
+def test_cors_origins_are_parsed_from_a_comma_separated_list() -> None:
+    settings = Settings(
+        **{  # type: ignore[arg-type]
+            **_base_kwargs(),
+            "cors_allowed_origins": " https://a.example.org, https://b.example.org:8443 ",
+        }
+    )
+
+    assert settings.cors_origins == ("https://a.example.org", "https://b.example.org:8443")
+
+
+@pytest.mark.parametrize(
+    "bad_origins",
+    [
+        "*",
+        "https://a.example.org,*",
+        "https://a.example.org/",
+        "https://a.example.org/path",
+        "https://a.example.org?x=1",
+        "https://user:pw@a.example.org",
+        "ftp://a.example.org",
+        "a.example.org",
+    ],
+)
+def test_cors_rejects_wildcards_and_non_origins(bad_origins: str) -> None:
+    """REQ-SEC-010: an explicit allow-list of bare origins; ``*`` is never accepted."""
+    with pytest.raises(ValidationError):
+        Settings(**{**_base_kwargs(), "cors_allowed_origins": bad_origins})  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("env", [Environment.STAGING, Environment.PRODUCTION])
+def test_cors_requires_https_outside_development(env: Environment) -> None:
+    """REQ-SEC-009: staging and production are HTTPS only."""
+    with pytest.raises(ValidationError, match="https"):
+        Settings(
+            **{  # type: ignore[arg-type]
+                **_base_kwargs(),
+                "app_env": env,
+                "cors_allowed_origins": "http://a.example.org",
+            }
+        )
+
+    ok = Settings(
+        **{  # type: ignore[arg-type]
+            **_base_kwargs(),
+            "app_env": env,
+            "cors_allowed_origins": "https://a.example.org",
+        }
+    )
+    assert ok.cors_origins == ("https://a.example.org",)
+
+
+def test_cors_allows_http_origins_in_development() -> None:
+    settings = Settings(
+        **{**_base_kwargs(), "cors_allowed_origins": "http://localhost:3000"}  # type: ignore[arg-type]
+    )
+
+    assert settings.cors_origins == ("http://localhost:3000",)
 
 
 class _AlwaysInvalidSettings(Settings):

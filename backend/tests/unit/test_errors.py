@@ -1,0 +1,233 @@
+"""Error catalog and boundary — §9.3 (REQ-API-004), REQ-API-005, §34
+(REQ-ERR-001, REQ-ERR-002), REQ-API-003.
+"""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+from fastapi.exceptions import RequestValidationError
+from starlette.types import Message, Receive, Scope, Send
+
+from app.core.errors import (
+    CATALOG,
+    AppError,
+    ErrorBoundaryMiddleware,
+    ErrorCode,
+    error_response,
+    is_reserved,
+    validation_details,
+)
+
+# §9.3, prefix → status. METHOD_NOT_ALLOWED has no row: see the gap test below.
+_PREFIX_STATUS = {
+    "VALIDATION_": 400,
+    "AUTH_": 401,
+    "FORBIDDEN_": 403,
+    "CONFLICT_": 409,
+    "UNPROCESSABLE_": 422,
+}
+_EXACT_STATUS = {"RATE_LIMITED": 429, "INTERNAL_ERROR": 500, "UPSTREAM_UNAVAILABLE": 503}
+
+# §34, verbatim.
+_SPEC_MESSAGES = {
+    ErrorCode.INTERNAL_ERROR: "Something went wrong on our side. Please try again.",
+    ErrorCode.UPSTREAM_UNAVAILABLE: (
+        "The learning service is temporarily unavailable. Please try again shortly."
+    ),
+    ErrorCode.AI_INSUFFICIENT_EVIDENCE: (
+        "I couldn't find enough source material to answer that reliably."
+    ),
+    ErrorCode.AI_CITATION_VALIDATION_FAILED: (
+        "I couldn't verify sources for that answer, so I'm not showing it."
+    ),
+    ErrorCode.RATE_LIMITED: "You've made a lot of requests. Please wait a moment and try again.",
+    ErrorCode.CONFLICT_INVALID_TRANSITION: "That option isn't available at this step.",
+    ErrorCode.AUTH_SESSION_EXPIRED: "Your session expired. Please sign in again.",
+    ErrorCode.MEDIA_NOT_READY: "This video isn't available yet. Please check back soon.",
+    ErrorCode.MEDIA_URL_EXPIRED: "Playback link expired. Tap play again.",
+}
+
+_REQ_API_005 = {
+    ErrorCode.AI_INSUFFICIENT_EVIDENCE,
+    ErrorCode.AI_CITATION_VALIDATION_FAILED,
+    ErrorCode.AI_UPSTREAM_TIMEOUT,
+    ErrorCode.AI_UNSAFE_REQUEST,
+    ErrorCode.MEDIA_NOT_READY,
+    ErrorCode.MEDIA_URL_EXPIRED,
+}
+
+
+def _spec_status(code: str) -> int | None:
+    if code in _EXACT_STATUS:
+        return _EXACT_STATUS[code]
+    if code.endswith("_NOT_FOUND"):
+        return 404
+    return next((s for p, s in _PREFIX_STATUS.items() if code.startswith(p)), None)
+
+
+def test_every_code_is_catalogued() -> None:
+    assert set(CATALOG) == set(ErrorCode)
+
+
+@pytest.mark.parametrize(
+    "code", [c for c in ErrorCode if not is_reserved(c) and c is not ErrorCode.METHOD_NOT_ALLOWED]
+)
+def test_raisable_status_follows_the_section_9_3_table(code: ErrorCode) -> None:
+    assert CATALOG[code].status == _spec_status(code.value)
+
+
+def test_method_not_allowed_is_405_outside_the_table() -> None:
+    """Recorded contract gap: §9.3 has no 405 row. The code is kept, not mapped to 404."""
+    assert _spec_status(ErrorCode.METHOD_NOT_ALLOWED.value) is None
+    assert CATALOG[ErrorCode.METHOD_NOT_ALLOWED].status == 405
+
+
+@pytest.mark.parametrize("code", list(_SPEC_MESSAGES))
+def test_messages_are_the_section_34_text(code: ErrorCode) -> None:
+    assert CATALOG[code].message == _SPEC_MESSAGES[code]
+
+
+def test_the_req_api_005_codes_are_reserved_not_raisable() -> None:
+    """They have no §9.3 status yet; the phase that first raises one adds it."""
+    assert {c for c in ErrorCode if is_reserved(c)} == _REQ_API_005
+    for code in _REQ_API_005:
+        assert CATALOG[code].status is None
+        with pytest.raises(ValueError, match="reserved"):
+            AppError(code)
+        with pytest.raises(ValueError, match="reserved"):
+            error_response(code)
+
+
+def test_codes_without_a_section_34_message_have_none_invented() -> None:
+    assert CATALOG[ErrorCode.AI_UPSTREAM_TIMEOUT].message is None
+    assert CATALOG[ErrorCode.AI_UNSAFE_REQUEST].message is None
+
+
+@pytest.mark.parametrize("code", [c for c in ErrorCode if CATALOG[c].message is not None])
+def test_messages_are_user_safe(code: ErrorCode) -> None:
+    """REQ-ERR-002: plain sentences — no codes, identifiers, paths or class names."""
+    message = CATALOG[code].message
+    assert message is not None
+    assert message.endswith(".")
+    assert code.value not in message
+    assert not re.search(r"[_/\\<>{}]|Error\b|Exception|\.py\b|\d{3}", message)
+
+
+def test_app_error_carries_no_free_text() -> None:
+    error = AppError(ErrorCode.CONFLICT_INVALID_TRANSITION)
+
+    assert str(error) == "CONFLICT_INVALID_TRANSITION"
+    assert error.details == []
+    assert error.headers == {}
+
+
+def test_error_response_outside_a_request_has_an_empty_id() -> None:
+    response = error_response(ErrorCode.INTERNAL_ERROR)
+
+    assert response.status_code == 500
+    assert b'"request_id":""' in response.body
+
+
+# ------------------------------------------------------------ validation text
+
+
+def _details(errors: list[dict[str, object]]) -> list[tuple[str, str]]:
+    return [(d.field, d.issue) for d in validation_details(RequestValidationError(errors))]
+
+
+def test_validation_issue_phrases() -> None:
+    assert _details(
+        [
+            {"type": "missing", "loc": ("query", "q"), "msg": "", "input": None},
+            {"type": "greater_than", "loc": ("query", "n"), "ctx": {"gt": 0}, "input": -5},
+            {"type": "less_than", "loc": ("query", "n"), "ctx": {"lt": 9}, "input": 99},
+            {"type": "string_too_short", "loc": ("body", "a"), "ctx": {"min_length": 2}},
+            {"type": "int_type", "loc": ("body", "b"), "input": "x"},
+            {"type": "something_new", "loc": ("header", "x-thing"), "input": "secret"},
+        ]
+    ) == [
+        ("q", "is required"),
+        ("n", "must be > 0"),
+        ("n", "must be < 9"),
+        ("a", "must be at least 2 characters"),
+        ("b", "must be a whole number"),
+        ("x-thing", "is not valid"),
+    ]
+
+
+def test_validation_field_names() -> None:
+    assert _details(
+        [
+            {"type": "missing", "loc": ("body", "author", "name")},
+            {"type": "missing", "loc": ("body",)},
+            {"type": "missing", "loc": ()},
+            {"type": "missing", "loc": ("items", 0)},
+        ]
+    ) == [
+        ("author.name", "is required"),
+        ("body", "is required"),
+        ("request", "is required"),
+        ("items.0", "is required"),
+    ]
+
+
+def test_validation_never_echoes_the_input() -> None:
+    rendered = repr(
+        _details([{"type": "string_too_long", "loc": ("body", "t"), "input": "TOP-SECRET"}])
+    )
+
+    assert "TOP-SECRET" not in rendered
+
+
+# -------------------------------------------------------------- error boundary
+
+
+class _Recorder:
+    def __init__(self) -> None:
+        self.messages: list[Message] = []
+
+    async def __call__(self, message: Message) -> None:
+        self.messages.append(message)
+
+
+async def _receive() -> Message:
+    return {"type": "http.request", "body": b"", "more_body": False}
+
+
+_HTTP_SCOPE: Scope = {"type": "http", "method": "GET", "path": "/", "headers": []}
+
+
+async def test_boundary_turns_an_early_crash_into_a_500_envelope() -> None:
+    async def crashing(scope: Scope, receive: Receive, send: Send) -> None:
+        raise RuntimeError("secret detail")
+
+    sent = _Recorder()
+    await ErrorBoundaryMiddleware(crashing)(_HTTP_SCOPE, _receive, sent)
+
+    assert sent.messages[0]["status"] == 500
+    assert b"INTERNAL_ERROR" in sent.messages[1]["body"]
+    assert b"secret detail" not in sent.messages[1]["body"]
+
+
+async def test_boundary_reraises_once_the_response_has_started() -> None:
+    async def half_sent(scope: Scope, receive: Receive, send: Send) -> None:
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        raise RuntimeError("late")
+
+    sent = _Recorder()
+    with pytest.raises(RuntimeError, match="late"):
+        await ErrorBoundaryMiddleware(half_sent)(_HTTP_SCOPE, _receive, sent)
+    assert len(sent.messages) == 1
+
+
+async def test_boundary_passes_non_http_scopes_through() -> None:
+    seen: list[str] = []
+
+    async def lifespan_app(scope: Scope, receive: Receive, send: Send) -> None:
+        seen.append(scope["type"])
+
+    await ErrorBoundaryMiddleware(lifespan_app)({"type": "lifespan"}, _receive, _Recorder())
+
+    assert seen == ["lifespan"]
