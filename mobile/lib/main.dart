@@ -1,74 +1,49 @@
 /// ConstitutionX — application entry point.
 ///
-/// Phase 0 establishes the repository layout, configuration and quality gates.
-/// The design system (section 28), routing (GoRouter), state management
-/// (Riverpod) and the first real screens arrive in Phase 1 (section 42); this
-/// bootstrap deliberately builds no product UI before those exist.
+/// Phase 1 establishes the Flutter architecture and the design system: the
+/// token-driven theme (section 28), GoRouter with a single redirect guard
+/// (REQ-FE-009) and Riverpod as the only state solution (REQ-FE-002).
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/config/app_config.dart';
+import 'core/routing/app_router.dart';
+import 'core/theme/app_theme.dart';
 
 void main() {
-  runApp(ConstitutionXApp(config: AppConfig.fromEnvironment()));
+  runApp(
+    // The single ProviderScope for the app — REQ-FE-002.
+    ProviderScope(child: ConstitutionXApp(config: AppConfig.fromEnvironment())),
+  );
 }
 
-/// The root widget. Phase 1 replaces the home with the routed application.
-class ConstitutionXApp extends StatelessWidget {
+class ConstitutionXApp extends StatefulWidget {
   const ConstitutionXApp({required this.config, super.key});
 
   final AppConfig config;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ConstitutionX',
-      debugShowCheckedModeBanner: false,
-      // Mode-aware from day one — REQ-UIX-013. The token-driven theme replaces
-      // these defaults in Phase 1.
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF1B4965),
-        brightness: Brightness.light,
-      ),
-      darkTheme: ThemeData(
-        colorSchemeSeed: const Color(0xFF1B4965),
-        brightness: Brightness.dark,
-      ),
-      home: const _BootstrapScreen(),
-    );
-  }
+  State<ConstitutionXApp> createState() => _ConstitutionXAppState();
 }
 
-class _BootstrapScreen extends StatelessWidget {
-  const _BootstrapScreen();
+class _ConstitutionXAppState extends State<ConstitutionXApp> {
+  // Built once and held: rebuilding the router would reset the navigation
+  // stack on every parent rebuild.
+  late final router = buildRouter();
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text('ConstitutionX', style: textTheme.headlineMedium),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Understand the Constitution of India.',
-                  style: textTheme.bodyLarge,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    return MaterialApp.router(
+      title: 'ConstitutionX',
+      debugShowCheckedModeBanner: false,
+      routerConfig: router,
+      // Mode-aware from day one (REQ-UIX-013). Both themes are complete and
+      // contrast-verified; the device setting chooses between them.
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
     );
   }
 }
