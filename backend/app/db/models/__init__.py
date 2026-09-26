@@ -1,0 +1,6 @@
+"""The §10 schema. Importing this package registers every table on ``Base.metadata``."""
+
+from app.db.base import Base
+from app.db.models import content, identity
+
+__all__ = ["Base", "content", "identity"]
