@@ -96,6 +96,119 @@ def test_redact_leaves_ordinary_text_alone() -> None:
     assert redact(text) == text
 
 
+# --- PR #4 review, blocker B1: forms the first redaction rules let through ----
+#
+# The sensitive value is built at runtime. It is not a real credential, and no
+# source line pairs a name the CI secret scan knows with a literal value.
+_S = "".join(["fake", "-", "s3cr3t", "-", "value"])
+
+# form → the exact text expected in its place: the key, separator and any quotes
+# or URL parts survive; the value becomes [REDACTED].
+_REVIEW_FORMS: dict[str, tuple[str, str]] = {
+    "access_token": (f"access_token={_S}", "access_token=[REDACTED]"),
+    "refresh_token": (f"refresh_token={_S}", "refresh_token=[REDACTED]"),
+    "client_secret": (f"client_secret={_S}", "client_secret=[REDACTED]"),
+    "db_password": (f"db_password={_S}", "db_password=[REDACTED]"),
+    "GEMINI_API_KEY": (f"GEMINI_API_KEY={_S}", "GEMINI_API_KEY=[REDACTED]"),
+    "PINECONE_API_KEY": (f"PINECONE_API_KEY={_S}", "PINECONE_API_KEY=[REDACTED]"),
+    "JWT_SECRET": (f"JWT_SECRET={_S}", "JWT_SECRET=[REDACTED]"),
+    "json": (f'{{"password": "{_S}"}}', '{"password": "[REDACTED]"}'),
+    "python-repr": (f"{{'password': '{_S}'}}", "{'password': '[REDACTED]'}"),
+    "authorization-basic": (f"Authorization: Basic {_S}", "Authorization: [REDACTED]"),
+    "cookie-list": (f"Cookie: a=b; csrftoken={_S}", "Cookie: [REDACTED]"),
+    "url-password-with-slash": (f"postgres://u:pa/{_S}@db", "postgres://[REDACTED]@db"),
+}
+
+
+@pytest.mark.parametrize(("form", "expected"), _REVIEW_FORMS.values(), ids=_REVIEW_FORMS)
+def test_review_forms_are_fully_masked_and_the_rest_stays_readable(
+    form: str, expected: str
+) -> None:
+    out = redact(f"before {form} after")
+
+    assert _S not in out
+    assert out == f"before {expected} after"
+
+
+_VARIANTS: dict[str, tuple[str, str]] = {
+    "camelCase": (f"userPassword: {_S}", "userPassword: [REDACTED]"),
+    "header-style": (f"X-Api-Key: {_S}", "X-Api-Key: [REDACTED]"),
+    "unseparated": (f"apikey={_S}", "apikey=[REDACTED]"),
+    "spaced": (f"old_password = {_S}", "old_password = [REDACTED]"),
+    "digit-suffix": (f"password2={_S}", "password2=[REDACTED]"),
+    "confirmation": (f"password_confirmation={_S}", "password_confirmation=[REDACTED]"),
+    "media-secret": (f"MEDIA_SECRET_KEY={_S}", "MEDIA_SECRET_KEY=[REDACTED]"),
+    "media-access": (f"MEDIA_ACCESS_KEY={_S}", "MEDIA_ACCESS_KEY=[REDACTED]"),
+    "private-key": (f"signing_private_key: {_S}", "signing_private_key: [REDACTED]"),
+    "id-token": (f"id_token={_S}", "id_token=[REDACTED]"),
+    "credentials": (f"service_credentials={_S}", "service_credentials=[REDACTED]"),
+    "compact-json": (
+        f'{{"db_password":"{_S}","user":"cx"}}',
+        '{"db_password":"[REDACTED]","user":"cx"}',
+    ),
+    "escaped-quote": (f'{{"client_secret": "a\\"{_S}"}}', '{"client_secret": "[REDACTED]"}'),
+    "bytes-repr": (f"b'api_key': b'{_S}'", "b'api_key': [REDACTED]"),
+    "bearer": (f"authorization: Bearer {_S}", "authorization: [REDACTED]"),
+    "proxy-auth": (f"Proxy-Authorization: Basic {_S}", "Proxy-Authorization: [REDACTED]"),
+    "quoted-auth": (f"{{'Authorization': 'Basic {_S}'}}", "{'Authorization': '[REDACTED]'}"),
+    "digest-auth": (
+        f'Authorization: Digest username="u", response="{_S}"',
+        "Authorization: [REDACTED]",
+    ),
+    "set-cookie": (f"Set-Cookie: session={_S}; Path=/; HttpOnly", "Set-Cookie: [REDACTED]"),
+    "three-cookies": (f"cookie: a=1; b=2; sid={_S}", "cookie: [REDACTED]"),
+    "password-only-url": (f"redis://:{_S}@cache:6379/0", "redis://[REDACTED]@cache:6379/0"),
+    "driver-scheme": (
+        f"postgresql+asyncpg://cx:{_S}@db/cx",
+        "postgresql+asyncpg://[REDACTED]@db/cx",
+    ),
+    "at-and-slash": (f"amqp://u:p@ss/{_S}@mq:5672", "amqp://[REDACTED]@mq:5672"),
+    "colon-in-password": (f"postgres://u:pa:{_S}@db/cx", "postgres://[REDACTED]@db/cx"),
+    "token-as-user": (
+        f"https://{_S}@git.example.org/repo.git",
+        "https://[REDACTED]@git.example.org/repo.git",
+    ),
+}
+
+
+@pytest.mark.parametrize(("form", "expected"), _VARIANTS.values(), ids=_VARIANTS)
+def test_variants_of_the_review_forms_are_masked(form: str, expected: str) -> None:
+    """Other spellings, quoting and separators — the fix is not input-specific."""
+    out = redact(f"before {form} after")
+
+    assert _S not in out
+    assert out == f"before {expected} after"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "max_output_tokens=1024 tokens_used=512",
+        "rag_context_token_budget=4000",
+        "authority: Fixture authority",
+        "secret_scan passed",
+        "password reset requested for account",
+        "Authorization failed for this request",
+        "Uvicorn running on http://127.0.0.1:8823 (Press CTRL+C to quit)",
+        "GET /api/v1/articles/12 completed",
+    ],
+)
+def test_redaction_stays_narrow(text: str) -> None:
+    """Token counts, domain words and prose without a value are not masked."""
+    assert redact(text) == text
+
+
+def test_redaction_applies_to_formatted_log_arguments(capsys: pytest.CaptureFixture[str]) -> None:
+    configure_logging("INFO")
+    logging.getLogger("app.test").warning(
+        "loaded %s with %s", f"GEMINI_API_KEY={_S}", f"Cookie: sid={_S}"
+    )
+
+    line = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert _S not in json.dumps(line)
+    assert line["event"] == "loaded GEMINI_API_KEY=[REDACTED] with Cookie: [REDACTED]"
+
+
 def test_event_and_path_are_redacted() -> None:
     line = _format(_record("user a@b.example failed", path="/users/a@b.example"))
 
