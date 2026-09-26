@@ -76,16 +76,25 @@ async def test_unreachable_database_is_503(capsys: pytest.CaptureFixture[str]) -
     _assert_down_without_leaks(response, capsys.readouterr().out, ("127.0.0.1", "nobody"))
 
 
-async def test_rejected_credentials_are_503(
+async def test_rejected_login_is_503(
     test_database_url: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    """The real server refuses the login: a role that does not exist.
+
+    An unknown role is refused under every authentication method. A wrong
+    password is not: the CI service uses trust authentication, which accepts
+    any password, so this test must not depend on one being checked.
+    """
     real = make_url(test_database_url)
+    unknown_role = f"no_such_role_{uuid.uuid4().hex}"
     wrong_password = f"wrong-{uuid.uuid4().hex}"
-    broken = real.set(password=wrong_password).render_as_string(hide_password=False)
+    rejected = real.set(username=unknown_role, password=wrong_password).render_as_string(
+        hide_password=False
+    )
 
-    response = await _get_ready(create_app(settings_for(broken)))
+    response = await _get_ready(create_app(settings_for(rejected)))
 
-    identifying = tuple(part for part in (real.username, real.database, real.host) if part)
+    identifying = tuple(part for part in (unknown_role, real.database, real.host) if part)
     _assert_down_without_leaks(
         response, capsys.readouterr().out, identifying, secrets=(wrong_password,)
     )

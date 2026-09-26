@@ -127,8 +127,13 @@ unchanged. Only the stated consequence was wrong, and it is corrected in ADR
 |---|---|---|
 | Database answers | `200`, `checks: [{"name": "database", "status": "up"}]` | `test_ready_when_the_database_answers` |
 | Connection refused | `503 UPSTREAM_UNAVAILABLE`, `details: [{"field": "database", "issue": "down"}]` | `test_unreachable_database_is_503` |
-| Wrong credentials | same 503 | `test_rejected_credentials_are_503` |
+| Login refused by the server (unknown role — refused under any auth method, including CI's trust auth) | same 503 | `test_rejected_login_is_503` |
 | Server accepts but never answers | same 503, bounded by the 2 s timeout | `test_silent_database_times_out_to_503` |
+
+The first CI run caught an environment dependency in this table: the CI service's
+trust authentication accepts any password, so a *wrong password* was not refused
+there. The test now uses a role that does not exist, which PostgreSQL refuses
+under every authentication method.
 
 In every failure case the response body contains no provider, driver, host,
 port, database or user name, and the logs contain no DSN and no password. The
