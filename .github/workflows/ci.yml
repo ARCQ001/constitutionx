@@ -352,32 +352,64 @@ jobs:
     name: "11-12 - migrations and seed validation"
     runs-on: ubuntu-latest
     needs: [backend]
+    # A fresh, throwaway PostgreSQL per run (Phase 3). PROVISIONAL major version:
+    # it matches the development machine, not a verified production target
+    # (ADR 0010, decision A1). Trust auth: no password exists in this file.
+    services:
+      postgres:
+        image: postgres:18.6
+        env:
+          POSTGRES_USER: constitutionx_ci
+          POSTGRES_DB: constitutionx_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U constitutionx_ci -d constitutionx_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      APP_ENV: development
+      LOG_LEVEL: INFO
+      API_BASE_PATH: /api/v1
+      DATABASE_URL: postgresql+asyncpg://constitutionx_ci@localhost:5432/constitutionx_ci
+      DB_POOL_SIZE: "1"
+      DB_MAX_OVERFLOW: "0"
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
 
       - name: "11 - migration up and down on a clean database"
         run: |
           set -euo pipefail
-          # Activates with Phase 3, which creates the section 10 schema.
-          if [ ! -f backend/alembic.ini ]; then
-            echo "no Alembic configuration yet - gate activates with Phase 3."
-            exit 0
-          fi
-          echo "::error::alembic.ini exists but this gate is not implemented yet."
-          exit 1
+          # REQ-CI-001 stage 11 and the Phase 3 exit gate: the whole chain up,
+          # all the way down, and up again, on a database created for this run;
+          # then prove the models and the migration history do not drift.
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
+          alembic check
 
       - name: "12 - seed and content validation"
         run: |
           set -euo pipefail
-          # Activates with Phase 3+: every rule cited (REQ-RULE-005), every
-          # next_node_id valid (REQ-RP-001), every text_alternative non-empty
-          # (REQ-A11Y-004), every JSONB row valid against its model (sec 11).
-          if [ ! -d backend/app/db/migrations/versions ]; then
-            echo "no seed data yet - gate activates with Phase 3."
-            exit 0
-          fi
-          echo "::error::migrations exist but seed validation is not implemented yet."
-          exit 1
+          # Every rule cited (REQ-RULE-005), every next_node_id in its own
+          # scenario (REQ-RP-001), every text_alternative non-blank (REQ-A11Y-004),
+          # every JSONB row valid against its section 11 model. Runs on the
+          # database stage 11 just migrated.
+          python scripts/validate_seed.py
 
   # ------------------------------------------------------------------- 13
   build:
