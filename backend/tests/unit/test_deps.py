@@ -3,22 +3,36 @@
 from __future__ import annotations
 
 import pytest
+from fastapi import FastAPI
+from starlette.requests import Request
 
-from app.core import readiness
 from app.core.config import Environment, LogLevel, Settings, get_settings
 from app.core.deps import get_app_settings, get_readiness_registry
+from app.core.readiness import ReadinessRegistry
+from app.db.session import Database
+from app.main import create_app
 
 
-def test_readiness_provider_returns_the_process_registry() -> None:
-    assert get_readiness_registry() is readiness.registry
+def _request_for(app: FastAPI) -> Request:
+    return Request({"type": "http", "app": app, "headers": []})
 
 
-def test_readiness_provider_resolves_lazily(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The provider must read the current registry, not one bound at import."""
-    replacement = readiness.ReadinessRegistry()
-    monkeypatch.setattr(readiness, "registry", replacement)
+def test_readiness_provider_returns_this_apps_registry(settings: Settings) -> None:
+    """Each application owns its registry; two apps never share one."""
+    first, second = create_app(settings), create_app(settings)
 
-    assert get_readiness_registry() is replacement
+    assert isinstance(get_readiness_registry(_request_for(first)), ReadinessRegistry)
+    assert get_readiness_registry(_request_for(first)) is first.state.readiness_registry
+    assert get_readiness_registry(_request_for(first)) is not get_readiness_registry(
+        _request_for(second)
+    )
+
+
+def test_each_app_gets_its_own_database(settings: Settings) -> None:
+    first, second = create_app(settings), create_app(settings)
+
+    assert isinstance(first.state.database, Database)
+    assert first.state.database is not second.state.database
 
 
 def test_settings_provider_returns_the_cached_settings(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -26,6 +40,9 @@ def test_settings_provider_returns_the_cached_settings(monkeypatch: pytest.Monke
         app_env=Environment.STAGING,
         log_level=LogLevel.WARNING,
         api_base_path="/api/v1",
+        database_url="postgresql+asyncpg://placeholder@127.0.0.1:9/unused",
+        db_pool_size=1,
+        db_max_overflow=0,
     )
     monkeypatch.setattr("app.core.config.Settings", lambda **_: expected)
     get_settings.cache_clear()

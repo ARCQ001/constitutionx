@@ -56,10 +56,10 @@ class Settings(BaseSettings):
     log_level: LogLevel
     api_base_path: str
 
-    # --- Phase 3: PostgreSQL --------------------------------------------
-    database_url: str | None = None
-    db_pool_size: int | None = None
-    db_max_overflow: int | None = None
+    # --- Phase 3: PostgreSQL — required (ADR 0003) ---------------------
+    database_url: str
+    db_pool_size: int = Field(ge=1)
+    db_max_overflow: int = Field(ge=0)
 
     # --- Phase 2/4: Redis and auth --------------------------------------
     redis_url: str | None = None
@@ -110,6 +110,18 @@ class Settings(BaseSettings):
             raise ValueError("must start with '/'")
         if len(value) > 1 and value.endswith("/"):
             raise ValueError("must not end with '/'")
+        return value
+
+    @field_validator("database_url")
+    @classmethod
+    def _async_postgres_driver(cls, value: str) -> str:
+        """REQ-PERF-004 — the async asyncpg driver (P3-D1), never a blocking one.
+
+        Only the scheme is checked. The message never repeats the value: a DSN
+        carries a password (REQ-OBS-003).
+        """
+        if not value.startswith("postgresql+asyncpg://"):
+            raise ValueError("must be a postgresql+asyncpg:// URL")
         return value
 
     @field_validator("cors_allowed_origins")
