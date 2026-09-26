@@ -24,7 +24,7 @@
 
 | Requirement | What is live | Verified by |
 |---|---|---|
-| REQ-API-001 (§9.1) | `X-Request-ID` accepted (≤ 64 chars, `[A-Za-z0-9-_.]`) or generated (UUIDv4); echoed on **every** response including 404/405/500 and the rejected CORS preflight; on every log line written during the request | `test_health.py` (4 id tests), `test_error_handling.py::test_every_error_is_the_error_envelope`, `::test_crash_is_internal_error_with_the_request_id`, `test_logging.py::test_request_id_is_cleared_after_the_request`, live smoke |
+| REQ-API-001 (§9.1) | `X-Request-ID` accepted only as 1–64 **ASCII** characters from `[A-Za-z0-9-_.]`; anything else (Unicode letters or digits, control characters, over 64 characters) is replaced by a fresh UUIDv4, as is a missing id. Echoed on **every** response including 404/405/500 and the rejected CORS preflight; on every log line written during the request | `test_health.py` (4 id tests), `test_error_handling.py::test_ascii_request_id_is_kept_in_header_body_and_log` (×3), `::test_non_ascii_control_or_oversized_request_id_is_replaced` (×6; header = error body = access log), `::test_every_error_is_the_error_envelope`, `::test_crash_is_internal_error_with_the_request_id`, `test_logging.py::test_request_id_is_cleared_after_the_request`, live smoke, live raw-socket check (review fix B2) |
 | REQ-API-002 (§9.2) | `Envelope[T]`, `PageEnvelope[T]` + `PageMeta`, `ErrorEnvelope`. Every error — handler, framework, crash, CORS preflight — has exactly `{"error": {code, message, request_id, details}}`; FastAPI's `{"detail": …}` shape no longer appears | `test_error_handling.py` (parametrized shape test over 400/404/405/409/500), `test_security.py::test_rejected_preflight_is_the_error_envelope` |
 | REQ-API-003 | `message` is always the catalog text, never exception text; validation `details` state the rule, never the submitted value | `test_error_handling.py::test_crash_leaks_nothing_to_client_or_log`, `::test_out_of_range_page_size_matches_the_spec_example`, `::test_invalid_body_fields_are_listed_without_their_values`, `test_errors.py::test_validation_never_echoes_the_input` |
 | REQ-API-004 (§9.3) | Catalog statuses follow the prefix table; `METHOD_NOT_ALLOWED` 405 is the one documented exception (gap 1) | `test_errors.py::test_raisable_status_follows_the_section_9_3_table`, `::test_method_not_allowed_is_405_outside_the_table` |
@@ -32,12 +32,12 @@
 | REQ-API-006 / 007 (§9.4) | `page_params` dependency: `page ≥ 1`, `1 ≤ page_size ≤ 100`, default 20; `PageParams.meta(total)` builds `has_next`. Out of range → 400 with the exact §9.2 example detail `{"field": "page_size", "issue": "must be ≤ 100"}` | `test_pagination.py`, `test_error_handling.py::test_pagination_defaults_and_bounds` |
 | REQ-ERR-001 / 002 (§34) | Every §34 server-side message copied verbatim; messages checked for codes, underscores, paths, class names, status numbers | `test_errors.py::test_messages_are_the_section_34_text`, `::test_messages_are_user_safe` |
 | REQ-OBS-002 (§35.1) | One JSON object per line on stdout with all nine fields on every line (`null` where not applicable), plus `method`/`path` on access lines | `test_logging.py::test_every_line_has_the_required_fields`, `test_security.py::test_access_log_line_has_the_required_fields`, live smoke |
-| REQ-OBS-003 (§35.1) | Allow-listed fields only; `redact()` masks credential assignments, bearer tokens, URL credentials, URL query strings (signed URLs), JWTs, Google API keys, emails; exceptions logged as type + frames, never message; no headers, cookies, bodies or query strings logged; uvicorn's access log (client IP + full query) disabled | `test_logging.py` (redaction ×11, extras, exception), `test_security.py::test_headers_query_and_body_never_reach_the_log`, `::test_uvicorn_access_log_is_replaced`, live smoke log grep |
+| REQ-OBS-003 (§35.1) | Primary controls: allow-listed fields only; exceptions logged as type + frames, never message; no headers, cookies, bodies or query strings logged; uvicorn's access log (client IP + full query) disabled. Safety net for free text, `redact()`: masks `key=value` / `key: value` pairs whose key **ends** in a secret word under any namespace prefix (`access_token`, `db_password`, `GEMINI_API_KEY`, `JWT_SECRET`, `csrftoken`, …), including quoted JSON and Python-repr forms; the **whole** `Authorization` value (scheme and credentials) and the **whole** cookie list; URL credentials, including passwords containing `/`, `:` or `@`; URL query strings (signed URLs); bearer tokens, JWTs, Google API keys, emails. It is pattern-based: it covers the forms tested, not every conceivable spelling | `test_logging.py`: 11 original redaction cases, 12 review forms, 25 variants (full-output equality: the value is gone and the surrounding text is intact), 8 must-not-change cases, formatted log arguments, extras, exception; `test_security.py::test_headers_query_and_body_never_reach_the_log`, `::test_uvicorn_access_log_is_replaced`, live smoke log grep |
 | REQ-OBS-005 | Readiness names checks and up/down only | `test_health.py::test_readiness_never_leaks_provider_detail`, `::test_readiness_returns_503_when_a_dependency_is_down` |
 | REQ-SEC-010 (§32.2) | CORS allow-list from `CORS_ALLOWED_ORIGINS`, empty by default; `*`, paths, queries, credentials in origins rejected at startup; `allow_credentials=False`; no origin hardcoded in source | `test_config.py` (8 rejection cases), `test_security.py` (5 CORS tests) |
 | REQ-SEC-009 (§32.2) | **Partial, by design:** staging/production reject non-https CORS origins. TLS termination and HTTP→HTTPS enforcement are deployment concerns, not in-process — see Deferred | `test_config.py::test_cors_requires_https_outside_development` |
 | REQ-SEC-011 (§32.2) | HSTS `max-age=31536000`, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store` on every response, errors and 500s included; a route's own `Cache-Control` is kept | `test_security.py` (headers on 200/404/405/500, cache override), live smoke |
-| REQ-SEC-012 | Validation at the boundary maps to `VALIDATION_FAILED`; inbound request id is length- and charset-checked | `test_error_handling.py` validation tests, `test_health.py::test_hostile_request_id_is_replaced` |
+| REQ-SEC-012 | Validation at the boundary maps to `VALIDATION_FAILED`; inbound request id is length-checked (≤ 64) and charset-checked (ASCII `[A-Za-z0-9-_.]` only) | `test_error_handling.py` validation and request-id tests, `test_health.py::test_hostile_request_id_is_replaced` |
 | REQ-PERF-005 (§30.5) | Before/after measured for both touched endpoints | [Performance](#performance--req-perf-005-301) |
 
 ## Defects in the Phase 0/1 foundation found and fixed
@@ -102,21 +102,48 @@ Run from `backend/` on Windows 11, Python 3.12.6.
 
 | Check | Command | Result |
 |---|---|---|
-| Tests + coverage | `python -m pytest --cov=app --cov-report=term` | **151 passed** in 1.97 s (30 before); coverage **100.00 %** (504 statements, 76 branches, 0 missed); floor 80 % |
+| Tests + coverage | `python -m pytest --cov=app --cov-report=term` | **206 passed** in 2.24 s after the review fixes (151 at the first review, 30 before Phase 2); coverage **100.00 %** (517 statements, 76 branches, 0 missed); floor 80 % |
 | Format | `ruff format --check .` | `30 files already formatted` |
 | Lint | `ruff check .` | `All checks passed!` |
 | Types | `mypy` (strict, `app` + `tests`) | `Success: no issues found in 30 source files` |
 | Dependencies | `pip-audit --strict --progress-spinner=off .` | `No known vulnerabilities found` |
-| Secret scan | CI stage 4 logic run locally over tracked **and new** files: `.env` files, key/keystore files, §43.2 credential-assignment pattern; plus a diff-wide scan for private keys, AWS, Pinecone, OpenAI-style, Google API keys and JWTs | All clean. The first pass flagged two **synthetic** redaction fixtures in `test_logging.py` (a JWT decoding to `{"alg":"HS256"}.{"sub":"1"}.signature` and a sequential fake `AIza…` key). They are now assembled at runtime, so no source string matches a scanner pattern |
+| Secret scan | CI stage 4 logic run locally over tracked **and new** files: `.env` files, key/keystore files, §43.2 credential-assignment pattern; plus a diff-wide scan for private keys, AWS, Pinecone, OpenAI-style, Google API keys and JWTs | All clean. The first pass flagged two **synthetic** redaction fixtures in `test_logging.py` (a JWT decoding to `{"alg":"HS256"}.{"sub":"1"}.signature` and a sequential fake `AIza…` key). They are now assembled at runtime, so no source string matches a scanner pattern. Re-run clean after the review fixes, whose sensitive test values are also built at runtime |
 | Spec integrity | `sha256sum docs/purpose.md` | `bbf66dfd…3dc3dd54`, unchanged |
-| Module size | CI boundary check (≤ 500 lines) | Largest new module `core/errors.py` 273 lines; largest test file 308 |
+| Module size | CI boundary check (≤ 500 lines) | Largest new module `core/errors.py` 273 lines; largest test file 365 |
 | Large files / binaries | Files > 100 KB in the change set | None |
-| Diff review | `git diff f0a0f12` read line by line | Only the files listed below; no unrelated changes |
+| Diff review | `git diff f0a0f12`, and `git diff 447ebf4` for the review fixes, read line by line | Only the files listed below; no unrelated changes |
 
-Tests per file: `test_errors` 40 · `test_logging` 24 · `test_config` 23 (was 10) · `test_error_handling` 21 ·
+Tests per file: `test_logging` 70 · `test_errors` 40 · `test_error_handling` 30 · `test_config` 23 (was 10) ·
 `test_security` 13 · `test_health` 11 (was 10) · `test_pagination` 9 · `test_readiness` 7 · `test_deps` 3.
 
 **CI:** the run on the pushed branch is recorded in the pull request description.
+
+## PR #4 review fixes (blockers B1 and B2)
+
+The code review of `447ebf4` found two blockers. Only those two were changed; the review's
+non-blocking findings are recorded in the PR and are not addressed here.
+
+| | Found at `447ebf4` | Fix | Proof |
+|---|---|---|---|
+| **B1** | `redact()` let 11 of 15 probed forms through. The keyword needed a word boundary, so `access_token`, `db_password`, `GEMINI_API_KEY`, `JWT_SECRET` etc. were missed; a quote between key and `:` broke the match; only the first token after `Authorization:` / `Cookie:` was masked; a URL password containing `/` was not masked | `core/logging.py`: one key rule matching names that **end** in a secret word under any prefix, with quoted JSON / repr keys and quoted values; dedicated rules masking the whole `Authorization` value and the whole cookie list; URL credentials matched to the last `@` | The 12 review forms, 21 of the 25 variants and the formatted-argument test **fail on `447ebf4`** (34 tests; the other 4 variants were already handled by the old rules) and pass now. The 11 original cases and 8 must-not-change cases pass on both |
+| **B2** | `_normalise` used `str.isalnum()`, so Unicode letters and digits (`abcé`, `ªµ²`) were accepted and echoed, contradicting the documented `[A-Za-z0-9-_.]` | `core/request_context.py`: membership in the ASCII set `[A-Za-z0-9-_.]`; length limit, stripping and replace-not-refuse unchanged | `abcé` and `ªµ²` **fail on `447ebf4`** and pass now; control characters, DEL, UTF-8 bytes and 65 characters are replaced on both; `abc123`, `Req_2026.09-26_Ab9` and 64 characters are kept. Each test checks header = error body = access-log `request_id` |
+
+Live check (B2), raw bytes over a socket to uvicorn at the fixed tree, `GET /api/v1/nowhere`:
+
+| Sent `X-Request-ID` | Returned header | Body `request_id` = header | Access log = header |
+|---|---|---|---|
+| `Req_2026.09-26_Ab9` | `Req_2026.09-26_Ab9` | yes | yes |
+| `abc\xe9` (`abcé`) | a new UUIDv4 | yes | yes |
+| `\xaa\xb5\xb2` (`ªµ²`) | a new UUIDv4 | yes | yes |
+
+Performance after the fixes (redaction runs on every access line): one interleaved round, same method as below:
+
+| Build | `/health/live` p50 / p95 / p99 | `/health/ready` p50 / p95 / p99 |
+|---|---|---|
+| `447ebf4` (before the fixes) | 0.72 / 1.20 / 1.60 ms | 0.89 / 1.45 / 1.86 ms |
+| with the fixes | 0.70 / 1.03 / 1.31 ms | 0.89 / 1.32 / 1.73 ms |
+
+No regression from the fixes; the differences are within run-to-run noise, so no improvement is claimed.
 
 ## Performance — REQ-PERF-005, §30.1
 
