@@ -9,6 +9,7 @@ module exercise failures no production route can yet produce.
 from __future__ import annotations
 
 import json
+import uuid
 from collections.abc import AsyncIterator, Iterator
 from typing import Annotated
 
@@ -128,6 +129,62 @@ async def test_every_error_is_the_error_envelope(
     assert set(body["error"]) == ERROR_KEYS
     assert body["error"]["request_id"] == response.headers[REQUEST_ID_HEADER]
     assert "detail" not in body
+
+
+# ------------------------------------------ inbound request id (PR #4 review B2)
+#
+# The accepted set is exactly ASCII [A-Za-z0-9-_.], 1-64 characters. Anything
+# else is replaced by a fresh UUIDv4. Header values are sent as raw bytes, as a
+# client would put them on the wire; the server decodes them as Latin-1.
+
+_ACCEPTED_IDS = {
+    "ascii": b"abc123",
+    "mixed-ascii": b"Req_2026.09-26_Ab9",
+    "max-length": b"x" * 64,
+}
+_REPLACED_IDS = {
+    "latin-1-letter": "abcé".encode("latin-1"),
+    "unicode-alnum": "ªµ²".encode("latin-1"),
+    "utf-8-letter": "abcé".encode(),
+    "control-char": b"abc\x01def",
+    "delete-char": b"abc\x7fdef",
+    "oversized": b"x" * 65,
+}
+
+
+async def _id_everywhere(
+    probe: AsyncClient, capsys: pytest.CaptureFixture[str], inbound: bytes
+) -> tuple[str, str, object]:
+    """The request id as the header, the error body and the access log report it."""
+    response = await probe.get("/api/v1/nowhere", headers={REQUEST_ID_HEADER.encode(): inbound})
+    access = next(
+        line for line in _log_lines(capsys.readouterr().out) if line["event"] == "http_request"
+    )
+    return (
+        response.headers[REQUEST_ID_HEADER],
+        response.json()["error"]["request_id"],
+        access["request_id"],
+    )
+
+
+@pytest.mark.parametrize("inbound", _ACCEPTED_IDS.values(), ids=_ACCEPTED_IDS)
+async def test_ascii_request_id_is_kept_in_header_body_and_log(
+    probe: AsyncClient, capsys: pytest.CaptureFixture[str], inbound: bytes
+) -> None:
+    header, body, logged = await _id_everywhere(probe, capsys, inbound)
+
+    assert header == body == logged == inbound.decode("ascii")
+
+
+@pytest.mark.parametrize("inbound", _REPLACED_IDS.values(), ids=_REPLACED_IDS)
+async def test_non_ascii_control_or_oversized_request_id_is_replaced(
+    probe: AsyncClient, capsys: pytest.CaptureFixture[str], inbound: bytes
+) -> None:
+    header, body, logged = await _id_everywhere(probe, capsys, inbound)
+
+    assert uuid.UUID(header).version == 4
+    assert header.encode("latin-1") != inbound
+    assert header == body == logged
 
 
 # ---------------------------------------------------------- validation (400)

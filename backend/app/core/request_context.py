@@ -13,6 +13,7 @@ visible to the access log written here.
 from __future__ import annotations
 
 import logging
+import string
 import time
 import uuid
 from contextvars import ContextVar
@@ -23,6 +24,8 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 REQUEST_ID_HEADER = "X-Request-ID"
 _MAX_INBOUND_LENGTH = 64
+# ASCII only. ``str.isalnum`` would also admit Unicode letters and digits.
+_INBOUND_ID_CHARS = frozenset(string.ascii_letters + string.digits + "-_.")
 _MAX_LOGGED_PATH = 256
 
 _access_log = logging.getLogger("app.access")
@@ -51,18 +54,19 @@ def record_error_code(code: str) -> None:
 
 
 def _normalise(inbound: str | None) -> str:
-    """Accept a caller-supplied id only if it is short and printable.
+    """Accept a caller-supplied id only if it is 1–64 characters of ``[A-Za-z0-9-_.]``.
 
     An inbound header is untrusted input (REQ-SEC-012): it is echoed into
     responses and logs, so it is length-capped and rejected if it carries
-    anything that could forge a log line.
+    anything that could forge a log line. A rejected id is replaced, not
+    refused: the request proceeds under a fresh UUIDv4.
     """
     if not inbound:
         return str(uuid.uuid4())
     candidate = inbound.strip()
     if not candidate or len(candidate) > _MAX_INBOUND_LENGTH:
         return str(uuid.uuid4())
-    if not all(char.isalnum() or char in "-_." for char in candidate):
+    if not all(char in _INBOUND_ID_CHARS for char in candidate):
         return str(uuid.uuid4())
     return candidate
 
