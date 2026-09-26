@@ -9,7 +9,7 @@ REQ-OBS-013 requires later phase gates to compare against.
 |---|---|
 | Model | Xiaomi POCO M4 Pro (`2201117PI`) |
 | SoC / RAM | MediaTek Helio G96 (MT6781) / 6 GB |
-| Display | 1080×2400, 440 dpi, **60 Hz** — so the 16.67 ms frame budget applies directly |
+| Display | 1080×2400, **60 Hz** — so the 16.67 ms frame budget applies directly. Physical density 440 dpi; the display-size setting overrides it to **384 dpi**, so 1 dp = **2.4 px** for every px→dp conversion in this record (48 dp = 115 px) |
 | OS | Android 13 (API 33), arm64-v8a, MIUI |
 | Renderer | Impeller (Vulkan) |
 | App | `com.constitutionx.app`, `targetSdkVersion=36` observed at runtime |
@@ -171,17 +171,30 @@ ships a real in-app navigation into a content screen (expected Phase 4 or 5),
 which must measure it on a physical device — see
 `docs/adr/0008-screen-transition-measurement-deferred.md`.
 
-### Literal TalkBack walkthrough — PENDING the project owner's manual run
+### Literal TalkBack walkthrough — ACCEPTED LIMITATION (ADR 0009)
 
-Checked once on 25 Sep: adb input injection is still refused
-(`SecurityException: INJECT_EVENTS`), and TalkBack — which is installed —
-cannot be enabled from adb (`WRITE_SECURE_SETTINGS` refused). It cannot be
-driven from this workstation.
+> **ACCEPTED LIMITATION — not executable on this device due to MIUI/device
+> restrictions.** This is **not a PASS**. No TalkBack result is claimed, and
+> none was produced.
 
-At the gate review on 2026-09-26 the project owner took on the walkthrough
-manually on the POCO M4 Pro. **No result is recorded yet, and no walkthrough is
-claimed.** Until then the accessibility evidence is the semantics trees and the
-automated semantics tests. The result is to be recorded here, against:
+adb input injection is refused (`SecurityException: INJECT_EVENTS`), and
+TalkBack — which is installed — cannot be enabled from adb (MIUI refuses
+`WRITE_SECURE_SETTINGS`). At the gate review on 2026-09-26 the project owner
+first took on a manual walkthrough, then decided to skip it for Phase 1 and
+record it as an accepted limitation —
+`docs/adr/0009-talkback-walkthrough-accepted-limitation.md`.
+
+The accessibility evidence gathered by other means stays valid and is retained:
+the semantics trees (`shipped-binary/ui-tree.xml`,
+`debug-build/ui-tree-debug.xml` — labels, logical order, "Check again" exposed as
+a `Button`), the 48 dp touch targets (115 px at the effective 2.4 px/dp, plus
+widget tests), the automated semantics tests, and the text-scaling evidence
+(widget tests at 2.0×; ≈ 2.1× measured on device). None of it is TalkBack
+evidence.
+
+A literal walkthrough can be performed later on a compatible device, before or
+when broader accessibility validation requires it — at the latest for the
+§43.1 audit. When it is, record the result here against this checklist:
 
 1. Articles screen (empty state): swipe order is the "Articles" screen title →
    "No Articles yet" → the explanatory line → "Check again"; "No Articles yet"
@@ -196,8 +209,8 @@ automated semantics tests. The result is to be recorded here, against:
 4. Nothing is announced twice, nothing interactive is skipped, and nothing
    decorative (skeletons, the sheet handle) is announced.
 
-If the walkthrough cannot be completed on the device, that is recorded here as a
-device limitation instead.
+Until then the result stays as recorded above: an accepted limitation, not a
+PASS.
 
 ## Session 4 — 2026-09-26
 
@@ -318,7 +331,9 @@ Unblocking needs Developer Options → "USB debugging (Security settings)". The
 setting had not taken effect on 2026-09-10; on 2026-09-17 and again on
 2026-09-25 injection was still refused. Each time it was checked once and not
 retried.
-Anything that needs adb-driven input — including a literal TalkBack gesture
-walkthrough, which also needs TalkBack enabled — remains outstanding. The
+Anything that needs adb-driven input could not be done from the workstation.
+The work it blocked was covered in-process instead (Loading, Success, Error and
+the gallery via `integration_test`), except the literal TalkBack walkthrough,
+which is recorded as an accepted limitation (ADR 0009) — not a PASS. The
 semantics trees in `shipped-binary/ui-tree.xml` and
-`debug-build/ui-tree-debug.xml` are the accessibility evidence available.
+`debug-build/ui-tree-debug.xml` remain the screen-reader evidence available.
