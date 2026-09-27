@@ -29,7 +29,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncSession, create_async_e
 from sqlalchemy.pool import NullPool
 
 from app.core.config import Environment, LogLevel, Settings
-from tests.conftest import NO_ENV_FILE, PLACEHOLDER_REDIS_URL
+from tests.conftest import AUTH_TEST_SETTINGS, NO_ENV_FILE, PLACEHOLDER_REDIS_URL
 from tests.schema_spec import TABLES
 
 _ASYNCPG_SCHEME = "postgresql+asyncpg://"
@@ -166,5 +166,6 @@ def settings_for(
         db_pool_size=2,
         db_max_overflow=0,
         redis_url=redis_url if isinstance(redis_url, SecretStr) else SecretStr(redis_url),
+        **AUTH_TEST_SETTINGS,
         **NO_ENV_FILE,
     )

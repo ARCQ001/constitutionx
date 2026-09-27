@@ -15,6 +15,7 @@ credentials for services the running process does not touch.
 
 from __future__ import annotations
 
+import hmac
 import sys
 from enum import StrEnum
 from functools import lru_cache
@@ -23,6 +24,9 @@ from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+#: The shortest accepted JWT_SECRET and IDENTIFIER_HASH_SECRET (256 bits).
+_MIN_SECRET_BYTES = 32
 
 
 class Environment(StrEnum):
@@ -49,6 +53,9 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        # A failed field keeps its input out of the error's text, so a rejected
+        # secret or DSN cannot reach a traceback (REQ-OBS-003).
+        hide_input_in_errors=True,
     )
 
     # --- Phase 0: active ------------------------------------------------
@@ -66,10 +73,13 @@ class Settings(BaseSettings):
     # its repr and serialised forms never show the value (REQ-OBS-003).
     redis_url: SecretStr
 
-    # --- Phase 4: auth --------------------------------------------------
-    jwt_secret: str | None = None
-    jwt_access_ttl_seconds: int | None = None
-    jwt_refresh_ttl_seconds: int | None = None
+    # --- Phase 4: tokens and identifier hashing — required (ADR 0011) -----
+    # Both secrets are SecretStr (masked in repr and serialised forms), at
+    # least 32 bytes and different from each other (REQ-SEC-015..017, §39).
+    jwt_secret: SecretStr
+    jwt_access_ttl_seconds: int = Field(ge=60, le=900)  # REQ-SEC-003: ≤ 15 minutes
+    jwt_refresh_ttl_seconds: int = Field(le=2_592_000)  # REQ-SEC-003: ≤ 30 days
+    identifier_hash_secret: SecretStr  # keys the REQ-OBS-003 HMAC (spec v3.2)
 
     # --- Phase 11/12: Gemini (backend only, REQ-FE-008) -----------------
     gemini_api_key: str | None = None
@@ -133,6 +143,34 @@ class Settings(BaseSettings):
             raise ValueError("must be a redis:// or rediss:// URL")
         return value
 
+    @field_validator("jwt_secret", "identifier_hash_secret")
+    @classmethod
+    def _secret_strength(cls, value: SecretStr) -> SecretStr:
+        """At least 32 bytes: the HS256 key size (RFC 7518 §3.2); ADR 0011.
+
+        Measured in UTF-8 bytes. The message never repeats the value.
+        """
+        if len(value.get_secret_value().encode()) < _MIN_SECRET_BYTES:
+            raise ValueError(f"must be at least {_MIN_SECRET_BYTES} bytes")
+        return value
+
+    @model_validator(mode="after")
+    def _refresh_outlives_access(self) -> Self:
+        """ADR 0011: the refresh lifetime is longer than the access lifetime."""
+        if self.jwt_refresh_ttl_seconds <= self.jwt_access_ttl_seconds:
+            raise ValueError("JWT_REFRESH_TTL_SECONDS must be longer than JWT_ACCESS_TTL_SECONDS")
+        return self
+
+    @model_validator(mode="after")
+    def _secrets_differ(self) -> Self:
+        """ADR 0011 / §39 (v3.2): one secret must never double as the other."""
+        if hmac.compare_digest(
+            self.jwt_secret.get_secret_value().encode(),
+            self.identifier_hash_secret.get_secret_value().encode(),
+        ):
+            raise ValueError("IDENTIFIER_HASH_SECRET must differ from JWT_SECRET")
+        return self
+
     @field_validator("cors_allowed_origins")
     @classmethod
     def _cors_origin_shape(cls, value: str | None) -> str | None:
@@ -194,6 +232,7 @@ class DatabaseSettings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        hide_input_in_errors=True,  # a rejected DSN never reaches a traceback
     )
 
     database_url: str

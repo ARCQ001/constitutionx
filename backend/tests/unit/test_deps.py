@@ -13,7 +13,7 @@ from app.core.readiness import ReadinessRegistry
 from app.core.redis import RedisClient
 from app.db.session import Database
 from app.main import create_app
-from tests.conftest import NO_ENV_FILE, PLACEHOLDER_REDIS_URL
+from tests.conftest import AUTH_TEST_SETTINGS, NO_ENV_FILE, PLACEHOLDER_REDIS_URL
 
 
 def _request_for(app: FastAPI) -> Request:
@@ -55,6 +55,7 @@ def test_settings_provider_returns_the_cached_settings(monkeypatch: pytest.Monke
         db_pool_size=1,
         db_max_overflow=0,
         redis_url=SecretStr(PLACEHOLDER_REDIS_URL),
+        **AUTH_TEST_SETTINGS,
         **NO_ENV_FILE,
     )
     monkeypatch.setattr("app.core.config.Settings", lambda **_: expected)

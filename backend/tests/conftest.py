@@ -7,6 +7,7 @@ developer machine's environment can never change a test outcome.
 from __future__ import annotations
 
 import asyncio
+import secrets
 import uuid
 from collections.abc import AsyncIterator, Iterator
 from dataclasses import dataclass
@@ -43,6 +44,15 @@ PLACEHOLDER_REDIS_URL = "redis://127.0.0.1:9/0"
 # typing without a suppression.
 NO_ENV_FILE: dict[str, Any] = {"_env_file": None}
 
+# The token and identifier-hash settings every test Settings needs (ADR 0011).
+# The secrets are synthetic, made up for this test run, and never printed.
+AUTH_TEST_SETTINGS: dict[str, Any] = {
+    "jwt_secret": SecretStr(secrets.token_urlsafe(48)),
+    "jwt_access_ttl_seconds": 900,
+    "jwt_refresh_ttl_seconds": 2_592_000,
+    "identifier_hash_secret": SecretStr(secrets.token_urlsafe(48)),
+}
+
 
 @pytest.fixture
 def settings() -> Settings:
@@ -54,6 +64,7 @@ def settings() -> Settings:
         db_pool_size=1,
         db_max_overflow=0,
         redis_url=SecretStr(PLACEHOLDER_REDIS_URL),
+        **AUTH_TEST_SETTINGS,
         **NO_ENV_FILE,
     )
 
