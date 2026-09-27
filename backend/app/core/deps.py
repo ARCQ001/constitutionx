@@ -9,15 +9,20 @@ registry, database and Redis client on ``app.state`` (set in
 
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncIterator
 
 from fastapi import Request
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import readiness
 from app.core.config import Settings, get_settings
+from app.core.errors import AppError, ErrorCode
 from app.core.redis import RedisClient
-from app.db.session import Database
+from app.db.session import Database, DatabaseUnavailableError, is_connection_failure
+
+_log = logging.getLogger("app.database")
 
 
 def get_readiness_registry(request: Request) -> readiness.ReadinessRegistry:
@@ -27,10 +32,29 @@ def get_readiness_registry(request: Request) -> readiness.ReadinessRegistry:
 
 
 async def get_db_session(request: Request) -> AsyncIterator[AsyncSession]:
-    """A session for one request, closed when the request ends — §8.2."""
+    """A session for one request, closed when the request ends — §8.2.
+
+    If the request's database work cannot reach the database — it refuses,
+    stays silent past the connect timeout, rejects the login, or drops the
+    connection mid-request — the request answers 503 UPSTREAM_UNAVAILABLE
+    (ADR 0011, D12). Only those failures: SQL errors and anything else the
+    route raises propagate unchanged and stay 500.
+    """
     database: Database = request.app.state.database
     async with database.sessions() as session:
-        yield session
+        try:
+            yield session
+        except (DatabaseUnavailableError, DBAPIError) as exc:
+            if not is_connection_failure(exc):
+                raise
+            # The driver's error is logged by type and stack only; its
+            # message can name the host, role or database (REQ-OBS-003).
+            _log.error(
+                "database_unavailable",
+                exc_info=exc.__cause__ or exc,
+                extra={"error_code": ErrorCode.UPSTREAM_UNAVAILABLE.value},
+            )
+            raise AppError(ErrorCode.UPSTREAM_UNAVAILABLE) from exc
 
 
 def get_redis(request: Request) -> RedisClient:
