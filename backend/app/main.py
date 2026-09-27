@@ -12,6 +12,7 @@ variable fails at start, not at import time::
 
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncIterator, Callable
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 
@@ -31,6 +32,8 @@ from app.db.session import Database
 
 API_TITLE = "ConstitutionX API"
 API_VERSION = "0.1.0"
+
+_log = logging.getLogger("app.main")
 
 
 def _lifespan(
@@ -61,6 +64,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     """
     resolved = settings or get_settings()
     configure_logging(resolved.log_level)
+    if not resolved.rate_limit_enabled:
+        # Possible in development only (ADR 0011, D3). The event alone: no
+        # setting, URL, secret or environment detail goes with it.
+        _log.warning("rate_limiting_disabled")
 
     database = Database(resolved)
     redis_client = RedisClient(resolved)

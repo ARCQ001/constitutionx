@@ -3,6 +3,7 @@ REQ-PERF-004 (async driver, explicit pool)."""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,7 @@ from app.core.config import (
     load_database_settings_or_exit,
     load_settings_or_exit,
 )
+from app.main import create_app
 from tests.conftest import AUTH_TEST_SETTINGS
 
 # Never connected to; only its shape matters here.
@@ -49,6 +51,7 @@ def test_required_variable_missing_is_rejected(monkeypatch: pytest.MonkeyPatch) 
         "DB_POOL_SIZE",
         "DB_MAX_OVERFLOW",
         "REDIS_URL",
+        "RATE_LIMIT_ENABLED",
         "JWT_SECRET",
         "JWT_ACCESS_TTL_SECONDS",
         "JWT_REFRESH_TTL_SECONDS",
@@ -366,3 +369,64 @@ class _AlwaysInvalidSettings(Settings):
                 }
             ],
         )
+
+
+# ------------------------------------------------ rate limiting (ADR 0011, D3)
+
+
+@pytest.mark.parametrize("env", list(Environment))
+def test_rate_limiting_on_is_accepted_everywhere(env: Environment) -> None:
+    assert _settings_with(app_env=env, rate_limit_enabled=True).rate_limit_enabled is True
+
+
+def test_rate_limiting_may_be_off_in_development() -> None:
+    assert _settings_with(rate_limit_enabled=False).rate_limit_enabled is False
+
+
+@pytest.mark.parametrize("env", [Environment.STAGING, Environment.PRODUCTION])
+def test_rate_limiting_must_be_on_outside_development(env: Environment) -> None:
+    with pytest.raises(ValidationError) as excinfo:
+        _settings_with(app_env=env, rate_limit_enabled=False)
+
+    assert "RATE_LIMIT_ENABLED must be true outside development" in str(excinfo.value)
+
+
+def _json_lines(output: str) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in output.splitlines() if line.startswith("{")]
+
+
+def test_disabled_rate_limiting_logs_only_the_event(capsys: pytest.CaptureFixture[str]) -> None:
+    """C5: one WARNING carrying the event alone — no setting, URL or secret."""
+    capsys.readouterr()
+    create_app(_settings_with(rate_limit_enabled=False))
+    output = capsys.readouterr().out
+
+    lines = [line for line in _json_lines(output) if line["event"] == "rate_limiting_disabled"]
+    assert len(lines) == 1
+    assert lines[0]["level"] == "WARNING"
+    assert set(lines[0]) == {
+        "timestamp",
+        "level",
+        "request_id",
+        "user_id_hash",
+        "module",
+        "event",
+        "latency_ms",
+        "status_code",
+        "error_code",
+    }
+    assert [lines[0][key] for key in ("request_id", "user_id_hash", "error_code")] == [None] * 3
+    secrets = [
+        value.get_secret_value()
+        for value in AUTH_TEST_SETTINGS.values()
+        if hasattr(value, "get_secret_value")
+    ]
+    for forbidden in ("redis://", "postgresql", *secrets):
+        assert forbidden not in output
+
+
+def test_enabled_rate_limiting_logs_nothing_about_it(capsys: pytest.CaptureFixture[str]) -> None:
+    capsys.readouterr()
+    create_app(_settings_with(rate_limit_enabled=True))
+
+    assert "rate_limiting_disabled" not in capsys.readouterr().out

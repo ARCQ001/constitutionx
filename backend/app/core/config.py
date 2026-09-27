@@ -113,8 +113,11 @@ class Settings(BaseSettings):
     # Comma-separated browser origins, e.g. "https://app.example.org". Empty
     # means no browser origin is allowed (§0.4: there is no web client).
     cors_allowed_origins: str | None = None
-    # Rate limiting is deferred to Phase 4 (it needs Redis and auth keys).
-    rate_limit_enabled: bool | None = None
+
+    # --- Phase 4: rate limiting — required (ADR 0011, D3) ---------------
+    # May be false only in development; staging and production refuse to
+    # start with rate limiting switched off.
+    rate_limit_enabled: bool
 
     @field_validator("api_base_path")
     @classmethod
@@ -192,6 +195,13 @@ class Settings(BaseSettings):
             not origin.startswith("https://") for origin in self.cors_origins
         ):
             raise ValueError("CORS_ALLOWED_ORIGINS must use https outside development")
+        return self
+
+    @model_validator(mode="after")
+    def _rate_limiting_outside_development(self) -> Self:
+        """ADR 0011, D3: rate limiting can be switched off in development only."""
+        if not self.rate_limit_enabled and self.app_env is not Environment.DEVELOPMENT:
+            raise ValueError("RATE_LIMIT_ENABLED must be true outside development")
         return self
 
     @property

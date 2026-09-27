@@ -456,6 +456,7 @@ jobs:
             DB_POOL_SIZE=1 DB_MAX_OVERFLOW=0 \
             REDIS_URL=redis://127.0.0.1:9/0 \
             JWT_ACCESS_TTL_SECONDS=900 JWT_REFRESH_TTL_SECONDS=2592000 \
+            RATE_LIMIT_ENABLED=true \
             python -c "from app.main import create_app; create_app(); print('backend app builds')"
 
       - uses: subosito/flutter-action@v2

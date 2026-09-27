@@ -44,13 +44,15 @@ PLACEHOLDER_REDIS_URL = "redis://127.0.0.1:9/0"
 # typing without a suppression.
 NO_ENV_FILE: dict[str, Any] = {"_env_file": None}
 
-# The token and identifier-hash settings every test Settings needs (ADR 0011).
-# The secrets are synthetic, made up for this test run, and never printed.
+# The token, identifier-hash and rate-limit settings every test Settings needs
+# (ADR 0011). The secrets are synthetic, made up for this test run, and never
+# printed.
 AUTH_TEST_SETTINGS: dict[str, Any] = {
     "jwt_secret": SecretStr(secrets.token_urlsafe(48)),
     "jwt_access_ttl_seconds": 900,
     "jwt_refresh_ttl_seconds": 2_592_000,
     "identifier_hash_secret": SecretStr(secrets.token_urlsafe(48)),
+    "rate_limit_enabled": True,
 }
 
 
