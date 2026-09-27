@@ -7,6 +7,7 @@ developer machine's environment can never change a test outcome.
 from __future__ import annotations
 
 from collections.abc import AsyncIterator
+from typing import Any
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -23,6 +24,13 @@ TEST_BASE_PATH = "/api/v1"
 # (tests/database/). Port 9 is the discard port.
 PLACEHOLDER_DSN = "postgresql+asyncpg://placeholder@127.0.0.1:9/unused"
 
+# Settings otherwise reads backend/.env, which holds a developer's real secrets:
+# a value there could change a test outcome or be rendered into a failure
+# message. ``_env_file`` is a pydantic-settings argument that mypy's view of the
+# ``Settings`` signature omits; passing it through this mapping keeps strict
+# typing without a suppression.
+NO_ENV_FILE: dict[str, Any] = {"_env_file": None}
+
 
 @pytest.fixture
 def settings() -> Settings:
@@ -33,6 +41,7 @@ def settings() -> Settings:
         database_url=PLACEHOLDER_DSN,
         db_pool_size=1,
         db_max_overflow=0,
+        **NO_ENV_FILE,
     )
 
 

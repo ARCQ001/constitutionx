@@ -11,6 +11,7 @@ from app.core.deps import get_app_settings, get_readiness_registry
 from app.core.readiness import ReadinessRegistry
 from app.db.session import Database
 from app.main import create_app
+from tests.conftest import NO_ENV_FILE
 
 
 def _request_for(app: FastAPI) -> Request:
@@ -43,6 +44,7 @@ def test_settings_provider_returns_the_cached_settings(monkeypatch: pytest.Monke
         database_url="postgresql+asyncpg://placeholder@127.0.0.1:9/unused",
         db_pool_size=1,
         db_max_overflow=0,
+        **NO_ENV_FILE,
     )
     monkeypatch.setattr("app.core.config.Settings", lambda **_: expected)
     get_settings.cache_clear()

@@ -27,6 +27,7 @@ def _base_kwargs() -> dict[str, object]:
         "database_url": _DSN,
         "db_pool_size": 5,
         "db_max_overflow": 0,
+        "_env_file": None,  # never read backend/.env (see tests/conftest.py)
     }
 
 
