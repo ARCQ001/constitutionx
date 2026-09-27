@@ -64,7 +64,7 @@ def _assert_down_without_leaks(
 
 
 async def test_ready_when_the_database_answers(
-    test_database_url: str, test_redis_url: SecretStr
+    test_database_url: SecretStr, test_redis_url: SecretStr
 ) -> None:
     response = await _get_ready(create_app(settings_for(test_database_url, test_redis_url)))
 
@@ -93,7 +93,7 @@ async def test_unreachable_database_is_503(
 
 
 async def test_rejected_login_is_503(
-    test_database_url: str, test_redis_url: SecretStr, capsys: pytest.CaptureFixture[str]
+    test_database_url: SecretStr, test_redis_url: SecretStr, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """The real server refuses the login: a role that does not exist.
 
@@ -101,7 +101,7 @@ async def test_rejected_login_is_503(
     password is not: the CI service uses trust authentication, which accepts
     any password, so this test must not depend on one being checked.
     """
-    real = make_url(test_database_url)
+    real = make_url(test_database_url.get_secret_value())  # URL's repr masks the password
     unknown_role = f"no_such_role_{uuid.uuid4().hex}"
     wrong_password = f"wrong-{uuid.uuid4().hex}"
     rejected = real.set(username=unknown_role, password=wrong_password).render_as_string(
@@ -142,7 +142,7 @@ async def test_silent_database_times_out_to_503(
     assert elapsed < 5  # bounded by the 2 s readiness timeout, not the driver's
 
 
-async def test_request_session_reaches_the_database(test_database_url: str) -> None:
+async def test_request_session_reaches_the_database(test_database_url: SecretStr) -> None:
     app = create_app(settings_for(test_database_url))
 
     @app.get("/probe/db")

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from pydantic import SecretStr
 from sqlalchemy import insert, type_coerce, update
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncSession
@@ -189,7 +190,7 @@ def test_the_report_lists_counts_and_violations() -> None:
 
 
 async def test_the_ci_command_passes_on_the_migrated_database(
-    migrated_url: str,
+    migrated_url: SecretStr,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
     tmp_path: Path,
@@ -202,7 +203,7 @@ async def test_the_ci_command_passes_on_the_migrated_database(
     """
     for name in Settings.model_fields:
         monkeypatch.delenv(name.upper(), raising=False)
-    monkeypatch.setenv("DATABASE_URL", migrated_url)
+    monkeypatch.setenv("DATABASE_URL", migrated_url.get_secret_value())
     monkeypatch.chdir(tmp_path)
 
     exit_code = await main()

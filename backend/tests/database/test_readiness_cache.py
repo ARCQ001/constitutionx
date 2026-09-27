@@ -57,7 +57,7 @@ def _assert_cache_down(
 
 
 async def test_ready_lists_cache_and_database(
-    test_database_url: str, test_redis_url: SecretStr
+    test_database_url: SecretStr, test_redis_url: SecretStr
 ) -> None:
     response = await _get_ready(create_app(settings_for(test_database_url, test_redis_url)))
 
@@ -69,7 +69,7 @@ async def test_ready_lists_cache_and_database(
 
 
 async def test_unreachable_redis_is_503(
-    test_database_url: str, capsys: pytest.CaptureFixture[str]
+    test_database_url: SecretStr, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Connection refused: port 9 on loopback has no listener."""
     app = create_app(settings_for(test_database_url, "redis://127.0.0.1:9/15"))
@@ -80,7 +80,7 @@ async def test_unreachable_redis_is_503(
 
 
 async def test_rejected_redis_credentials_are_503(
-    test_database_url: str, test_redis_url: SecretStr, capsys: pytest.CaptureFixture[str]
+    test_database_url: SecretStr, test_redis_url: SecretStr, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """The real server refuses the login: a user that does not exist."""
     rejected, unknown_user, wrong_password = rejected_redis_url(test_redis_url)
@@ -93,7 +93,7 @@ async def test_rejected_redis_credentials_are_503(
 
 
 async def test_silent_redis_times_out_to_503(
-    test_database_url: str, silent_server: SilentServer, capsys: pytest.CaptureFixture[str]
+    test_database_url: SecretStr, silent_server: SilentServer, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """A server that accepts the connection and never answers."""
     app = create_app(settings_for(test_database_url, f"redis://127.0.0.1:{silent_server.port}/15"))

@@ -13,6 +13,7 @@ import asyncio
 from dataclasses import dataclass, field
 
 import pytest
+from pydantic import SecretStr
 from sqlalchemy import column, inspect, select, table
 from sqlalchemy.dialects.postgresql.base import PGInspector
 from sqlalchemy.engine import Connection
@@ -96,9 +97,9 @@ def _read(connection: Connection) -> LiveSchema:
 
 
 @pytest.fixture(scope="module")
-def live(migrated_url: str) -> LiveSchema:
+def live(migrated_url: SecretStr) -> LiveSchema:
     async def read() -> LiveSchema:
-        engine = create_async_engine(migrated_url, poolclass=NullPool)
+        engine = create_async_engine(migrated_url.get_secret_value(), poolclass=NullPool)
         try:
             async with engine.connect() as connection:
                 return await connection.run_sync(_read)
