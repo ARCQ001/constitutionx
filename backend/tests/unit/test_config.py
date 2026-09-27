@@ -3,15 +3,19 @@ REQ-PERF-004 (async driver, explicit pool)."""
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
 
 from app.core.config import (
     ConfigurationError,
+    DatabaseSettings,
     Environment,
     LogLevel,
     Settings,
     get_settings,
+    load_database_settings_or_exit,
     load_settings_or_exit,
 )
 
@@ -229,6 +233,59 @@ def test_pool_settings_are_read() -> None:
     settings = Settings(**{**_base_kwargs(), "db_pool_size": 7, "db_max_overflow": 3})  # type: ignore[arg-type]
 
     assert (settings.db_pool_size, settings.db_max_overflow) == (7, 3)
+
+
+# ------------------------------------------------ database-only settings (D9)
+
+# Every variable the full Settings reads. The database-only loader must not
+# need any of them except DATABASE_URL (ADR 0011, D9).
+_APPLICATION_VARIABLES = tuple(name.upper() for name in Settings.model_fields)
+
+
+@pytest.fixture
+def only_database_url(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> pytest.MonkeyPatch:
+    """No application variable set, and no ``.env`` in the working directory."""
+    for name in _APPLICATION_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)
+    return monkeypatch
+
+
+def test_database_settings_hold_only_the_database_url() -> None:
+    assert set(DatabaseSettings.model_fields) == {"database_url"}
+
+
+def test_database_settings_load_with_only_database_url(
+    only_database_url: pytest.MonkeyPatch,
+) -> None:
+    only_database_url.setenv("DATABASE_URL", _DSN)
+
+    assert load_database_settings_or_exit().database_url == _DSN
+
+
+def test_database_settings_require_database_url_by_name(
+    only_database_url: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as excinfo:
+        load_database_settings_or_exit()
+
+    assert excinfo.value.code == 78
+    assert "DATABASE_URL" in capsys.readouterr().err
+
+
+def test_database_settings_reject_a_blocking_driver_without_echo(
+    only_database_url: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    secret = "".join(["pw", "-", "not", "-", "echoed"])
+    only_database_url.setenv("DATABASE_URL", f"postgresql://u:{secret}@db/cx")
+
+    with pytest.raises(SystemExit) as excinfo:
+        load_database_settings_or_exit()
+
+    err = capsys.readouterr().err
+    assert excinfo.value.code == 78
+    assert "DATABASE_URL" in err
+    assert secret not in err
 
 
 class _AlwaysInvalidSettings(Settings):

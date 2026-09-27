@@ -5,8 +5,10 @@ named by:
 
 1. ``config.attributes["database_url"]``, when a caller passes one — the test
    suite uses this to point migrations at ``TEST_DATABASE_URL``; otherwise
-2. the application's ``DATABASE_URL``, loaded through the settings, so a
-   missing value fails fast by name and never echoes a value (REQ-ENV-004).
+2. the application's ``DATABASE_URL``, loaded through the database-only
+   settings (ADR 0011, D9): migrations never need the application's other
+   secrets, and a missing value fails fast by name without echoing a value
+   (REQ-ENV-004).
 
 The URL is never read from ``alembic.ini`` and never printed. The model
 metadata is the target, so ``alembic check`` fails on any drift between the
@@ -22,7 +24,7 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.core.config import load_settings_or_exit
+from app.core.config import load_database_settings_or_exit
 from app.core.logging import configure_logging
 from app.db.models import Base
 
@@ -33,7 +35,7 @@ def _database_url() -> str:
     passed = config.attributes.get("database_url")
     if passed:
         return str(passed)
-    return load_settings_or_exit().database_url
+    return load_database_settings_or_exit().database_url
 
 
 def _migrate(connection: Connection) -> None:

@@ -8,8 +8,11 @@ test leaves the test database at ``head`` for the tests that follow.
 from __future__ import annotations
 
 import asyncio
+import io
 from dataclasses import dataclass
+from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.script import ScriptDirectory
 from sqlalchemy import column, inspect, select, table
@@ -18,6 +21,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
 
+from app.core.config import Settings
 from tests.database.conftest import alembic_config
 from tests.schema_spec import TABLES
 
@@ -118,3 +122,23 @@ def test_each_revision_reverses_exactly_what_it_created(migrated_url: str) -> No
 def test_models_and_migrations_do_not_drift(migrated_url: str) -> None:
     """``alembic check``: autogenerate finds nothing to change between models and schema."""
     command.check(alembic_config(migrated_url))
+
+
+def test_the_cli_path_needs_only_database_url(
+    migrated_url: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Without a URL from the caller, ``env.py`` reads ``DATABASE_URL`` through the
+    database-only settings (ADR 0011, D9): no other application variable and no
+    ``.env`` is needed. ``alembic current`` only reads the revision."""
+    for name in Settings.model_fields:
+        monkeypatch.delenv(name.upper(), raising=False)
+    monkeypatch.setenv("DATABASE_URL", migrated_url)
+    monkeypatch.chdir(tmp_path)
+    config = alembic_config(migrated_url)
+    del config.attributes["database_url"]  # take the path the alembic CLI takes
+    output = io.StringIO()
+    config.stdout = output
+
+    command.current(config)
+
+    assert REVISIONS[-1] in output.getvalue()

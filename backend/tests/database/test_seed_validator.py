@@ -10,6 +10,7 @@ so on the real CI database every check honestly reports 0 rows.
 from __future__ import annotations
 
 import uuid
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -17,7 +18,7 @@ from sqlalchemy import insert, type_coerce, update
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncSession
 
-from app.core.config import get_settings
+from app.core.config import Settings
 from app.db.models.quiz import Answer, QuizAttempt
 from app.db.models.role_play import DecisionOutcome
 from app.db.models.scenario import ScenarioRule
@@ -188,24 +189,23 @@ def test_the_report_lists_counts_and_violations() -> None:
 
 
 async def test_the_ci_command_passes_on_the_migrated_database(
-    migrated_url: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    migrated_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
 ) -> None:
     """``scripts/validate_seed.py``'s entry point — what CI stage 12 runs — on the
-    migrated database, which holds no committed seed rows in Phase 3."""
-    for name, value in {
-        "APP_ENV": "development",
-        "LOG_LEVEL": "INFO",
-        "API_BASE_PATH": "/api/v1",
-        "DATABASE_URL": migrated_url,
-        "DB_POOL_SIZE": "1",
-        "DB_MAX_OVERFLOW": "0",
-    }.items():
-        monkeypatch.setenv(name, value)
-    get_settings.cache_clear()
-    try:
-        exit_code = await main()
-    finally:
-        get_settings.cache_clear()
+    migrated database, which holds no committed seed rows in Phase 3.
+
+    Only ``DATABASE_URL`` is set and no ``.env`` is readable: the command needs
+    nothing else (ADR 0011, D9).
+    """
+    for name in Settings.model_fields:
+        monkeypatch.delenv(name.upper(), raising=False)
+    monkeypatch.setenv("DATABASE_URL", migrated_url)
+    monkeypatch.chdir(tmp_path)
+
+    exit_code = await main()
 
     out = capsys.readouterr().out
     assert exit_code == 0

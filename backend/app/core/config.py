@@ -18,7 +18,7 @@ from __future__ import annotations
 import sys
 from enum import StrEnum
 from functools import lru_cache
-from typing import Self
+from typing import Any, Self
 from urllib.parse import urlsplit
 
 from pydantic import Field, ValidationError, field_validator, model_validator
@@ -115,14 +115,7 @@ class Settings(BaseSettings):
     @field_validator("database_url")
     @classmethod
     def _async_postgres_driver(cls, value: str) -> str:
-        """REQ-PERF-004 — the async asyncpg driver (P3-D1), never a blocking one.
-
-        Only the scheme is checked. The message never repeats the value: a DSN
-        carries a password (REQ-OBS-003).
-        """
-        if not value.startswith("postgresql+asyncpg://"):
-            raise ValueError("must be a postgresql+asyncpg:// URL")
-        return value
+        return _require_asyncpg(value)
 
     @field_validator("cors_allowed_origins")
     @classmethod
@@ -161,6 +154,45 @@ def _split_origins(value: str | None) -> tuple[str, ...]:
     return tuple(part.strip() for part in (value or "").split(",") if part.strip())
 
 
+def _require_asyncpg(value: str) -> str:
+    """REQ-PERF-004 — the async asyncpg driver (P3-D1), never a blocking one.
+
+    Only the scheme is checked. The message never repeats the value: a DSN
+    carries a password (REQ-OBS-003).
+    """
+    if not value.startswith("postgresql+asyncpg://"):
+        raise ValueError("must be a postgresql+asyncpg:// URL")
+    return value
+
+
+class DatabaseSettings(BaseSettings):
+    """The database connection alone — ADR 0011, D9.
+
+    Alembic (CI stage 11) and seed validation (stage 12) need a database and
+    nothing else. Loading :class:`Settings` would make them require every
+    application secret, so they load only ``DATABASE_URL`` (least privilege).
+    """
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    database_url: str
+
+    @field_validator("database_url")
+    @classmethod
+    def _async_postgres_driver(cls, value: str) -> str:
+        return _require_asyncpg(value)
+
+
+# Settings classes read their values from the environment, not from arguments.
+# Unpacking this empty mapping says so to mypy without a suppression.
+_FROM_ENVIRONMENT: dict[str, Any] = {}
+
+
 class ConfigurationError(RuntimeError):
     """Raised when configuration is missing or invalid — REQ-ENV-004."""
 
@@ -194,4 +226,17 @@ def load_settings_or_exit() -> Settings:
         return get_settings()
     except ConfigurationError as exc:
         print(str(exc), file=sys.stderr)
+        raise SystemExit(78) from exc  # EX_CONFIG
+
+
+def load_database_settings_or_exit() -> DatabaseSettings:
+    """Entry-point helper for tools that need only the database (D9).
+
+    Fails exactly as :func:`load_settings_or_exit` does: variable names on
+    stderr, never values, and exit status 78.
+    """
+    try:
+        return DatabaseSettings(**_FROM_ENVIRONMENT)
+    except ValidationError as exc:
+        print(_format_failure(exc), file=sys.stderr)
         raise SystemExit(78) from exc  # EX_CONFIG
