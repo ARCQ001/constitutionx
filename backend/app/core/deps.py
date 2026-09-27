@@ -3,7 +3,8 @@
 Routes resolve collaborators through these providers rather than importing
 module-level singletons, so a dependency can be substituted at the edge without
 mutating global state. Each application instance carries its own readiness
-registry and database on ``app.state`` (set in :func:`app.main.create_app`).
+registry, database and Redis client on ``app.state`` (set in
+:func:`app.main.create_app`).
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import readiness
 from app.core.config import Settings, get_settings
+from app.core.redis import RedisClient
 from app.db.session import Database
 
 
@@ -29,6 +31,12 @@ async def get_db_session(request: Request) -> AsyncIterator[AsyncSession]:
     database: Database = request.app.state.database
     async with database.sessions() as session:
         yield session
+
+
+def get_redis(request: Request) -> RedisClient:
+    """This application's Redis client — ADR 0011. Operations go through ``run()``."""
+    client: RedisClient = request.app.state.redis
+    return client
 
 
 def get_app_settings() -> Settings:

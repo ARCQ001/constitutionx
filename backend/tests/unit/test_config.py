@@ -4,6 +4,7 @@ REQ-PERF-004 (async driver, explicit pool)."""
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -31,6 +32,7 @@ def _base_kwargs() -> dict[str, object]:
         "database_url": _DSN,
         "db_pool_size": 5,
         "db_max_overflow": 0,
+        "redis_url": "redis://127.0.0.1:9/0",
         "_env_file": None,  # never read backend/.env (see tests/conftest.py)
     }
 
@@ -44,6 +46,7 @@ def test_required_variable_missing_is_rejected(monkeypatch: pytest.MonkeyPatch) 
         "DATABASE_URL",
         "DB_POOL_SIZE",
         "DB_MAX_OVERFLOW",
+        "REDIS_URL",
     )
     for name in required:
         monkeypatch.delenv(name, raising=False)
@@ -233,6 +236,62 @@ def test_pool_settings_are_read() -> None:
     settings = Settings(**{**_base_kwargs(), "db_pool_size": 7, "db_max_overflow": 3})  # type: ignore[arg-type]
 
     assert (settings.db_pool_size, settings.db_max_overflow) == (7, 3)
+
+
+# ------------------------------------------------------------ Redis (ADR 0011)
+
+
+def _settings_with(**overrides: Any) -> Settings:
+    """``Settings`` from the base values; the typed mapping needs no suppression."""
+    kwargs: dict[str, Any] = {**_base_kwargs(), **overrides}
+    return Settings(**kwargs)
+
+
+def _redis_url_with_secret(scheme: str) -> tuple[str, str]:
+    secret = "".join(["redis", "-", "pw", "-", "not", "-", "echoed"])
+    return f"{scheme}:{secret}@127.0.0.1:6379/0", secret
+
+
+@pytest.mark.parametrize("scheme", ["redis://", "rediss://"])
+def test_redis_url_accepts_redis_and_tls(scheme: str) -> None:
+    url, _ = _redis_url_with_secret(scheme)
+
+    assert _settings_with(redis_url=url).redis_url.get_secret_value() == url
+
+
+@pytest.mark.parametrize(
+    "scheme", ["http://", "unix://", "postgresql+asyncpg://", "redis+sentinel://", ""]
+)
+def test_redis_url_rejects_other_schemes_without_echo(scheme: str) -> None:
+    url, secret = _redis_url_with_secret(scheme)
+
+    with pytest.raises(ValidationError) as excinfo:
+        _settings_with(redis_url=url)
+
+    # The failure names the field and never repeats the value (REQ-OBS-003).
+    errors = excinfo.value.errors()
+    assert [".".join(map(str, err["loc"])) for err in errors] == ["redis_url"]
+    assert secret not in str([err["msg"] for err in errors])
+
+
+def test_redis_url_is_never_shown() -> None:
+    """A SecretStr: repr, str and serialised forms mask the password."""
+    url, secret = _redis_url_with_secret("redis://")
+    settings = _settings_with(redis_url=url)
+
+    for rendered in (repr(settings), str(settings), settings.model_dump_json()):
+        assert secret not in rendered
+
+
+def test_a_missing_redis_url_is_reported_by_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    """REQ-ENV-004: startup fails on the missing variable, by name."""
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    kwargs: dict[str, Any] = {k: v for k, v in _base_kwargs().items() if k != "redis_url"}
+
+    with pytest.raises(ValidationError) as excinfo:
+        Settings(**kwargs)
+
+    assert [".".join(map(str, err["loc"])) for err in excinfo.value.errors()] == ["redis_url"]
 
 
 # ------------------------------------------------ database-only settings (D9)

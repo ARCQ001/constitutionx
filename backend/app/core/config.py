@@ -21,7 +21,7 @@ from functools import lru_cache
 from typing import Any, Self
 from urllib.parse import urlsplit
 
-from pydantic import Field, ValidationError, field_validator, model_validator
+from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -61,8 +61,12 @@ class Settings(BaseSettings):
     db_pool_size: int = Field(ge=1)
     db_max_overflow: int = Field(ge=0)
 
-    # --- Phase 2/4: Redis and auth --------------------------------------
-    redis_url: str | None = None
+    # --- Phase 4: Redis — required (ADR 0011) ---------------------------
+    # redis:// or rediss://. The URL carries a password, so it is a SecretStr:
+    # its repr and serialised forms never show the value (REQ-OBS-003).
+    redis_url: SecretStr
+
+    # --- Phase 4: auth --------------------------------------------------
     jwt_secret: str | None = None
     jwt_access_ttl_seconds: int | None = None
     jwt_refresh_ttl_seconds: int | None = None
@@ -116,6 +120,18 @@ class Settings(BaseSettings):
     @classmethod
     def _async_postgres_driver(cls, value: str) -> str:
         return _require_asyncpg(value)
+
+    @field_validator("redis_url")
+    @classmethod
+    def _redis_scheme(cls, value: SecretStr) -> SecretStr:
+        """§8.2 Redis: ``redis://``, or ``rediss://`` for TLS.
+
+        Only the scheme is checked, and the message never repeats the value:
+        the URL carries a password (REQ-OBS-003).
+        """
+        if urlsplit(value.get_secret_value()).scheme not in {"redis", "rediss"}:
+            raise ValueError("must be a redis:// or rediss:// URL")
+        return value
 
     @field_validator("cors_allowed_origins")
     @classmethod

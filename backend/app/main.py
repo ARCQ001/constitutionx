@@ -1,7 +1,7 @@
 """ConstitutionX API entrypoint — §7.2.
 
 Mounts configuration, structured logging, request correlation, the security
-headers, CORS, the error taxonomy, the database and the health probes. The module registry in
+headers, CORS, the error taxonomy, the database, Redis and the health probes. The module registry in
 §4 and the endpoint registry in §9.7 bound what may ever be added here.
 
 Served as a factory so importing this module has no side effect and a missing
@@ -22,23 +22,32 @@ from app.core.config import Settings, get_settings
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.readiness import ReadinessRegistry
+from app.core.redis import READINESS_CHECK_NAME as CACHE_CHECK_NAME
+from app.core.redis import RedisClient
 from app.core.request_context import RequestContextMiddleware
 from app.core.security import SecurityHeadersMiddleware, add_cors
-from app.db.session import READINESS_CHECK_NAME, Database
+from app.db.session import READINESS_CHECK_NAME as DATABASE_CHECK_NAME
+from app.db.session import Database
 
 API_TITLE = "ConstitutionX API"
 API_VERSION = "0.1.0"
 
 
 def _lifespan(
-    database: Database,
+    database: Database, redis_client: RedisClient
 ) -> Callable[[FastAPI], AbstractAsyncContextManager[None]]:
-    """Release the connection pool when the application stops."""
+    """Release the Redis and database pools when the application stops.
+
+    The database is disposed even if closing Redis fails.
+    """
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         yield
-        await database.dispose()
+        try:
+            await redis_client.close()
+        finally:
+            await database.dispose()
 
     return lifespan
 
@@ -48,14 +57,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     Settings are injectable so tests can construct an app without a process-wide
     environment, and so a missing variable fails at startup (REQ-ENV-004).
-    Building the app opens no database connection.
+    Building the app opens no database or Redis connection.
     """
     resolved = settings or get_settings()
     configure_logging(resolved.log_level)
 
     database = Database(resolved)
+    redis_client = RedisClient(resolved)
     readiness_registry = ReadinessRegistry()
-    readiness_registry.register(READINESS_CHECK_NAME, database.ping)
+    readiness_registry.register(DATABASE_CHECK_NAME, database.ping)
+    readiness_registry.register(CACHE_CHECK_NAME, redis_client.ping)
 
     app = FastAPI(
         title=API_TITLE,
@@ -64,9 +75,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         docs_url=None if resolved.is_production else "/docs",
         redoc_url=None,
         openapi_url=None if resolved.is_production else "/openapi.json",
-        lifespan=_lifespan(database),
+        lifespan=_lifespan(database, redis_client),
     )
     app.state.database = database
+    app.state.redis = redis_client
     app.state.readiness_registry = readiness_registry
     register_exception_handlers(app)
 

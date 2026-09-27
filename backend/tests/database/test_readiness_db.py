@@ -4,6 +4,10 @@
 When the database is unreachable, rejects the credentials or does not answer,
 the probe is the §9.2 error envelope ``503 UPSTREAM_UNAVAILABLE`` and nothing
 about the provider, driver, host, port or DSN reaches the body or the logs.
+
+These tests run with a healthy Redis (the suite's own database, ADR 0011), so
+the ``cache`` check is up and only the database decides the outcome. Redis
+failures are covered in ``test_readiness_cache.py``.
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ from typing import Annotated
 import pytest
 from fastapi import Depends, FastAPI
 from httpx import ASGITransport, AsyncClient, Response
+from pydantic import SecretStr
 from sqlalchemy import select
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -30,7 +35,7 @@ READY = "/api/v1/health/ready"
 DOWN_BODY = {
     "code": "UPSTREAM_UNAVAILABLE",
     "message": "The learning service is temporarily unavailable. Please try again shortly.",
-    "details": [{"field": "database", "issue": "down"}],
+    "details": [{"field": "cache", "issue": "up"}, {"field": "database", "issue": "down"}],
 }
 # Nothing that identifies the provider, driver or failure may reach the client.
 PROVIDER_WORDS = ("postgres", "asyncpg", "sqlalchemy", "password", "Error", "Traceback")
@@ -41,6 +46,7 @@ async def _get_ready(app: FastAPI) -> Response:
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as client:
             return await client.get(READY)
     finally:
+        await app.state.redis.close()
         await app.state.database.dispose()
 
 
@@ -57,27 +63,37 @@ def _assert_down_without_leaks(
         assert word not in logs
 
 
-async def test_ready_when_the_database_answers(test_database_url: str) -> None:
-    response = await _get_ready(create_app(settings_for(test_database_url)))
+async def test_ready_when_the_database_answers(
+    test_database_url: str, test_redis_url: SecretStr
+) -> None:
+    response = await _get_ready(create_app(settings_for(test_database_url, test_redis_url)))
 
     assert response.status_code == 200
     assert response.json() == {
-        "data": {"status": "ready", "checks": [{"name": "database", "status": "up"}]},
+        "data": {
+            "status": "ready",
+            "checks": [
+                {"name": "cache", "status": "up"},
+                {"name": "database", "status": "up"},
+            ],
+        },
         "meta": {},
     }
 
 
-async def test_unreachable_database_is_503(capsys: pytest.CaptureFixture[str]) -> None:
+async def test_unreachable_database_is_503(
+    test_redis_url: SecretStr, capsys: pytest.CaptureFixture[str]
+) -> None:
     """Connection refused: port 9 on loopback has no listener."""
     response = await _get_ready(
-        create_app(settings_for("postgresql+asyncpg://nobody@127.0.0.1:9/nothing"))
+        create_app(settings_for("postgresql+asyncpg://nobody@127.0.0.1:9/nothing", test_redis_url))
     )
 
     _assert_down_without_leaks(response, capsys.readouterr().out, ("127.0.0.1", "nobody"))
 
 
 async def test_rejected_login_is_503(
-    test_database_url: str, capsys: pytest.CaptureFixture[str]
+    test_database_url: str, test_redis_url: SecretStr, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """The real server refuses the login: a role that does not exist.
 
@@ -92,7 +108,7 @@ async def test_rejected_login_is_503(
         hide_password=False
     )
 
-    response = await _get_ready(create_app(settings_for(rejected)))
+    response = await _get_ready(create_app(settings_for(rejected, test_redis_url)))
 
     identifying = tuple(part for part in (unknown_role, real.database, real.host) if part)
     _assert_down_without_leaks(
@@ -100,7 +116,9 @@ async def test_rejected_login_is_503(
     )
 
 
-async def test_silent_database_times_out_to_503(capsys: pytest.CaptureFixture[str]) -> None:
+async def test_silent_database_times_out_to_503(
+    test_redis_url: SecretStr, capsys: pytest.CaptureFixture[str]
+) -> None:
     """A server that accepts the connection and never answers: the 2 s timeout decides."""
     held: list[asyncio.StreamWriter] = []
 
@@ -111,9 +129,8 @@ async def test_silent_database_times_out_to_503(capsys: pytest.CaptureFixture[st
     port = server.sockets[0].getsockname()[1]
     try:
         started = time.perf_counter()
-        response = await _get_ready(
-            create_app(settings_for(f"postgresql+asyncpg://nobody@127.0.0.1:{port}/nothing"))
-        )
+        silent_dsn = f"postgresql+asyncpg://nobody@127.0.0.1:{port}/nothing"
+        response = await _get_ready(create_app(settings_for(silent_dsn, test_redis_url)))
         elapsed = time.perf_counter() - started
     finally:
         for writer in held:

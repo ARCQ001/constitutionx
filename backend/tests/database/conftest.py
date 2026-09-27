@@ -19,6 +19,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from alembic.script import ScriptDirectory
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import column, inspect, select, table
 from sqlalchemy.engine import Connection
@@ -26,7 +27,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncSession, create_async_e
 from sqlalchemy.pool import NullPool
 
 from app.core.config import Environment, LogLevel, Settings
-from tests.conftest import NO_ENV_FILE
+from tests.conftest import NO_ENV_FILE, PLACEHOLDER_REDIS_URL
 from tests.schema_spec import TABLES
 
 _ASYNCPG_SCHEME = "postgresql+asyncpg://"
@@ -144,8 +145,12 @@ async def session(db: AsyncConnection) -> AsyncIterator[AsyncSession]:
         yield orm_session
 
 
-def settings_for(url: str) -> Settings:
-    """Application settings pointed at ``url`` (a test or deliberately broken DSN)."""
+def settings_for(url: str, redis_url: str | SecretStr = PLACEHOLDER_REDIS_URL) -> Settings:
+    """Application settings pointed at ``url`` (a test or deliberately broken DSN).
+
+    ``redis_url`` defaults to a placeholder that is never connected; readiness
+    tests pass the suite's own Redis database.
+    """
     return Settings(
         app_env=Environment.DEVELOPMENT,
         log_level=LogLevel.INFO,
@@ -153,5 +158,6 @@ def settings_for(url: str) -> Settings:
         database_url=url,
         db_pool_size=2,
         db_max_overflow=0,
+        redis_url=redis_url if isinstance(redis_url, SecretStr) else SecretStr(redis_url),
         **NO_ENV_FILE,
     )
