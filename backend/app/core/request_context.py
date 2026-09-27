@@ -8,11 +8,17 @@ This is pure ASGI rather than ``BaseHTTPMiddleware``: the request state lives in
 one object set for the whole request, so code running in a worker thread or a
 later middleware sees the same id, and the error code a handler records is
 visible to the access log written here.
+
+The same state carries two Phase 4 facts (ADR 0011): the ``user_id_hash`` of an
+identified request, which every later log line of the request includes, and
+the rate limiter's decision, which the response carries as ``X-RateLimit-*``
+headers — only when the limiter ran, and on errors as on successes.
 """
 
 from __future__ import annotations
 
 import logging
+import re
 import string
 import time
 import uuid
@@ -31,10 +37,36 @@ _MAX_LOGGED_PATH = 256
 _access_log = logging.getLogger("app.access")
 
 
+# What IdentifierHasher.user_id() produces: HMAC-SHA-256 as lower-case hex.
+_USER_ID_HASH = re.compile(r"[0-9a-f]{64}")
+
+
+@dataclass(frozen=True, slots=True)
+class RateLimitHeaders:
+    """What the rate limiter decided for this request (ADR 0011, C6; S4-D3)."""
+
+    limit: int
+    remaining: int
+    reset_seconds: int
+
+    def __post_init__(self) -> None:
+        if self.limit < 1 or not 0 <= self.remaining <= self.limit or self.reset_seconds < 0:
+            raise ValueError("rate-limit headers out of range")
+
+    def as_headers(self) -> dict[str, str]:
+        return {
+            "X-RateLimit-Limit": str(self.limit),
+            "X-RateLimit-Remaining": str(self.remaining),
+            "X-RateLimit-Reset": str(self.reset_seconds),
+        }
+
+
 @dataclass(slots=True)
 class _RequestState:
     request_id: str
     error_code: str | None = None
+    user_id_hash: str | None = None
+    rate_limit: RateLimitHeaders | None = None
 
 
 _state: ContextVar[_RequestState | None] = ContextVar("request_state", default=None)
@@ -51,6 +83,39 @@ def record_error_code(code: str) -> None:
     state = _state.get()
     if state is not None:
         state.error_code = code
+
+
+def is_user_id_hash(value: object) -> bool:
+    """True only for 64 lower-case hex characters: never a raw id or an email."""
+    return isinstance(value, str) and _USER_ID_HASH.fullmatch(value) is not None
+
+
+def record_user_id_hash(value: str) -> None:
+    """Identify this request's user in every log line from now on (REQ-OBS-002).
+
+    Pass exactly what ``IdentifierHasher.user_id(<verified user UUID>)``
+    returns; never a raw UUID, email, token or hand-made hash (ADR 0011, S4-D6).
+    Anything that is not 64 lower-case hex characters is refused, without the
+    value being repeated.
+    """
+    if not is_user_id_hash(value):
+        raise ValueError("user_id_hash must be 64 lower-case hex characters")
+    state = _state.get()
+    if state is not None:
+        state.user_id_hash = value
+
+
+def get_user_id_hash() -> str | None:
+    """This request's user_id_hash, or None when unidentified or outside a request."""
+    state = _state.get()
+    return state.user_id_hash if state else None
+
+
+def record_rate_limit(headers: RateLimitHeaders) -> None:
+    """Note the rate limiter's decision; the response carries it as X-RateLimit-*."""
+    state = _state.get()
+    if state is not None:
+        state.rate_limit = headers
 
 
 def _normalise(inbound: str | None) -> str:
@@ -103,7 +168,12 @@ class RequestContextMiddleware:
             nonlocal status_code
             if message["type"] == "http.response.start":
                 status_code = message["status"]
-                MutableHeaders(scope=message)[REQUEST_ID_HEADER] = state.request_id
+                headers = MutableHeaders(scope=message)
+                headers[REQUEST_ID_HEADER] = state.request_id
+                # Only when the limiter ran for this request (ADR 0011, C6).
+                if state.rate_limit is not None:
+                    for name, value in state.rate_limit.as_headers().items():
+                        headers[name] = value
             await send(message)
 
         try:
