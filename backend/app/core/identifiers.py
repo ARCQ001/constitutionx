@@ -24,6 +24,10 @@ from app.core.config import Settings
 class HashPurpose(StrEnum):
     USER_ID = "user_id"
     USER_AGENT = "user_agent"
+    # Rate-limit subjects (ADR 0011, Rate limiting): one label per group.
+    RL_LOGIN = "rl:login"
+    RL_REGISTER = "rl:register"
+    RL_REFRESH = "rl:refresh"
 
 
 class IdentifierHasher:

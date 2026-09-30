@@ -67,6 +67,53 @@ def test_purposes_are_kept_apart(settings: Settings) -> None:
     assert hasher.user_id(uuid.UUID(text)) == hasher.digest(HashPurpose.USER_ID, text)
 
 
+# Rate-limit subjects (ADR 0011): purpose ‖ 0x00 ‖ value, the login value itself
+# being ip ‖ 0x00 ‖ casefolded email. Computed independently from KAT_KEY.
+_RATE_LIMIT_KATS = {
+    HashPurpose.RL_LOGIN: (
+        "203.0.113.9\x00reader@example.org",
+        "aa9358b2970bd3bb1e40b8cc01314db1245ec5bf520f86da4393e04abb32d0f0",
+    ),
+    HashPurpose.RL_REGISTER: (
+        "203.0.113.9",
+        "143860325dfcad95936e967b818d872f56bb0d42301855b9b93b33a4b2ef51de",
+    ),
+    HashPurpose.RL_REFRESH: (
+        str(KAT_USER_ID),
+        "dc16763812d8988d528e876ce69b69dc4febdddf553e21675a9507cbd51d7fd4",
+    ),
+}
+
+
+@pytest.mark.parametrize(
+    ("purpose", "value", "expected"),
+    [(purpose, *answer) for purpose, answer in _RATE_LIMIT_KATS.items()],
+    ids=[purpose.value for purpose in _RATE_LIMIT_KATS],
+)
+def test_rate_limit_known_answers(
+    settings: Settings, purpose: HashPurpose, value: str, expected: str
+) -> None:
+    assert _hasher(settings, KAT_KEY).digest(purpose, value) == expected
+
+
+def test_the_purpose_labels_are_exactly_the_approved_ones() -> None:
+    assert {purpose.value for purpose in HashPurpose} == {
+        "user_id",
+        "user_agent",
+        "rl:login",
+        "rl:register",
+        "rl:refresh",
+    }
+
+
+def test_every_purpose_gives_its_own_digest(settings: Settings) -> None:
+    hasher = IdentifierHasher(settings)
+
+    digests = {hasher.digest(purpose, "203.0.113.9") for purpose in HashPurpose}
+
+    assert len(digests) == len(HashPurpose)
+
+
 @pytest.mark.parametrize("value", [None, ""], ids=["missing", "empty"])
 def test_no_user_agent_gives_none(settings: Settings, value: str | None) -> None:
     assert IdentifierHasher(settings).user_agent(value) is None
