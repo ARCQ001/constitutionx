@@ -1,5 +1,6 @@
-"""Authentication use cases — ADR 0011 (K1, K2, K3, C9, D8); Stage 5 decisions
-S5-D2, S5-D3, S5-D6 to S5-D8, S5-D10 and corrections C1, C2.
+"""Authentication use cases — ADR 0011 (K1, K2, K3, C9, D4, D8, "Refresh rotation
+and reuse"); Stage 5 decisions S5-D2, S5-D3, S5-D6 to S5-D8, S5-D10 and
+corrections C1, C2; Stage 6 decisions S6-D2 to S6-D9.
 
 The service owns the request's transaction: it commits once, when the work has
 succeeded (S5-D2). Any failure before that ends the session uncommitted, so
@@ -23,6 +24,17 @@ Login (REQ-SEC-008, S5-D7, S5-D8, S5-D10):
 3. An active account gets an access and a refresh token. The refresh token's
    row, ``last_login_at`` and any rehash are written in one transaction, and
    the tokens leave only after it commits.
+
+Refresh (ADR 0011; S6-D2 to S6-D9): the route verifies the JWT through
+``verify_refresh_token`` and applies the per-user limit before ``refresh``
+touches the database. ``refresh`` locks the token's row: an unknown row or
+another user's is ``AUTH_TOKEN_INVALID``; a row with a NULL time is an
+integrity fault. A row revoked with a successor is **reuse** — the family is
+revoked forward from it, committed and logged, and the answer is
+``AUTH_SESSION_EXPIRED``, as for any other revoked row or an account that is
+not active. Otherwise the successor inherits the family's absolute expiry
+(D4); it is inserted and the used row revoked in one transaction, and the
+tokens leave only after it commits.
 """
 
 from __future__ import annotations
@@ -36,11 +48,17 @@ from app.core.errors import AppError, ErrorCode
 from app.core.identifiers import IdentifierHasher
 from app.core.passwords import PasswordHasher
 from app.core.request_context import record_user_id_hash
-from app.core.tokens import TokenService, TokenType
+from app.core.tokens import TokenClaims, TokenService, TokenType
 from app.db.models.enums import UserStatus
-from app.db.models.identity import User
+from app.db.models.identity import RefreshToken, User
 from app.repositories.auth_repo import AuthRepository
-from app.schemas.auth import LoginRequest, RegisterRequest, TokenPair, UserProfile
+from app.schemas.auth import (
+    LoginRequest,
+    RefreshRequest,
+    RegisterRequest,
+    TokenPair,
+    UserProfile,
+)
 
 _log = logging.getLogger("app.auth")
 
@@ -79,8 +97,31 @@ def _require_active(user: User) -> None:
         raise AppError(refusal)
 
 
+def _integrity_fault(code: ErrorCode) -> AppError:
+    """An unexpected NULL in auth data (D8): logged, and never read as valid."""
+    _log.error("auth_integrity_fault", extra={"error_code": code.value})
+    return AppError(code)
+
+
+def _session_expiry(row: RefreshToken) -> datetime:
+    """The family's absolute expiry; a row missing either time fails closed (D8)."""
+    if row.issued_at is None or row.expires_at is None:
+        raise _integrity_fault(ErrorCode.AUTH_SESSION_EXPIRED)
+    return row.expires_at
+
+
+def _require_active_session(user: User | None) -> None:
+    """A session continues only for an active account (D5); nothing is changed."""
+    if user is None:  # unreachable while the row is locked: a user's tokens go with it
+        raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
+    if user.status is None:
+        raise _integrity_fault(ErrorCode.INTERNAL_ERROR)
+    if user.status is not UserStatus.ACTIVE:
+        raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
+
+
 class AuthService:
-    """Registration and login, within one database session and transaction."""
+    """Registration, login and refresh, within one database session and transaction."""
 
     def __init__(
         self,
@@ -140,6 +181,58 @@ class AuthService:
         await self._repo.set_last_login(user.id, signed_in_at)
         if self._passwords.needs_rehash(user.password_hash):
             await self._repo.replace_password_hash(user.id, await self._passwords.hash(password))
+        await self._session.commit()
+        return TokenPair(
+            access_token=access.token,
+            expires_in=access.claims.exp - access.claims.iat,
+            refresh_token=refresh.token,
+            refresh_expires_in=refresh.claims.exp - refresh.claims.iat,
+        )
+
+    def verify_refresh_token(self, request: RefreshRequest) -> TokenClaims:
+        """The presented refresh token's claims, or 401. Touches neither Redis nor PostgreSQL."""
+        return self._tokens.verify(request.refresh_token.get_secret_value(), TokenType.REFRESH)
+
+    async def refresh(self, claims: TokenClaims, *, user_agent: str | None) -> TokenPair:
+        """Rotate the session of verified refresh ``claims``; 401 or 500 otherwise."""
+        row = await self._repo.lock_refresh_token(claims.jti)
+        if row is None or row.user_id != claims.sub:
+            raise AppError(ErrorCode.AUTH_TOKEN_INVALID)
+        record_user_id_hash(self._identifiers.user_id(claims.sub))  # the token is ours (S6-D8)
+        expires_at = _session_expiry(row)
+        if row.revoked_at is not None:
+            if row.replaced_by is not None:
+                await self._revoke_family(row)
+            raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)  # S6-D2: no family revocation
+        user = await self._repo.find_user_by_id(claims.sub)
+        _require_active_session(user)
+        return await self._rotate(row, expires_at, user_agent)
+
+    async def _revoke_family(self, row: RefreshToken) -> None:
+        """Reuse: revoke every token after this one, and keep that even as the request fails."""
+        await self._repo.revoke_chain_from(row.jti, datetime.now(UTC))  # S6-D6
+        _log.warning("auth_refresh_reuse_detected")  # S6-D7; the line carries user_id_hash
+        await self._session.commit()
+
+    async def _rotate(
+        self, row: RefreshToken, expires_at: datetime, user_agent: str | None
+    ) -> TokenPair:
+        try:
+            refresh = self._tokens.issue(
+                row.user_id, TokenType.REFRESH, expires_at=int(expires_at.timestamp())
+            )
+        except ValueError:  # the family's absolute expiry has been reached (S6-D4)
+            raise AppError(ErrorCode.AUTH_SESSION_EXPIRED) from None
+        access = self._tokens.issue(row.user_id, TokenType.ACCESS)
+        rotated_at = _utc(refresh.claims.iat)
+        await self._repo.insert_refresh_token(
+            user_id=row.user_id,
+            jti=refresh.claims.jti,
+            issued_at=rotated_at,
+            expires_at=_utc(refresh.claims.exp),  # never later than the family's (D4)
+            user_agent_hash=self._identifiers.user_agent(user_agent),  # S6-D5
+        )
+        await self._repo.mark_rotated(row.jti, refresh.claims.jti, rotated_at)  # S6-D6
         await self._session.commit()
         return TokenPair(
             access_token=access.token,

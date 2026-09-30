@@ -13,6 +13,8 @@ from __future__ import annotations
 import secrets
 import uuid
 from collections.abc import AsyncIterator, Callable
+from contextlib import AsyncExitStack
+from dataclasses import dataclass, field
 from typing import Any
 
 import pytest
@@ -20,9 +22,9 @@ from alembic import command
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from pydantic import SecretStr
-from sqlalchemy import delete, insert, select
-from sqlalchemy.ext.asyncio import create_async_engine
-from sqlalchemy.pool import NullPool
+from sqlalchemy import delete, insert, select, text
+from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from sqlalchemy.pool import NullPool, QueuePool
 
 from app.core.config import Settings
 from app.core.passwords import PasswordHasher
@@ -67,6 +69,11 @@ async def _run(url: SecretStr, statement: Any) -> list[dict[str, Any]]:
             return [dict(row._mapping) for row in result] if result.returns_rows else []
     finally:
         await engine.dispose()
+
+
+async def execute(url: SecretStr, statement: Any) -> list[dict[str, Any]]:
+    """One statement on the test database, in its own committed transaction."""
+    return await _run(url, statement)
 
 
 async def stored_users(url: SecretStr) -> list[dict[str, Any]]:
@@ -181,3 +188,53 @@ def hasher(app: FastAPI) -> CountingHasher:
     counting = CountingHasher()
     app.state.password_hasher = counting
     return counting
+
+
+# ------------------------------------------------------------- signed in
+
+
+@dataclass(frozen=True)
+class SignedIn:
+    """A session started through the real login endpoint."""
+
+    user_id: uuid.UUID
+    email: str
+    refresh_token: str = field(repr=False)  # credentials: never in a repr
+    access_token: str = field(repr=False)
+
+
+LOGIN_USER_AGENT = "ConstitutionX/1.0 (sign-in)"
+
+
+async def sign_in(client: AsyncClient, database: SecretStr, email: str) -> SignedIn:
+    """Seed an active account and log in to it through ``POST /auth/login``."""
+    secret = password(20)
+    user_id = await seed_account(
+        database, email=email, password_hash=await PasswordHasher().hash(secret)
+    )
+    response = await client.post(
+        "/api/v1/auth/login",
+        json={"email": email, "password": secret},
+        headers={"User-Agent": LOGIN_USER_AGENT},
+    )
+    assert response.status_code == 200
+    data = response.json()["data"]
+    return SignedIn(user_id, email, data["refresh_token"], data["access_token"])
+
+
+async def warm_database_pool(app: FastAPI, connections: int) -> None:
+    """Open ``connections`` of the app's pooled database connections one at a
+    time, prove each usable, and hand them back to the pool.
+
+    Keeps cold connection set-up out of a concurrency test's timing: under
+    coverage tracing on a slow machine, many set-ups at once can outlast the
+    2 s connect timeout (ADR 0011, D12). Nothing is written.
+    """
+    engine: AsyncEngine = app.state.database.engine
+    async with AsyncExitStack() as held:  # held together, so each is a new connection
+        for _ in range(connections):
+            connection = await held.enter_async_context(engine.connect())
+            assert (await connection.execute(text("SELECT 1"))).scalar_one() == 1
+    pool = engine.pool
+    assert isinstance(pool, QueuePool)
+    assert pool.checkedin() >= connections
