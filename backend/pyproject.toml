@@ -101,6 +101,7 @@ addopts = "-q --strict-markers --strict-config"
 [tool.coverage.run]
 source = ["app"]
 branch = true
+concurrency = ["greenlet", "thread"]
 
 [tool.coverage.report]
 show_missing = true
