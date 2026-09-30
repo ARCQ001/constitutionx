@@ -253,6 +253,9 @@ _HEALTH = {
     (f"{TEST_BASE_PATH}/health/live", frozenset({"GET"})),
     (f"{TEST_BASE_PATH}/health/ready", frozenset({"GET"})),
 }
+_AUTH = {
+    (f"{TEST_BASE_PATH}/auth/register", frozenset({"POST"})),
+}
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),
     ("/docs", frozenset({"GET", "HEAD"})),
@@ -263,9 +266,9 @@ _DOCS = {
 @pytest.mark.parametrize(
     ("env", "expected"),
     [
-        (Environment.PRODUCTION, _HEALTH),
-        (Environment.STAGING, _HEALTH | _DOCS),
-        (Environment.DEVELOPMENT, _HEALTH | _DOCS),
+        (Environment.PRODUCTION, _HEALTH | _AUTH),
+        (Environment.STAGING, _HEALTH | _AUTH | _DOCS),
+        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _DOCS),
     ],
 )
 def test_create_app_exposes_exactly_the_allowed_routes(

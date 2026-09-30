@@ -19,6 +19,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import readiness
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError, ErrorCode
+from app.core.passwords import PasswordHasher
+from app.core.rate_limit import RateLimiter
 from app.core.redis import RedisClient
 from app.db.session import Database, DatabaseUnavailableError, is_connection_failure
 
@@ -61,6 +63,18 @@ def get_redis(request: Request) -> RedisClient:
     """This application's Redis client — ADR 0011. Operations go through ``run()``."""
     client: RedisClient = request.app.state.redis
     return client
+
+
+def get_password_hasher(request: Request) -> PasswordHasher:
+    """This application's Argon2id hasher; one per app, so one hashing semaphore."""
+    hasher: PasswordHasher = request.app.state.password_hasher
+    return hasher
+
+
+def get_rate_limiter(request: Request) -> RateLimiter:
+    """This application's Redis rate limiter — §9.6, ADR 0011."""
+    limiter: RateLimiter = request.app.state.rate_limiter
+    return limiter
 
 
 def get_app_settings() -> Settings:

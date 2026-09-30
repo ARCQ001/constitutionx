@@ -1,8 +1,9 @@
 """ConstitutionX API entrypoint — §7.2.
 
 Mounts configuration, structured logging, request correlation, the security
-headers, CORS, the error taxonomy, the database, Redis and the health probes. The module registry in
-§4 and the endpoint registry in §9.7 bound what may ever be added here.
+headers, CORS, the error taxonomy, the database, Redis, the health probes and
+the authentication endpoints. The module registry in §4 and the endpoint
+registry in §9.7 bound what may ever be added here.
 
 Served as a factory so importing this module has no side effect and a missing
 variable fails at start, not at import time::
@@ -18,10 +19,13 @@ from contextlib import AbstractAsyncContextManager, asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.health.routes import router as health_router
 from app.core.config import Settings, get_settings
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
 from app.core.logging import configure_logging
+from app.core.passwords import PasswordHasher
+from app.core.rate_limit import RateLimiter
 from app.core.readiness import ReadinessRegistry
 from app.core.redis import READINESS_CHECK_NAME as CACHE_CHECK_NAME
 from app.core.redis import RedisClient
@@ -87,6 +91,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.database = database
     app.state.redis = redis_client
     app.state.readiness_registry = readiness_registry
+    # Built once per app (ADR 0011; Stage 5 S5-D1): one hashing semaphore and
+    # one limiter over this app's Redis client. Neither connects on creation.
+    app.state.password_hasher = PasswordHasher()
+    app.state.rate_limiter = RateLimiter(resolved, redis_client)
     register_exception_handlers(app)
 
     # The last middleware added runs first. Outermost to innermost, a request
@@ -99,4 +107,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestContextMiddleware)
 
     app.include_router(health_router, prefix=resolved.api_base_path)
+    app.include_router(auth_router, prefix=resolved.api_base_path)
     return app

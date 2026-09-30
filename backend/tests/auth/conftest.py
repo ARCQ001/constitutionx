@@ -1,0 +1,154 @@
+"""Fixtures for the authentication endpoints — Stage 5 decision S5-D12.
+
+The real application runs over the suite's own PostgreSQL test database
+(``TEST_DATABASE_URL``) and Redis database 15 (``TEST_REDIS_URL``). Both are
+required: a missing one fails the tests, never skips them. Every test starts
+and ends with an empty ``user`` table (a user's own rows cascade) and an empty
+Redis database. A client's socket peer is set through ``ASGITransport``, never
+through a header. Credentials here are synthetic and made at run time.
+"""
+
+from __future__ import annotations
+
+import secrets
+from collections.abc import AsyncIterator, Callable
+from typing import Any
+
+import pytest
+from alembic import command
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
+from pydantic import SecretStr
+from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.pool import NullPool
+
+from app.core.config import Settings
+from app.core.passwords import PasswordHasher
+from app.db.models.identity import RefreshToken, User
+from app.main import create_app
+from tests.database.conftest import (
+    _refuse_foreign_database,
+    alembic_config,
+    settings_for,
+    test_database_url,
+)
+
+__all__ = ["test_database_url"]  # re-exported as a fixture for this package
+
+PEER = "203.0.113.10"
+REFUSED_REDIS_URL = "redis://127.0.0.1:9/15"  # discard port: nothing listens
+
+
+def password(length: int = 16) -> str:
+    """A synthetic password of exactly ``length`` characters."""
+    return ("pw" + secrets.token_hex(length))[:length]
+
+
+@pytest.fixture(scope="session")
+def auth_database_url(test_database_url: SecretStr) -> SecretStr:
+    """The test database at the latest revision, migrated only if it is not already.
+
+    The same foreign-database guard as ``migrated_url`` runs first; ``upgrade
+    head`` then changes nothing on an up-to-date schema.
+    """
+    _refuse_foreign_database(test_database_url)
+    command.upgrade(alembic_config(test_database_url), "head")
+    return test_database_url
+
+
+async def _run(url: SecretStr, statement: Any) -> list[dict[str, Any]]:
+    engine = create_async_engine(url.get_secret_value(), poolclass=NullPool, hide_parameters=True)
+    try:
+        async with engine.begin() as connection:
+            result = await connection.execute(statement)
+            return [dict(row._mapping) for row in result] if result.returns_rows else []
+    finally:
+        await engine.dispose()
+
+
+async def stored_users(url: SecretStr) -> list[dict[str, Any]]:
+    return await _run(url, select(User.__table__))
+
+
+async def stored_refresh_tokens(url: SecretStr) -> list[dict[str, Any]]:
+    return await _run(url, select(RefreshToken.__table__))
+
+
+@pytest.fixture
+async def database(auth_database_url: SecretStr) -> AsyncIterator[SecretStr]:
+    """The test database with an empty ``user`` table, before and after the test."""
+    await _run(auth_database_url, delete(User))
+    yield auth_database_url
+    await _run(auth_database_url, delete(User))
+
+
+@pytest.fixture
+def auth_settings(database: SecretStr, owned_redis: SecretStr) -> Settings:
+    return settings_for(database, owned_redis)
+
+
+AppFactory = Callable[[Settings], FastAPI]
+
+
+@pytest.fixture
+async def app_for() -> AsyncIterator[AppFactory]:
+    """Builds apps and releases each one's Redis and database pools afterwards."""
+    built: list[FastAPI] = []
+
+    def build(settings: Settings) -> FastAPI:
+        app = create_app(settings)
+        built.append(app)
+        return app
+
+    yield build
+    for app in built:
+        await app.state.redis.close()
+        await app.state.database.dispose()
+
+
+@pytest.fixture
+def app(app_for: AppFactory, auth_settings: Settings) -> FastAPI:
+    return app_for(auth_settings)
+
+
+ClientFactory = Callable[..., AsyncClient]
+
+
+@pytest.fixture
+async def client_for() -> AsyncIterator[ClientFactory]:
+    opened: list[AsyncClient] = []
+
+    def build(app: FastAPI, peer: str = PEER) -> AsyncClient:
+        transport = ASGITransport(app=app, client=(peer, 50_000))
+        client = AsyncClient(transport=transport, base_url="http://test")
+        opened.append(client)
+        return client
+
+    yield build
+    for client in opened:
+        await client.aclose()
+
+
+@pytest.fixture
+def client(app: FastAPI, client_for: ClientFactory) -> AsyncClient:
+    return client_for(app)
+
+
+class CountingHasher(PasswordHasher):
+    """The real hasher, counting how often it hashes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.hash_calls = 0
+
+    async def hash(self, password: str) -> str:
+        self.hash_calls += 1
+        return await super().hash(password)
+
+
+@pytest.fixture
+def hasher(app: FastAPI) -> CountingHasher:
+    counting = CountingHasher()
+    app.state.password_hasher = counting
+    return counting
