@@ -1,13 +1,14 @@
 """Authentication request and response models — ADR 0011 (K1 "Fields", rules C5
-and C9); Stage 5 decisions S5-D4 to S5-D6 and correction C1.
+and C9); Stage 5 decisions S5-D4 to S5-D6 and correction C1; Stage 6 S6-D1.
 
 Requests reject unknown fields (C5) and keep what was submitted out of error
-text (``hide_input_in_errors``). Passwords are ``SecretStr``: never trimmed or
-normalised, and masked in every repr. Lengths count Unicode code points, and
-every string must be encodable as UTF-8: a lone surrogate can be neither stored
-nor hashed, so it is refused here instead of failing later (S5-D4). Length
-errors reuse the ``string_too_short`` / ``string_too_long`` types, so the
-existing handler states the limit and never the value.
+text (``hide_input_in_errors``). Passwords and refresh tokens are
+``SecretStr``: never trimmed or normalised, and masked in every repr. Lengths
+count Unicode code points, and every string must be encodable as UTF-8: a lone
+surrogate can be neither stored nor hashed, so it is refused here instead of
+failing later (S5-D4). Length errors reuse the ``string_too_short`` /
+``string_too_long`` types, so the existing handler states the limit and never
+the value.
 
 Email (C1): surrounding whitespace is trimmed with ``str.strip()`` first, the
 structural rules then apply to the trimmed value, and the model keeps only that
@@ -43,6 +44,7 @@ REGISTER_PASSWORD_MIN_LENGTH = 12
 LOGIN_PASSWORD_MIN_LENGTH = 1
 PASSWORD_MAX_LENGTH = 128
 DISPLAY_NAME_MAX_LENGTH = 64
+REFRESH_TOKEN_MAX_LENGTH = 2_048  # ADR 0011 Fields; also TokenService's own bound
 #: The token scheme a TokenPair names (K1); the ``Authorization`` scheme too (C10).
 BEARER: Final = "Bearer"
 
@@ -109,10 +111,20 @@ def _display_name(value: str | None) -> str | None:
     return name
 
 
+def _refresh_token(value: SecretStr) -> SecretStr:
+    """1–2,048 characters, as sent: a credential is never trimmed (S6-D1)."""
+    token = value.get_secret_value()
+    _check_length(token, 1, REFRESH_TOKEN_MAX_LENGTH)
+    if not _encodable(token):
+        raise _not_valid()
+    return value
+
+
 Email = Annotated[str, AfterValidator(_email)]
 RegisterPassword = Annotated[SecretStr, AfterValidator(_password(REGISTER_PASSWORD_MIN_LENGTH))]
 LoginPassword = Annotated[SecretStr, AfterValidator(_password(LOGIN_PASSWORD_MIN_LENGTH))]
 DisplayName = Annotated[str | None, AfterValidator(_display_name)]
+RefreshTokenText = Annotated[SecretStr, AfterValidator(_refresh_token)]
 
 
 class _Request(BaseModel):
@@ -132,6 +144,12 @@ class LoginRequest(_Request):
 
     email: Email
     password: LoginPassword
+
+
+class RefreshRequest(_Request):
+    """``POST /auth/refresh``: the refresh token of a signed-in session."""
+
+    refresh_token: RefreshTokenText
 
 
 class _Response(BaseModel):
