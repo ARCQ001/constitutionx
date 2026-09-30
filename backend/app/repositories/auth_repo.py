@@ -1,5 +1,5 @@
-"""Authentication data access — §7.2; ADR 0011 (K1, C9, C11); Stage 5 decisions
-S5-D2, S5-D3, S5-D10 and corrections C1, C2.
+"""Authentication data access — §7.2; ADR 0011 (K1, C9, C11, "Refresh rotation
+and reuse"); Stage 5 decisions S5-D2, S5-D3, S5-D10 and corrections C1, C2.
 
 Database access only: no hashing, no tokens, no HTTP errors, no logging and no
 commit. The caller — the authentication service — owns the transaction and
@@ -15,6 +15,14 @@ The unique constraint alone decides a registration race (S5-D3, C2):
 uq_user_email DO NOTHING RETURNING``, so a request that loses the race gets no
 row and no IntegrityError. ``email_taken`` is only a cheap early answer for the
 common case, and nothing depends on it for correctness.
+
+Refresh rotation (ADR 0011): ``lock_refresh_token`` locks the presented
+token's row (``SELECT ... FOR UPDATE`` on ``uq_refresh_token_jti``), so two
+requests with one token are serialised; ``mark_rotated`` records the
+successor in ``replaced_by``; and ``revoke_chain_from`` revokes a family by
+following ``replaced_by`` forward, at most ``REVOCATION_DEPTH_LIMIT`` links,
+with one recursive query. There is no family column (B8): the chain is the
+family.
 """
 
 from __future__ import annotations
@@ -22,15 +30,20 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import exists, select, update
+from sqlalchemy import Integer, exists, literal, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from app.db.models.enums import UserStatus
 from app.db.models.identity import RefreshToken, User
 
 #: The constraint that makes an email unique, case-insensitively (migration 0001).
 USER_EMAIL_CONSTRAINT = "uq_user_email"
+
+#: How many ``replaced_by`` links a family revocation follows (ADR 0011). The
+#: chain is bounded anyway by the absolute lifetime and the refresh limit.
+REVOCATION_DEPTH_LIMIT = 50_000
 
 
 class AuthRepository:
@@ -100,3 +113,68 @@ class AuthRepository:
         await self._session.execute(
             update(User).where(User.id == user_id).values(password_hash=password_hash)
         )
+
+    async def lock_refresh_token(self, jti: uuid.UUID) -> RefreshToken | None:
+        """The token's row, locked until the caller's transaction ends; None if unknown.
+
+        A second request for the same row waits here, then reads the row as the
+        first one left it (``populate_existing``), so a completed rotation is seen.
+        """
+        statement = (
+            select(RefreshToken)
+            .where(RefreshToken.jti == jti)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def find_user_by_id(self, user_id: uuid.UUID) -> User | None:
+        result = await self._session.execute(select(User).where(User.id == user_id))
+        return result.scalar_one_or_none()
+
+    async def mark_rotated(
+        self, jti: uuid.UUID, successor_jti: uuid.UUID, revoked_at: datetime
+    ) -> None:
+        """Revoke the token that was used and record its successor (ADR 0011)."""
+        await self._session.execute(
+            update(RefreshToken)
+            .where(RefreshToken.jti == jti)
+            .values(revoked_at=revoked_at, replaced_by=successor_jti)
+        )
+
+    async def revoke_chain_from(self, jti: uuid.UUID, revoked_at: datetime) -> int:
+        """Revoke the token ``jti`` and every successor after it; return how many
+        rows were revoked now.
+
+        Follows ``replaced_by`` forward only, on the unique ``jti`` index, for at
+        most ``REVOCATION_DEPTH_LIMIT`` links. Rows already revoked keep their
+        time, so a second call changes nothing; other families are untouched.
+        """
+        start = (
+            select(
+                RefreshToken.jti,
+                RefreshToken.replaced_by,
+                literal(0, Integer).label("depth"),
+            )
+            .where(RefreshToken.jti == jti)
+            .cte("chain", recursive=True)
+        )
+        successor = aliased(RefreshToken)
+        chain = start.union_all(
+            select(successor.jti, successor.replaced_by, start.c.depth + 1)
+            .join(start, successor.jti == start.c.replaced_by)
+            .where(start.c.depth < REVOCATION_DEPTH_LIMIT)
+        )
+        statement = (
+            update(RefreshToken)
+            .where(
+                RefreshToken.jti.in_(select(chain.c.jti)),
+                RefreshToken.revoked_at.is_(None),
+            )
+            .values(revoked_at=revoked_at)
+            .returning(RefreshToken.id)
+            # Rows already loaded in the session are not refreshed: a revoked
+            # family is answered with 401 and not read again in that request.
+            .execution_options(synchronize_session=False)
+        )
+        return len((await self._session.execute(statement)).all())
