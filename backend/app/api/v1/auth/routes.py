@@ -14,10 +14,18 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.deps import get_db_session, get_password_hasher, get_rate_limiter
+from app.core.deps import (
+    get_db_session,
+    get_identifier_hasher,
+    get_password_hasher,
+    get_rate_limiter,
+    get_token_service,
+)
+from app.core.identifiers import IdentifierHasher
 from app.core.passwords import PasswordHasher
 from app.core.rate_limit import RateLimiter
-from app.schemas.auth import RegisterRequest, UserProfile
+from app.core.tokens import TokenService
+from app.schemas.auth import LoginRequest, RegisterRequest, TokenPair, UserProfile
 from app.schemas.envelope import Envelope, ErrorEnvelope
 from app.services.auth_service import AuthService
 
@@ -27,9 +35,11 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 def get_auth_service(
     session: Annotated[AsyncSession, Depends(get_db_session)],
     passwords: Annotated[PasswordHasher, Depends(get_password_hasher)],
+    tokens: Annotated[TokenService, Depends(get_token_service)],
+    identifiers: Annotated[IdentifierHasher, Depends(get_identifier_hasher)],
 ) -> AuthService:
     """One service per request, over the request's database session."""
-    return AuthService(session, passwords)
+    return AuthService(session, passwords, tokens, identifiers)
 
 
 # Module level: postponed annotations resolve only names FastAPI can see here.
@@ -54,3 +64,19 @@ async def register(
     """201 with the new ``UserProfile``; no token is issued. 3 per hour per IP."""
     await limiter.check_register(request)
     return Envelope(data=await service.register(body))
+
+
+@router.post(
+    "/login",
+    response_model=Envelope[TokenPair],
+    responses=_errors(400, 401, 403, 429, 503),
+    summary="Sign in",
+)
+async def login(
+    body: LoginRequest, request: Request, limiter: Limiter, service: Service
+) -> Envelope[TokenPair]:
+    """200 with a ``TokenPair``. 5 per minute and 20 per hour per IP + account,
+    counted before the credentials are checked, unknown emails included."""
+    await limiter.check_login(request, body.email)
+    user_agent = request.headers.get("user-agent")
+    return Envelope(data=await service.login(body, user_agent=user_agent))

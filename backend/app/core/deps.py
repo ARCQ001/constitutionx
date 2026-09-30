@@ -19,9 +19,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import readiness
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError, ErrorCode
+from app.core.identifiers import IdentifierHasher
 from app.core.passwords import PasswordHasher
 from app.core.rate_limit import RateLimiter
 from app.core.redis import RedisClient
+from app.core.tokens import TokenService
 from app.db.session import Database, DatabaseUnavailableError, is_connection_failure
 
 _log = logging.getLogger("app.database")
@@ -75,6 +77,18 @@ def get_rate_limiter(request: Request) -> RateLimiter:
     """This application's Redis rate limiter — §9.6, ADR 0011."""
     limiter: RateLimiter = request.app.state.rate_limiter
     return limiter
+
+
+def get_token_service(request: Request) -> TokenService:
+    """This application's JWT issuer and verifier — ADR 0011."""
+    tokens: TokenService = request.app.state.token_service
+    return tokens
+
+
+def get_identifier_hasher(request: Request) -> IdentifierHasher:
+    """This application's keyed identifier hashing — REQ-OBS-003 (spec v3.2)."""
+    identifiers: IdentifierHasher = request.app.state.identifier_hasher
+    return identifiers
 
 
 def get_app_settings() -> Settings:

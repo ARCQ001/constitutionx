@@ -14,6 +14,7 @@ variable fails at start, not at import time::
 from __future__ import annotations
 
 import logging
+import secrets
 from collections.abc import AsyncIterator, Callable
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 
@@ -23,6 +24,7 @@ from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.health.routes import router as health_router
 from app.core.config import Settings, get_settings
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
+from app.core.identifiers import IdentifierHasher
 from app.core.logging import configure_logging
 from app.core.passwords import PasswordHasher
 from app.core.rate_limit import RateLimiter
@@ -31,6 +33,7 @@ from app.core.redis import READINESS_CHECK_NAME as CACHE_CHECK_NAME
 from app.core.redis import RedisClient
 from app.core.request_context import RequestContextMiddleware
 from app.core.security import SecurityHeadersMiddleware, add_cors
+from app.core.tokens import TokenService
 from app.db.session import READINESS_CHECK_NAME as DATABASE_CHECK_NAME
 from app.db.session import Database
 
@@ -43,13 +46,18 @@ _log = logging.getLogger("app.main")
 def _lifespan(
     database: Database, redis_client: RedisClient
 ) -> Callable[[FastAPI], AbstractAsyncContextManager[None]]:
-    """Release the Redis and database pools when the application stops.
+    """Prepare the password hasher when the application starts; release the
+    Redis and database pools when it stops.
 
-    The database is disposed even if closing Redis fails.
+    The dummy hash is made at start-up, so the first sign-in with an unknown
+    email costs one Argon2 verification like any other (Stage 5, S5-D11). The
+    database is disposed even if closing Redis fails.
     """
 
     @asynccontextmanager
-    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        passwords: PasswordHasher = app.state.password_hasher
+        await passwords.verify_dummy(secrets.token_urlsafe(16))
         yield
         try:
             await redis_client.close()
@@ -91,10 +99,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.database = database
     app.state.redis = redis_client
     app.state.readiness_registry = readiness_registry
-    # Built once per app (ADR 0011; Stage 5 S5-D1): one hashing semaphore and
-    # one limiter over this app's Redis client. Neither connects on creation.
+    # Built once per app (ADR 0011; Stage 5 S5-D1): one hashing semaphore, one
+    # limiter over this app's Redis client, one token service and one
+    # identifier hasher. None of them connects on creation.
     app.state.password_hasher = PasswordHasher()
     app.state.rate_limiter = RateLimiter(resolved, redis_client)
+    app.state.token_service = TokenService(resolved)
+    app.state.identifier_hasher = IdentifierHasher(resolved)
     register_exception_handlers(app)
 
     # The last middleware added runs first. Outermost to innermost, a request

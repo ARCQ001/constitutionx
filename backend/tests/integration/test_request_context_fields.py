@@ -255,6 +255,7 @@ _HEALTH = {
 }
 _AUTH = {
     (f"{TEST_BASE_PATH}/auth/register", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/auth/login", frozenset({"POST"})),
 }
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),

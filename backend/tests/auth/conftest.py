@@ -11,6 +11,7 @@ through a header. Credentials here are synthetic and made at run time.
 from __future__ import annotations
 
 import secrets
+import uuid
 from collections.abc import AsyncIterator, Callable
 from typing import Any
 
@@ -19,12 +20,13 @@ from alembic import command
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from pydantic import SecretStr
-from sqlalchemy import delete, select
+from sqlalchemy import delete, insert, select
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
 
 from app.core.config import Settings
 from app.core.passwords import PasswordHasher
+from app.db.models.enums import UserStatus
 from app.db.models.identity import RefreshToken, User
 from app.main import create_app
 from tests.database.conftest import (
@@ -73,6 +75,24 @@ async def stored_users(url: SecretStr) -> list[dict[str, Any]]:
 
 async def stored_refresh_tokens(url: SecretStr) -> list[dict[str, Any]]:
     return await _run(url, select(RefreshToken.__table__))
+
+
+async def seed_account(
+    url: SecretStr,
+    *,
+    email: str,
+    password_hash: str,
+    status: UserStatus | None = UserStatus.ACTIVE,
+) -> uuid.UUID:
+    """An account written straight to the database; ``status=None`` stores NULL."""
+    rows = await _run(
+        url,
+        insert(User)
+        .values(email=email, password_hash=password_hash, status=status, timezone_offset_minutes=0)
+        .returning(User.id),
+    )
+    account_id: uuid.UUID = rows[0]["id"]
+    return account_id
 
 
 @pytest.fixture
@@ -136,15 +156,24 @@ def client(app: FastAPI, client_for: ClientFactory) -> AsyncClient:
 
 
 class CountingHasher(PasswordHasher):
-    """The real hasher, counting how often it hashes."""
+    """The real hasher, counting its hashes and verifications.
+
+    ``verify_dummy`` verifies through ``verify``, so an unknown email's dummy
+    check is counted exactly like a real one.
+    """
 
     def __init__(self) -> None:
         super().__init__()
         self.hash_calls = 0
+        self.verify_calls = 0
 
     async def hash(self, password: str) -> str:
         self.hash_calls += 1
         return await super().hash(password)
+
+    async def verify(self, stored_hash: str, password: str) -> bool:
+        self.verify_calls += 1
+        return await super().verify(stored_hash, password)
 
 
 @pytest.fixture
