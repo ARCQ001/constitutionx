@@ -9,12 +9,16 @@ address, so the registration limit (3 per hour per IP) never interferes.
 from __future__ import annotations
 
 import asyncio
+from contextlib import AsyncExitStack
 from typing import Any
 
 import pytest
 from fastapi import FastAPI
 from httpx import AsyncClient, Response
 from pydantic import SecretStr
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.pool import QueuePool
 
 from app.core.config import Settings
 from app.repositories.auth_repo import AuthRepository
@@ -32,6 +36,25 @@ EMAIL = "Reader@Example.ORG"
 
 def _peer(index: int) -> str:
     return f"198.51.100.{index + 1}"
+
+
+async def _warm_database_pool(app: FastAPI, connections: int) -> None:
+    """Open ``connections`` of the app's pooled database connections, one at a
+    time, prove each usable, and hand them all back to the pool.
+
+    Setting up a connection (TCP and password authentication) is kept out of
+    the race: under coverage tracing on a slow machine, ten set-ups at once can
+    outlast the 2 s connect timeout (ADR 0011, D12). The race itself — ten
+    simultaneous requests — is unchanged; nothing is written here.
+    """
+    engine: AsyncEngine = app.state.database.engine
+    async with AsyncExitStack() as held:  # held together, so each is a new connection
+        for _ in range(connections):
+            connection = await held.enter_async_context(engine.connect())
+            assert (await connection.execute(text("SELECT 1"))).scalar_one() == 1
+    pool = engine.pool
+    assert isinstance(pool, QueuePool)
+    assert pool.checkedin() == connections  # all kept open, waiting for the race
 
 
 def _assert_conflict(response: Response) -> None:
@@ -130,6 +153,7 @@ async def test_ten_simultaneous_registrations_create_exactly_one_account(
         "reader@EXAMPLE.ORG　",
     ]
     clients = [client_for(app, _peer(i)) for i in range(len(variants))]
+    await _warm_database_pool(app, len(variants))
 
     responses = await asyncio.gather(
         *(
