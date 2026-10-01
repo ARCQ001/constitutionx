@@ -152,6 +152,12 @@ class RefreshRequest(_Request):
     refresh_token: RefreshTokenText
 
 
+class LogoutRequest(_Request):
+    """``POST /auth/logout``: the refresh token of the session being ended (S7-D11)."""
+
+    refresh_token: RefreshTokenText
+
+
 class _Response(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 

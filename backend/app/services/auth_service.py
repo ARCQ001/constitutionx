@@ -41,6 +41,13 @@ S7-D14): ``authenticate`` verifies an access token, refuses a denylisted one
 before the database is read, loads the user, records ``user_id_hash`` and
 requires an active account. Its result, a ``Principal``, is the only source of
 identity for a protected request.
+
+Logout (ADR 0011 K1; S7-D7 to S7-D9): a refresh token that does not verify
+changes nothing but is no obstacle; one that names another user, or whose row
+is another user's, is 403 with no state change. The principal's own token is
+locked and revoked with every token after it, uncommitted; the access token
+is then denylisted for the rest of its life, and only then is the revocation
+committed. A failed denylist write therefore rolls the revocation back.
 """
 
 from __future__ import annotations
@@ -63,6 +70,7 @@ from app.db.models.identity import RefreshToken, User
 from app.repositories.auth_repo import AuthRepository
 from app.schemas.auth import (
     LoginRequest,
+    LogoutRequest,
     RefreshRequest,
     RegisterRequest,
     TokenPair,
@@ -296,3 +304,24 @@ class AuthService:
         if user.status is not UserStatus.ACTIVE:  # S7-D14
             raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
         return Principal(claims)
+
+    async def logout(self, principal: Principal, request: LogoutRequest) -> None:
+        """End the session: S7-D7 for the refresh token, then the S7-D8 write order."""
+        presented = self._verified_refresh_claims(request.refresh_token.get_secret_value())
+        if presented is not None:
+            if presented.sub != principal.user_id:
+                raise AppError(ErrorCode.FORBIDDEN_NOT_PERMITTED)
+            row = await self._repo.lock_refresh_token(presented.jti)
+            if row is not None:
+                if row.user_id != principal.user_id:
+                    raise AppError(ErrorCode.FORBIDDEN_NOT_PERMITTED)
+                await self._repo.revoke_chain_from(row.jti, datetime.now(UTC))  # S7-D9
+        await self._denylist.revoke(principal.claims)  # a failure here rolls back the above
+        await self._session.commit()
+
+    def _verified_refresh_claims(self, token: str) -> TokenClaims | None:
+        """The refresh token's claims, or None if it does not verify (S7-D7)."""
+        try:
+            return self._tokens.verify(token, TokenType.REFRESH)
+        except AppError:  # invalid or expired: logout still goes ahead
+            return None

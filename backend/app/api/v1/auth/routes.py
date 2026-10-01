@@ -1,25 +1,27 @@
-"""Authentication endpoints — §9.7 (REQ-API-012); ADR 0011 (K1, K2, C6);
-Stage 5 decision S5-D1; Stage 6 decision S6-D9.
+"""Authentication endpoints — §9.7 (REQ-API-012); ADR 0011 (K1, K2, C6, C8);
+Stage 5 decision S5-D1; Stage 6 decision S6-D9; Stage 7 decisions S7-D4, S7-D7.
 
 Thin, per §7.2: FastAPI validates the body first, so a malformed request is a
 400 that never reaches the rate limiter; the route then applies the §9.6 limit,
 which records its decision for the ``X-RateLimit-*`` headers, and delegates.
 Refresh is limited per user, so its token is verified first and the limit
-applies before the database. Every error is an ``AppError`` rendered by the
-shared handlers.
+applies before the database. Logout is bearer-protected through
+``CurrentPrincipal``, which runs before the body is validated; it has no §9.6
+limit (L13). Every error is an ``AppError`` rendered by the shared handlers.
 """
 
 from __future__ import annotations
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 
-from app.api.v1.auth.dependencies import Service
+from app.api.v1.auth.dependencies import CurrentPrincipal, Service
 from app.core.deps import get_rate_limiter
 from app.core.rate_limit import RateLimiter
 from app.schemas.auth import (
     LoginRequest,
+    LogoutRequest,
     RefreshRequest,
     RegisterRequest,
     TokenPair,
@@ -85,3 +87,17 @@ async def refresh(
     await limiter.check_refresh(claims)
     user_agent = request.headers.get("user-agent")
     return Envelope(data=await service.refresh(claims, user_agent=user_agent))
+
+
+@router.post(
+    "/logout",
+    status_code=204,
+    response_class=Response,
+    responses=_errors(400, 401, 403, 503),
+    summary="Sign out",
+)
+async def logout(body: LogoutRequest, principal: CurrentPrincipal, service: Service) -> Response:
+    """204, no body. Bearer-protected: the access token is denylisted for the rest
+    of its life and the presented refresh token's chain is revoked (S7-D7, S7-D8)."""
+    await service.logout(principal, body)
+    return Response(status_code=204)

@@ -257,6 +257,7 @@ _AUTH = {
     (f"{TEST_BASE_PATH}/auth/register", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/login", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/refresh", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/auth/logout", frozenset({"POST"})),
 }
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),
