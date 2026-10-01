@@ -11,10 +11,14 @@ before the database is read.
 Every 401 it produces carries exactly ``WWW-Authenticate: Bearer`` (C8,
 S7-D12); a 500 or 503 does not. Because a dependency runs before the body is
 validated, a request with a bad bearer and a bad body is a 401 (S7-D4).
+``bearer_challenge`` gives a 401 that a protected route's own work raises the
+same challenge (S8-D5).
 """
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, Request
@@ -28,7 +32,7 @@ from app.core.deps import (
     get_password_hasher,
     get_token_service,
 )
-from app.core.errors import AppError, ErrorCode
+from app.core.errors import CATALOG, AppError, ErrorCode
 from app.core.identifiers import IdentifierHasher
 from app.core.passwords import PasswordHasher
 from app.core.tokens import MAX_TOKEN_LENGTH, TokenService
@@ -90,3 +94,19 @@ async def current_principal(
 
 
 CurrentPrincipal = Annotated[Principal, Depends(current_principal)]
+
+
+@asynccontextmanager
+async def bearer_challenge() -> AsyncIterator[None]:
+    """Any 401 raised inside names the Bearer scheme, exactly (C8, S8-D5).
+
+    For a protected route's own work, after ``CurrentPrincipal``: an account
+    that stops being active meanwhile is a 401 like any other session end.
+    Other errors pass through unchanged, so a 400, 500 or 503 has no challenge.
+    """
+    try:
+        yield
+    except AppError as error:
+        if CATALOG[error.code].status == 401:
+            raise _unauthenticated(error.code) from None
+        raise

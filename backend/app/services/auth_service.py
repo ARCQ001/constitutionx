@@ -48,6 +48,14 @@ is another user's, is 403 with no state change. The principal's own token is
 locked and revoked with every token after it, uncommitted; the access token
 is then denylisted for the rest of its life, and only then is the revocation
 committed. A failed denylist write therefore rolls the revocation back.
+
+The account's own profile (ADR 0011 K1; Stage 8 S8-D2 to S8-D4): identity comes
+from the principal alone. ``me`` reads the account again by id and requires it
+to be active. ``update_profile`` writes only the fields the request sent, in one
+statement that matches only an account still active; an account that stopped
+being active since authentication is ``AUTH_SESSION_EXPIRED`` and nothing is
+written. The response is built before the commit, so a stored value the
+profile cannot carry (D8) fails the request with nothing kept.
 """
 
 from __future__ import annotations
@@ -74,6 +82,7 @@ from app.schemas.auth import (
     RefreshRequest,
     RegisterRequest,
     TokenPair,
+    UpdateProfileRequest,
     UserProfile,
 )
 
@@ -127,14 +136,16 @@ def _session_expiry(row: RefreshToken) -> datetime:
     return row.expires_at
 
 
-def _require_active_session(user: User | None) -> None:
-    """A session continues only for an active account (D5); nothing is changed."""
-    if user is None:  # unreachable while the row is locked: a user's tokens go with it
+def _require_active_session(user: User | None) -> User:
+    """A session continues only for an active account (D5); nothing is changed.
+    Returns the account it checked."""
+    if user is None:  # gone; in a refresh, unreachable while the token row is locked
         raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
     if user.status is None:
         raise _integrity_fault(ErrorCode.INTERNAL_ERROR)
     if user.status is not UserStatus.ACTIVE:
         raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
+    return user
 
 
 @dataclass(frozen=True, slots=True)
@@ -325,3 +336,21 @@ class AuthService:
             return self._tokens.verify(token, TokenType.REFRESH)
         except AppError:  # invalid or expired: logout still goes ahead
             return None
+
+    async def me(self, principal: Principal) -> UserProfile:
+        """The caller's own profile, read again by id; the account must be active (S8-D2)."""
+        user = await self._repo.find_user_by_id(principal.user_id)
+        return _profile(_require_active_session(user))
+
+    async def update_profile(
+        self, principal: Principal, request: UpdateProfileRequest
+    ) -> UserProfile:
+        """Write the fields sent to the caller's own account (S8-D3, S8-D4) and
+        commit once; ``AUTH_SESSION_EXPIRED`` if it is no longer active."""
+        changes = request.model_dump(include=request.model_fields_set)
+        user = await self._repo.update_profile(principal.user_id, changes)
+        if user is None:  # gone, or no longer active, since authentication
+            raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
+        profile = _profile(user)  # an integrity fault (D8) fails here, before the commit
+        await self._session.commit()
+        return profile

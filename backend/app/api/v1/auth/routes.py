@@ -1,13 +1,16 @@
 """Authentication endpoints — §9.7 (REQ-API-012); ADR 0011 (K1, K2, C6, C8);
-Stage 5 decision S5-D1; Stage 6 decision S6-D9; Stage 7 decisions S7-D4, S7-D7.
+Stage 5 decision S5-D1; Stage 6 decision S6-D9; Stage 7 decisions S7-D4, S7-D7;
+Stage 8 decisions S8-D2 to S8-D5.
 
 Thin, per §7.2: FastAPI validates the body first, so a malformed request is a
 400 that never reaches the rate limiter; the route then applies the §9.6 limit,
 which records its decision for the ``X-RateLimit-*`` headers, and delegates.
 Refresh is limited per user, so its token is verified first and the limit
-applies before the database. Logout is bearer-protected through
-``CurrentPrincipal``, which runs before the body is validated; it has no §9.6
-limit (L13). Every error is an ``AppError`` rendered by the shared handlers.
+applies before the database. Logout and ``/me`` are bearer-protected through
+``CurrentPrincipal``, which runs before the body is validated; none has a §9.6
+limit (L13). ``/me`` takes identity from the principal only, and its 401s all
+name the Bearer scheme (S8-D5). Every error is an ``AppError`` rendered by the
+shared handlers.
 """
 
 from __future__ import annotations
@@ -16,7 +19,7 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request, Response
 
-from app.api.v1.auth.dependencies import CurrentPrincipal, Service
+from app.api.v1.auth.dependencies import CurrentPrincipal, Service, bearer_challenge
 from app.core.deps import get_rate_limiter
 from app.core.rate_limit import RateLimiter
 from app.schemas.auth import (
@@ -25,6 +28,7 @@ from app.schemas.auth import (
     RefreshRequest,
     RegisterRequest,
     TokenPair,
+    UpdateProfileRequest,
     UserProfile,
 )
 from app.schemas.envelope import Envelope, ErrorEnvelope
@@ -101,3 +105,30 @@ async def logout(body: LogoutRequest, principal: CurrentPrincipal, service: Serv
     of its life and the presented refresh token's chain is revoked (S7-D7, S7-D8)."""
     await service.logout(principal, body)
     return Response(status_code=204)
+
+
+@router.get(
+    "/me",
+    response_model=Envelope[UserProfile],
+    responses=_errors(401, 503),
+    summary="Your profile",
+)
+async def me(principal: CurrentPrincipal, service: Service) -> Envelope[UserProfile]:
+    """200 with the caller's ``UserProfile``, read again from the database (S8-D2)."""
+    async with bearer_challenge():
+        return Envelope(data=await service.me(principal))
+
+
+@router.patch(
+    "/me",
+    response_model=Envelope[UserProfile],
+    responses=_errors(400, 401, 503),
+    summary="Update your profile",
+)
+async def update_profile(
+    body: UpdateProfileRequest, principal: CurrentPrincipal, service: Service
+) -> Envelope[UserProfile]:
+    """200 with the updated ``UserProfile``. Only the fields sent change (S8-D3);
+    an account no longer active is a 401 and nothing is written (S8-D4)."""
+    async with bearer_challenge():
+        return Envelope(data=await service.update_profile(principal, body))
