@@ -23,6 +23,7 @@ from fastapi import FastAPI
 from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.health.routes import router as health_router
 from app.core.config import Settings, get_settings
+from app.core.denylist import AccessTokenDenylist
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
 from app.core.identifiers import IdentifierHasher
 from app.core.logging import configure_logging
@@ -100,10 +101,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.redis = redis_client
     app.state.readiness_registry = readiness_registry
     # Built once per app (ADR 0011; Stage 5 S5-D1): one hashing semaphore, one
-    # limiter over this app's Redis client, one token service and one
-    # identifier hasher. None of them connects on creation.
+    # limiter and one access-token denylist over this app's Redis client, one
+    # token service and one identifier hasher. None of them connects on creation.
     app.state.password_hasher = PasswordHasher()
     app.state.rate_limiter = RateLimiter(resolved, redis_client)
+    app.state.denylist = AccessTokenDenylist(redis_client)
     app.state.token_service = TokenService(resolved)
     app.state.identifier_hasher = IdentifierHasher(resolved)
     register_exception_handlers(app)

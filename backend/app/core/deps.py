@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import readiness
 from app.core.config import Settings, get_settings
+from app.core.denylist import AccessTokenDenylist
 from app.core.errors import AppError, ErrorCode
 from app.core.identifiers import IdentifierHasher
 from app.core.passwords import PasswordHasher
@@ -89,6 +90,12 @@ def get_identifier_hasher(request: Request) -> IdentifierHasher:
     """This application's keyed identifier hashing — REQ-OBS-003 (spec v3.2)."""
     identifiers: IdentifierHasher = request.app.state.identifier_hasher
     return identifiers
+
+
+def get_denylist(request: Request) -> AccessTokenDenylist:
+    """This application's access-token denylist — REQ-SEC-006, ADR 0011."""
+    denylist: AccessTokenDenylist = request.app.state.denylist
+    return denylist
 
 
 def get_app_settings() -> Settings:

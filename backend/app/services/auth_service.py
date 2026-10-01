@@ -35,15 +35,24 @@ revoked forward from it, committed and logged, and the answer is
 not active. Otherwise the successor inherits the family's absolute expiry
 (D4); it is inserted and the used row revoked in one transaction, and the
 tokens leave only after it commits.
+
+Authentication (ADR 0011 "Authorization", D5, K2; Stage 7 S7-D2, S7-D5, S7-D6,
+S7-D14): ``authenticate`` verifies an access token, refuses a denylisted one
+before the database is read, loads the user, records ``user_id_hash`` and
+requires an active account. Its result, a ``Principal``, is the only source of
+identity for a protected request.
 """
 
 from __future__ import annotations
 
 import logging
+import uuid
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.denylist import AccessTokenDenylist
 from app.core.errors import AppError, ErrorCode
 from app.core.identifiers import IdentifierHasher
 from app.core.passwords import PasswordHasher
@@ -120,8 +129,33 @@ def _require_active_session(user: User | None) -> None:
         raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
 
 
+@dataclass(frozen=True, slots=True)
+class Principal:
+    """Who a protected request is (ADR 0011, Authorization; S7-D2).
+
+    Built only by ``AuthService.authenticate`` from verified access-token
+    claims, which it keeps so the token can be denylisted without being
+    parsed again. Nothing of it appears in a repr.
+    """
+
+    claims: TokenClaims = field(repr=False)
+
+    @property
+    def user_id(self) -> uuid.UUID:
+        return self.claims.sub
+
+    @property
+    def access_jti(self) -> uuid.UUID:
+        return self.claims.jti
+
+    @property
+    def access_exp(self) -> int:
+        return self.claims.exp
+
+
 class AuthService:
-    """Registration, login and refresh, within one database session and transaction."""
+    """Registration, login, refresh and authentication, within one database
+    session and transaction."""
 
     def __init__(
         self,
@@ -129,12 +163,14 @@ class AuthService:
         passwords: PasswordHasher,
         tokens: TokenService,
         identifiers: IdentifierHasher,
+        denylist: AccessTokenDenylist,
     ) -> None:
         self._session = session
         self._repo = AuthRepository(session)
         self._passwords = passwords
         self._tokens = tokens
         self._identifiers = identifiers
+        self._denylist = denylist
 
     async def register(self, request: RegisterRequest) -> UserProfile:
         """Create the account, or raise 409 if the email is taken in any casing."""
@@ -240,3 +276,23 @@ class AuthService:
             refresh_token=refresh.token,
             refresh_expires_in=refresh.claims.exp - refresh.claims.iat,
         )
+
+    async def authenticate(self, access_token: str) -> Principal:
+        """The ``Principal`` of a valid access token; 401, 500 or 503 otherwise.
+
+        In order (ADR 0011): verify the token, which touches neither Redis nor
+        PostgreSQL; refuse a denylisted one; load the user; record
+        ``user_id_hash`` (S7-D5); require an active account (D5).
+        """
+        claims = self._tokens.verify(access_token, TokenType.ACCESS)
+        if await self._denylist.is_revoked(claims):
+            raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
+        user = await self._repo.find_user_by_id(claims.sub)
+        if user is None:  # S7-D6
+            raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
+        record_user_id_hash(self._identifiers.user_id(claims.sub))
+        if user.status is None:
+            raise _integrity_fault(ErrorCode.INTERNAL_ERROR)
+        if user.status is not UserStatus.ACTIVE:  # S7-D14
+            raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)
+        return Principal(claims)

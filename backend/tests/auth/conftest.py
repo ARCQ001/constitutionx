@@ -222,6 +222,11 @@ async def sign_in(client: AsyncClient, database: SecretStr, email: str) -> Signe
     return SignedIn(user_id, email, data["refresh_token"], data["access_token"])
 
 
+def bearer(token: str) -> dict[str, str]:
+    """An ``Authorization`` header carrying ``token`` as a Bearer credential."""
+    return {"Authorization": f"Bearer {token}"}
+
+
 async def warm_database_pool(app: FastAPI, connections: int) -> None:
     """Open ``connections`` of the app's pooled database connections one at a
     time, prove each usable, and hand them back to the pool.

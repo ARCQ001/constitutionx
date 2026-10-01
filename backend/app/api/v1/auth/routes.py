@@ -14,19 +14,10 @@ from __future__ import annotations
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.deps import (
-    get_db_session,
-    get_identifier_hasher,
-    get_password_hasher,
-    get_rate_limiter,
-    get_token_service,
-)
-from app.core.identifiers import IdentifierHasher
-from app.core.passwords import PasswordHasher
+from app.api.v1.auth.dependencies import Service
+from app.core.deps import get_rate_limiter
 from app.core.rate_limit import RateLimiter
-from app.core.tokens import TokenService
 from app.schemas.auth import (
     LoginRequest,
     RefreshRequest,
@@ -35,24 +26,13 @@ from app.schemas.auth import (
     UserProfile,
 )
 from app.schemas.envelope import Envelope, ErrorEnvelope
-from app.services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-def get_auth_service(
-    session: Annotated[AsyncSession, Depends(get_db_session)],
-    passwords: Annotated[PasswordHasher, Depends(get_password_hasher)],
-    tokens: Annotated[TokenService, Depends(get_token_service)],
-    identifiers: Annotated[IdentifierHasher, Depends(get_identifier_hasher)],
-) -> AuthService:
-    """One service per request, over the request's database session."""
-    return AuthService(session, passwords, tokens, identifiers)
-
-
 # Module level: postponed annotations resolve only names FastAPI can see here.
+# The service provider lives with the authentication dependencies.
 Limiter = Annotated[RateLimiter, Depends(get_rate_limiter)]
-Service = Annotated[AuthService, Depends(get_auth_service)]
 
 
 def _errors(*statuses: int) -> dict[int | str, dict[str, Any]]:
