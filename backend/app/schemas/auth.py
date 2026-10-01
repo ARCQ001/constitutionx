@@ -1,5 +1,6 @@
 """Authentication request and response models — ADR 0011 (K1 "Fields", rules C5
-and C9); Stage 5 decisions S5-D4 to S5-D6 and correction C1; Stage 6 S6-D1.
+and C9); Stage 5 decisions S5-D4 to S5-D6 and correction C1; Stage 6 S6-D1;
+Stage 8 S8-D3 and S8-D8.
 
 Requests reject unknown fields (C5) and keep what was submitted out of error
 text (``hide_input_in_errors``). Passwords and refresh tokens are
@@ -15,6 +16,12 @@ structural rules then apply to the trimmed value, and the model keeps only that
 value, its casing as submitted. Nothing else is normalised: no lower-casing,
 casefolding, Unicode normalisation or domain-name conversion. Case-insensitive
 equality and uniqueness are the database's (CITEXT).
+
+Profile updates (S8-D3): only the fields actually sent are changed, so an
+empty update is refused as a whole (``field: "body"``), ``display_name: null``
+clears the name, and ``timezone_offset_minutes`` must be a JSON integer — a
+string, float, boolean or null is refused, never coerced. Response times are
+supplied by the service; no model computes one (S8-D8).
 """
 
 from __future__ import annotations
@@ -23,16 +30,19 @@ import unicodedata
 import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime
-from typing import Annotated, Final, Literal
+from typing import Annotated, Final, Literal, Self
 
 from pydantic import (
     AfterValidator,
     AwareDatetime,
     BaseModel,
+    BeforeValidator,
     ConfigDict,
     Field,
     SecretStr,
+    Strict,
     field_serializer,
+    model_validator,
 )
 from pydantic_core import PydanticCustomError
 
@@ -44,6 +54,8 @@ REGISTER_PASSWORD_MIN_LENGTH = 12
 LOGIN_PASSWORD_MIN_LENGTH = 1
 PASSWORD_MAX_LENGTH = 128
 DISPLAY_NAME_MAX_LENGTH = 64
+TIMEZONE_OFFSET_MIN = -720  # ADR 0011 Fields: UTC−12:00 …
+TIMEZONE_OFFSET_MAX = 840  # … to UTC+14:00, in minutes
 REFRESH_TOKEN_MAX_LENGTH = 2_048  # ADR 0011 Fields; also TokenService's own bound
 #: The token scheme a TokenPair names (K1); the ``Authorization`` scheme too (C10).
 BEARER: Final = "Bearer"
@@ -111,6 +123,13 @@ def _display_name(value: str | None) -> str | None:
     return name
 
 
+def _not_null_when_sent(value: object) -> object:
+    """Optional, but a value once sent: null is reported as the type error it is."""
+    if value is None:
+        raise PydanticCustomError("int_type", "not a whole number")
+    return value
+
+
 def _refresh_token(value: SecretStr) -> SecretStr:
     """1–2,048 characters, as sent: a credential is never trimmed (S6-D1)."""
     token = value.get_secret_value()
@@ -124,6 +143,11 @@ Email = Annotated[str, AfterValidator(_email)]
 RegisterPassword = Annotated[SecretStr, AfterValidator(_password(REGISTER_PASSWORD_MIN_LENGTH))]
 LoginPassword = Annotated[SecretStr, AfterValidator(_password(LOGIN_PASSWORD_MIN_LENGTH))]
 DisplayName = Annotated[str | None, AfterValidator(_display_name)]
+#: None only when not sent: a sent null is refused before the integer check.
+TimezoneOffset = Annotated[
+    Annotated[int, Strict(), Field(ge=TIMEZONE_OFFSET_MIN, le=TIMEZONE_OFFSET_MAX)] | None,
+    BeforeValidator(_not_null_when_sent),
+]
 RefreshTokenText = Annotated[SecretStr, AfterValidator(_refresh_token)]
 
 
@@ -158,6 +182,27 @@ class LogoutRequest(_Request):
     refresh_token: RefreshTokenText
 
 
+class UpdateProfileRequest(_Request):
+    """``PATCH /auth/me``: at least one field. Which fields were sent is
+    ``model_fields_set``; a field left out keeps its stored value (S8-D3)."""
+
+    display_name: DisplayName = None
+    timezone_offset_minutes: TimezoneOffset = None
+
+    @model_validator(mode="after")
+    def _something_to_change(self) -> Self:
+        if not self.model_fields_set:
+            raise _not_valid()  # about the body as a whole: rendered as "body"
+        return self
+
+
+class DeleteAccountRequest(_Request):
+    """``DELETE /auth/me``: the account's password, 1–128 characters as for
+    login (D6). Nothing else: identity comes from the bearer token."""
+
+    password: LoginPassword
+
+
 class _Response(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -185,3 +230,17 @@ class TokenPair(_Response):
     expires_in: int
     refresh_token: str = Field(repr=False)
     refresh_expires_in: int
+
+
+class DeletionRequested(_Response):
+    """The ``DELETE /auth/me`` receipt (K1). Both times come from the service,
+    which computes ``purge_after`` (D7); this model only carries them."""
+
+    status: Literal["deletion_requested"] = "deletion_requested"
+    deletion_requested_at: AwareDatetime
+    purge_after: AwareDatetime
+
+    @field_serializer("deletion_requested_at", "purge_after")
+    def _utc_whole_seconds(self, value: datetime) -> str:
+        """UTC ISO-8601 with ``Z``, second precision (C9)."""
+        return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
