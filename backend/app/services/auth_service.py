@@ -56,6 +56,18 @@ statement that matches only an account still active; an account that stopped
 being active since authentication is ``AUTH_SESSION_EXPIRED`` and nothing is
 written. The response is built before the commit, so a stored value the
 profile cannot carry (D8) fails the request with nothing kept.
+
+Deletion request (ADR 0011 K1, B2, D6, D7; Stage 8 S8-D6 to S8-D11, S8-D14):
+the route first takes ``account_email`` — the stored email, the subject of the
+sign-in limit — and applies that limit, so every attempt counts before any
+password work. ``request_deletion`` then verifies the password against the
+account's own Argon2 hash, with no row lock held and no rehash. With one
+``now``, it marks the account in one statement that matches only an account
+still active, revokes every live refresh token, denylists the access token in
+use, and only then commits; ``purge_after`` is ``PURGE_DELAY`` later. A wrong
+password writes nothing; an account that stopped being active meanwhile is
+``AUTH_SESSION_EXPIRED`` with nothing written; a failed denylist write rolls the
+rest back.
 """
 
 from __future__ import annotations
@@ -63,7 +75,7 @@ from __future__ import annotations
 import logging
 import uuid
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -77,6 +89,8 @@ from app.db.models.enums import UserStatus
 from app.db.models.identity import RefreshToken, User
 from app.repositories.auth_repo import AuthRepository
 from app.schemas.auth import (
+    DeleteAccountRequest,
+    DeletionRequested,
     LoginRequest,
     LogoutRequest,
     RefreshRequest,
@@ -87,6 +101,9 @@ from app.schemas.auth import (
 )
 
 _log = logging.getLogger("app.auth")
+
+#: How long after a deletion request the account is due for purging (§47.1, D7).
+PURGE_DELAY = timedelta(days=30)
 
 #: What a correct password meets for an account that may not sign in (K2).
 _REFUSED_STATUSES = {
@@ -354,3 +371,32 @@ class AuthService:
         profile = _profile(user)  # an integrity fault (D8) fails here, before the commit
         await self._session.commit()
         return profile
+
+    async def account_email(self, principal: Principal) -> str:
+        """The caller's stored email: the sign-in limit's subject, which the route
+        applies to a deletion request before any password work (S8-D6, S8-D14)."""
+        user = await self._repo.find_user_by_id(principal.user_id)
+        return _require_active_session(user).email
+
+    async def request_deletion(
+        self, principal: Principal, request: DeleteAccountRequest
+    ) -> DeletionRequested:
+        """Mark the caller's own account for deletion and end every session (D6, D7).
+
+        ``AUTH_INVALID_CREDENTIALS`` for a wrong password and
+        ``AUTH_SESSION_EXPIRED`` for an account no longer active both write
+        nothing (S8-D7, S8-D11).
+        """
+        user = _require_active_session(await self._repo.find_user_by_id(principal.user_id))
+        password = request.password.get_secret_value()
+        if not await self._passwords.verify(user.password_hash, password):  # no lock held
+            raise AppError(ErrorCode.AUTH_INVALID_CREDENTIALS)
+        now = datetime.now(UTC)  # S8-D8: one instant for every write
+        purge_after = now + PURGE_DELAY
+        if await self._repo.request_deletion(principal.user_id, now, purge_after) is None:
+            raise AppError(ErrorCode.AUTH_SESSION_EXPIRED)  # not active since authentication
+        await self._repo.revoke_refresh_tokens_of(principal.user_id, now)
+        receipt = DeletionRequested(deletion_requested_at=now, purge_after=purge_after)
+        await self._denylist.revoke(principal.claims)  # a failure here rolls back the above
+        await self._session.commit()
+        return receipt

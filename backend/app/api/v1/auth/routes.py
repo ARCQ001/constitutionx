@@ -7,10 +7,12 @@ Thin, per §7.2: FastAPI validates the body first, so a malformed request is a
 which records its decision for the ``X-RateLimit-*`` headers, and delegates.
 Refresh is limited per user, so its token is verified first and the limit
 applies before the database. Logout and ``/me`` are bearer-protected through
-``CurrentPrincipal``, which runs before the body is validated; none has a §9.6
-limit (L13). ``/me`` takes identity from the principal only, and its 401s all
-name the Bearer scheme (S8-D5). Every error is an ``AppError`` rendered by the
-shared handlers.
+``CurrentPrincipal``, which runs before the body is validated; logout and
+``GET``/``PATCH /me`` have no §9.6 limit (L13). ``DELETE /me`` also takes the
+password, and every attempt counts against the sign-in limit for the account's
+stored email, applied before any password work (S8-D6, S8-D14). ``/me`` takes
+identity from the principal only, and its 401s all name the Bearer scheme
+(S8-D5). Every error is an ``AppError`` rendered by the shared handlers.
 """
 
 from __future__ import annotations
@@ -23,6 +25,8 @@ from app.api.v1.auth.dependencies import CurrentPrincipal, Service, bearer_chall
 from app.core.deps import get_rate_limiter
 from app.core.rate_limit import RateLimiter
 from app.schemas.auth import (
+    DeleteAccountRequest,
+    DeletionRequested,
     LoginRequest,
     LogoutRequest,
     RefreshRequest,
@@ -132,3 +136,25 @@ async def update_profile(
     an account no longer active is a 401 and nothing is written (S8-D4)."""
     async with bearer_challenge():
         return Envelope(data=await service.update_profile(principal, body))
+
+
+@router.delete(
+    "/me",
+    status_code=202,
+    response_model=Envelope[DeletionRequested],
+    responses=_errors(400, 401, 429, 503),
+    summary="Request account deletion",
+)
+async def request_deletion(
+    body: DeleteAccountRequest,
+    request: Request,
+    principal: CurrentPrincipal,
+    limiter: Limiter,
+    service: Service,
+) -> Envelope[DeletionRequested]:
+    """202 with the deletion receipt; every session of the account ends (B2, D7).
+    The sign-in limit for the stored email counts every attempt, before the
+    password is checked (D6, S8-D6, S8-D14)."""
+    async with bearer_challenge():
+        await limiter.check_login(request, await service.account_email(principal))
+        return Envelope(data=await service.request_deletion(principal, body))
