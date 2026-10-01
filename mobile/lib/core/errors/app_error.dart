@@ -14,14 +14,19 @@ library;
 
 import 'package:flutter/foundation.dart';
 
-/// The error codes this client understands — section 34 and section 9.3.
+/// The error codes this client understands — section 34 and section 9.3, plus
+/// the four that ADR 0011 (K2) adds for the auth endpoints.
 enum AppErrorCode {
   internal,
   upstreamUnavailable,
   rateLimited,
   authSessionExpired,
   offline,
-  notFound;
+  notFound,
+  invalidCredentials,
+  accountDisabled,
+  accountDeletionPending,
+  validationFailed;
 
   /// The user-safe message for this code, straight from the section 34 table.
   String get message => switch (this) {
@@ -35,6 +40,13 @@ enum AppErrorCode {
       'Your session expired. Please sign in again.',
     AppErrorCode.offline => "You're offline. Showing saved content.",
     AppErrorCode.notFound => "We couldn't find what you were looking for.",
+    // ADR 0011 (K2): the backend catalog's wording, verbatim.
+    AppErrorCode.invalidCredentials => 'The email or password is incorrect.',
+    AppErrorCode.accountDisabled => 'This account has been disabled.',
+    AppErrorCode.accountDeletionPending =>
+      "This account is scheduled for deletion and can't be used.",
+    AppErrorCode.validationFailed =>
+      "Some of the information sent isn't valid.",
   };
 
   /// Whether retrying the same action could plausibly succeed.
@@ -48,6 +60,12 @@ enum AppErrorCode {
     AppErrorCode.offline => true,
     AppErrorCode.notFound => false,
     AppErrorCode.authSessionExpired => false,
+    // Correcting what was typed can succeed; an account's state cannot be
+    // changed from here (ADR 0011, K2).
+    AppErrorCode.invalidCredentials => true,
+    AppErrorCode.validationFailed => true,
+    AppErrorCode.accountDisabled => false,
+    AppErrorCode.accountDeletionPending => false,
   };
 }
 
