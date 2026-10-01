@@ -181,6 +181,30 @@ void main() {
 
       expect(find.text('Try again'), findsNothing);
     });
+
+    testWidgets('the error action shows refresh unless the screen names its '
+        'own next step (ADR 0007; S10-D8)', (tester) async {
+      await tester.pumpWidget(
+        _host(AppErrorState(message: 'Please try again.', onRetry: () {})),
+      );
+      expect(find.byIcon(Icons.refresh), findsOneWidget);
+
+      var acted = 0;
+      await tester.pumpWidget(
+        _host(
+          AppErrorState(
+            message: 'Your session expired.',
+            onRetry: () => acted++,
+            retryLabel: 'Sign in',
+            retryIcon: Icons.login,
+          ),
+        ),
+      );
+      expect(find.byIcon(Icons.login), findsOneWidget);
+      expect(find.byIcon(Icons.refresh), findsNothing);
+      await tester.tap(find.text('Sign in'));
+      expect(acted, 1);
+    });
   });
 
   group('progress indicators', () {

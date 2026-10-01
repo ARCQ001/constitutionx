@@ -1,10 +1,14 @@
 // Application shell tests — REQ-UIX-013, REQ-ENV-003, REQ-FE-002, REQ-FE-009,
-// REQ-DS-006.
+// REQ-DS-006; ADR 0011 (Mobile).
+//
+// The app is built the way main builds it, through bootstrap, over a fake
+// token store: signed in unless a test starts it signed out.
 
 import 'package:constitutionx/core/config/app_config.dart';
 import 'package:constitutionx/core/routing/app_router.dart';
 import 'package:constitutionx/core/theme/app_theme.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
+import 'package:constitutionx/features/auth/presentation/sign_in_screen.dart';
 import 'package:constitutionx/main.dart';
 import 'package:constitutionx/shared/gallery/component_gallery_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -12,18 +16,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/fake_token_store.dart';
+
 const _config = AppConfig(
   apiBaseUrl: 'https://api.example.test',
   environment: AppEnvironment.development,
 );
 
-Widget _app() => const ProviderScope(child: ConstitutionXApp(config: _config));
+Future<Widget> _app({bool signedIn = true}) async {
+  final store = FakeTokenStore(
+    stored: signedIn ? sessionOf('access-1', 'refresh-1') : null,
+  );
+  final overrides = await bootstrap(
+    config: _config,
+    store: store,
+    clock: () => fixtureTime,
+  );
+  return ProviderScope(overrides: overrides, child: const ConstitutionXApp());
+}
 
 void main() {
   testWidgets('declares both light and dark themes (REQ-UIX-013)', (
     tester,
   ) async {
-    await tester.pumpWidget(_app());
+    await tester.pumpWidget(await _app());
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.theme?.brightness, Brightness.light);
@@ -32,7 +48,7 @@ void main() {
   });
 
   testWidgets('ships without the debug banner (REQ-ENV-003)', (tester) async {
-    await tester.pumpWidget(_app());
+    await tester.pumpWidget(await _app());
 
     expect(
       tester
@@ -42,19 +58,28 @@ void main() {
     );
   });
 
-  testWidgets('routes to Articles at the start location (REQ-FE-009)', (
+  testWidgets('a signed-in start routes to Articles (REQ-FE-009)', (
     tester,
   ) async {
-    await tester.pumpWidget(_app());
+    await tester.pumpWidget(await _app());
     await tester.pumpAndSettle();
 
     expect(find.byType(ArticlesScreen), findsOneWidget);
   });
 
+  testWidgets('a signed-out start goes straight to sign-in, with no splash '
+      'route (REQ-FE-009; ADR 0011)', (tester) async {
+    await tester.pumpWidget(await _app(signedIn: false));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SignInScreen), findsOneWidget);
+    expect(find.byType(ArticlesScreen), findsNothing);
+  });
+
   testWidgets(
     'holds one ProviderScope, the single state solution (REQ-FE-002)',
     (tester) async {
-      await tester.pumpWidget(_app());
+      await tester.pumpWidget(await _app());
       await tester.pumpAndSettle();
 
       expect(find.byType(ProviderScope), findsOneWidget);
@@ -62,13 +87,14 @@ void main() {
   );
 
   testWidgets('keeps the router across rebuilds', (tester) async {
-    await tester.pumpWidget(_app());
+    final app = await _app();
+    await tester.pumpWidget(app);
     await tester.pumpAndSettle();
 
     final first = tester
         .widget<MaterialApp>(find.byType(MaterialApp))
         .routerConfig;
-    await tester.pumpWidget(_app());
+    await tester.pumpWidget(app);
     await tester.pumpAndSettle();
 
     expect(
@@ -85,6 +111,8 @@ void main() {
     /// also the reduced-motion path REQ-A11Y-007 requires the components to
     /// honour, so this exercises it rather than working around it.
     Future<void> pumpGallery(WidgetTester tester) async {
+      // No auth state: every visitor is signed out, and the gallery is public
+      // in debug builds.
       final router = buildRouter();
       addTearDown(router.dispose);
       router.go(AppRoutes.gallery);
@@ -122,7 +150,7 @@ void main() {
       tester,
     ) async {
       final handle = tester.ensureSemantics();
-      await tester.pumpWidget(_app());
+      await tester.pumpWidget(await _app());
       await tester.pumpAndSettle();
 
       expect(find.bySemanticsLabel('Open component gallery'), findsOneWidget);

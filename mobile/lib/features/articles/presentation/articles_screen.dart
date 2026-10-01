@@ -8,6 +8,10 @@
 /// Phase 1 binds a repository that returns no Articles, so this screen honestly
 /// shows its empty state until Phase 5 supplies the API. No Article is
 /// fabricated to make the screen look populated (REQ-AGT-003, section 41.5).
+///
+/// Phase 4 adds the session's two actions: "Sign in" on an error that cannot
+/// be retried (ADR 0007, D13), and "Sign out" in the app bar, after a
+/// confirmation (D14). Both read the auth controller only when tapped.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -24,8 +28,10 @@ import '../../../shared/components/app_card.dart';
 import '../../../shared/components/app_empty_state.dart';
 import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_list_tile.dart';
+import '../../../shared/components/app_overlays.dart';
 import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/models/view_state.dart';
+import '../../auth/application/auth_controller.dart';
 import '../application/articles_controller.dart';
 import '../domain/article_summary.dart';
 
@@ -37,6 +43,9 @@ class ArticlesScreen extends ConsumerStatefulWidget {
 }
 
 class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
+  /// A sign-out is out; its action stays disabled until it ends (S10-D4).
+  var _signingOut = false;
+
   @override
   void initState() {
     super.initState();
@@ -45,6 +54,24 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(articlesControllerProvider.notifier).load();
     });
+  }
+
+  Future<void> _signOut() async {
+    final confirmed = await AppDialog.show(
+      context,
+      title: 'Sign out?',
+      message: "You'll need to sign in again to use ConstitutionX.",
+      confirmLabel: 'Sign out',
+      cancelLabel: 'Cancel',
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _signingOut = true);
+    try {
+      await ref.read(authControllerProvider.notifier).signOut();
+    } finally {
+      // Normally the guard has left this screen by now.
+      if (mounted) setState(() => _signingOut = false);
+    }
   }
 
   @override
@@ -64,6 +91,11 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
               semanticLabel: 'Open component gallery',
               onPressed: () => context.push(AppRoutes.gallery),
             ),
+          AppIconButton(
+            icon: Icons.logout,
+            semanticLabel: 'Sign out',
+            onPressed: _signingOut ? null : _signOut,
+          ),
         ],
       ),
       body: SafeArea(
@@ -83,13 +115,21 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
             onAction: () =>
                 ref.read(articlesControllerProvider.notifier).load(),
           ),
-          ViewError<List<ArticleSummary>>(:final message, :final retryable) =>
+          ViewError<List<ArticleSummary>>(:final message, retryable: true) =>
             AppErrorState(
               message: message,
-              onRetry: retryable
-                  ? () => ref.read(articlesControllerProvider.notifier).load()
-                  : null,
+              onRetry: () =>
+                  ref.read(articlesControllerProvider.notifier).load(),
             ),
+          // Retrying cannot help, and on this list that means the session has
+          // ended: the next action is to sign in again (ADR 0007, D13).
+          ViewError<List<ArticleSummary>>(:final message) => AppErrorState(
+            message: message,
+            onRetry: () =>
+                ref.read(authControllerProvider.notifier).endSession(),
+            retryLabel: 'Sign in',
+            retryIcon: Icons.login,
+          ),
         },
       ),
     );
