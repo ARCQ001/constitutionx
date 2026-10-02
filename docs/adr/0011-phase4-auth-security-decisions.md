@@ -385,3 +385,356 @@ in the specification.
   decision, not an implementation detail.
 - ADR 0007 and ADR 0008 stay Accepted until the Phase 4 gate proves their exit
   conditions; this record is then updated with the measurements and evidence.
+
+## Results (Phase 4 gate, 2026-10-02)
+
+Appended under ADR 0001 (append-only): nothing above this section has been edited.
+Where an outcome differs from what the sections above anticipated, it is stated here.
+
+- **Measured at:** `b07b7c5`; the backend is unchanged since `c9e2361`.
+- **Evidence:** `docs/evidence/phase4/README.md`, committed in `ec59e74`.
+- **CI:** run `36914630357` on `b07b7c5` (1,884 backend tests passed, 0 skipped) and
+  run `36972899605` on `ec59e74`, both green across all six job groups.
+
+### Gate outcome
+
+| Gate | Result |
+|---|---|
+| §42: §32 auth tests pass, including refresh-reuse detection and revocation | **Met** (`tests/auth/test_refresh_reuse.py`, `test_refresh.py`, `test_logout.py`, `test_logout_failures.py`) |
+| Phase 4 performance gate (§30.5) | **BLOCKED** |
+
+The performance gate is blocked for two reasons, both measured on 2026-10-02:
+
+1. **Sign-in screen frame timings.** 6 of 275 frames exceeded the 16.67 ms build
+   budget: **2.18%**, against < 1% janky frames (§30.1). Raster: 2 of 274, 0.73%.
+2. **ADR 0008 step 2.** No skeleton appears in the first frame after the transition
+   to Articles. In six sign-ins the route was built offstage for one frame and its
+   first visible frame already showed the empty state; a skeleton was never painted.
+
+How the gate is unblocked is **not decided** by this record, and no fix is prescribed
+here. Every other budget measured passes:
+
+| Path | Budget | Measured |
+|---|---|---|
+| Auth endpoints, p95 at 8 concurrent | ≤ 300 ms | register 168.3 · login 158.7 / 147.3 / 185.7 (success / wrong password / unknown email) · refresh 58.6 · logout 114.7 · GET 39.3 · PATCH 44.0 · DELETE 190.0 ms |
+| `/health/ready` p95, before → after Phase 4 | ≤ 300 ms | 4.67 / 2.90 → 3.32 / 4.09 ms (two interleaved rounds) |
+| Cold start to the first meaningful screen | ≤ 3 s | signed out (release) worst 994 ms, mean 966.7 ms; signed in (profile) worst 2,032 ms, mean 1,490.2 ms |
+| Sign-in → Articles, route push to first content | ≤ 400 ms | median 46.2 ms, worst 78.1 ms (six runs) |
+| `flutter_secure_storage 11.2.0` on the device (F2) | works | the session survives cold starts, and sign-out clears it |
+
+Not gated, and carried as observations: at 16 concurrent, successful and
+wrong-password login (342.0 and 348.4 ms) and deletion (383.1 ms) exceed 300 ms, all
+bound by Argon2 (to re-measure on production hardware, Phase 23). The signed-out cold
+start is about 570 ms slower than Phase 1's 398 ms mean; the stored session is now
+read before the first frame and the device was under load, and the causes are not
+separated.
+
+### D10: the Argon2id profile
+
+D10 chose the RFC 9106 profile if login p95 stayed ≤ 300 ms. It could not: one
+RFC 9106 verification alone took 616 ms at p95 with 8 concurrent, at the best
+semaphore, in the Stage 3 benchmark (592 ms when re-measured on 2026-10-02). Work
+stopped as D10 requires, and the owner approved S3-D2: the OWASP minimum profile
+(t=2, m=19 MiB, p=1) behind a semaphore of 4 concurrent hashes. That is what ships:
+one verification at 8 concurrent, p95 144.9 ms; login at 8 concurrent, p95 158.7 ms.
+The D10 row above is unchanged.
+
+### ADR outcomes
+
+- **ADR 0007 is superseded by this record.** Its own exit conditions 1 and 2 are
+  met, and this change is condition 3. Every applicable non-retryable error state has
+  a real next action ("Sign in" on Articles, "Use a different account" on sign-in),
+  and `mobile/test/widget/articles_screen_test.dart` replaced the Phase 1 tripwire
+  with a test that requires the action ("a non-retryable error REQUIRES a next
+  action").
+- **ADR 0008 remains Accepted.** Steps 1 and 3 are met: measured on a physical
+  mid-range device in a profile build, six runs, all within 400 ms. Step 2 is not met,
+  so step 4, superseding it, is not done. The transition verification stays open.
+- **ADR 0009 remains Accepted.** Under S11-D8 its accepted limitation is extended to
+  Phase 4's new UI: no TalkBack walkthrough was performed, and no TalkBack result is
+  claimed.
+- **This record remains Accepted.** Its Context and Consequences expected ADR 0007
+  and ADR 0008 to be superseded together at a passing gate. This section is appended
+  with the gate blocked and ADR 0008 not superseded, under the owner's explicit
+  exception to S11-D10 (below).
+
+### Accessibility
+
+- Verified on the device (semantics dumps): labels, roles and reading order on
+  sign-in and Articles; 48 dp targets for "Show password", "Sign in", "Sign out" and
+  "Check again"; the password field reported as a password field and shown masked.
+- Verified by widget tests: focus order, the live-region failure message, 200% text
+  in both themes, autofill hints, and no autocorrect or suggestions on credentials.
+- 200% text was not verified on the device (MIUI refuses shell writes to system
+  settings); it is covered by widget tests only.
+- **Finding, not fixed:** the email and password fields have no accessible name of
+  their own, because `AppTextField` draws its label as a separate text node.
+- The sign-in failure text (error on background) has no contrast test; calculated
+  from the tokens it is 7.61:1 in light and 10.91:1 in dark, against 4.5:1.
+
+### Implementation decisions (S11-D9)
+
+Every decision taken while implementing Phase 4 under this record, one line each, as
+approved.
+
+**Stage 3 — configuration, Redis, hashing, tokens, errors**
+
+- **S3-D1** Stage 3's scope and its five-commit split, as proposed.
+- **S3-D2** RFC 9106 failed the 8-concurrent budget; the OWASP minimum profile behind a
+  semaphore of 4 is used instead (see D10 above).
+- **S3-D3** A token with any claim beyond `sub`, `jti`, `iat`, `exp` and `type` is
+  rejected.
+- **S3-D4** Bounded field echo in validation errors: declared field names only, list
+  indices 0–999, at most 20 entries, an unknown field reported as `body`.
+- **S3-D5** D12's mapping lives in `get_db_session`, so only database work during a
+  request can become 503; the exception list is the one the tests observed.
+- **S3-D6** A malformed stored password hash verifies as false and logs
+  `auth_integrity_fault`, so login answers 401 `AUTH_INVALID_CREDENTIALS`.
+- **S3-D7** The backend catalog gained the six codes first; the mobile mirror followed
+  in the mobile stage.
+- **S3-D8** A primitive is wired into `create_app` only with its first endpoint.
+
+**Stage 4 — rate limiter and denylist**
+
+- **S4-D1** Denylist entries expire in milliseconds from the application clock
+  (`PX = exp×1000 − now_ms`), with no write once expired; this replaces the "EX"
+  detail above.
+- **S4-D2** The denylist accepts only verified access-token claims.
+- **S4-D3** Rate-limit headers: the binding window has the fewest remaining (ties go to
+  the longer); `Reset` is the seconds until its oldest counted request leaves, rounded
+  up; `Retry-After` is the longest wait among refusing windows, at least 1.
+- **S4-D4** With limiting disabled (development only): no Redis call, no
+  `X-RateLimit` headers, one start-up warning; the denylist is always on.
+- **S4-D5** The client IP is the socket peer, IPv4-mapped IPv6 normalised, and a
+  missing peer shares an `unknown` bucket; grouping IPv6 ranges is a later decision.
+- **S4-D6** `user_id_hash` accepts only 64 lowercase hexadecimal characters; the log
+  formatter drops anything else.
+- **S4-D7** The limiter and denylist were wired only with their first endpoint; the
+  request plumbing was wired but inactive.
+- **S4-D8** `rate_limit_exceeded` logs the group name only, at WARNING; metrics wait
+  for Phase 22.
+- **S4-D9** The Lua script runs through `RedisClient.run()` (`register_script`); a
+  script error is a Redis error, so 503.
+- **S4-D10** Window entry ids are `<now_ms>:<random hex>`.
+
+**Stage 5 — registration and sign-in**
+
+- **S5-D1** Layers: route → `AuthService` → `auth_repo`; components built once in
+  `create_app` and served by `core/deps`; the limiter is called in the route.
+- **S5-D2** The service commits once at the end; an exception rolls back as the
+  session closes.
+- **S5-D3** A duplicate registration is caught by one `INSERT … ON CONFLICT ON
+  CONSTRAINT uq_user_email DO NOTHING RETURNING`; the password is hashed first.
+- **S5-D4** Strings must be encodable as UTF-8; "whitespace" means `str.isspace`,
+  "control" means Unicode category Cc; lengths are in code points.
+- **S5-D5** The email domain's dot rule is read literally: at least one dot that is
+  neither first nor last.
+- **S5-D6** At sign-in, `expires_in` and `refresh_expires_in` are `exp − iat` (900 and
+  2,592,000); a refresh returns what remains.
+- **S5-D7** Account status is checked only after a correct password, a NULL status
+  included; `status` alone decides.
+- **S5-D8** `user_id_hash` is recorded right after a successful password check (the
+  200, both 403s and the D8 500), never on a 401 or at registration.
+- **S5-D9** No new log events: the access line and the existing events record every
+  outcome.
+- **S5-D10** On a 200 only, one transaction committed before the response inserts the
+  refresh row, sets `last_login_at` and rehashes if needed.
+- **S5-D11** The dummy hash is computed once, at application start-up.
+- **S5-D12** Auth tests start and end with an empty `user` table on the owned test
+  database, set peer IPs through `ASGITransport(client=…)` and inject the limiter's
+  clock through `app.state`.
+- **S5-D13** Performance gate: login at 8 concurrent, p95 ≤ 300 ms, with a stop if
+  missed.
+- **S5-D14** Stage 5 in four commits.
+- **S5-D15** The `refresh_token` row is written at sign-in, as K1 requires; rotation
+  came in Stage 6.
+
+**Stage 6 — refresh rotation and reuse**
+
+- **S6-D1** `refresh_token` is a `SecretStr` and must be encodable as UTF-8.
+- **S6-D2** A revoked row without `replaced_by` is a plain 401
+  `AUTH_SESSION_EXPIRED`, with no family revocation.
+- **S6-D3** A refresh by a disabled or deletion-pending account changes no state.
+- **S6-D4** If the inherited expiry passes between verification and issuing the
+  successor, the answer is 401 `AUTH_SESSION_EXPIRED`.
+- **S6-D5** The successor row's `user_agent_hash` comes from the current request's
+  User-Agent, as at sign-in.
+- **S6-D6** `revoked_at` is the successor's `iat` on rotation and the application
+  clock on reuse revocation.
+- **S6-D7** `auth_refresh_reuse_detected` is logged at WARNING.
+- **S6-D8** Refresh records `user_id_hash` once the locked row matches the verified
+  `sub`.
+- **S6-D9** `check_refresh` runs in the route, after verification and before the
+  database; a test pins the order.
+
+**Stage 7 — the current user and logout**
+
+- **S7-D1** The current-user dependency was built in Stage 7, used by logout and a
+  test probe; `/auth/me` followed in Stage 8.
+- **S7-D2** `Principal` is a frozen value object: `user_id`, `access_jti`,
+  `access_exp` and the verified access claims.
+- **S7-D3** A valid `Authorization` header is exactly one header: the `Bearer` scheme
+  (any case), one space, a 1–2,048-character token without spaces; anything else is
+  `AUTH_TOKEN_INVALID`.
+- **S7-D4** Authentication runs before body validation, so a bad bearer with a bad
+  body is 401.
+- **S7-D5** The dependency records `user_id_hash` once the token verifies, is not
+  denylisted and its user exists, before the status check.
+- **S7-D6** A valid token whose user no longer exists is 401 `AUTH_SESSION_EXPIRED`,
+  with `WWW-Authenticate`.
+- **S7-D7** At logout, a refresh token that does not verify, or an unknown row, gives
+  204; another user's `sub` or row gives 403; otherwise the chain is revoked from it,
+  even if already revoked or rotated, with no reuse log.
+- **S7-D8** Logout locks and revokes the chain, writes the denylist, then commits; a
+  Redis failure is 503 with a rollback; a commit failure after the denylist write is
+  an accepted residual.
+- **S7-D9** Logout's chain revocation uses the application clock.
+- **S7-D10** Logout adds no log events.
+- **S7-D11** `LogoutRequest` reuses S6-D1's validated `refresh_token` type.
+- **S7-D12** `WWW-Authenticate` is exactly `Bearer`, on every 401 of the bearer path.
+- **S7-D13** Two simultaneous logouts with one access token may both get 204; a later
+  one gets 401.
+- **S7-D14** A disabled or deletion-pending user cannot log out: 401
+  `AUTH_SESSION_EXPIRED`.
+
+**Stage 8 — `/auth/me`**
+
+- **S8-D1** Stage 8 is the three `/auth/me` endpoints, backend only.
+- **S8-D2** GET re-reads the user by id and requires an active session.
+- **S8-D3** PATCH: presence is decided by the fields sent; `display_name: null`
+  clears it; the timezone offset is a strict, non-nullable integer; `{}` is 400 with
+  `field: "body"`.
+- **S8-D4** PATCH is a conditional `UPDATE … WHERE status = 'active' RETURNING`; no
+  match is 401; the last writer wins.
+- **S8-D5** Every 401 from `/auth/me` carries exactly `WWW-Authenticate: Bearer`,
+  DELETE's wrong password included.
+- **S8-D6** DELETE calls `check_login` with the stored email before Argon2, so every
+  attempt counts.
+- **S8-D7** DELETE's write order; a denylist failure is 503 with a full rollback; a
+  commit failure after the denylist write is an accepted residual, as S7-D8.
+- **S8-D8** One application-clock `now`; `purge_after = now + 30 days`; times at
+  second precision with `Z`.
+- **S8-D9** DELETE neither rehashes nor logs a new event.
+- **S8-D10** A refresh racing DELETE may leave one successor row unrevoked, unusable
+  through D5; an accepted residual.
+- **S8-D11** The code stays in `AuthService`, `AuthRepository` and the auth router.
+- **S8-D12** Gates: p95 at 8 concurrent ≤ 300 ms for GET, PATCH and DELETE, with 1,
+  8 and 16 concurrent reported.
+- **S8-D13** DELETE's commit message: `feat(auth): add account deletion request`.
+- **S8-D14** The DELETE route is two-phase: `service.account_email` →
+  `limiter.check_login` → `service.request_deletion`.
+- **S8-D15** The DELETE tests are four new `test_me_delete*` files.
+- **S8-D16** A sign-in that read the account as active can commit after the deletion
+  request; an accepted residual, covered by a test.
+- **S8-D17** Malformed JSON with a bad bearer is 400 for DELETE too (framework parse
+  order).
+- **S8-D18** Rate-limit headers also appear on a 5xx after the limiter ran.
+
+**Stage 9 — mobile networking and token storage**
+
+- **S9-D1** Numbering: Stage 9 is plan commits 10–11, Stage 10 commit 12, Stage 11
+  commits 13–14.
+- **S9-D2** Plan commits 10 and 11 with the plan's exact messages.
+- **S9-D3** A refresh is tried only for a bearer-carrying request answered 401 with
+  `AUTH_SESSION_EXPIRED`, `AUTH_TOKEN_INVALID` or no readable envelope; never for
+  `AUTH_INVALID_CREDENTIALS`, and never on sign-in, registration or refresh.
+- **S9-D4** A refresh answered 401 or 400 is rejected; no answer, a timeout, a 5xx or a
+  429 is transient, and a 429 maps to `rateLimited`.
+- **S9-D5** Codes with no client mapping (`FORBIDDEN_NOT_PERMITTED`, `CONFLICT_*`,
+  `METHOD_NOT_ALLOWED`) map to `internal`; a connection error or connect timeout to
+  `offline`; send and receive timeouts to `upstreamUnavailable`; a bad certificate to
+  `internal`; a cancelled request is not a displayable error.
+- **S9-D6** The rotated pair is stored before the retry; if storage fails it is held
+  for this run; a corrupt stored value means signed out, and the key is cleared.
+- **S9-D7** F2 checked by the CI release build in Stage 9 and on the device in Stage
+  11, where it passed.
+- **S9-D8** 100% line coverage per new hand-written Dart file, plus the CI floors.
+- **S9-D9** The local Flutter SDK was to be confirmed before implementation; its
+  failing version check proved a transient network error, and 3.41.6 was confirmed.
+- **S9-D10** A session generation counter discards a refresh result from a session
+  that has ended.
+- **S9-D11** `appConfigProvider`, which throws unless overridden, feeds
+  `apiClientProvider`; `main.dart` wires it (Stage 10).
+
+**Stage 10 — sign-in, the redirect guard and the ADR 0007 action**
+
+- **S10-D1** Stage 10 is plan commit 12 only.
+- **S10-D2** Two auth states, signed out and signed in; the plan's `restoring`,
+  `refreshing`, `failure` and `authenticating` could never be observed.
+- **S10-D3** A stored session whose refresh token has expired is cleared at start-up,
+  and the app starts signed out.
+- **S10-D4** Sign-out sends logout while the session is live, then clears in a
+  `finally`; the Sign out action is disabled meanwhile.
+- **S10-D5** A user-scoped provider list in `features/auth`, filled in by
+  `main.dart`, is reset by Sign out, a forced sign-out and "Sign in".
+- **S10-D6** The §34 offline message is used word for word on the sign-in screen; its
+  "Showing saved content" is a recorded residual.
+- **S10-D7** `AppTextField` gained optional `autofillHints`, `textInputAction`,
+  `onSubmitted`, an interactive `suffix`, `autocorrect` and `enableSuggestions`.
+- **S10-D8** `AppErrorState` gained an optional `retryIcon`, defaulting to refresh.
+- **S10-D9** The sign-in, field-check and Sign out dialog copy, as approved.
+- **S10-D10** The email is trimmed, never the password; both fields are kept after a
+  retryable error; "Use a different account" clears the form and focuses the email; a
+  discarded sign-in shows the internal error.
+- **S10-D11** 100% line coverage per new hand-written file (S9-D8), `main()`'s own
+  lines excepted.
+- **S10-D12** A test file that would pass 400 lines may be split, and shared fakes
+  added under `test/support/`, without a new stop.
+- **S10-D13** Articles was left unchanged; Stage 11 reported which frame first shows
+  content. Outcome: no skeleton is ever painted (gate reason 2 above).
+- **S10-D14** The component gallery is unchanged.
+
+### Stage 11 decisions
+
+- **S11-D1** Two commits, each pushed on approval with CI green before the next. The
+  owner amended commit 14's message to `docs(adr): update ADR 0011 with results;
+  supersede ADR 0007`.
+- **S11-D2** Evidence is a README, PNG captures under 2 MiB, UI-tree XML and timing
+  JSON.
+- **S11-D3** The device is the Phase 1 Xiaomi POCO M4 Pro; the development backend ran
+  on the LAN, against the development database only.
+- **S11-D4** Cold starts with `am start -W`; frame timings and the transition by an
+  uncommitted device test in profile mode; the F2 check by hand, which that test drove
+  because MIUI blocks adb input.
+- **S11-D5** Report which frame first shows content; if no skeleton is ever shown,
+  ADR 0008 is not superseded and the owner decides what follows.
+- **S11-D6** All seven endpoints and `/health/ready` were re-measured in one session on
+  the final backend.
+- **S11-D7** Rate limits stayed on during measurement, with paced runs and varied
+  client addresses.
+- **S11-D8** ADR 0009's accepted limitation is extended to Phase 4's new UI.
+- **S11-D9** Every implementation decision is recorded here, one line each.
+- **S11-D10** Work stops before commit 14 if ADR 0008 fails. It did fail; the owner
+  made an explicit exception so that this record is updated and ADR 0007 superseded,
+  with ADR 0008 left Accepted.
+- **S11-D11** The fixture accounts exist only in the development database.
+- **S11-D12** The Phase 4 pull request is a separate approval, after commit 14 is
+  green; it carries the numbers (REQ-PERF-005).
+- **S11-D13** A gate miss stops the work, with no tuning or code change in Stage 11.
+
+### Residuals and deferred items
+
+- **Accepted races and API behaviour:** a commit failure after the denylist write
+  (S7-D8, S8-D7); a refresh racing deletion (S8-D10); a sign-in racing deletion
+  (S8-D16); malformed JSON answered before authentication (S8-D17); rate-limit headers
+  on a 5xx (S8-D18); a duplicate registration discloses that the email exists (K3);
+  access tokens outlive a reuse detection by up to 15 minutes (plan F5); a legitimate
+  concurrent refresh counts as reuse (plan F6); per-IP limits can throttle a shared
+  network (plan F14); the K2 wrong-password message mentions "email", although DELETE
+  takes only a password; some proxies strip DELETE bodies (K1, D6); DELETE's
+  wrong-password 401 carries the challenge, so clients must decide by error code
+  (S8-D5).
+- **Performance:** the 16-concurrent figures above; Argon2 waits hold a database
+  connection (production pool sizing).
+- **Mobile:** after a failed rotation write a cold start may sign the user out
+  (S9-D6); the refresher tolerates a storage-clear failure; a sign-out while offline
+  leaves the server session valid until it expires; if logout and the storage delete
+  both fail, a cold start may restore a live session; the S10-D6 offline wording;
+  `AppIconButton` stretches when its width is bounded; the unnamed text fields and the
+  untested error-on-background contrast above.
+- **Housekeeping:** `backend/app/services/auth_service.py` is at 402 of 500 lines;
+  `develop` (`1468365`) predates Phase 4's `hide_input_in_errors`, so a settings
+  validation error there echoes its input (in Stage 11: the development database's
+  port and name, no password).
+- **Deferred:** L1–L16 above; no purge job yet (D7); D13 to revisit when `notFound`
+  becomes reachable (Phase 5); the Articles repository swap (ADR 0006).
