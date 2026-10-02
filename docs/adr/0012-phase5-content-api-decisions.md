@@ -1,0 +1,369 @@
+# ADR 0012 — Phase 5 content API decisions
+
+- **Status:** Proposed. Awaiting the owner's approval of A1–A6 and of the inputs under "Owner inputs".
+- **Date:** 2026-10-02
+- **Phase:** 5 (core content APIs)
+- **Decision owner:** project owner
+- **Requirements:** REQ-PHZ-001 (Phase 5 gate), REQ-PHZ-002, REQ-SHIP-006, REQ-API-001–008,
+  REQ-API-010/012, REQ-CNT-001–009, REQ-REV-001–006, REQ-ING-002/005, REQ-DB-003,
+  REQ-PERF-001–005, REQ-FE-001/003/004/010/011, REQ-UIX-008/010, REQ-ERR-003, REQ-SEC-011,
+  REQ-AGT-003/011/013, REQ-GIT-015, REQ-CI-002
+
+## Context
+
+Section 42 sets the Phase 5 gate: "Articles/Cases/Institutions/Concepts read APIs with
+pagination + provenance". Section 52.3 narrows the first release to **Part III only,
+about 30 Articles, verified**, and to a small read-only seed for Cases, Institutions
+and Concepts.
+
+Phase 5 also inherits these open items:
+
+| From | Item |
+|---|---|
+| ADR 0006 | Swap the mobile `articleRepositoryProvider` to the remote implementation, and delete `empty_article_repository.dart` in the same change |
+| ADR 0007 | `notFound` becomes reachable with detail screens. Phase 5 defines its action and must not inherit the deferral |
+| ADR 0008 | Measure the screen-transition budget on a physical device. Owner decision, **Option A**: see "Owner decisions already taken" |
+| ADR 0011 | D13 is revisited once `notFound` is reachable. Step 2 of ADR 0008 is observed on a device once Articles loads through a repository that takes time, together with a re-measurement of step 1 |
+| ADR 0010 | C2 (the `content_type` API mapping), C7 (supersession links), C11 (workload indexes) |
+| Phase 2 evidence | Sort and filter parsing (REQ-API-006, second half); OpenAPI advertising 422 where the API returns 400 |
+
+This record proposes the decisions Phase 5 needs. It does not change
+`docs/purpose.md`, ADR 0008, ADR 0011, any migration or any code.
+
+## Owner decisions already taken
+
+| # | Decision |
+|---|---|
+| O1 | Phase 4 is merged into `develop` (PR #6), and Phase 5 branches from that merge |
+| O2 | `constitution_of_india.pdf` is the authoritative Constitution source |
+| O3 | **ADR 0008, Option A.** If real Article content is painted before any skeleton, that real content counts as acceptable first content. No artificial delay is added to force a skeleton to appear. Physical-device evidence is still required before ADR 0008 is formally closed |
+
+## Source findings
+
+The file was inspected read-only, outside the repository. Nothing was extracted into
+the repository and nothing was ingested.
+
+| Property | Finding |
+|---|---|
+| SHA-256 | `4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b`. Three local copies are byte-identical |
+| Size, pages | 2,684,622 bytes; 402 PDF pages |
+| Cover | "THE CONSTITUTION OF INDIA [As on 1st May, 2026]"; Government of India, Ministry of Law and Justice, Legislative Department |
+| Preface | "sixth pocket size edition … in the diglot form", amendments incorporated "up to the Constitution (One Hundred and Sixth Amendment) Act, 2023"; the footnotes give the amending Acts |
+| Text layer | English only: no Devanagari in the body, despite "diglot" in the preface |
+| PDF metadata | Producer `iLovePDF`, modified `2026-06-12`, no title. The file has been re-processed by a third-party tool, so its origin cannot be confirmed from the file itself (owner input 3) |
+| Part III location | PDF pages 37–51, which are printed pages 6–20 (printed page = PDF page − 31) |
+
+### Part III inventory: 30 headings (27 in force, 3 omitted)
+
+The notes column summarises the source's footnotes. It is not the text that would be served.
+
+| No. | Heading as printed in the body | PDF p. (printed) | Source notes |
+|---|---|---|---|
+| 12 | Definition | 37 (6) | — |
+| 13 | Laws inconsistent with or in derogation of the fundamental rights | 37 (6) | cl. (4) ins. 24th Amdt 1971 |
+| 14 | Equality before law | 37 (6) | — |
+| 15 | Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth | 37–39 (6–8) | cl. (4) 1st Amdt 1951; (5) 93rd 2005; (6) and Explanation 103rd 2019 |
+| 16 | Equality of opportunity in matters of public employment | 39–40 (8–9) | (3) words 7th 1956; (4A) 77th 1995, words 85th 2001; (4B) 81st 2000; (6) 103rd 2019 |
+| 17 | Abolition of Untouchability | 40 (9) | — |
+| 18 | Abolition of titles | 40 (9) | — |
+| 19 | Protection of certain rights regarding freedom of speech, etc. | 40–42 (9–11) | (1)(c) words 97th 2011; (1)(f) omitted, 44th 1978; (2) subs. 1st 1951; words 16th 1963; (5) words 44th; (6) words 1st |
+| 20 | Protection in respect of conviction for offences | 42 (11) | — |
+| 21 | Protection of life and personal liberty | 42 (11) | — |
+| 21A | Right to education | 42 (11) | ins. 86th 2002 (w.e.f. 1-4-2010) |
+| 22 | Protection against arrest and detention in certain cases | 42–44 (11–13) | **Pending:** cl. (4) and (7) changes by 44th 1978 s. 3, "date yet to be notified" |
+| 23 | Prohibition of traffic in human beings and forced labour | 45 (14) | — |
+| 24 | Prohibition of employment of children in factories, etc. | 45 (14) | — |
+| 25 | Freedom of conscience and free profession, practice and propagation of religion | 45 (14) | — |
+| 26 | Freedom to manage religious affairs | 45–46 (14–15) | — |
+| 27 | Freedom as to payment of taxes for promotion of any particular religion | 46 (15) | — |
+| 28 | Freedom as to attendance at religious instruction or religious worship in certain educational institutions | 46 (15) | — |
+| 29 | Protection of interests of minorities | 46 (15) | — |
+| 30 | Right of minorities to establish and administer educational institutions | 46–47 (15–16) | (1A) ins. 44th 1978 |
+| 31 | [Compulsory acquisition of property.] | 47 (16) | **Omitted**, 44th 1978 s. 6 (w.e.f. 20-6-1979) |
+| 31A | Saving of laws providing for acquisition of estates, etc. | 47–49 (16–18) | ins. 1st 1951; (1) subs. 4th 1955; words 44th; proviso 17th 1964; (2)(a) 17th; "Tamil Nadu" 1968 Act; words 4th |
+| 31B | Validation of certain Acts and Regulations | 49 (18) | ins. 1st 1951 |
+| 31C | Saving of laws giving effect to certain directive principles | 49 (18) | ins. 25th 1971; words 42nd s. 4 (declared invalid, *Minerva Mills*); words 44th; **words in italics struck down** (*Kesavananda Bharati*) |
+| 31D | [Saving of laws in respect of anti-national activities.] | 49 (18) | ins. 42nd 1976; **omitted**, 43rd 1977 (w.e.f. 13-4-1978) |
+| 32 | Remedies for enforcement of rights conferred by this Part | 50 (19) | — |
+| 32A | [Constitutional validity of State laws not to be considered in proceedings under article 32.] | 50 (19) | ins. 42nd 1976; **omitted**, 43rd 1977 (w.e.f. 13-4-1978) |
+| 33 | Power of Parliament to modify the rights conferred by this Part in their application to Forces, etc. | 50 (19) | subs. 50th 1984 |
+| 34 | Restriction on rights conferred by this Part while martial law is in force in any area | 51 (20) | — |
+| 35 | Legislation to give effect to the provisions of this Part | 51 (20) | — |
+
+### Extraction hazards (each verified on the file)
+
+| # | Hazard | Consequence |
+|---|---|---|
+| H1 | Footnote markers are 6 pt superscripts that plain-text extraction glues to the next token: "731D." is marker 7 followed by Article 31D, and "132A." is marker 1 followed by Article 32A | A plain-text parser invents the Article numbers 731D and 132A (REQ-AGT-003). Markers must be told apart by font size |
+| H2 | Italics carry legal meaning: footnote 6 on Article 31C says "the words in italics struck down", and those words are set in `TimesNewRomanPS-ItalicMT` | Plain text loses which words were struck down, which misstates the law. Italics must be kept |
+| H3 | Article 22's pending 44th-Amendment notes are marked with a Symbol-font asterisk (`SymbolMT`, U+F02A), not a number | Without the font information the marker disappears and the note loses its anchor |
+| H4 | Footnote numbers restart on every page, and Articles cross pages: Article 16 has two notes numbered 1. A bracket can open on one page and close on the next (Article 15(6)) | Notes must be keyed by page and marker, then renumbered within each Article |
+| H5 | The text contains evident misprints, for example "Dehli" in the Article 22 pending-amendment note | Reproduce the text as printed. Never correct the source silently |
+| H6 | Part III has sub-headings ("General", "Right to Equality" and so on), not chapters. The sub-heading "Saving of Certain Laws" was inserted by the 42nd Amendment, and "Right to Property" was omitted by the 44th (marker 2 on printed p. 16) | Sub-heading notes belong to no Article |
+| H7 | The table of contents and the body differ in places: "Saving of Laws" in the contents against "Saving of laws" in the body for 31A | The body heading wins; the contents are used only for omitted Articles (A2) |
+
+## Decisions proposed (A1–A6)
+
+### A1 — Source identity and the `content_source` row
+
+One `content_source` row:
+
+| Column | Value |
+|---|---|
+| `authority` | Government of India, Ministry of Law and Justice, Legislative Department |
+| `document` | The Constitution of India |
+| `source_type` | `constitution` |
+| `version` | `2026-05-01` ("As on 1st May, 2026"; sixth pocket size edition; amendments up to the 106th Amendment Act, 2023) |
+| `effective_date` | `2026-05-01` |
+| `checksum` | `sha256:4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b` |
+| `retrieved_at` | Owner input 3 |
+| `licence_note` | Owner input 2. **Nothing is ingested while it is empty** (REQ-CNT-007) |
+
+The PDF itself stays git-ignored (`backend/data/source_documents/*`, REQ-GIT-015).
+Every tool verifies the checksum before it reads the file and refuses on a mismatch.
+
+### A2 — Article scope and field rules
+
+- **30 rows:** the 27 Articles in force plus the 3 omitted ones (31, 31D, 32A).
+  Leaving the omitted Articles out would leave the numbering gaps unexplained.
+- `number`: as printed, for example `21A`, and must match `^[0-9]{1,3}[A-Z]{0,2}$`.
+  `part` is `III`. `chapter` is `NULL`, because Part III has no chapters. The sub-headings
+  are not stored: there is no column for them, and storing them in `chapter` would
+  break REQ-DOC-007.
+- `title`: the body heading as printed, without its trailing full stop. For the three
+  omitted Articles the title is taken from the **table of contents**, which prints
+  "—Omitted." (for example "Compulsory acquisition of property —Omitted."). That way
+  a list entry can never read as a right currently in force, and the title is still
+  checkable against the source.
+- `simplified_explanation` and `key_points` stay `NULL` in Phase 5. They are derived
+  content and need their own author, separate from their reviewer (REQ-REV-002); that is
+  a later, separate decision.
+
+*Rejected alternative:* 27 rows only. It is simpler, but it hides the omissions.
+
+### A3 — How `official_text` is represented (no schema change)
+
+`official_text` holds the **whole Article as printed, starting with its number and
+heading**. Opening amendment brackets such as `[21A. …` stay intact. The format is a
+small, fixed grammar that the loader validates and the app renders:
+
+- One paragraph per printed clause, sub-clause, proviso or Explanation. Line wraps are
+  joined, and nothing else is changed (H5).
+- Square brackets and omission asterisks stay as printed.
+- An italic run is written `_…_` (H2).
+- Each footnote or pending-amendment marker becomes `[^n]`, numbered 1…k in order of
+  appearance within the Article (H1, H3, H4).
+- After the body comes a line `---`, then one `[^n]: <note text as printed>` per note.
+  Pending amendments keep their printed "(date yet to be notified)".
+- Notes on sub-headings (H6) belong to no Article. They are recorded in the manifest,
+  not served.
+
+The app renders this with its own small parser, and adds no Markdown package
+(REQ-AGT-011).
+
+*Rejected alternatives:*
+
+- Plain text with the notes dropped. This loses the amendment provenance and the 31C
+  italics.
+- A new `article.notes` JSONB column. That is a schema change and a section 11 change
+  (§41.4 items 1 and 5); it can be proposed later if the in-text notes prove limiting.
+
+### A4 — Extraction and loading pipeline
+
+1. `backend/scripts/extract_part_iii.py` reads the PDF from a path given as an
+   argument, checks its checksum, and extracts PDF pages 37–51 at **span level**, using
+   font size, italics and the Symbol font. It writes
+   `backend/data/processed/part_iii_articles.jsonl` (one Article per line) and a
+   manifest entry: checksum, page range, extractor version, parameters and per-Article
+   page ranges. The output is deterministic, so a re-run is byte-identical.
+   `--verify` re-extracts and compares with the committed file.
+2. **Dependency, owner input 5:** `pdfminer.six` (MIT licence), pinned after checking
+   its current release (§0.6), as a script-only extra that `app/` never imports.
+   PyMuPDF was used for this inspection only, outside the repository. It is **not**
+   proposed, because of its AGPL licence.
+3. The extraction file is committed. The PDF is not.
+4. `backend/scripts/load_articles.py` is idempotent and supports `--dry-run`. It loads
+   rows at `draft` and **never overwrites a `verified` row** (REQ-CNT-005); a changed
+   text becomes a new row, and the old one is superseded. It validates the A3 grammar
+   and the expected set of 30 numbers. It writes a verification report (REQ-ING-005).
+5. CI stages 11 and 12 load the committed file into the migrated database as drafts.
+   `validate_seed.py` gains these checks:
+   - the A3 grammar;
+   - the number format;
+   - a `verified` row has a `reviewer_id`, a `reviewed_at` and an approving
+     `content_review` row (REQ-CNT-009).
+6. The PDF is not in git, so CI cannot re-extract. The `--verify` run happens locally,
+   and its output goes into the Phase 5 evidence. No test is skipped (REQ-CI-002).
+
+The constitutional text never appears in Python or Dart source (REQ-ING-002). Test
+fixtures use visibly synthetic strings, never text that looks like real law.
+
+### A5 — Verification and review
+
+- **Only `verified` rows that are not superseded are served** (REQ-CNT-003). Until rows
+  are reviewed, the API honestly returns an empty list.
+- The verifier is a named human **Content Reviewer** (owner input 4) with the printed
+  page open, using the REQ-REV-003 checklist items that apply to verbatim text. The
+  extraction author (the agent) never verifies its own output (REQ-REV-002).
+- Decisions go in a committed review ledger,
+  `backend/data/processed/reviews/part_iii.jsonl`. Each entry holds the Article number,
+  the SHA-256 of the exact text reviewed, the reviewer's account email, the decision,
+  notes (mandatory for a rejection, REQ-REV-004) and a timestamp.
+- The loader applies the ledger. It appends `content_review` rows (`submitted`, then
+  `approved` or `rejected`) and moves the status `draft → in_review → verified`. It
+  **refuses an entry whose hash no longer matches the text**. The same reviewed decision
+  is therefore reproducible in every environment, and is auditable in git.
+- No bulk marking (REQ-REV-005). If review capacity runs short, fewer Articles ship
+  verified; the bar is not lowered (REQ-REV-006).
+
+### A6 — Cases, Institutions and Concepts, and the mobile scope
+
+- All four read APIs are built and tested. **Cases, Institutions and Concepts have no
+  production rows in Phase 5.** Cases need judgment sources with licences; Institutions
+  and Concepts are derived content that needs authoring and review. None of that exists,
+  and none is invented (REQ-AGT-003). Their tests use synthetic fixtures. The small seed
+  in section 52.3 follows once sources are approved (owner input 6).
+- Phase 5 mobile work covers **Articles only**:
+  - the ADR 0006 swap;
+  - paginated list loading;
+  - the Article detail screen and its route;
+  - the A3 renderer.
+
+  Screens for Cases, Institutions and Concepts belong to Phase 9 (Explorers). There is
+  no Drift cache before Phase 19.
+
+## API contract
+
+Base path `/api/v1` (§9.1). Every endpoint returns the §9.2 envelope and requires a
+bearer token (the Phase 4 dependency, with the same account-status checks as
+`/auth/me`). Section 9.6 keys "Content reads 300/min" by user, so it presupposes an
+authenticated caller.
+
+| Endpoint | Filters (allow-listed) | Sorts (allow-listed) | Default sort |
+|---|---|---|---|
+| `GET /articles` | `part` (`^[IVXL]+[A-Z]?$`), `number` (exact, A2 pattern) | `number`, `-number` | `number` |
+| `GET /cases` | `year` (integer) | `name`, `-name`, `year`, `-year` | `name` |
+| `GET /institutions` | — | `name`, `-name` | `name` |
+| `GET /concepts` | — | `name`, `-name` | `name` |
+| `GET /{articles,cases,institutions,concepts}/{id}` | — | — | — |
+
+- **Pagination** uses the existing `page_params`: default 20, maximum 100
+  (REQ-API-006/007). An unknown query parameter, a filter value that does not match its
+  pattern, or a sort outside the allow-list returns `400 VALIDATION_FAILED`, with a
+  `details[].field` naming the parameter but never echoing the value. A malformed `{id}`
+  returns 400 as well.
+- **Article order:** by the numeric prefix, then the suffix, then `id`, in SQL
+  (`substring(number from '^[0-9]+')::int, number, id`), so 21 < 21A < 22. Every sort
+  breaks ties on `id`, so pages are stable.
+- **List items** omit heavy fields (REQ-API-008).
+  - Article: `id`, `number`, `part`, `chapter`, `title`, `verification_status`,
+    `reviewed_at`, `source_id`.
+  - Case: `id`, `name`, `year`, plus the same governance fields.
+  - Institution and Concept: `id`, `name`, plus the same governance fields.
+- **Detail** returns every section 10 field of the entity except `reviewer_id`, plus
+  `source`: `{id, authority, document, source_type, version, effective_date}`. For
+  Articles it also returns `supersedes_id` and `superseded_by_id`. The reviewer's user
+  id is not exposed: provenance is the source and the review state, not a person's
+  account.
+- **Not found:** `ARTICLE_NOT_FOUND`, `CASE_NOT_FOUND`, `INSTITUTION_NOT_FOUND` and
+  `CONCEPT_NOT_FOUND`, each 404 with the already-approved `RESOURCE_NOT_FOUND` message
+  (§9.2 uses `ARTICLE_NOT_FOUND` as its example). A row that exists but is not
+  served (not `verified`, or superseded) is reported as not found.
+- **Rate limit:** a fourth group, `content_read`, at 300/min per user (§9.6).
+- **Caching:** responses keep `Cache-Control: no-store` (REQ-SEC-011, authenticated).
+  The `ETag` that REQ-PERF-003 asks for "on immutable content" conflicts with that, and
+  is deferred to Phase 19, where Drift revalidates by `version` (REQ-CACHE-003).
+  Recorded as conflict P5-C2. There is no Redis content cache unless the p95 measurement
+  misses its budget.
+- **OpenAPI:** the content routes document `400 VALIDATION_FAILED`, not FastAPI's 422,
+  which closes Phase 2 observation 6.
+- **No `content_type` field** is exposed. ADR 0010 C2 is therefore not triggered by
+  Phase 5, and stays open until the first endpoint that exposes one (bookmarks or
+  progress).
+
+### Mobile contract
+
+- `RemoteArticleRepository`, together with a remote data source (Dio, a `CancelToken` on
+  dispose, REQ-FE-010) and Freezed/json_serializable DTOs, maps the envelope onto
+  `ArticleSummary` and a new `ArticleDetail`. `empty_article_repository.dart` is deleted
+  in the same commit (ADR 0006), and its Phase 1 provider test is updated.
+- The list loads the next page at about 70% scroll depth (REQ-PERF-003).
+- `/articles/:id` sits behind the existing redirect guard. Its four states are tested
+  (REQ-FE-003/004), and it shows the official text, the notes and a provenance block:
+  the source document, version and verification label, never a raw enum (REQ-UIX-002).
+- **ADR 0007 / D13:** the detail screen's non-retryable error, `notFound`, offers
+  **"Back to Articles"**. An expired session cannot leave the user on this screen: a
+  rejected refresh signs the user out (D17), and the guard redirects to sign-in. The list
+  keeps "Sign in" (D13 unchanged for the list).
+- **Note markers** are announced as "note n" (REQ-A11Y) and are not tap targets, so
+  there are no sub-48 dp controls.
+
+## Gates (the Phase 5 exit, REQ-PHZ-001)
+
+| Gate | Passes when |
+|---|---|
+| G1 API | All 8 endpoints meet the contract above. Tests cover success, 404, pagination bounds, invalid filter and sort, unknown parameter, 401 without a token, the rate limit, verified-only serving and no heavy fields in lists (§36.2). Query-count tests prove there is no N+1 on the lists (REQ-PERF-004). Security tests cover injection on every filter and no stack trace in a 500 |
+| G2 Data | The extraction file and manifest are committed. A local `--verify` run is byte-identical. All 30 numbers are present, with no 731D or 132A. The grammar is valid. The loader is idempotent and refuses to overwrite a verified row. CI stages 11 and 12 load and validate the file |
+| G3 Verification | The review flow is proven end to end, with ledger and `content_review` rows. The owner-approved set is verified by the named reviewer (target: all 30). Every rejection has notes |
+| G4 Mobile | Repository swapped and the empty one deleted. Pagination works. The detail screen's four states are tested. The `notFound` action is present. The renderer is tested for italics, notes and pending-amendment notes. The coverage gates are met |
+| G5 Performance | Backend list and detail p95 ≤ 300 ms at 8 concurrent (the Phase 4 method), and the largest response is measured against 512 KB. On a physical mid-range device in a profile build: list → detail route push to first content ≤ 400 ms over several runs. ADR 0008 step 2 is judged under **Option A** (skeleton **or** real content in the first frame after the transition, never blank). The ADR 0011 carry-over is met (step 2 observed while the repository takes real network time; step 1 re-measured). List scroll jank < 1% |
+| G6 Close | CI is green. `docs/evidence/phase5/` is complete. ADR 0008 is closed only on the G5 physical evidence. A results addendum is appended to this record. A PR to `develop` is opened |
+
+## Implementation order (each step is a commit that can be tested on its own)
+
+1. `docs(adr)`: this record. This is Step 0.
+2. `build(backend)`: pin `pdfminer.six`, script-only, after owner input 5.
+3. `feat(content)`: the extractor, manifest writer and A3 grammar validator, with
+   synthetic-fixture tests.
+4. `chore(data)`: commit the Part III extraction file and manifest, with the local
+   `--verify` output. **Content review can start here**, in parallel with steps 5–9.
+5. `feat(content)`: the loader (drafts, idempotent, supersession, ledger), the CI
+   stage 11/12 load and the `validate_seed.py` checks.
+6. `feat(api)`: Articles list and detail: schemas, repository, service, routes, error
+   codes, the `content_read` group and the OpenAPI fix.
+7. `feat(api)`: Cases, Institutions and Concepts, on the same pattern.
+8. `test(api)`: N+1, security and authorization suites.
+9. `feat(mobile)`: DTOs, the remote data source, the repository swap and deletion of
+   the empty repository, and pagination.
+10. `feat(mobile)`: the detail route and screen, the A3 renderer and the `notFound`
+    action.
+11. `chore(data)`: the reviewer's ledger entries, applied by the loader.
+12. `docs(evidence)`: backend p95, device measurements (G5) and `docs/evidence/phase5/`.
+13. `docs(adr)`: the results addendum; then the PR.
+
+## Owner inputs required before implementation
+
+1. Approve A1–A6, or choose the recorded alternatives.
+2. **Licence note** for the `content_source` row, and confirmation that the extracted
+   Part III text may be committed to this private repository, stored in the database
+   and shown to users (REQ-CNT-007; §41.4 item 8).
+3. **The PDF's origin:** where it was obtained (the official URL) and when. The file
+   was re-processed by iLovePDF, so either confirm that it is the Legislative
+   Department's publication or supply the original download. Its checksum is recorded
+   above.
+4. **The named Content Reviewer**, a human, and their account email. Ideally also a
+   different person as submitter or Release Owner (§50.1).
+5. **Approval of the dependency** `pdfminer.six` (REQ-AGT-011; §41.4 item 4).
+6. **Acceptance that Cases, Institutions and Concepts ship with zero production rows**
+   in Phase 5, with sources supplied later.
+7. **Acknowledgement of conflicts P5-C1 and P5-C2 below**, and of the C2 deferral.
+8. **Whether Phase 5 includes a `purpose.md` v3.3 update** recording the new
+   `*_NOT_FOUND` codes in §34, the A3 grammar and the content response fields (§0.5,
+   REQ-DOD-001). This record does not edit `purpose.md`.
+9. **A physical device for G5**, as in Phase 4.
+
+## Open conflicts recorded (not resolved here)
+
+| # | Conflict | Phase 5 behaviour | Resolve by |
+|---|---|---|---|
+| P5-C1 | ADR 0010 C2 asked for the `content_type` API mapping "before Phase 5", but no Phase 5 endpoint exposes `content_type` | No mapping is made | The first endpoint that exposes it (Phase 6) |
+| P5-C2 | REQ-SEC-011 (`no-store` on authenticated responses) against REQ-PERF-003 (`ETag`/`Cache-Control` on immutable content) | `no-store` kept, since security ranks first (§0.3); ETag deferred | Phase 19, or a specification update |
+| P5-C3 | Section 52.3 asks for a small seed of Cases, Institutions and Concepts, but no approved source exists | APIs only, zero rows (A6) | When sources are approved |
+
+## Consequences
+
+- No constitutional text enters the database or the app until the licence note exists
+  and a named human has verified it.
+- The omitted Articles, amendment notes, struck-down words and pending amendments are
+  served exactly as the source prints them, with no schema change.
+- ADR 0008 can be closed in Phase 5 under Option A, but only with physical evidence.
