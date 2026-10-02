@@ -25,7 +25,9 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: scheme.background,
       textTheme: AppTypography.textTheme(scheme.onSurface),
       extensions: <ThemeExtension<dynamic>>[AppColors(scheme)],
-      splashFactory: InkSparkle.splashFactory,
+      // REQ-PERF-001: InkRipple draws without a runtime shader. InkSparkle
+      // compiled one on its first tap, which stalled a raster frame on device.
+      splashFactory: InkRipple.splashFactory,
       // REQ-A11Y-003: every tap target is at least 48x48 dp.
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,

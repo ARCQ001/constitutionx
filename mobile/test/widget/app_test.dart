@@ -47,6 +47,15 @@ void main() {
     expect(app.themeMode, ThemeMode.system);
   });
 
+  testWidgets('both themes splash with InkRipple, which needs no runtime '
+      'shader on the first tap (REQ-PERF-001)', (tester) async {
+    await tester.pumpWidget(await _app());
+
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.theme?.splashFactory, same(InkRipple.splashFactory));
+    expect(app.darkTheme?.splashFactory, same(InkRipple.splashFactory));
+  });
+
   testWidgets('ships without the debug banner (REQ-ENV-003)', (tester) async {
     await tester.pumpWidget(await _app());
 
