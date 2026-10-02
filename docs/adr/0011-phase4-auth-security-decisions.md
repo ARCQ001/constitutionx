@@ -738,3 +738,93 @@ approved.
   port and name, no password).
 - **Deferred:** L1–L16 above; no purge job yet (D7); D13 to revisit when `notFound`
   becomes reachable (Phase 5); the Articles repository swap (ADR 0006).
+
+## Results addendum (remediation, 2026-10-02)
+
+Appended under ADR 0001 (append-only): nothing above this section has been edited.
+It records what followed the blocked gate above. Each statement is marked by its
+evidence: **observed** on the Phase 1 device (POCO M4 Pro, Android 13, 90 Hz,
+profile build), **tested** by automated tests in this repository, or **derived**
+from the Flutter 3.41.6 SDK source and not measured.
+
+- **Code:** `e2f675a` (splash factory) and `2e15c8e` (Articles first-frame tests);
+  no other application change. Local verification: 310 Flutter tests passed,
+  0 skipped.
+- **Measurement protocol:** a temporary copy of the Stage 11 harness, never
+  committed, with the traced sign-in sequence byte-identical to Stage 11's; one
+  trace per fresh install, semantics on, no warm-up, the six transition sign-ins
+  skipped, and `--endless-trace-buffer`. The default ring buffer was found to
+  drop the start of a long trace. Raw traces were not retained; the figures below
+  come from the run reports.
+
+### Reason 1: sign-in screen frame timings
+
+- **Diagnosis (observed, before the change):** 15 valid runs in three groups of
+  five. Semantics on, cold: 1 of 1,899 frames over 16.67 ms (0.05%). Semantics
+  off, cold: 0 of 2,012. Semantics on, after two keyboard warm-ups: 0 of 1,763.
+  Stage 11's five-frame keyboard cluster did not recur, and no code was changed
+  for it. In all 15 runs the first "Show password" tap compiled InkSparkle's
+  runtime shader (`ink_sparkle.frag`), with a 29–62 ms raster frame in 13.
+- **Change:** `AppTheme` uses `InkRipple.splashFactory`, which needs no runtime
+  shader (`e2f675a`; tested in `mobile/test/widget/app_test.dart`).
+- **Result (observed, `e2f675a`):** 5 valid runs of 5; **0 of 1,749 frames over
+  16.67 ms**, 0.00% in every run; worst UI frame 14.57 ms; no raster frame over
+  16 ms (worst 7.82 ms); no `ink_sparkle.frag` load and no runtime-stage pipeline
+  compile in any run. **Reason 1 is resolved.**
+
+### Reason 2: ADR 0008 step 2
+
+- **The literal requirement (observed):** step 2 asks for a skeleton in the first
+  frame after the transition. In 6 of 6 Stage 11 sign-ins the Articles route was
+  built offstage for one frame and its first onstage frame showed the empty
+  state. The skeleton was never built, not only never painted: the bound
+  `EmptyArticleRepository` (ADR 0006) answers before the next frame, so the
+  Loading state never coincides with a frame. **Step 2 was not observed and is
+  not claimed.**
+- **What that frame shows instead (observed and tested):** the first onstage
+  Articles frame is never a blank body; with the bound repository it shows the
+  empty state (6 of 6 device runs; the second test in
+  `mobile/test/integration/articles_first_frame_test.dart`).
+- **The loading case (tested):** when the repository takes time to answer, held
+  open by the test through `articleRepositoryProvider` (the ADR 0006 seam), the
+  first onstage Articles frame after a real sign-in and redirect already shows the
+  skeleton in `ViewLoading`, the repository is called once, and the skeleton gives
+  way to the content when the answer arrives (the first test in the same file).
+  No production code was changed for this, and no delay or minimum loading time
+  was added.
+- **The transition as the user sees it (derived, not measured):** Android's page
+  transition (`FadeForwardsPageTransitionsBuilder`, 450 ms) keeps the incoming
+  page fully transparent until about 56 ms and opaque from about 112 ms, and the
+  Navigator keeps the sign-in page in place until the push completes. The first
+  onstage frame is therefore not yet visible, and the step 1 figures above
+  (median 46.2 ms, worst 78.1 ms) time the first onstage frame, not first paint.
+  Both readings stay within 400 ms.
+- **ADR 0008's premise:** it says the screen "renders a layout-matched skeleton
+  the moment it builds". As implemented, the screen renders nothing in its first
+  frame (Initial) and the skeleton from the frame after, while loading lasts. On a
+  signed-in cold start, which has no transition, that first frame is a blank body
+  for one frame (from the code; not measured). Recorded as a residual.
+- **Carried to Phase 5:** step 2 is to be observed on a physical device at the
+  first gate where Articles loads through a repository that takes time, expected
+  with the ADR 0006 swap, together with a re-measurement of step 1 to first paint.
+  The requirement itself (section 30.1, REQ-UIX-008) is unchanged.
+
+### Gate outcome (addendum)
+
+**Owner decision:** the Phase 4 performance gate (section 30.5) is **closed by
+explicit exception**, not by a pass of ADR 0008 step 2. Reason 1 is resolved by
+measurement. Reason 2 is **not claimed as passed**: its literal requirement could
+not be observed while the bound repository answers before any frame. The first
+onstage Articles frame is observed and tested not to be blank, and the loading
+case is covered by the new integration test
+(`mobile/test/integration/articles_first_frame_test.dart`). Physical-device
+verification of step 2 remains required in Phase 5, as above. This is an exception
+to ADR 0008's "That phase gate must", recorded in the same form as the S11-D10
+exception above. It differs from the Context and Consequences above, which
+expected ADR 0008 to be superseded at this gate.
+
+### ADR outcomes (addendum)
+
+- **ADR 0008 remains Accepted.** Step 2 was not observed and step 4 is not done;
+  its verification is carried to Phase 5 as above.
+- **This record remains Accepted.**
