@@ -82,6 +82,10 @@ _RATE_LIMIT_KATS = {
         str(KAT_USER_ID),
         "dc16763812d8988d528e876ce69b69dc4febdddf553e21675a9507cbd51d7fd4",
     ),
+    HashPurpose.RL_CONTENT_READ: (
+        str(KAT_USER_ID),
+        "cca6adc2e827f3057a4f662ee16cb4560af109f26a1aba19e3bfd6c0bf01769f",
+    ),
 }
 
 
@@ -103,6 +107,7 @@ def test_the_purpose_labels_are_exactly_the_approved_ones() -> None:
         "rl:login",
         "rl:register",
         "rl:refresh",
+        "rl:content_read",
     }
 
 

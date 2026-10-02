@@ -262,6 +262,10 @@ _AUTH = {
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"PATCH"})),
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"DELETE"})),
 }
+_ARTICLES = {  # Phase 5 (§9.8, ADR 0012)
+    (f"{TEST_BASE_PATH}/articles", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/articles/{{id}}", frozenset({"GET"})),
+}
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),
     ("/docs", frozenset({"GET", "HEAD"})),
@@ -272,9 +276,9 @@ _DOCS = {
 @pytest.mark.parametrize(
     ("env", "expected"),
     [
-        (Environment.PRODUCTION, _HEALTH | _AUTH),
-        (Environment.STAGING, _HEALTH | _AUTH | _DOCS),
-        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _DOCS),
+        (Environment.PRODUCTION, _HEALTH | _AUTH | _ARTICLES),
+        (Environment.STAGING, _HEALTH | _AUTH | _ARTICLES | _DOCS),
+        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _ARTICLES | _DOCS),
     ],
 )
 def test_create_app_exposes_exactly_the_allowed_routes(

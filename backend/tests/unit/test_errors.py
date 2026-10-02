@@ -47,6 +47,7 @@ _SPEC_MESSAGES = {
     ErrorCode.AUTH_SESSION_EXPIRED: "Your session expired. Please sign in again.",
     ErrorCode.MEDIA_NOT_READY: "This video isn't available yet. Please check back soon.",
     ErrorCode.MEDIA_URL_EXPIRED: "Playback link expired. Tap play again.",
+    ErrorCode.ARTICLE_NOT_FOUND: "We couldn't find what you were looking for.",  # v3.3
 }
 
 _REQ_API_005 = {

@@ -1,5 +1,5 @@
 """Rate-limit rules without Redis — §9.6 (REQ-API-010); ADR 0011 (D1, D2, C6);
-Stage 4 S4-D3 to S4-D5, S4-D8, S4-D10 and correction C2.
+Stage 4 S4-D3 to S4-D5, S4-D8, S4-D10 and correction C2; ADR 0012 (content reads).
 
 The header arithmetic is the pure ``decide`` function the limiter itself uses.
 Subjects, keys and script arguments are observed through a test double that
@@ -24,6 +24,7 @@ from app.core.errors import AppError, ErrorCode
 from app.core.identifiers import HashPurpose, IdentifierHasher
 from app.core.rate_limit import (
     _SCRIPT,
+    CONTENT_READ,
     LOGIN,
     REFRESH,
     REGISTER,
@@ -77,6 +78,11 @@ def test_the_groups_are_exactly_section_9_6() -> None:
         "refresh",
         HashPurpose.RL_REFRESH,
         (Window(30, 3_600),),
+    )
+    assert (CONTENT_READ.name, CONTENT_READ.purpose, CONTENT_READ.windows) == (
+        "content_read",
+        HashPurpose.RL_CONTENT_READ,
+        (Window(300, 60),),
     )
 
 
@@ -334,6 +340,18 @@ async def test_refresh_keys_hash_the_verified_sub(settings: Settings) -> None:
     assert args[2:] == [30, 3_600_000]
 
 
+async def test_content_read_keys_hash_the_user_id(settings: Settings) -> None:
+    limiter, driver = _limiter(settings, _ALLOWED_ONE_WINDOW)
+    user_id = uuid.uuid4()
+    digest = IdentifierHasher(settings).digest(HashPurpose.RL_CONTENT_READ, str(user_id))
+
+    await limiter.check_content_read(user_id)
+
+    ((keys, args),) = driver.calls
+    assert keys == _keys("content_read", digest, 60)
+    assert args[2:] == [300, 60_000]
+
+
 async def test_refresh_refuses_access_claims(settings: Settings) -> None:
     limiter, driver = _limiter(settings, _ALLOWED_ONE_WINDOW)
 
@@ -347,13 +365,17 @@ async def test_no_raw_identifier_reaches_redis(settings: Settings) -> None:
     login, login_driver = _limiter(settings, _ALLOWED_LOGIN)
     single, single_driver = _limiter(settings, _ALLOWED_ONE_WINDOW)
     claims = _claims(TokenType.REFRESH)
+    reader = uuid.uuid4()
 
     await login.check_login(_request(), EMAIL)
     await single.check_register(_request())
     await single.check_refresh(claims)
+    await single.check_content_read(reader)
 
     sent = repr(login_driver.calls + single_driver.calls)
     for raw in (IP, EMAIL, EMAIL.split("@")[0], str(claims.sub), claims.sub.hex):
+        assert raw not in sent
+    for raw in (str(reader), reader.hex):
         assert raw not in sent
 
 
@@ -395,11 +417,12 @@ async def test_disabled_mode_never_calls_redis(settings: Settings) -> None:
     await limiter.check_login(_request(), EMAIL)
     await limiter.check_register(_request())
     await limiter.check_refresh(_claims(TokenType.REFRESH))
+    await limiter.check_content_read(uuid.uuid4())
 
     assert driver.calls == []
 
 
-def test_the_limiter_exposes_only_the_three_checks() -> None:
+def test_the_limiter_exposes_only_the_four_checks() -> None:
     public: dict[str, Any] = {k: v for k, v in vars(RateLimiter).items() if not k.startswith("_")}
 
-    assert set(public) == {"check_login", "check_register", "check_refresh"}
+    assert set(public) == {"check_login", "check_register", "check_refresh", "check_content_read"}
