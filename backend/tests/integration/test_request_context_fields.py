@@ -262,9 +262,15 @@ _AUTH = {
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"PATCH"})),
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"DELETE"})),
 }
-_ARTICLES = {  # Phase 5 (§9.8, ADR 0012)
+_ARTICLES = {  # Phase 5 content reads (§9.8, ADR 0012)
     (f"{TEST_BASE_PATH}/articles", frozenset({"GET"})),
     (f"{TEST_BASE_PATH}/articles/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/cases", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/cases/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/institutions", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/institutions/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/concepts", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/concepts/{{id}}", frozenset({"GET"})),
 }
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),

@@ -13,22 +13,23 @@ is deferred to the offline cache (§31; ADR 0012, OA10).
 
 The OpenAPI document names the 400 ``VALIDATION_FAILED`` envelope and a
 ``default`` error response, so FastAPI does not advertise the 422 these routes
-never return (Phase 2 evidence, observation 6).
+never return (``app/api/v1/responses.py``).
 """
 
 from __future__ import annotations
 
 import uuid
-from typing import Annotated, Any
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path
 
 from app.api.v1.articles.dependencies import ListQuery, Service
 from app.api.v1.auth.dependencies import CurrentPrincipal
+from app.api.v1.responses import error_responses
 from app.core.deps import get_rate_limiter
 from app.core.rate_limit import RateLimiter
 from app.schemas.articles import ArticleDetail, ArticleListItem
-from app.schemas.envelope import Envelope, ErrorEnvelope, PageEnvelope
+from app.schemas.envelope import Envelope, PageEnvelope
 
 router = APIRouter(prefix="/articles", tags=["articles"])
 
@@ -37,18 +38,10 @@ Limiter = Annotated[RateLimiter, Depends(get_rate_limiter)]
 ArticleId = Annotated[uuid.UUID, Path(alias="id")]
 
 
-def _errors(*statuses: int) -> dict[int | str, dict[str, Any]]:
-    responses: dict[int | str, dict[str, Any]] = {
-        status: {"model": ErrorEnvelope} for status in statuses
-    }
-    responses["default"] = {"model": ErrorEnvelope, "description": "Any other error (§9.2)"}
-    return responses
-
-
 @router.get(
     "",
     response_model=PageEnvelope[ArticleListItem],
-    responses=_errors(400, 401, 429, 503),
+    responses=error_responses(400, 401, 429, 503),
     summary="List Articles",
 )
 async def list_articles(
@@ -62,7 +55,7 @@ async def list_articles(
 @router.get(
     "/{id}",
     response_model=Envelope[ArticleDetail],
-    responses=_errors(400, 401, 404, 429, 503),
+    responses=error_responses(400, 401, 404, 429, 503),
     summary="An Article",
 )
 async def get_article(

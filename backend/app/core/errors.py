@@ -61,6 +61,9 @@ class ErrorCode(StrEnum):
     CONFLICT_EMAIL_ALREADY_REGISTERED = "CONFLICT_EMAIL_ALREADY_REGISTERED"
     # Raisable — content reads (Phase 5, §9.8 REQ-API-013, ADR 0012).
     ARTICLE_NOT_FOUND = "ARTICLE_NOT_FOUND"
+    CASE_NOT_FOUND = "CASE_NOT_FOUND"
+    INSTITUTION_NOT_FOUND = "INSTITUTION_NOT_FOUND"
+    CONCEPT_NOT_FOUND = "CONCEPT_NOT_FOUND"
     # Raisable, but outside §9.3: the table has no row for HTTP 405. Recorded
     # as a contract gap for a later controlled specification update.
     METHOD_NOT_ALLOWED = "METHOD_NOT_ALLOWED"
@@ -112,6 +115,9 @@ CATALOG: dict[ErrorCode, ErrorSpec] = {
         409, "An account with this email already exists."
     ),
     ErrorCode.ARTICLE_NOT_FOUND: ErrorSpec(404, "We couldn't find what you were looking for."),
+    ErrorCode.CASE_NOT_FOUND: ErrorSpec(404, "We couldn't find what you were looking for."),
+    ErrorCode.INSTITUTION_NOT_FOUND: ErrorSpec(404, "We couldn't find what you were looking for."),
+    ErrorCode.CONCEPT_NOT_FOUND: ErrorSpec(404, "We couldn't find what you were looking for."),
     ErrorCode.AI_INSUFFICIENT_EVIDENCE: ErrorSpec(
         None, "I couldn't find enough source material to answer that reliably."
     ),

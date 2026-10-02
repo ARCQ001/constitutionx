@@ -14,8 +14,9 @@ from dataclasses import dataclass
 from app.core.errors import AppError, ErrorCode
 from app.core.pagination import PageParams
 from app.repositories.articles_repo import LIST_COLUMNS, ArticleFilters, ArticlesRepository
-from app.schemas.articles import ArticleDetail, ArticleListItem, SourceProvenance
+from app.schemas.articles import ArticleDetail, ArticleListItem
 from app.schemas.envelope import PageEnvelope
+from app.schemas.provenance import SourceProvenance
 
 _LIST_FIELDS = tuple(column.key for column in LIST_COLUMNS)
 

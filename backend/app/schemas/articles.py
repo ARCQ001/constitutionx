@@ -8,37 +8,25 @@ governance fields, never ``official_text``, ``simplified_explanation`` or
 source and the review state, not a person's account.
 
 Timestamps are UTC ISO-8601 with ``Z`` at second precision, as in the
-authentication responses (§9.1; ADR 0011, C9).
+authentication responses (§9.1; ADR 0011, C9). The source and the timestamp
+format are shared by every content read (``app/schemas/provenance.py``).
 """
 
 from __future__ import annotations
 
 import uuid
-from datetime import UTC, date, datetime
+from datetime import datetime
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, field_serializer
 
-from app.db.models.enums import SourceType, VerificationStatus
+from app.db.models.enums import VerificationStatus
 from app.schemas.jsonb.content import KeyPoints
-
-
-def _utc_whole_seconds(value: datetime) -> str:
-    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+from app.schemas.provenance import SourceProvenance
+from app.schemas.provenance import utc_whole_seconds as _utc_whole_seconds
 
 
 class _Response(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-
-
-class SourceProvenance(_Response):
-    """The ``content_source`` an Article was taken from (§12)."""
-
-    id: uuid.UUID
-    authority: str
-    document: str
-    source_type: SourceType | None
-    version: str
-    effective_date: date | None
 
 
 class ArticleListItem(_Response):
