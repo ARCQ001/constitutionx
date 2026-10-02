@@ -1,0 +1,7 @@
+{
+  "engineEnterTimestampMicros": 98042419081,
+  "timeToFrameworkInitMicros": 1022727,
+  "timeToFirstFrameRasterizedMicros": 1907736,
+  "timeToFirstFrameMicros": 1310001,
+  "timeAfterFrameworkInitMicros": 287274
+}

@@ -1,0 +1,172 @@
+{
+  "transition_runs": [
+    {
+      "run": 1,
+      "push_frame": 1332,
+      "first_visible_frame": 1333,
+      "first_content_frame": 1333,
+      "frames_after_push": 1,
+      "first_content": "empty state",
+      "skeleton_seen": false,
+      "push_to_first_content_ms": 78.054,
+      "frames": [
+        {
+          "frame": 1332,
+          "route": true,
+          "articles": false,
+          "empty": false,
+          "skeleton": false,
+          "list": false
+        },
+        {
+          "frame": 1333,
+          "route": true,
+          "articles": true,
+          "empty": true,
+          "skeleton": false,
+          "list": false
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "push_frame": 2870,
+      "first_visible_frame": 2871,
+      "first_content_frame": 2871,
+      "frames_after_push": 1,
+      "first_content": "empty state",
+      "skeleton_seen": false,
+      "push_to_first_content_ms": 40.969,
+      "frames": [
+        {
+          "frame": 2870,
+          "route": true,
+          "articles": false,
+          "empty": false,
+          "skeleton": false,
+          "list": false
+        },
+        {
+          "frame": 2871,
+          "route": true,
+          "articles": true,
+          "empty": true,
+          "skeleton": false,
+          "list": false
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "push_frame": 4385,
+      "first_visible_frame": 4386,
+      "first_content_frame": 4386,
+      "frames_after_push": 1,
+      "first_content": "empty state",
+      "skeleton_seen": false,
+      "push_to_first_content_ms": 38.648,
+      "frames": [
+        {
+          "frame": 4385,
+          "route": true,
+          "articles": false,
+          "empty": false,
+          "skeleton": false,
+          "list": false
+        },
+        {
+          "frame": 4386,
+          "route": true,
+          "articles": true,
+          "empty": true,
+          "skeleton": false,
+          "list": false
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "push_frame": 5919,
+      "first_visible_frame": 5920,
+      "first_content_frame": 5920,
+      "frames_after_push": 1,
+      "first_content": "empty state",
+      "skeleton_seen": false,
+      "push_to_first_content_ms": 43.526,
+      "frames": [
+        {
+          "frame": 5919,
+          "route": true,
+          "articles": false,
+          "empty": false,
+          "skeleton": false,
+          "list": false
+        },
+        {
+          "frame": 5920,
+          "route": true,
+          "articles": true,
+          "empty": true,
+          "skeleton": false,
+          "list": false
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "push_frame": 7466,
+      "first_visible_frame": 7467,
+      "first_content_frame": 7467,
+      "frames_after_push": 1,
+      "first_content": "empty state",
+      "skeleton_seen": false,
+      "push_to_first_content_ms": 48.863,
+      "frames": [
+        {
+          "frame": 7466,
+          "route": true,
+          "articles": false,
+          "empty": false,
+          "skeleton": false,
+          "list": false
+        },
+        {
+          "frame": 7467,
+          "route": true,
+          "articles": true,
+          "empty": true,
+          "skeleton": false,
+          "list": false
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "push_frame": 8982,
+      "first_visible_frame": 8983,
+      "first_content_frame": 8983,
+      "frames_after_push": 1,
+      "first_content": "empty state",
+      "skeleton_seen": false,
+      "push_to_first_content_ms": 49.211,
+      "frames": [
+        {
+          "frame": 8982,
+          "route": true,
+          "articles": false,
+          "empty": false,
+          "skeleton": false,
+          "list": false
+        },
+        {
+          "frame": 8983,
+          "route": true,
+          "articles": true,
+          "empty": true,
+          "skeleton": false,
+          "list": false
+        }
+      ]
+    }
+  ]
+}
