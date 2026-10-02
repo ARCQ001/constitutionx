@@ -1,6 +1,6 @@
 # ADR 0012 — Phase 5 content API decisions
 
-- **Status:** Proposed. Awaiting the owner's approval of A1–A6 and of the inputs under "Owner inputs".
+- **Status:** Accepted (owner approval 2026-10-02, recorded in the appended section "Owner approval")
 - **Date:** 2026-10-02
 - **Phase:** 5 (core content APIs)
 - **Decision owner:** project owner
@@ -367,3 +367,98 @@ authenticated caller.
 - The omitted Articles, amendment notes, struck-down words and pending amendments are
   served exactly as the source prints them, with no schema change.
 - ADR 0008 can be closed in Phase 5 under Option A, but only with physical evidence.
+
+## Owner approval (2026-10-02)
+
+Appended under ADR 0001 (append-only). Nothing above this section has been edited
+except the status line. Where an approval narrows or amends a proposal above, this
+section governs.
+
+### Approvals as given
+
+| # | Owner approval | Effect on this record |
+|---|---|---|
+| OA1 | The owner is the named **Content Reviewer** for all Constitution Article verification | Resolves owner input 4. The extraction author (the agent) is never the reviewer, so REQ-REV-002 holds |
+| OA2 | **A1–A6 approved exactly as proposed** | Resolves owner input 1. The API contract and gates above are approved, subject to OA9 and OA10 |
+| OA3 | "Option A" approved. The §30.1 first-content gate is the **first painted destination frame, showing either the skeleton or real content, with non-zero destination opacity**. ADR 0008 step 2 is superseded **only if** its approved first-painted skeleton observation is actually demonstrated | Refines O3; see "Interpretations recorded" below. ADR 0008 is not edited here |
+| OA4 | The Constitution source PDF is approved | Resolves owner input 3; see A1 values below |
+| OA5 | Source: Government of India, Ministry of Law and Justice, Legislative Department, "The Constitution of India [As on 1st May, 2026] 2026" | The citation of the A1 row |
+| OA6 | Part III is the Phase 5 Article dataset | Confirms A2 |
+| OA7 | No fabricated or placeholder Article text | Confirms A4 and A6 (REQ-AGT-003, §41.5) |
+| OA8 | Cases, Institutions and Concepts: no content rows in Phase 5 | Resolves owner input 6 and P5-C3 for Phase 5 |
+| OA9 | The Phase 5 gated device path is **Sign-in → Articles list only** | Amends G5; see below |
+| OA10 | No cache implementation in Phase 5. Caching of authenticated responses stays deferred to Phase 19 | Confirms P5-C2. Amends the API contract: no Redis content cache even if p95 misses its budget. A miss stops the work and is reported, as a failed gate |
+| OA11 | Physical device: POCO M4 Pro, Android 13, 90 Hz, with the same device and protocol family as Phase 4 | Resolves owner input 9 |
+| OA12 | `purpose.md` v3.3 update: **yes** | Resolves owner input 8; scope below |
+| OA13 | `pdfminer.six` approved, **only** for deterministic PDF text extraction | Resolves owner input 5 (REQ-AGT-011) |
+| OA14 | The PDF must not be committed to git | Confirms A1 (REQ-GIT-015) |
+| OA15 | Extracted Article content may be committed, stored and served; the owner has approved the source and its use in the project | Resolves owner input 2 (REQ-CNT-007); the licence note is below |
+| OA16 | Every Article is reviewed by the owner before it can be marked `verified` | Confirms A5. Extraction success never verifies anything |
+| OA17 | Each verification record is tied to the exact fingerprint of the extracted text that was reviewed | Confirms A5's ledger hash rule |
+
+### A1 values, as approved
+
+| Column | Value |
+|---|---|
+| `authority` | Government of India, Ministry of Law and Justice, Legislative Department |
+| `document` | The Constitution of India |
+| `source_type` | `constitution` |
+| `version` | `2026-05-01` |
+| `effective_date` | `2026-05-01` |
+| `checksum` | `sha256:4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b` |
+| `retrieved_at` | `NULL`. The column is nullable and no retrieval time was supplied; a local file timestamp is not evidence of retrieval |
+| `licence_note` | "Approved by the project owner on 2026-10-02 (ADR 0012) as the authoritative source for ConstitutionX: Government of India, Ministry of Law and Justice, Legislative Department, The Constitution of India [As on 1st May, 2026] 2026. Extracted text may be committed, stored and served within the project. The source PDF is not redistributed and is not committed to git." |
+
+### Interpretations recorded
+
+- **The "A3" label.** The owner's approval titled "A3: OPTION A" describes the ADR 0008
+  first-content decision, which this record lists as **O3**. A3 above is the
+  `official_text` format, and it is approved under OA2 with the rest of A1–A6. OA3 is
+  therefore read as refining O3; A3 is unchanged.
+- **First content (§30.1).** For the transition budget, first content is the first
+  painted frame of the destination screen, at non-zero opacity, showing either its
+  skeleton or its real content. Real content painted before any skeleton passes. No
+  artificial delay is added.
+- **ADR 0008.** Step 2 is superseded only by an actual observation of the approved
+  first-painted skeleton. If the gated runs paint real content first, the §30.1 budget
+  can pass under OA3 while ADR 0008 step 2 stays open, and the evidence will say so.
+
+### Amended gate G5 (supersedes the G5 row above)
+
+| Gate | Passes when |
+|---|---|
+| G5 Performance | **Backend:** list and detail p95 ≤ 300 ms at 8 concurrent (the Phase 4 method), and the largest response measured against 512 KB. **Device**, only on **Sign-in → Articles list**, on the POCO M4 Pro (OA11) in a profile build: route push to the first painted destination frame (OA3) ≤ 400 ms over several runs, judged under OA3, with the ADR 0011 carry-over (step 2 observed while the repository takes real network time; step 1 re-measured). List → detail is not a gated device path in Phase 5. The device-gate harness is prepared and shown for **explicit approval before any measurement** is run |
+
+The Article detail screen (A6, mobile contract) is still built and tested. Only its
+device measurement is out of the Phase 5 gate.
+
+### Scope of the `purpose.md` v3.3 update (OA12)
+
+Only the approved Phase 5 API and content changes:
+
+- §8.2: `pdfminer.six` for PDF text extraction in `backend/scripts/` only (OA13).
+- §9.8 (new, REQ-API-013): the content read contract from "API contract" above, including
+  the four `*_NOT_FOUND` codes and caching deferred to Phase 19 (OA10).
+- §12: REQ-CNT-010 (the A3 `official_text` format) and REQ-CNT-011 (the A5 review ledger,
+  tied to the text fingerprint and the source pages; OA16, OA17).
+- §13: REQ-ING-008 (span-level, checksum-verified, deterministic extraction; the PDF stays
+  git-ignored; OA14).
+- §34: the four `*_NOT_FOUND` messages.
+- Version 3.2 → 3.3, with a change-log row.
+
+The OA3 first-content interpretation stays in this record. It interprets §30.1 without
+changing its wording (ADR 0001).
+
+### Owner inputs: status
+
+| Input | Status |
+|---|---|
+| 1 A1–A6 | Approved (OA2) |
+| 2 Licence note and use | Approved (OA15); text above |
+| 3 PDF origin | Approved (OA4, OA5). `retrieved_at` stays `NULL` |
+| 4 Content Reviewer | The owner (OA1). **Still needed at review time:** the email of the owner's app account in each environment where decisions are applied, so the ledger resolves to a real `reviewer_id` (REQ-CNT-009) |
+| 5 `pdfminer.six` | Approved (OA13) |
+| 6 No Cases, Institutions or Concepts rows | Approved (OA8) |
+| 7 P5-C1, P5-C2 | P5-C2 confirmed (OA10). P5-C1 accepted with the approved contract (OA2) |
+| 8 `purpose.md` v3.3 | Approved (OA12); scope above |
+| 9 Device | POCO M4 Pro (OA11) |
