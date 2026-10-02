@@ -17,6 +17,11 @@ dependencies = [
   "sqlalchemy[asyncio]==2.0.54",
   "alembic==1.20.0",
   "asyncpg==0.31.0",
+  # Phase 4 auth (ADR 0011, K6): Argon2id password hashing (REQ-SEC-002),
+  # HS256 JWTs (REQ-SEC-007) and the section 8.2 async Redis client.
+  "argon2-cffi==25.1.0",
+  "PyJWT==2.15.0",
+  "redis==8.1.0",
 ]
 
 [project.optional-dependencies]
@@ -96,6 +101,7 @@ addopts = "-q --strict-markers --strict-config"
 [tool.coverage.run]
 source = ["app"]
 branch = true
+concurrency = ["greenlet", "thread"]
 
 [tool.coverage.report]
 show_missing = true

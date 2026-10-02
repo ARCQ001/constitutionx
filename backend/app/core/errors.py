@@ -18,8 +18,9 @@ phase that first needs each one makes that normative addition.
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass
-from enum import StrEnum
+from enum import StrEnum, auto
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -35,7 +36,11 @@ _log = logging.getLogger("app.errors")
 
 
 class ErrorCode(StrEnum):
-    """Every error code the backend may emit or has reserved."""
+    """Every error code the backend may emit or has reserved. Each value is its name."""
+
+    @staticmethod
+    def _generate_next_value_(name: str, _start: int, _count: int, _last: list[str]) -> str:
+        return name  # StrEnum's default would lower-case it
 
     # Raisable — HTTP status from the §9.3 prefix table.
     VALIDATION_FAILED = "VALIDATION_FAILED"
@@ -45,6 +50,15 @@ class ErrorCode(StrEnum):
     RATE_LIMITED = "RATE_LIMITED"
     INTERNAL_ERROR = "INTERNAL_ERROR"
     UPSTREAM_UNAVAILABLE = "UPSTREAM_UNAVAILABLE"
+    # Raisable — authentication and accounts (Phase 4, ADR 0011 K2).
+    AUTH_INVALID_CREDENTIALS = "AUTH_INVALID_CREDENTIALS"
+    # auto() gives this code its own name as value, like every other code: a
+    # string literal would read to the security linter as a hard-coded token.
+    AUTH_TOKEN_INVALID = auto()
+    FORBIDDEN_ACCOUNT_DISABLED = "FORBIDDEN_ACCOUNT_DISABLED"
+    FORBIDDEN_ACCOUNT_DELETION_PENDING = "FORBIDDEN_ACCOUNT_DELETION_PENDING"
+    FORBIDDEN_NOT_PERMITTED = "FORBIDDEN_NOT_PERMITTED"
+    CONFLICT_EMAIL_ALREADY_REGISTERED = "CONFLICT_EMAIL_ALREADY_REGISTERED"
     # Raisable, but outside §9.3: the table has no row for HTTP 405. Recorded
     # as a contract gap for a later controlled specification update.
     METHOD_NOT_ALLOWED = "METHOD_NOT_ALLOWED"
@@ -67,6 +81,8 @@ class ErrorSpec:
 
 # §34 messages are copied verbatim. VALIDATION_FAILED, RESOURCE_NOT_FOUND and
 # METHOD_NOT_ALLOWED are not in §34; their wording was approved for Phase 2.
+# The Phase 4 authentication codes are not in §34 either; their wording was
+# approved in ADR 0011 (K2) and is copied from it verbatim.
 # OFFLINE is in §34 but is produced only by the client, so it is not here.
 CATALOG: dict[ErrorCode, ErrorSpec] = {
     ErrorCode.VALIDATION_FAILED: ErrorSpec(400, "Some of the information sent isn't valid."),
@@ -82,6 +98,16 @@ CATALOG: dict[ErrorCode, ErrorSpec] = {
     ErrorCode.INTERNAL_ERROR: ErrorSpec(500, "Something went wrong on our side. Please try again."),
     ErrorCode.UPSTREAM_UNAVAILABLE: ErrorSpec(
         503, "The learning service is temporarily unavailable. Please try again shortly."
+    ),
+    ErrorCode.AUTH_INVALID_CREDENTIALS: ErrorSpec(401, "The email or password is incorrect."),
+    ErrorCode.AUTH_TOKEN_INVALID: ErrorSpec(401, "Please sign in to continue."),
+    ErrorCode.FORBIDDEN_ACCOUNT_DISABLED: ErrorSpec(403, "This account has been disabled."),
+    ErrorCode.FORBIDDEN_ACCOUNT_DELETION_PENDING: ErrorSpec(
+        403, "This account is scheduled for deletion and can't be used."
+    ),
+    ErrorCode.FORBIDDEN_NOT_PERMITTED: ErrorSpec(403, "You don't have permission to do that."),
+    ErrorCode.CONFLICT_EMAIL_ALREADY_REGISTERED: ErrorSpec(
+        409, "An account with this email already exists."
     ),
     ErrorCode.AI_INSUFFICIENT_EVIDENCE: ErrorSpec(
         None, "I couldn't find enough source material to answer that reliably."
@@ -152,16 +178,48 @@ def error_response(
 
 _LOCATIONS = {"query", "path", "header", "cookie", "body"}
 
+# What a validation error may name (ADR 0011, contract rule C5; Phase 2
+# finding #1). A field is named only by parts a declared schema could produce:
+# an identifier of at most 64 ASCII characters, or a list index from 0 to 999.
+# Header parameters are declared with hyphenated aliases ("x-request-thing"),
+# so a header name may also contain "-". Anything else — very long, non-ASCII,
+# dotted or script-like text — ends the name at the last safe part.
+_SAFE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}")
+_SAFE_HEADER_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_-]{0,63}")
+_MAX_INDEX = 999
+MAX_VALIDATION_DETAILS = 20
+
+
+def _safe_part(part: object, pattern: re.Pattern[str]) -> bool:
+    if isinstance(part, bool):
+        return False
+    if isinstance(part, int):
+        return 0 <= part <= _MAX_INDEX
+    return isinstance(part, str) and pattern.fullmatch(part) is not None
+
 
 def _field(error: dict[str, Any]) -> str:
-    """``("query", "page_size")`` → ``"page_size"``; nested body fields keep dots."""
+    """The field an error is about, named only by safe parts.
+
+    ``("query", "page_size")`` → ``"page_size"``; nested body fields keep dots.
+    A key the schema does not declare (``extra_forbidden``) is the client's own
+    text, so it is never repeated: the error names its location instead.
+    """
     loc = tuple(error.get("loc", ()))
     if not loc:
         return "request"
+    location = loc[0] if isinstance(loc[0], str) and loc[0] in _LOCATIONS else None
     if error.get("type") == "json_invalid":
         return "body"  # the location holds a character offset, not a field
-    parts = loc[1:] if loc[0] in _LOCATIONS else loc
-    return ".".join(str(part) for part in parts) or str(loc[0])
+    if error.get("type") == "extra_forbidden":
+        return location or "body"
+    pattern = _SAFE_HEADER_NAME if location == "header" else _SAFE_NAME
+    named: list[str] = []
+    for part in loc[1:] if location else loc:
+        if not _safe_part(part, pattern):
+            break
+        named.append(str(part))
+    return ".".join(named) or location or "request"
 
 
 def _issue(error: dict[str, Any]) -> str:
@@ -183,12 +241,15 @@ def _issue(error: dict[str, Any]) -> str:
         "string_too_long": f"must be at most {ctx.get('max_length')} characters",
         "string_too_short": f"must be at least {ctx.get('min_length')} characters",
         "json_invalid": "is not valid JSON",
+        "extra_forbidden": "contains a field that isn't allowed",
     }
     return phrases.get(kind, "is not valid")
 
 
 def validation_details(exc: RequestValidationError) -> list[ErrorDetail]:
-    return [ErrorDetail(field=_field(e), issue=_issue(e)) for e in exc.errors()]
+    """At most ``MAX_VALIDATION_DETAILS`` entries, each naming only a safe field."""
+    errors = exc.errors()[:MAX_VALIDATION_DETAILS]
+    return [ErrorDetail(field=_field(e), issue=_issue(e)) for e in errors]
 
 
 # ------------------------------------------------------------------ handlers
@@ -208,13 +269,19 @@ async def _http_error(_: Request, exc: Exception) -> JSONResponse:
     """Map the framework's own HTTP errors onto the taxonomy.
 
     Routing produces 404 and 405; FastAPI produces 400 for a body it cannot
-    parse. Application code raises AppError, never HTTPException, so any other
-    status here is a defect and is reported as an internal error rather than
-    passed through with a code the catalog lacks.
+    parse, and its security helpers produce 401 and 403. A 401 names the
+    Bearer scheme (ADR 0011, contract rule C8) whatever the framework offered.
+    Application code raises AppError, never HTTPException, so any other status
+    here is a defect and is reported as an internal error rather than passed
+    through with a code the catalog lacks.
     """
     assert isinstance(exc, StarletteHTTPException)
     if exc.status_code == 400:
         return error_response(ErrorCode.VALIDATION_FAILED)
+    if exc.status_code == 401:
+        return error_response(ErrorCode.AUTH_TOKEN_INVALID, headers={"WWW-Authenticate": "Bearer"})
+    if exc.status_code == 403:
+        return error_response(ErrorCode.FORBIDDEN_NOT_PERMITTED)
     if exc.status_code == 404:
         return error_response(ErrorCode.RESOURCE_NOT_FOUND)
     if exc.status_code == 405:

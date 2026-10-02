@@ -32,11 +32,13 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
-from app.core.request_context import get_request_id
+from app.core.request_context import get_request_id, get_user_id_hash, is_user_id_hash
 
 # Optional fields a caller may attach through ``extra``. Everything else is
-# ignored. ``user_id_hash`` is only ever a hash (REQ-OBS-003); nothing sets it
-# until authentication exists (Phase 4).
+# ignored. ``user_id_hash`` comes from the request context (set by
+# ``record_user_id_hash``); one passed through ``extra`` is kept only if it is
+# a 64-character lower-case hex hash, so a raw id can never be logged
+# (REQ-OBS-003; ADR 0011, S4-D6).
 _FIELDS = ("user_id_hash", "latency_ms", "status_code", "error_code", "method", "path")
 
 # --- key/value redaction ----------------------------------------------------
@@ -130,7 +132,7 @@ class JsonFormatter(logging.Formatter):
             ),
             "level": record.levelname,
             "request_id": get_request_id() or None,
-            "user_id_hash": None,
+            "user_id_hash": get_user_id_hash(),
             "module": record.name,
             "event": redact(record.getMessage()),
             "latency_ms": None,
@@ -139,8 +141,9 @@ class JsonFormatter(logging.Formatter):
         }
         for name in _FIELDS:
             value = getattr(record, name, None)
-            if value is not None:
-                entry[name] = redact(value) if isinstance(value, str) else value
+            if value is None or (name == "user_id_hash" and not is_user_id_hash(value)):
+                continue
+            entry[name] = redact(value) if isinstance(value, str) else value
         if record.exc_info and record.exc_info[0] is not None:
             exc_type, _, tb = record.exc_info
             entry["exc_type"] = exc_type.__name__

@@ -71,6 +71,11 @@ def test_every_code_is_catalogued() -> None:
     assert set(CATALOG) == set(ErrorCode)
 
 
+def test_every_code_value_is_its_name() -> None:
+    """Including AUTH_TOKEN_INVALID, whose value comes from auto()."""
+    assert [code.value for code in ErrorCode] == [code.name for code in ErrorCode]
+
+
 @pytest.mark.parametrize(
     "code", [c for c in ErrorCode if not is_reserved(c) and c is not ErrorCode.METHOD_NOT_ALLOWED]
 )
@@ -87,6 +92,49 @@ def test_method_not_allowed_is_405_outside_the_table() -> None:
 @pytest.mark.parametrize("code", list(_SPEC_MESSAGES))
 def test_messages_are_the_section_34_text(code: ErrorCode) -> None:
     assert CATALOG[code].message == _SPEC_MESSAGES[code]
+
+
+# ADR 0011 (K2): the Phase 4 authentication codes, status and wording verbatim.
+_ADR_0011 = {
+    ErrorCode.AUTH_INVALID_CREDENTIALS: (401, "The email or password is incorrect."),
+    ErrorCode.AUTH_TOKEN_INVALID: (401, "Please sign in to continue."),
+    ErrorCode.FORBIDDEN_ACCOUNT_DISABLED: (403, "This account has been disabled."),
+    ErrorCode.FORBIDDEN_ACCOUNT_DELETION_PENDING: (
+        403,
+        "This account is scheduled for deletion and can't be used.",
+    ),
+    ErrorCode.FORBIDDEN_NOT_PERMITTED: (403, "You don't have permission to do that."),
+    ErrorCode.CONFLICT_EMAIL_ALREADY_REGISTERED: (
+        409,
+        "An account with this email already exists.",
+    ),
+}
+
+
+@pytest.mark.parametrize("code", list(_ADR_0011))
+def test_the_auth_codes_have_the_adr_0011_status_and_message(code: ErrorCode) -> None:
+    status, message = _ADR_0011[code]
+
+    assert (CATALOG[code].status, CATALOG[code].message) == (status, message)
+    assert _spec_status(code.value) == status  # §9.3 prefix table
+
+
+@pytest.mark.parametrize("code", list(_ADR_0011))
+def test_the_auth_codes_are_raisable(code: ErrorCode) -> None:
+    assert not is_reserved(code)
+    response = error_response(code)
+
+    assert response.status_code == _ADR_0011[code][0]
+    assert f'"code":"{code.value}"'.encode() in response.body
+
+
+def test_every_auth_code_is_listed_in_adr_0011() -> None:
+    """No auth or account code exists without its ADR 0011 wording."""
+    auth_like = {c for c in ErrorCode if c.value.startswith(("AUTH_", "FORBIDDEN_"))}
+
+    assert auth_like - {ErrorCode.AUTH_SESSION_EXPIRED} == {
+        c for c in _ADR_0011 if c is not ErrorCode.CONFLICT_EMAIL_ALREADY_REGISTERED
+    }
 
 
 def test_the_req_api_005_codes_are_reserved_not_raisable() -> None:
@@ -179,6 +227,97 @@ def test_validation_never_echoes_the_input() -> None:
     )
 
     assert "TOP-SECRET" not in rendered
+
+
+# ------------------------------------ bounded field names (ADR 0011, rule C5)
+
+_UNSAFE_NAMES = {
+    "10 KB": "k" * 10_240,
+    "just over 64": "n" * 65,
+    "unicode": "naïve_ключ",
+    "right-to-left override": "abc‮def",
+    "dotted": "profile.password",
+    "script-like": "<script>alert(1)</script>",
+    "leading digit": "1abc",
+    "space": "has space",
+    "empty": "",
+    "hyphen outside a header": "x-thing",
+}
+
+
+@pytest.mark.parametrize("name", list(_UNSAFE_NAMES.values()), ids=list(_UNSAFE_NAMES))
+def test_an_unsafe_name_falls_back_to_the_location(name: str) -> None:
+    details = _details([{"type": "missing", "loc": ("body", name)}])
+
+    assert details == [("body", "is required")]
+    if name:
+        assert name not in repr(details)
+
+
+@pytest.mark.parametrize("name", list(_UNSAFE_NAMES.values()), ids=list(_UNSAFE_NAMES))
+def test_an_unsafe_nested_name_keeps_the_safe_prefix(name: str) -> None:
+    details = _details([{"type": "missing", "loc": ("body", "profile", name, "inner")}])
+
+    assert details == [("profile", "is required")]
+
+
+def test_a_64_character_identifier_is_kept() -> None:
+    name = "a" * 64
+
+    assert _details([{"type": "missing", "loc": ("body", name)}]) == [(name, "is required")]
+
+
+@pytest.mark.parametrize(
+    ("loc", "field"),
+    [
+        (("body", "items", 0), "items.0"),
+        (("body", "items", 999), "items.999"),
+        (("body", "items", 1000), "items"),
+        (("body", "items", -1), "items"),
+        (("body", "items", True), "items"),
+        (("body", "items", 3, "name"), "items.3.name"),
+    ],
+)
+def test_list_indexes_are_named_from_0_to_999(loc: tuple[object, ...], field: str) -> None:
+    assert _details([{"type": "missing", "loc": loc}]) == [(field, "is required")]
+
+
+def test_a_declared_header_may_be_hyphenated() -> None:
+    """Header aliases are declared with hyphens; elsewhere a hyphen is unsafe."""
+    assert _details([{"type": "missing", "loc": ("header", "x-client-thing")}]) == [
+        ("x-client-thing", "is required")
+    ]
+    assert _details([{"type": "missing", "loc": ("header", "<x-evil>")}]) == [
+        ("header", "is required")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("loc", "field"),
+    [
+        (("body", "evil_but_tidy"), "body"),
+        (("body", "<script>"), "body"),
+        (("body", "profile", "extra"), "body"),
+        (("query", "debug"), "query"),
+    ],
+)
+def test_an_undeclared_key_is_never_named(loc: tuple[object, ...], field: str) -> None:
+    """extra_forbidden: the key is the client's own text, even when it looks tidy."""
+    details = _details([{"type": "extra_forbidden", "loc": loc, "input": 1}])
+
+    assert details == [(field, "contains a field that isn't allowed")]
+
+
+def test_at_most_20_details_are_returned() -> None:
+    errors: list[dict[str, object]] = [
+        {"type": "int_parsing", "loc": ("body", "numbers", i)} for i in range(50)
+    ]
+
+    details = _details(errors)
+
+    assert len(details) == 20
+    assert details[0] == ("numbers.0", "must be a whole number")
+    assert details[-1] == ("numbers.19", "must be a whole number")
 
 
 # -------------------------------------------------------------- error boundary

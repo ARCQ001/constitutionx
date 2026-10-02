@@ -1,9 +1,9 @@
 # CONSTITUTIONX — MASTER ENGINEERING SPECIFICATION
 
 **Document ID:** CX-SPEC
-**Version:** 3.1
+**Version:** 3.2
 **Status:** NORMATIVE — binding on all contributors and AI coding agents
-**Supersedes:** v3.0
+**Supersedes:** v3.1
 **Ship target:** Closed testing live on Google Play by 30 September 2026 (§52)
 **Project type:** Greenfield. Built from scratch. No legacy code reused.
 **Stack (frozen):** Flutter/Dart · Riverpod · GoRouter · Dio · Freezed · Drift · Python/FastAPI ·
@@ -44,6 +44,12 @@ PostgreSQL · Redis · Pinecone · Google Gemini · Object Storage + CDN · GitH
 | Reviewer identity | `reviewer_id` column only | **§50 named roles, author ≠ reviewer, review SLA** |
 | Play Store compliance | absent | **§51 closed testing, target API 36, data safety, reviewer credentials, AI reporting** |
 | Delivery plan | 24 open-ended phases | **§52 dated ship plan to 30 September, with the 14-day testing clock as the driver** |
+
+**v3.1 → v3.2**
+
+| Area | v3.1 | v3.2 |
+|---|---|---|
+| Identifier hashing | "`user_id` is hashed", method unspecified | **REQ-OBS-003 keyed HMAC-SHA-256 with a dedicated backend-only `IDENTIFIER_HASH_SECRET` (§39)** |
 
 **Module registry is still frozen at 20 (§4).** Video is a content type within Visual Learning, not a new
 module. Recommendation is a capability of Progress + Analytics, not a new module.
@@ -1311,7 +1317,7 @@ bookmarks, progress, playback). Client-supplied `user_id` is never trusted.
 
 | ID | Rule |
 |---|---|
-| REQ-SEC-015 | `.env`, API keys, JWT secret, DB password, storage credentials, keystores MUST NEVER be committed to GitHub. |
+| REQ-SEC-015 | `.env`, API keys, JWT secret, identifier-hash secret, DB password, storage credentials, keystores MUST NEVER be committed to GitHub. |
 | REQ-SEC-016 | Secrets come from environment variables or a secret manager; CI secret scanning is a blocking gate (§38). |
 | REQ-SEC-017 | Secrets MUST be rotatable without a code change. |
 | REQ-SEC-018 | If a secret is ever committed: **stop, rotate the secret, then clean history and report**. Deleting the file in a later commit is NOT a fix — the value stays in history. |
@@ -1374,7 +1380,9 @@ provider error codes, internal IDs. **REQ-ERR-003.** Every error state offers a 
 **REQ-OBS-002.** JSON logs with `timestamp, level, request_id, user_id_hash, module, event, latency_ms,
 status_code, error_code`.
 **REQ-OBS-003 (redaction).** Never logged: password, tokens, `Authorization`, full email, raw scenario input,
-API keys, signed URLs. `user_id` is hashed.
+API keys, signed URLs. `user_id` is hashed with HMAC-SHA-256 keyed by `IDENTIFIER_HASH_SECRET` (§39);
+an unkeyed hash is not sufficient. The same keyed hash produces `refresh_token.user_agent_hash` and the
+client identifiers in rate-limit keys (§9.6).
 
 ### 35.2 Backend metrics (REQ-OBS-004)
 
@@ -1588,6 +1596,7 @@ APP_ENV, LOG_LEVEL, API_BASE_PATH
 DATABASE_URL, DB_POOL_SIZE, DB_MAX_OVERFLOW
 REDIS_URL
 JWT_SECRET, JWT_ACCESS_TTL_SECONDS, JWT_REFRESH_TTL_SECONDS
+IDENTIFIER_HASH_SECRET
 GEMINI_API_KEY, GEMINI_MODEL, GEMINI_TEMPERATURE, GEMINI_MAX_OUTPUT_TOKENS, GEMINI_TIMEOUT_SECONDS
 EMBEDDING_MODEL, EMBEDDING_DIM
 PINECONE_API_KEY, PINECONE_INDEX, PINECONE_NAMESPACE
@@ -1596,6 +1605,10 @@ MEDIA_CDN_BASE_URL, MEDIA_SIGNED_URL_TTL_SECONDS
 RETRIEVAL_TOP_K, RETRIEVAL_MIN_SCORE, RAG_CONTEXT_TOKEN_BUDGET
 CORS_ALLOWED_ORIGINS, RATE_LIMIT_ENABLED
 ```
+
+`IDENTIFIER_HASH_SECRET` keys the REQ-OBS-003 hash. It is backend-only, at least 32 bytes, distinct from
+`JWT_SECRET`, and never sent to or embedded in the mobile app (REQ-FE-008). Rotating it breaks log
+correlation across the rotation point and resets rate-limit windows once.
 
 Flutter config (non-secret only): `API_BASE_URL`, `APP_ENV`, feature flags.
 
@@ -1790,7 +1803,7 @@ Scenario Engine · Role Play · Quiz · XP · Progress. Reduce scope by **narrow
 ```
 
 ### 43.2 Security audit (REQ-REL-002)
-Repository and **git history** scanned for `GEMINI_API_KEY`, `PINECONE_API_KEY`, `JWT_SECRET`, `MEDIA_SECRET_KEY`,
+Repository and **git history** scanned for `GEMINI_API_KEY`, `PINECONE_API_KEY`, `JWT_SECRET`, `IDENTIFIER_HASH_SECRET`, `MEDIA_SECRET_KEY`,
 `PASSWORD`, `TOKEN`, `Authorization`, `?key=`, `.env`. Zero production secrets anywhere.
 
 ### 43.3 AI trust audit (REQ-REL-003)

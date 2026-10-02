@@ -1,6 +1,6 @@
 # ADR 0007 — The non-retryable error state has no next action until Phase 4
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR 0011
 - **Date:** 2026-09-25
 - **Phase:** 1 (deferring to Phase 4)
 - **Requirements:** REQ-UIX-010 (unsatisfied for this state), REQ-ERR-003

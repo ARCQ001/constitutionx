@@ -8,16 +8,21 @@ test leaves the test database at ``head`` for the tests that follow.
 from __future__ import annotations
 
 import asyncio
+import io
 from dataclasses import dataclass
+from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.script import ScriptDirectory
+from pydantic import SecretStr
 from sqlalchemy import column, inspect, select, table
 from sqlalchemy.dialects.postgresql.base import PGInspector
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
 
+from app.core.config import Settings
 from tests.database.conftest import alembic_config
 from tests.schema_spec import TABLES
 
@@ -46,9 +51,9 @@ def _read_state(connection: Connection) -> SchemaState:
     return SchemaState(set(inspector.get_table_names()) - BOOKKEEPING, enums, citext is not None)
 
 
-def state(url: str) -> SchemaState:
+def state(url: SecretStr) -> SchemaState:
     async def read() -> SchemaState:
-        engine = create_async_engine(url, poolclass=NullPool)
+        engine = create_async_engine(url.get_secret_value(), poolclass=NullPool)
         try:
             async with engine.connect() as connection:
                 return await connection.run_sync(_read_state)
@@ -61,7 +66,7 @@ def state(url: str) -> SchemaState:
 CLEAN = SchemaState(tables=set(), enums=set(), citext=False)
 
 
-def test_the_chain_is_linear_and_starts_at_revision_1(migrated_url: str) -> None:
+def test_the_chain_is_linear_and_starts_at_revision_1(migrated_url: SecretStr) -> None:
     """REQ-GRN-004: the schema history starts at revision 1; P3-D3: 7 revisions."""
     scripts = ScriptDirectory.from_config(alembic_config(migrated_url))
 
@@ -75,7 +80,7 @@ def test_the_chain_is_linear_and_starts_at_revision_1(migrated_url: str) -> None
         assert script.down_revision == previous
 
 
-def test_upgrade_and_downgrade_are_clean_on_a_fresh_database(migrated_url: str) -> None:
+def test_upgrade_and_downgrade_are_clean_on_a_fresh_database(migrated_url: SecretStr) -> None:
     """The Phase 3 exit gate: head → base leaves nothing behind, and base → head again works."""
     config = alembic_config(migrated_url)
 
@@ -95,7 +100,7 @@ def test_upgrade_and_downgrade_are_clean_on_a_fresh_database(migrated_url: str) 
     assert state(migrated_url) == upgraded
 
 
-def test_each_revision_reverses_exactly_what_it_created(migrated_url: str) -> None:
+def test_each_revision_reverses_exactly_what_it_created(migrated_url: SecretStr) -> None:
     """Walk the chain one revision at a time, up and back down (REQ-DB-004)."""
     config = alembic_config(migrated_url)
     command.downgrade(config, "base")
@@ -115,6 +120,26 @@ def test_each_revision_reverses_exactly_what_it_created(migrated_url: str) -> No
     command.upgrade(config, "head")
 
 
-def test_models_and_migrations_do_not_drift(migrated_url: str) -> None:
+def test_models_and_migrations_do_not_drift(migrated_url: SecretStr) -> None:
     """``alembic check``: autogenerate finds nothing to change between models and schema."""
     command.check(alembic_config(migrated_url))
+
+
+def test_the_cli_path_needs_only_database_url(
+    migrated_url: SecretStr, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Without a URL from the caller, ``env.py`` reads ``DATABASE_URL`` through the
+    database-only settings (ADR 0011, D9): no other application variable and no
+    ``.env`` is needed. ``alembic current`` only reads the revision."""
+    for name in Settings.model_fields:
+        monkeypatch.delenv(name.upper(), raising=False)
+    monkeypatch.setenv("DATABASE_URL", migrated_url.get_secret_value())
+    monkeypatch.chdir(tmp_path)
+    config = alembic_config(migrated_url)
+    del config.attributes["database_url"]  # take the path the alembic CLI takes
+    output = io.StringIO()
+    config.stdout = output
+
+    command.current(config)
+
+    assert REVISIONS[-1] in output.getvalue()

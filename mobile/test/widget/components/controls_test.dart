@@ -292,6 +292,86 @@ void main() {
       await tester.enterText(find.byType(TextField), 'equality');
       expect(seen, 'equality');
     });
+
+    testWidgets('passes autofill hints, the keyboard action and the '
+        'credential switches to its field (F12)', (tester) async {
+      await tester.pumpWidget(
+        _host(
+          const AppTextField(
+            label: 'Password',
+            obscureText: true,
+            autofillHints: [AutofillHints.password],
+            textInputAction: TextInputAction.done,
+            autocorrect: false,
+            enableSuggestions: false,
+          ),
+        ),
+      );
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.autofillHints, [AutofillHints.password]);
+      expect(field.textInputAction, TextInputAction.done);
+      expect((field.autocorrect, field.enableSuggestions), (false, false));
+
+      await tester.pumpWidget(_host(const AppTextField(label: 'Search')));
+      final plain = tester.widget<TextField>(find.byType(TextField));
+      expect((plain.autocorrect, plain.enableSuggestions), (true, true));
+    });
+
+    testWidgets('submits from the keyboard action', (tester) async {
+      String? submitted;
+      await tester.pumpWidget(
+        _host(
+          AppTextField(
+            label: 'Password',
+            textInputAction: TextInputAction.done,
+            onSubmitted: (value) => submitted = value,
+          ),
+        ),
+      );
+
+      await tester.enterText(find.byType(TextField), 'fixture');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      expect(submitted, 'fixture');
+    });
+
+    testWidgets('an interactive suffix is exactly 48 dp, leaving the text the '
+        'rest of the row', (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(
+        _host(
+          AppTextField(
+            label: 'Password',
+            suffix: AppIconButton(
+              icon: Icons.visibility_outlined,
+              semanticLabel: 'Show password',
+              onPressed: () => taps++,
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.byType(AppIconButton));
+      expect(taps, 1);
+      expect(
+        tester.getSize(find.byType(InkWell)),
+        const Size.square(AppTouchTarget.minimum),
+      );
+      expect(tester.getSize(find.byType(EditableText)).width, greaterThan(600));
+
+      await tester.pumpWidget(
+        _host(const AppTextField(label: 'Search', suffixIcon: Icons.search)),
+      );
+      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(
+        () => AppTextField(
+          label: 'Both',
+          suffixIcon: Icons.search,
+          suffix: const SizedBox(),
+        ),
+        throwsAssertionError,
+      );
+    });
   });
 
   group('both themes render every component', () {

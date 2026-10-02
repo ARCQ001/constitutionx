@@ -64,7 +64,7 @@ jobs:
           set -euo pipefail
           # Section 43.2 pattern list. Matches an assignment carrying a
           # real-looking value; empty placeholders in .env.example are expected.
-          NAMES='GEMINI_API_KEY|PINECONE_API_KEY|JWT_SECRET|MEDIA_SECRET_KEY|MEDIA_ACCESS_KEY|DATABASE_URL'
+          NAMES='GEMINI_API_KEY|PINECONE_API_KEY|JWT_SECRET|IDENTIFIER_HASH_SECRET|MEDIA_SECRET_KEY|MEDIA_ACCESS_KEY|DATABASE_URL|REDIS_URL'
           VALUE='[[:space:]]*[:=][[:space:]]*["]?[A-Za-z0-9_./+-]{8,}'
           EXCLUDE='^([.]github/workflows/|docs/purpose[.]md$|backend/[.]env[.]example$)'
           if git ls-files | grep -Ev "$EXCLUDE" | tr '\n' '\0' \
@@ -123,8 +123,22 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U constitutionx_ci -d constitutionx_test"
           --health-interval 5s --health-timeout 5s --health-retries 10
+      # Redis tests run against a real, throwaway Redis (ADR 0011, K5). The
+      # version is PROVISIONAL, like PostgreSQL's, and matches the development
+      # machine. This isolated service has no password, so no credential exists
+      # in this file (REQ-CI-005); local and production Redis keep
+      # authentication on.
+      redis:
+        image: redis:8.10.2
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       TEST_DATABASE_URL: postgresql+asyncpg://constitutionx_ci@localhost:5432/constitutionx_test
+      # The suite's own logical database (ADR 0011, D16).
+      TEST_REDIS_URL: redis://localhost:6379/15
     steps:
       - uses: actions/checkout@v4
 
@@ -428,12 +442,21 @@ jobs:
         run: |
           set -euo pipefail
           pip install -e .
-          # The database settings are required from Phase 3 (ADR 0003). Building
-          # the app opens no connection, so a placeholder DSN with no password
-          # is enough to prove the app assembles.
+          # The database settings are required from Phase 3 (ADR 0003); Redis
+          # and the token secrets from Phase 4 (ADR 0011). Building the app
+          # opens no connection, so placeholders with no password, on the
+          # discard port, are enough to prove the app assembles. The secrets
+          # are generated for this run only and never printed: no literal
+          # secret exists in this file (REQ-CI-005).
+          JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          IDENTIFIER_HASH_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export JWT_SECRET IDENTIFIER_HASH_SECRET
           APP_ENV=development LOG_LEVEL=INFO API_BASE_PATH=/api/v1 \
             DATABASE_URL=postgresql+asyncpg://placeholder@127.0.0.1:9/unused \
             DB_POOL_SIZE=1 DB_MAX_OVERFLOW=0 \
+            REDIS_URL=redis://127.0.0.1:9/0 \
+            JWT_ACCESS_TTL_SECONDS=900 JWT_REFRESH_TTL_SECONDS=2592000 \
+            RATE_LIMIT_ENABLED=true \
             python -c "from app.main import create_app; create_app(); print('backend app builds')"
 
       - uses: subosito/flutter-action@v2

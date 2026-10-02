@@ -5,12 +5,21 @@ from __future__ import annotations
 import json
 import logging
 import sys
+import uuid
 
 import pytest
 from starlette.types import Message, Receive, Scope, Send
 
 from app.core.logging import JsonFormatter, configure_logging, redact
-from app.core.request_context import RequestContextMiddleware, get_request_id
+from app.core.request_context import (
+    RateLimitHeaders,
+    RequestContextMiddleware,
+    get_request_id,
+    get_user_id_hash,
+    is_user_id_hash,
+    record_rate_limit,
+    record_user_id_hash,
+)
 from app.core.security import SecurityHeadersMiddleware
 
 REQUIRED = {
@@ -52,6 +61,7 @@ def test_every_line_has_the_required_fields() -> None:
     assert line["level"] == "INFO"
     assert str(line["timestamp"]).endswith("+00:00")
     assert line["request_id"] is None  # outside a request
+    assert line["user_id_hash"] is None
 
 
 def test_allow_listed_extras_are_kept_and_others_dropped() -> None:
@@ -345,3 +355,110 @@ async def test_access_log_reports_500_when_no_response_was_sent(
     line = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
     assert line["status_code"] == 500
     assert line["level"] == "ERROR"
+
+
+# ------------------------------------------ user_id_hash (ADR 0011, S4-D6)
+
+# A well-formed digest, built at run time; it hashes nothing.
+_HASH = "0123456789abcdef" * 4
+_UUID = uuid.uuid4()
+
+# Everything that is not 64 lower-case hex: a raw id, an email, near misses.
+_NOT_HASHES = {
+    "raw-uuid": str(_UUID),
+    "uuid-hex": _UUID.hex,
+    "email": "reader@example.org",
+    "upper-case": _HASH.upper(),
+    "63-chars": _HASH[:-1],
+    "65-chars": _HASH + "0",
+    "non-hex": "g" + _HASH[1:],
+    "padded": f" {_HASH} ",
+    "trailing-newline": _HASH + "\n",
+    "empty": "",
+}
+
+
+@pytest.mark.parametrize("value", _NOT_HASHES.values(), ids=_NOT_HASHES)
+def test_record_user_id_hash_refuses_anything_but_a_hash(value: str) -> None:
+    with pytest.raises(ValueError, match="64 lower-case hex") as caught:
+        record_user_id_hash(value)
+
+    if value.strip():
+        assert value.strip() not in str(caught.value)
+
+
+@pytest.mark.parametrize("value", [None, 7, _HASH.encode(), _UUID])
+def test_is_user_id_hash_refuses_non_strings(value: object) -> None:
+    assert not is_user_id_hash(value)
+
+
+def test_recording_outside_a_request_changes_nothing() -> None:
+    record_user_id_hash(_HASH)
+    record_rate_limit(RateLimitHeaders(limit=1, remaining=0, reset_seconds=1))
+
+    assert get_user_id_hash() is None
+    assert _format(_record())["user_id_hash"] is None
+
+
+def test_a_valid_extra_hash_is_kept() -> None:
+    assert _format(_record(user_id_hash=_HASH))["user_id_hash"] == _HASH
+
+
+@pytest.mark.parametrize(
+    "value", [*_NOT_HASHES.values(), _UUID, 7], ids=[*_NOT_HASHES, "uuid", "int"]
+)
+def test_an_invalid_extra_hash_is_dropped(value: object) -> None:
+    line = _format(_record(user_id_hash=value))
+
+    assert line["user_id_hash"] is None
+    if isinstance(value, str) and value.strip():
+        assert value.strip() not in json.dumps(line)
+
+
+async def test_the_request_hash_is_on_every_line_and_survives_an_invalid_extra(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    configure_logging("INFO")
+    log = logging.getLogger("app.test")
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        record_user_id_hash(_HASH)
+        log.info("identified")
+        log.info("forged", extra={"user_id_hash": str(_UUID)})
+        await send({"type": "http.response.start", "status": 204, "headers": []})
+        await send({"type": "http.response.body", "body": b""})
+
+    scope: Scope = {"type": "http", "method": "GET", "path": "/", "headers": []}
+    await RequestContextMiddleware(app)(scope, _receive, _discard)
+
+    output = capsys.readouterr().out
+    lines = {line["event"]: line for line in map(json.loads, output.strip().splitlines())}
+    assert {"identified", "forged", "http_request"} <= set(lines)
+    assert all(lines[event]["user_id_hash"] == _HASH for event in lines)
+    assert str(_UUID) not in output
+    assert get_user_id_hash() is None  # cleared with the request
+
+
+# ------------------------------------------- X-RateLimit-* (ADR 0011, C6)
+
+
+def test_rate_limit_headers_render_as_integers() -> None:
+    headers = RateLimitHeaders(limit=5, remaining=0, reset_seconds=60).as_headers()
+
+    assert headers == {
+        "X-RateLimit-Limit": "5",
+        "X-RateLimit-Remaining": "0",
+        "X-RateLimit-Reset": "60",
+    }
+
+
+@pytest.mark.parametrize(
+    ("limit", "remaining", "reset_seconds"),
+    [(0, 0, 1), (5, -1, 1), (5, 6, 1), (5, 0, -1)],
+    ids=["no-limit", "negative-remaining", "remaining-over-limit", "negative-reset"],
+)
+def test_rate_limit_headers_refuse_impossible_values(
+    limit: int, remaining: int, reset_seconds: int
+) -> None:
+    with pytest.raises(ValueError, match="out of range"):
+        RateLimitHeaders(limit=limit, remaining=remaining, reset_seconds=reset_seconds)

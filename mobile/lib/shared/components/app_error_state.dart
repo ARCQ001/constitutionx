@@ -18,6 +18,7 @@ class AppErrorState extends StatelessWidget {
     this.title = 'Something went wrong',
     this.onRetry,
     this.retryLabel = 'Try again',
+    this.retryIcon = Icons.refresh,
     super.key,
   });
 
@@ -25,10 +26,12 @@ class AppErrorState extends StatelessWidget {
   final String message;
   final String title;
 
-  /// Omitted when the failure is not retryable. REQ-ERR-003 still expects a
-  /// next action, which the screen then supplies itself.
+  /// The action. When the failure is not retryable, REQ-ERR-003 still expects
+  /// a next action: the screen supplies it here with its own [retryLabel] and
+  /// [retryIcon], as Articles does with "Sign in" (ADR 0007).
   final VoidCallback? onRetry;
   final String retryLabel;
+  final IconData retryIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +73,7 @@ class AppErrorState extends StatelessWidget {
               AppButton(
                 label: retryLabel,
                 onPressed: onRetry,
-                icon: Icons.refresh,
+                icon: retryIcon,
                 isFullWidth: true,
               ),
             ],

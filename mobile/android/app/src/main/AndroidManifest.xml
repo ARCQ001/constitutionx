@@ -1,8 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- A release build calls the API, and only this manifest reaches it: the
+         debug and profile manifests grant INTERNET for their own builds
+         (ADR 0011, F1). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- No device backup: secure storage holds the session (ADR 0011, D15). -->
     <application
         android:label="constitutionx"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"

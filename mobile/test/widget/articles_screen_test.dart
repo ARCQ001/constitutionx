@@ -7,6 +7,7 @@
 
 import 'dart:async';
 
+import 'package:constitutionx/core/config/app_config.dart';
 import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/core/theme/app_spacing.dart';
 import 'package:constitutionx/core/theme/app_theme.dart';
@@ -14,6 +15,8 @@ import 'package:constitutionx/features/articles/application/articles_controller.
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_summary.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
+import 'package:constitutionx/features/auth/presentation/sign_in_screen.dart';
+import 'package:constitutionx/main.dart';
 import 'package:constitutionx/shared/components/app_badge.dart';
 import 'package:constitutionx/shared/components/app_button.dart';
 import 'package:constitutionx/shared/components/app_error_state.dart';
@@ -21,6 +24,13 @@ import 'package:constitutionx/shared/components/app_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fake_token_store.dart';
+
+const _config = AppConfig(
+  apiBaseUrl: 'https://api.example.test',
+  environment: AppEnvironment.development,
+);
 
 const _articles = [
   ArticleSummary(
@@ -47,12 +57,14 @@ class _StubRepository implements ArticleRepository {
   /// When supplied, the fetch waits on this, so the Loading state can be
   /// observed rather than raced past.
   final Completer<void>? completer;
+  int fetches = 0;
 
   @override
   Future<List<ArticleSummary>> fetchArticles({
     int page = 1,
     int pageSize = 20,
   }) async {
+    fetches++;
     if (completer != null) await completer!.future;
     if (error != null) throw error!;
     return result;
@@ -151,57 +163,72 @@ void main() {
   testWidgets('Error shows a human message and a retry (REQ-UIX-010)', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      _harness(
-        _StubRepository(
-          error: const AppError(AppErrorCode.upstreamUnavailable),
-        ),
-      ),
+    final repository = _StubRepository(
+      error: const AppError(AppErrorCode.upstreamUnavailable),
     );
+    await tester.pumpWidget(_harness(repository));
     await tester.pumpAndSettle();
 
     expect(find.text(AppErrorCode.upstreamUnavailable.message), findsOneWidget);
     expect(find.text('Try again'), findsOneWidget);
     expect(find.byIcon(Icons.error_outline), findsOneWidget);
+
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(repository.fetches, 2);
   });
 
-  // REQ-UIX-010 and REQ-ERR-003 are NOT yet satisfied for this state: it has no
-  // next action. The action ("Sign in") needs authentication, which is Phase 4,
-  // and every Phase 1 alternative is dishonest or dead — see ADR 0007.
-  //
-  // This test describes exactly what ships and is a tripwire: it fails as soon
-  // as any action is added. Phase 4 exit condition: replace it with a test that
-  // REQUIRES a real next action, and supersede ADR 0007.
-  testWidgets(
-    'non-retryable error has no next action yet — DEFERRED to Phase 4 '
-    '(ADR 0007)',
-    (tester) async {
-      await tester.pumpWidget(
-        _harness(
-          _StubRepository(
-            error: const AppError(AppErrorCode.authSessionExpired),
+  // REQ-UIX-010 and REQ-ERR-003: this state's next action is "Sign in" (ADR
+  // 0007, D13). This replaces the Phase 1 tripwire, which asserted that there
+  // was no action at all; ADR 0007's exit condition is a test that REQUIRES
+  // one, and checks that it leads to sign-in.
+  testWidgets('a non-retryable error REQUIRES a next action: "Sign in", which '
+      'ends the session and leads to sign-in (ADR 0007)', (tester) async {
+    final store = FakeTokenStore(stored: sessionOf('access-1', 'refresh-1'));
+    final overrides = await bootstrap(
+      config: _config,
+      store: store,
+      clock: () => fixtureTime,
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...overrides,
+          articleRepositoryProvider.overrideWithValue(
+            _StubRepository(
+              error: const AppError(AppErrorCode.authSessionExpired),
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        ],
+        child: const ConstitutionXApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      final errorState = find.byType(AppErrorState);
-      expect(errorState, findsOneWidget);
-      expect(
-        find.text(AppErrorCode.authSessionExpired.message),
-        findsOneWidget,
-      );
-      // The documented gap, asserted precisely rather than implied.
-      expect(
-        find.descendant(of: errorState, matching: find.byType(AppButton)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: errorState, matching: find.byType(InkWell)),
-        findsNothing,
-      );
-    },
-  );
+    final errorState = find.byType(AppErrorState);
+    expect(find.text(AppErrorCode.authSessionExpired.message), findsOneWidget);
+    final action = find.descendant(
+      of: errorState,
+      matching: find.widgetWithText(AppButton, 'Sign in'),
+    );
+    expect(action, findsOneWidget);
+    expect(find.text('Try again'), findsNothing); // retrying cannot help
+    expect(
+      find.descendant(of: action, matching: find.byIcon(Icons.login)),
+      findsOneWidget,
+    );
+    expect(
+      tester.getSize(action).height,
+      greaterThanOrEqualTo(AppTouchTarget.minimum),
+    );
+
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SignInScreen), findsOneWidget);
+    expect(find.byType(ArticlesScreen), findsNothing);
+    expect(store.stored, isNull); // ended here, with no server call
+  });
 
   testWidgets('no error code appears as the headline (REQ-UIX-010)', (
     tester,
@@ -257,6 +284,20 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('No Articles yet'), findsOneWidget);
+  });
+
+  testWidgets('the "Sign in" error state survives 200% text scale '
+      '(REQ-A11Y-005)', (tester) async {
+    await tester.pumpWidget(
+      _harness(
+        _StubRepository(error: const AppError(AppErrorCode.authSessionExpired)),
+        textScale: 2.0,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.widgetWithText(AppButton, 'Sign in'), findsOneWidget);
   });
 
   testWidgets('the list survives 200% text scale (REQ-A11Y-005)', (

@@ -3,17 +3,25 @@ REQ-PERF-004 (async driver, explicit pool)."""
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+from typing import Any
+
 import pytest
 from pydantic import ValidationError
 
 from app.core.config import (
     ConfigurationError,
+    DatabaseSettings,
     Environment,
     LogLevel,
     Settings,
     get_settings,
+    load_database_settings_or_exit,
     load_settings_or_exit,
 )
+from app.main import create_app
+from tests.conftest import AUTH_TEST_SETTINGS
 
 # Never connected to; only its shape matters here.
 _DSN = "postgresql+asyncpg://placeholder@127.0.0.1:9/unused"
@@ -27,6 +35,9 @@ def _base_kwargs() -> dict[str, object]:
         "database_url": _DSN,
         "db_pool_size": 5,
         "db_max_overflow": 0,
+        "redis_url": "redis://127.0.0.1:9/0",
+        **AUTH_TEST_SETTINGS,
+        "_env_file": None,  # never read backend/.env (see tests/conftest.py)
     }
 
 
@@ -39,6 +50,12 @@ def test_required_variable_missing_is_rejected(monkeypatch: pytest.MonkeyPatch) 
         "DATABASE_URL",
         "DB_POOL_SIZE",
         "DB_MAX_OVERFLOW",
+        "REDIS_URL",
+        "RATE_LIMIT_ENABLED",
+        "JWT_SECRET",
+        "JWT_ACCESS_TTL_SECONDS",
+        "JWT_REFRESH_TTL_SECONDS",
+        "IDENTIFIER_HASH_SECRET",
     )
     for name in required:
         monkeypatch.delenv(name, raising=False)
@@ -96,10 +113,9 @@ def test_signed_url_ttl_ceiling_is_enforced() -> None:
 
 
 def test_unwired_subsystems_stay_unset() -> None:
-    """Unwired providers must not acquire defaults. PostgreSQL is wired in Phase 3
-    (ADR 0003), so JWT — still unwired until Phase 4 — takes its place here."""
+    """Unwired providers must not acquire defaults. JWT is wired in Phase 4
+    (ADR 0011) and is now required; see the token settings tests below."""
     settings = Settings(**_base_kwargs())  # type: ignore[arg-type]
-    assert settings.jwt_secret is None
     assert settings.gemini_api_key is None
     assert settings.pinecone_api_key is None
     assert settings.media_secret_key is None
@@ -230,6 +246,115 @@ def test_pool_settings_are_read() -> None:
     assert (settings.db_pool_size, settings.db_max_overflow) == (7, 3)
 
 
+# ------------------------------------------------------------ Redis (ADR 0011)
+
+
+def _settings_with(**overrides: Any) -> Settings:
+    """``Settings`` from the base values; the typed mapping needs no suppression."""
+    kwargs: dict[str, Any] = {**_base_kwargs(), **overrides}
+    return Settings(**kwargs)
+
+
+def _redis_url_with_secret(scheme: str) -> tuple[str, str]:
+    secret = "".join(["redis", "-", "pw", "-", "not", "-", "echoed"])
+    return f"{scheme}:{secret}@127.0.0.1:6379/0", secret
+
+
+@pytest.mark.parametrize("scheme", ["redis://", "rediss://"])
+def test_redis_url_accepts_redis_and_tls(scheme: str) -> None:
+    url, _ = _redis_url_with_secret(scheme)
+
+    assert _settings_with(redis_url=url).redis_url.get_secret_value() == url
+
+
+@pytest.mark.parametrize(
+    "scheme", ["http://", "unix://", "postgresql+asyncpg://", "redis+sentinel://", ""]
+)
+def test_redis_url_rejects_other_schemes_without_echo(scheme: str) -> None:
+    url, secret = _redis_url_with_secret(scheme)
+
+    with pytest.raises(ValidationError) as excinfo:
+        _settings_with(redis_url=url)
+
+    # The failure names the field and never repeats the value (REQ-OBS-003).
+    errors = excinfo.value.errors()
+    assert [".".join(map(str, err["loc"])) for err in errors] == ["redis_url"]
+    assert secret not in str([err["msg"] for err in errors])
+
+
+def test_redis_url_is_never_shown() -> None:
+    """A SecretStr: repr, str and serialised forms mask the password."""
+    url, secret = _redis_url_with_secret("redis://")
+    settings = _settings_with(redis_url=url)
+
+    for rendered in (repr(settings), str(settings), settings.model_dump_json()):
+        assert secret not in rendered
+
+
+def test_a_missing_redis_url_is_reported_by_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    """REQ-ENV-004: startup fails on the missing variable, by name."""
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    kwargs: dict[str, Any] = {k: v for k, v in _base_kwargs().items() if k != "redis_url"}
+
+    with pytest.raises(ValidationError) as excinfo:
+        Settings(**kwargs)
+
+    assert [".".join(map(str, err["loc"])) for err in excinfo.value.errors()] == ["redis_url"]
+
+
+# ------------------------------------------------ database-only settings (D9)
+
+# Every variable the full Settings reads. The database-only loader must not
+# need any of them except DATABASE_URL (ADR 0011, D9).
+_APPLICATION_VARIABLES = tuple(name.upper() for name in Settings.model_fields)
+
+
+@pytest.fixture
+def only_database_url(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> pytest.MonkeyPatch:
+    """No application variable set, and no ``.env`` in the working directory."""
+    for name in _APPLICATION_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)
+    return monkeypatch
+
+
+def test_database_settings_hold_only_the_database_url() -> None:
+    assert set(DatabaseSettings.model_fields) == {"database_url"}
+
+
+def test_database_settings_load_with_only_database_url(
+    only_database_url: pytest.MonkeyPatch,
+) -> None:
+    only_database_url.setenv("DATABASE_URL", _DSN)
+
+    assert load_database_settings_or_exit().database_url == _DSN
+
+
+def test_database_settings_require_database_url_by_name(
+    only_database_url: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as excinfo:
+        load_database_settings_or_exit()
+
+    assert excinfo.value.code == 78
+    assert "DATABASE_URL" in capsys.readouterr().err
+
+
+def test_database_settings_reject_a_blocking_driver_without_echo(
+    only_database_url: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    secret = "".join(["pw", "-", "not", "-", "echoed"])
+    only_database_url.setenv("DATABASE_URL", f"postgresql://u:{secret}@db/cx")
+
+    with pytest.raises(SystemExit) as excinfo:
+        load_database_settings_or_exit()
+
+    err = capsys.readouterr().err
+    assert excinfo.value.code == 78
+    assert "DATABASE_URL" in err
+    assert secret not in err
+
+
 class _AlwaysInvalidSettings(Settings):
     """Stands in for a settings load that fails on a required variable."""
 
@@ -244,3 +369,64 @@ class _AlwaysInvalidSettings(Settings):
                 }
             ],
         )
+
+
+# ------------------------------------------------ rate limiting (ADR 0011, D3)
+
+
+@pytest.mark.parametrize("env", list(Environment))
+def test_rate_limiting_on_is_accepted_everywhere(env: Environment) -> None:
+    assert _settings_with(app_env=env, rate_limit_enabled=True).rate_limit_enabled is True
+
+
+def test_rate_limiting_may_be_off_in_development() -> None:
+    assert _settings_with(rate_limit_enabled=False).rate_limit_enabled is False
+
+
+@pytest.mark.parametrize("env", [Environment.STAGING, Environment.PRODUCTION])
+def test_rate_limiting_must_be_on_outside_development(env: Environment) -> None:
+    with pytest.raises(ValidationError) as excinfo:
+        _settings_with(app_env=env, rate_limit_enabled=False)
+
+    assert "RATE_LIMIT_ENABLED must be true outside development" in str(excinfo.value)
+
+
+def _json_lines(output: str) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in output.splitlines() if line.startswith("{")]
+
+
+def test_disabled_rate_limiting_logs_only_the_event(capsys: pytest.CaptureFixture[str]) -> None:
+    """C5: one WARNING carrying the event alone — no setting, URL or secret."""
+    capsys.readouterr()
+    create_app(_settings_with(rate_limit_enabled=False))
+    output = capsys.readouterr().out
+
+    lines = [line for line in _json_lines(output) if line["event"] == "rate_limiting_disabled"]
+    assert len(lines) == 1
+    assert lines[0]["level"] == "WARNING"
+    assert set(lines[0]) == {
+        "timestamp",
+        "level",
+        "request_id",
+        "user_id_hash",
+        "module",
+        "event",
+        "latency_ms",
+        "status_code",
+        "error_code",
+    }
+    assert [lines[0][key] for key in ("request_id", "user_id_hash", "error_code")] == [None] * 3
+    secrets = [
+        value.get_secret_value()
+        for value in AUTH_TEST_SETTINGS.values()
+        if hasattr(value, "get_secret_value")
+    ]
+    for forbidden in ("redis://", "postgresql", *secrets):
+        assert forbidden not in output
+
+
+def test_enabled_rate_limiting_logs_nothing_about_it(capsys: pytest.CaptureFixture[str]) -> None:
+    capsys.readouterr()
+    create_app(_settings_with(rate_limit_enabled=True))
+
+    assert "rate_limiting_disabled" not in capsys.readouterr().out

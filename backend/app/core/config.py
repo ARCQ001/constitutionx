@@ -15,14 +15,18 @@ credentials for services the running process does not touch.
 
 from __future__ import annotations
 
+import hmac
 import sys
 from enum import StrEnum
 from functools import lru_cache
-from typing import Self
+from typing import Any, Self
 from urllib.parse import urlsplit
 
-from pydantic import Field, ValidationError, field_validator, model_validator
+from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+#: The shortest accepted JWT_SECRET and IDENTIFIER_HASH_SECRET (256 bits).
+_MIN_SECRET_BYTES = 32
 
 
 class Environment(StrEnum):
@@ -49,6 +53,9 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        # A failed field keeps its input out of the error's text, so a rejected
+        # secret or DSN cannot reach a traceback (REQ-OBS-003).
+        hide_input_in_errors=True,
     )
 
     # --- Phase 0: active ------------------------------------------------
@@ -61,11 +68,18 @@ class Settings(BaseSettings):
     db_pool_size: int = Field(ge=1)
     db_max_overflow: int = Field(ge=0)
 
-    # --- Phase 2/4: Redis and auth --------------------------------------
-    redis_url: str | None = None
-    jwt_secret: str | None = None
-    jwt_access_ttl_seconds: int | None = None
-    jwt_refresh_ttl_seconds: int | None = None
+    # --- Phase 4: Redis — required (ADR 0011) ---------------------------
+    # redis:// or rediss://. The URL carries a password, so it is a SecretStr:
+    # its repr and serialised forms never show the value (REQ-OBS-003).
+    redis_url: SecretStr
+
+    # --- Phase 4: tokens and identifier hashing — required (ADR 0011) -----
+    # Both secrets are SecretStr (masked in repr and serialised forms), at
+    # least 32 bytes and different from each other (REQ-SEC-015..017, §39).
+    jwt_secret: SecretStr
+    jwt_access_ttl_seconds: int = Field(ge=60, le=900)  # REQ-SEC-003: ≤ 15 minutes
+    jwt_refresh_ttl_seconds: int = Field(le=2_592_000)  # REQ-SEC-003: ≤ 30 days
+    identifier_hash_secret: SecretStr  # keys the REQ-OBS-003 HMAC (spec v3.2)
 
     # --- Phase 11/12: Gemini (backend only, REQ-FE-008) -----------------
     gemini_api_key: str | None = None
@@ -99,8 +113,11 @@ class Settings(BaseSettings):
     # Comma-separated browser origins, e.g. "https://app.example.org". Empty
     # means no browser origin is allowed (§0.4: there is no web client).
     cors_allowed_origins: str | None = None
-    # Rate limiting is deferred to Phase 4 (it needs Redis and auth keys).
-    rate_limit_enabled: bool | None = None
+
+    # --- Phase 4: rate limiting — required (ADR 0011, D3) ---------------
+    # May be false only in development; staging and production refuse to
+    # start with rate limiting switched off.
+    rate_limit_enabled: bool
 
     @field_validator("api_base_path")
     @classmethod
@@ -115,14 +132,47 @@ class Settings(BaseSettings):
     @field_validator("database_url")
     @classmethod
     def _async_postgres_driver(cls, value: str) -> str:
-        """REQ-PERF-004 — the async asyncpg driver (P3-D1), never a blocking one.
+        return _require_asyncpg(value)
 
-        Only the scheme is checked. The message never repeats the value: a DSN
-        carries a password (REQ-OBS-003).
+    @field_validator("redis_url")
+    @classmethod
+    def _redis_scheme(cls, value: SecretStr) -> SecretStr:
+        """§8.2 Redis: ``redis://``, or ``rediss://`` for TLS.
+
+        Only the scheme is checked, and the message never repeats the value:
+        the URL carries a password (REQ-OBS-003).
         """
-        if not value.startswith("postgresql+asyncpg://"):
-            raise ValueError("must be a postgresql+asyncpg:// URL")
+        if urlsplit(value.get_secret_value()).scheme not in {"redis", "rediss"}:
+            raise ValueError("must be a redis:// or rediss:// URL")
         return value
+
+    @field_validator("jwt_secret", "identifier_hash_secret")
+    @classmethod
+    def _secret_strength(cls, value: SecretStr) -> SecretStr:
+        """At least 32 bytes: the HS256 key size (RFC 7518 §3.2); ADR 0011.
+
+        Measured in UTF-8 bytes. The message never repeats the value.
+        """
+        if len(value.get_secret_value().encode()) < _MIN_SECRET_BYTES:
+            raise ValueError(f"must be at least {_MIN_SECRET_BYTES} bytes")
+        return value
+
+    @model_validator(mode="after")
+    def _refresh_outlives_access(self) -> Self:
+        """ADR 0011: the refresh lifetime is longer than the access lifetime."""
+        if self.jwt_refresh_ttl_seconds <= self.jwt_access_ttl_seconds:
+            raise ValueError("JWT_REFRESH_TTL_SECONDS must be longer than JWT_ACCESS_TTL_SECONDS")
+        return self
+
+    @model_validator(mode="after")
+    def _secrets_differ(self) -> Self:
+        """ADR 0011 / §39 (v3.2): one secret must never double as the other."""
+        if hmac.compare_digest(
+            self.jwt_secret.get_secret_value().encode(),
+            self.identifier_hash_secret.get_secret_value().encode(),
+        ):
+            raise ValueError("IDENTIFIER_HASH_SECRET must differ from JWT_SECRET")
+        return self
 
     @field_validator("cors_allowed_origins")
     @classmethod
@@ -147,6 +197,13 @@ class Settings(BaseSettings):
             raise ValueError("CORS_ALLOWED_ORIGINS must use https outside development")
         return self
 
+    @model_validator(mode="after")
+    def _rate_limiting_outside_development(self) -> Self:
+        """ADR 0011, D3: rate limiting can be switched off in development only."""
+        if not self.rate_limit_enabled and self.app_env is not Environment.DEVELOPMENT:
+            raise ValueError("RATE_LIMIT_ENABLED must be true outside development")
+        return self
+
     @property
     def is_production(self) -> bool:
         return self.app_env is Environment.PRODUCTION
@@ -159,6 +216,46 @@ class Settings(BaseSettings):
 
 def _split_origins(value: str | None) -> tuple[str, ...]:
     return tuple(part.strip() for part in (value or "").split(",") if part.strip())
+
+
+def _require_asyncpg(value: str) -> str:
+    """REQ-PERF-004 — the async asyncpg driver (P3-D1), never a blocking one.
+
+    Only the scheme is checked. The message never repeats the value: a DSN
+    carries a password (REQ-OBS-003).
+    """
+    if not value.startswith("postgresql+asyncpg://"):
+        raise ValueError("must be a postgresql+asyncpg:// URL")
+    return value
+
+
+class DatabaseSettings(BaseSettings):
+    """The database connection alone — ADR 0011, D9.
+
+    Alembic (CI stage 11) and seed validation (stage 12) need a database and
+    nothing else. Loading :class:`Settings` would make them require every
+    application secret, so they load only ``DATABASE_URL`` (least privilege).
+    """
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+        hide_input_in_errors=True,  # a rejected DSN never reaches a traceback
+    )
+
+    database_url: str
+
+    @field_validator("database_url")
+    @classmethod
+    def _async_postgres_driver(cls, value: str) -> str:
+        return _require_asyncpg(value)
+
+
+# Settings classes read their values from the environment, not from arguments.
+# Unpacking this empty mapping says so to mypy without a suppression.
+_FROM_ENVIRONMENT: dict[str, Any] = {}
 
 
 class ConfigurationError(RuntimeError):
@@ -194,4 +291,17 @@ def load_settings_or_exit() -> Settings:
         return get_settings()
     except ConfigurationError as exc:
         print(str(exc), file=sys.stderr)
+        raise SystemExit(78) from exc  # EX_CONFIG
+
+
+def load_database_settings_or_exit() -> DatabaseSettings:
+    """Entry-point helper for tools that need only the database (D9).
+
+    Fails exactly as :func:`load_settings_or_exit` does: variable names on
+    stderr, never values, and exit status 78.
+    """
+    try:
+        return DatabaseSettings(**_FROM_ENVIRONMENT)
+    except ValidationError as exc:
+        print(_format_failure(exc), file=sys.stderr)
         raise SystemExit(78) from exc  # EX_CONFIG
