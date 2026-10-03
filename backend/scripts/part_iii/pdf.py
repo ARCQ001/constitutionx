@@ -23,9 +23,9 @@ from pdfminer.high_level import extract_pages
 from pdfminer.layout import LAParams, LTAnno, LTChar, LTComponent, LTTextContainer, LTTextLine
 
 from scripts.part_iii.model import Line, Run
+from scripts.part_iii.source import EXPECTED_SHA256
 
-#: The approved source (ADR 0012, A1; OA4, OA5).
-EXPECTED_SHA256 = "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b"
+__all__ = ["EXPECTED_SHA256", "SourceMismatchError", "read_lines", "verify_source"]
 #: pdfminer's layout analysis, fixed so every run sees the same lines.
 LAPARAMS: dict[str, float] = {
     "line_overlap": 0.5,

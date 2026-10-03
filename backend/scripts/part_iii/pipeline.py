@@ -36,21 +36,14 @@ from scripts.part_iii.grammar import record_problems
 from scripts.part_iii.model import Line, collapse
 from scripts.part_iii.pages import ExtractionError, Page, blocks, split_page
 from scripts.part_iii.pdf import LAPARAMS, read_lines, verify_source
+from scripts.part_iii.source import MANIFEST_KEY, MANIFEST_NAME, OUTPUT_NAME, SOURCE
+
+__all__ = ["MANIFEST_KEY", "MANIFEST_NAME", "OUTPUT_NAME", "Extraction", "assemble", "extract"]
 from scripts.part_iii.toc import toc_titles
 
 EXTRACTOR_VERSION = "1"
 PART_III_PAGES = tuple(range(37, 52))
 CONTENTS_PAGES = (5, 6)
-OUTPUT_NAME = "part_iii_articles.jsonl"
-MANIFEST_NAME = "manifest.json"
-MANIFEST_KEY = "part_iii_articles"
-SOURCE = {
-    "authority": "Government of India, Ministry of Law and Justice, Legislative Department",
-    "document": "The Constitution of India",
-    "citation": "The Constitution of India [As on 1st May, 2026] 2026",
-    "version": "2026-05-01",
-    "effective_date": "2026-05-01",
-}
 RULES = (
     "Lines join with one space, or with none after a line ending in a hyphen or an em dash.",
     "Whitespace runs collapse to one space (PDF justification, not text).",

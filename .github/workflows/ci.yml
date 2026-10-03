@@ -425,6 +425,22 @@ jobs:
           # database stage 11 just migrated.
           python scripts/validate_seed.py
 
+      - name: "12 - Part III drafts: load, idempotency, ledger and content checks"
+        run: |
+          set -euo pipefail
+          # ADR 0012 A4 step 5 and A5. Load the committed extraction as drafts,
+          # prove a second load would change nothing, check the review ledger
+          # against the extraction (no database), check the loaded content (no
+          # Article verified except by an approval bound to its text) and the
+          # review sheet, then run the seed validation over the loaded rows.
+          python -m scripts.load_part_iii --dry-run
+          python -m scripts.load_part_iii
+          python -m scripts.load_part_iii --expect-no-changes
+          python -m scripts.apply_part_iii_reviews --check
+          python -m scripts.validate_part_iii
+          python -m scripts.part_iii_review_sheet --check
+          python scripts/validate_seed.py
+
   # ------------------------------------------------------------------- 13
   build:
     name: "13 - build verification"
