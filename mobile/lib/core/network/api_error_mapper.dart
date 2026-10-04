@@ -1,5 +1,10 @@
 /// Request failures as user-safe errors — section 34 (REQ-ERR-001); ADR 0011
-/// (K2 mobile catalog); Stage 9 decision S9-D5.
+/// (K2 mobile catalog); Stage 9 decision S9-D5; section 9.8 (REQ-API-013).
+///
+/// The content reads' not-found codes (`ARTICLE_NOT_FOUND`, `CASE_NOT_FOUND`,
+/// `INSTITUTION_NOT_FOUND`, `CONCEPT_NOT_FOUND`) are [AppErrorCode.notFound],
+/// which no retry can fix, so a detail screen offers a way back instead of
+/// "Try again" (ADR 0007).
 ///
 /// A response is judged by its error envelope's `code`; one without a readable
 /// envelope (a proxy's page, an empty body) by its status. Codes this client
@@ -50,7 +55,11 @@ AppErrorCode _forCode(String code) => switch (code) {
   'VALIDATION_FAILED' => AppErrorCode.validationFailed,
   'RATE_LIMITED' => AppErrorCode.rateLimited,
   'UPSTREAM_UNAVAILABLE' => AppErrorCode.upstreamUnavailable,
-  'RESOURCE_NOT_FOUND' => AppErrorCode.notFound,
+  'RESOURCE_NOT_FOUND' ||
+  'ARTICLE_NOT_FOUND' ||
+  'CASE_NOT_FOUND' ||
+  'INSTITUTION_NOT_FOUND' ||
+  'CONCEPT_NOT_FOUND' => AppErrorCode.notFound,
   // INTERNAL_ERROR, and every code without an entry here (K2).
   _ => AppErrorCode.internal,
 };

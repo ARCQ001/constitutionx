@@ -31,6 +31,11 @@ void main() {
       'RATE_LIMITED': AppErrorCode.rateLimited,
       'UPSTREAM_UNAVAILABLE': AppErrorCode.upstreamUnavailable,
       'RESOURCE_NOT_FOUND': AppErrorCode.notFound,
+      // The section 9.8 content reads (REQ-API-013).
+      'ARTICLE_NOT_FOUND': AppErrorCode.notFound,
+      'CASE_NOT_FOUND': AppErrorCode.notFound,
+      'INSTITUTION_NOT_FOUND': AppErrorCode.notFound,
+      'CONCEPT_NOT_FOUND': AppErrorCode.notFound,
       'INTERNAL_ERROR': AppErrorCode.internal,
       // No client entry: internal (K2's rule for unknown codes).
       'FORBIDDEN_NOT_PERMITTED': AppErrorCode.internal,
@@ -105,6 +110,15 @@ void main() {
       }
     },
   );
+
+  test('a missing Article cannot be retried: the screen offers a way back '
+      '(ADR 0007)', () {
+    final error = appErrorFor(_response(404, envelope('ARTICLE_NOT_FOUND')));
+
+    expect(error, const AppError(AppErrorCode.notFound));
+    expect(error!.isRetryable, isFalse);
+    expect(error.message, "We couldn't find what you were looking for.");
+  });
 
   test('an error already decided is carried through unchanged', () {
     const decided = AppError(AppErrorCode.rateLimited);
