@@ -10,7 +10,8 @@
 ///
 /// Phase 5 pages through the list (REQ-PERF-003): the next page is asked for
 /// at about 70% scroll depth, while it loads one skeleton row follows the list,
-/// and a failure keeps every loaded row and offers an inline retry.
+/// and a failure keeps every loaded row and offers an inline retry. A row opens
+/// its Article.
 ///
 /// Phase 4 adds the session's two actions: "Sign in" on an error that cannot
 /// be retried (ADR 0007, D13), and "Sign out" in the app bar, after a
@@ -239,7 +240,11 @@ class _ArticlesListState extends State<_ArticlesList> {
           AppSpacing.md,
           AppSpacing.xs,
         ),
-        child: ArticleListItem(article: article),
+        // Pushed, so Back returns to this list as it was left.
+        child: ArticleListItem(
+          article: article,
+          onTap: () => context.push(AppRoutes.article(article.id)),
+        ),
       ),
     );
     _rows[article.id] = (article, row);
