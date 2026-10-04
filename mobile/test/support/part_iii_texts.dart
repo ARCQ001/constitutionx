@@ -20,6 +20,14 @@ final Map<String, String> partIIITexts = {
               as String,
 };
 
+/// Every committed record's `title`, by Article number, in file order.
+final Map<String, String> partIIITitles = {
+  for (final line in _file.readAsLinesSync(encoding: utf8))
+    if (line.isNotEmpty)
+      (jsonDecode(line) as Map<String, Object?>)['number']! as String:
+          (jsonDecode(line) as Map<String, Object?>)['title']! as String,
+};
+
 /// The Articles the source prints as omitted.
 final Set<String> omittedPartIII = {
   for (final line in _file.readAsLinesSync(encoding: utf8))
