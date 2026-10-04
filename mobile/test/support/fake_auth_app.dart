@@ -5,11 +5,15 @@
 // transport and the secure storage are fakes. `api` and `store` are exposed so
 // a test can script answers and check what was sent and stored, and `log`
 // (shared by both) records their order.
+//
+// The API starts with no verified Articles: `GET /articles` answers an empty
+// page until a test scripts it otherwise.
 
 import 'package:constitutionx/core/config/app_config.dart';
 import 'package:constitutionx/core/network/api_client.dart';
 import 'package:constitutionx/core/security/session_signal.dart';
 import 'package:constitutionx/core/security/token_store.dart';
+import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/main.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,7 +38,8 @@ class FakeAuthApp {
     List<String>? log,
     List<Override> overrides = const [],
   }) async {
-    final api = FakeApiAdapter(log);
+    final api = FakeApiAdapter(log)
+      ..on('GET', articlesPath, (_) => json(200, noArticlesPage));
     final store = FakeTokenStore(
       stored: signedIn ? sessionOf('access-1', 'refresh-1') : null,
       log: log,

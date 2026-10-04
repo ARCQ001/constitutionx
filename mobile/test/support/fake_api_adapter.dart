@@ -91,6 +91,13 @@ Map<String, Object?> tokenPair(String access, String refresh) => {
   'meta': <String, Object?>{},
 };
 
+/// A `GET /articles` envelope with no Articles: a server with nothing verified
+/// yet (section 9.4 page meta).
+const Map<String, Object?> noArticlesPage = {
+  'data': <Object?>[],
+  'meta': {'page': 1, 'page_size': 20, 'total': 0, 'has_next': false},
+};
+
 /// A request whose connection never reached the server.
 Never offline(RequestOptions request) => throw DioException.connectionError(
   requestOptions: request,

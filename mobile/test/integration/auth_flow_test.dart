@@ -10,6 +10,7 @@
 
 import 'package:constitutionx/core/network/api_client.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
+import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/features/auth/presentation/sign_in_screen.dart';
 import 'package:constitutionx/main.dart';
@@ -68,7 +69,12 @@ void main() {
     await _signInAs(tester, 'a@example.test');
 
     expect(find.byType(ArticlesScreen), findsOneWidget);
-    expect(log, ['store.read', 'POST /auth/login no bearer', 'store.write']);
+    expect(log, [
+      'store.read',
+      'POST /auth/login no bearer',
+      'store.write',
+      'GET $articlesPath Bearer a-2',
+    ]);
     expect(app.store.stored?.accessToken, 'a-2');
   });
 
@@ -88,7 +94,8 @@ void main() {
 
     await _signOut(tester);
 
-    expect(log.skip(1), [
+    expect(log.take(2), ['store.read', 'GET $articlesPath Bearer access-1']);
+    expect(log.skip(2), [
       'POST /auth/logout Bearer access-1',
       'POST /auth/refresh no bearer',
       'store.write',

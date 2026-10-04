@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/core/security/token_store.dart';
+import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/features/auth/application/auth_controller.dart';
 import 'package:constitutionx/features/auth/application/auth_use_cases.dart';
@@ -105,10 +106,10 @@ void main() {
     await tester.tap(_signIn);
     await tester.pumpAndSettle();
 
-    expect(app.api.requests.single.data, {
-      'email': 'a@example.test',
-      'password': ' pw ',
-    });
+    final [login, load] = app.api.requests;
+    expect(login.data, {'email': 'a@example.test', 'password': ' pw '});
+    expect(load.path, articlesPath);
+    expect(load.headers['Authorization'], 'Bearer access-2');
     expect(find.byType(ArticlesScreen), findsOneWidget);
     expect(app.store.stored?.accessToken, 'access-2');
   });

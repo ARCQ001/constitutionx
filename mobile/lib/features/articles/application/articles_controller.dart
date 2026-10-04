@@ -7,19 +7,23 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_error.dart';
+import '../../../core/network/api_client.dart';
 import '../../../shared/models/view_state.dart';
-import '../data/empty_article_repository.dart';
+import '../data/articles_remote_data_source.dart';
+import '../data/remote_article_repository.dart';
 import '../domain/article_repository.dart';
 import '../domain/article_summary.dart';
 import 'load_articles.dart';
 
-/// The active repository implementation.
+/// The active repository implementation: the API, over the app's one client
+/// (request id, bearer, refresh-once — ADR 0011).
 ///
-/// Phase 1 binds the temporary empty implementation. Phase 5 overrides this
-/// one provider with the remote data source and deletes the empty one — that
-/// is the whole migration (ADR 0006).
+/// Phase 5 bound it here and deleted the Phase 1 empty implementation in the
+/// same change (ADR 0006; ADR 0012, mobile contract).
 final articleRepositoryProvider = Provider<ArticleRepository>(
-  (ref) => const EmptyArticleRepository(),
+  (ref) => RemoteArticleRepository(
+    ArticlesRemoteDataSource(ref.watch(apiClientProvider)),
+  ),
 );
 
 final loadArticlesProvider = Provider<LoadArticles>(

@@ -6,7 +6,8 @@
 
 import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
-import 'package:constitutionx/features/articles/data/empty_article_repository.dart';
+import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
+import 'package:constitutionx/features/articles/data/remote_article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_detail.dart';
 import 'package:constitutionx/features/articles/domain/article_page.dart';
@@ -15,6 +16,9 @@ import 'package:constitutionx/features/articles/domain/article_summary.dart';
 import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/fake_api_adapter.dart';
+import '../../../support/fake_auth_app.dart';
 
 /// Returns a fixed list. The values are test fixtures, not constitutional
 /// claims, and never leave the test binary (REQ-AGT-003).
@@ -193,24 +197,31 @@ void main() {
     );
   });
 
-  group('the temporary Phase 1 repository', () {
-    test('returns no Articles and fabricates nothing (section 41.5)', () async {
-      const repository = EmptyArticleRepository();
+  group('the bound repository (ADR 0006: the Phase 5 swap)', () {
+    test('is the API repository', () async {
+      final app = await FakeAuthApp.start();
 
-      expect((await repository.fetchArticles()).items, isEmpty);
       expect(
-        (await repository.fetchArticles(page: 5, pageSize: 100)).items,
-        isEmpty,
+        app.container().read(articleRepositoryProvider),
+        isA<RemoteArticleRepository>(),
       );
     });
 
-    test('is what Phase 1 binds by default', () {
-      final container = ProviderContainer();
-      addTearDown(container.dispose);
+    test("reads the API through the app's own client, with the bearer, "
+        'and invents nothing', () async {
+      final app = await FakeAuthApp.start();
+      app.api.on('GET', articlesPath, (_) => json(200, noArticlesPage));
 
+      final page = await app
+          .container()
+          .read(articleRepositoryProvider)
+          .fetchArticles();
+
+      expect(page.items, isEmpty);
+      expect(app.api.count('GET', articlesPath), 1);
       expect(
-        container.read(articleRepositoryProvider),
-        isA<EmptyArticleRepository>(),
+        app.api.bearers('GET', articlesPath).single,
+        startsWith('Bearer '),
       );
     });
   });
