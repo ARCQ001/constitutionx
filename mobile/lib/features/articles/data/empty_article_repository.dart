@@ -16,6 +16,11 @@
 /// real data source exists, which is an honest thing for the app to show.
 library;
 
+import 'package:dio/dio.dart';
+
+import '../../../core/errors/app_error.dart';
+import '../domain/article_detail.dart';
+import '../domain/article_page.dart';
 import '../domain/article_repository.dart';
 import '../domain/article_summary.dart';
 
@@ -23,10 +28,23 @@ class EmptyArticleRepository implements ArticleRepository {
   const EmptyArticleRepository();
 
   @override
-  Future<List<ArticleSummary>> fetchArticles({
+  Future<ArticlePage> fetchArticles({
     int page = 1,
     int pageSize = 20,
+    CancelToken? cancelToken,
   }) async {
-    return const <ArticleSummary>[];
+    return ArticlePage(
+      items: const <ArticleSummary>[],
+      page: page,
+      pageSize: pageSize,
+      total: 0,
+      hasNext: false,
+    );
+  }
+
+  /// No Article exists here, so none can be found.
+  @override
+  Future<ArticleDetail> fetchArticle(String id, {CancelToken? cancelToken}) {
+    throw const AppError(AppErrorCode.notFound);
   }
 }

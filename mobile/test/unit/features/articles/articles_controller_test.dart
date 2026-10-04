@@ -8,6 +8,9 @@ import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
 import 'package:constitutionx/features/articles/data/empty_article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
+import 'package:constitutionx/features/articles/domain/article_detail.dart';
+import 'package:constitutionx/features/articles/domain/article_page.dart';
+import 'package:dio/dio.dart';
 import 'package:constitutionx/features/articles/domain/article_summary.dart';
 import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,13 +25,24 @@ class _FakeRepository implements ArticleRepository {
   int calls = 0;
 
   @override
-  Future<List<ArticleSummary>> fetchArticles({
+  Future<ArticlePage> fetchArticles({
     int page = 1,
     int pageSize = 20,
+    CancelToken? cancelToken,
   }) async {
     calls++;
-    return articles;
+    return ArticlePage(
+      items: articles,
+      page: page,
+      pageSize: pageSize,
+      total: articles.length,
+      hasNext: false,
+    );
   }
+
+  @override
+  Future<ArticleDetail> fetchArticle(String id, {CancelToken? cancelToken}) =>
+      throw const AppError(AppErrorCode.notFound);
 }
 
 class _FailingRepository implements ArticleRepository {
@@ -37,12 +51,17 @@ class _FailingRepository implements ArticleRepository {
   final AppError error;
 
   @override
-  Future<List<ArticleSummary>> fetchArticles({
+  Future<ArticlePage> fetchArticles({
     int page = 1,
     int pageSize = 20,
+    CancelToken? cancelToken,
   }) async {
     throw error;
   }
+
+  @override
+  Future<ArticleDetail> fetchArticle(String id, {CancelToken? cancelToken}) =>
+      throw const AppError(AppErrorCode.notFound);
 }
 
 const _article = ArticleSummary(
@@ -178,8 +197,11 @@ void main() {
     test('returns no Articles and fabricates nothing (section 41.5)', () async {
       const repository = EmptyArticleRepository();
 
-      expect(await repository.fetchArticles(), isEmpty);
-      expect(await repository.fetchArticles(page: 5, pageSize: 100), isEmpty);
+      expect((await repository.fetchArticles()).items, isEmpty);
+      expect(
+        (await repository.fetchArticles(page: 5, pageSize: 100)).items,
+        isEmpty,
+      );
     });
 
     test('is what Phase 1 binds by default', () {

@@ -16,7 +16,14 @@ class LoadArticles {
   final ArticleRepository _repository;
 
   /// Fetches one page of Articles. Throws `AppError` on failure.
-  Future<List<ArticleSummary>> call({int page = 1, int pageSize = 20}) {
-    return _repository.fetchArticles(page: page, pageSize: pageSize);
+  ///
+  /// Returns the page's items only: paging behaviour arrives with the paged
+  /// list (Phase 5 Step 6, commit 4).
+  Future<List<ArticleSummary>> call({int page = 1, int pageSize = 20}) async {
+    final result = await _repository.fetchArticles(
+      page: page,
+      pageSize: pageSize,
+    );
+    return result.items;
   }
 }

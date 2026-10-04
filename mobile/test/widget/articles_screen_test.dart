@@ -13,6 +13,9 @@ import 'package:constitutionx/core/theme/app_spacing.dart';
 import 'package:constitutionx/core/theme/app_theme.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
+import 'package:constitutionx/features/articles/domain/article_detail.dart';
+import 'package:constitutionx/features/articles/domain/article_page.dart';
+import 'package:dio/dio.dart';
 import 'package:constitutionx/features/articles/domain/article_summary.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/features/auth/presentation/sign_in_screen.dart';
@@ -60,15 +63,26 @@ class _StubRepository implements ArticleRepository {
   int fetches = 0;
 
   @override
-  Future<List<ArticleSummary>> fetchArticles({
+  Future<ArticlePage> fetchArticles({
     int page = 1,
     int pageSize = 20,
+    CancelToken? cancelToken,
   }) async {
     fetches++;
     if (completer != null) await completer!.future;
     if (error != null) throw error!;
-    return result;
+    return ArticlePage(
+      items: result,
+      page: page,
+      pageSize: pageSize,
+      total: result.length,
+      hasNext: false,
+    );
   }
+
+  @override
+  Future<ArticleDetail> fetchArticle(String id, {CancelToken? cancelToken}) =>
+      throw const AppError(AppErrorCode.notFound);
 }
 
 Widget _harness(ArticleRepository repository, {double textScale = 1.0}) {
