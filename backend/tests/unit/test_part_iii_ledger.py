@@ -1,9 +1,9 @@
 """The Part III review ledger, the committed extraction and the review sheet, without a
 database — ADR 0012 (A5; OA16, OA17), REQ-CNT-011, REQ-REV-003/004.
 
-Every decision here is a synthetic test decision by a fixture account
+Every decision built here is a synthetic test decision by a fixture account
 (``reviewer@example.test``); none is the Content Reviewer's, and none is
-written to the committed ledger, which holds no decision.
+written to the committed ledger, which holds only the Content Reviewer's.
 """
 
 from __future__ import annotations
@@ -64,10 +64,15 @@ def entry(**overrides: Any) -> LedgerEntry:
 # --------------------------------------------------------------- the committed files
 
 
-def test_the_committed_ledger_holds_no_decision() -> None:
-    """No Article has been reviewed yet (OA16): the ledger is empty."""
-    assert LEDGER_PATH.read_bytes() == b""
-    assert read_ledger(LEDGER_PATH) == []
+def test_the_committed_ledger_is_one_valid_approval_per_record() -> None:
+    """The Content Reviewer's decisions (OA1, OA16): one per Part III record, in
+    order, by one reviewer, each bound to the committed text and source (OA17)."""
+    entries = read_ledger(LEDGER_PATH)
+
+    assert [entry.article for entry in entries] == [a.number for a in ARTIFACT.articles]
+    assert {entry.decision for entry in entries} == {"approved"}
+    assert len({entry.reviewer_email for entry in entries}) == 1
+    assert ledger_problems(entries, ARTIFACT, datetime.now(UTC)) == []
 
 
 def test_the_review_sheet_is_current_and_records_no_decision() -> None:

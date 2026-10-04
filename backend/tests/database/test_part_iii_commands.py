@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from pydantic import SecretStr
@@ -98,10 +99,12 @@ def test_validation_fails_before_any_load(url: str) -> None:
     assert validate_cli.main([], url=url) == 1
 
 
-def test_an_empty_ledger_applies_nothing(url: str) -> None:
+def test_an_empty_ledger_applies_nothing(url: str, tmp_path: Path) -> None:
+    empty = tmp_path / "empty.jsonl"
+    empty.write_text("", encoding="utf-8")
     assert load_cli.main([], url=url) == 0
 
-    assert apply_cli.main(["--check"]) == 0
-    assert apply_cli.main(["--dry-run"], url=url) == 0
-    assert apply_cli.main([], url=url) == 0
+    assert apply_cli.main(["--check", "--ledger", str(empty)]) == 0
+    assert apply_cli.main(["--dry-run", "--ledger", str(empty)], url=url) == 0
+    assert apply_cli.main(["--ledger", str(empty)], url=url) == 0
     assert count(url) == (1, 30, 0)  # no review row, nothing verified
