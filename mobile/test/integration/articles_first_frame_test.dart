@@ -16,6 +16,7 @@
 import 'dart:async';
 
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
+import 'package:constitutionx/features/articles/application/articles_list.dart';
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_detail.dart';
 import 'package:constitutionx/features/articles/domain/article_page.dart';
@@ -125,7 +126,7 @@ void main() {
     await _signInUntilArticlesOnstage(tester, app);
 
     expect(_articles, findsOneWidget);
-    expect(_articlesState(tester), isA<ViewLoading<List<ArticleSummary>>>());
+    expect(_articlesState(tester), isA<ViewLoading<ArticleList>>());
     expect(_inArticles(find.byType(AppListItemSkeleton)), findsWidgets);
     expect(_inArticles(find.text('No Articles yet')), findsNothing);
     expect(repository.fetches, 1);
@@ -158,7 +159,7 @@ void main() {
     // The bound repository returns no Articles, before any frame could show
     // the loading state.
     expect(_shownStates(), ['empty state']);
-    expect(_articlesState(tester), isA<ViewEmpty<List<ArticleSummary>>>());
+    expect(_articlesState(tester), isA<ViewEmpty<ArticleList>>());
 
     await tester.pumpAndSettle();
   });

@@ -7,23 +7,26 @@
 /// not the widget.
 library;
 
+import 'package:dio/dio.dart';
+
+import '../domain/article_page.dart';
 import '../domain/article_repository.dart';
-import '../domain/article_summary.dart';
 
 class LoadArticles {
   const LoadArticles(this._repository);
 
   final ArticleRepository _repository;
 
-  /// Fetches one page of Articles. Throws `AppError` on failure.
-  ///
-  /// Returns the page's items only: paging behaviour arrives with the paged
-  /// list (Phase 5 Step 6, commit 4).
-  Future<List<ArticleSummary>> call({int page = 1, int pageSize = 20}) async {
-    final result = await _repository.fetchArticles(
-      page: page,
-      pageSize: pageSize,
-    );
-    return result.items;
-  }
+  /// Fetches one page of Articles, with the server's own `hasNext` (ADR 0012,
+  /// D-M1). Throws `AppError` on failure, and `ArticleRequestCancelled` once
+  /// [cancelToken] is cancelled (REQ-FE-010).
+  Future<ArticlePage> call({
+    int page = 1,
+    int pageSize = 20,
+    CancelToken? cancelToken,
+  }) => _repository.fetchArticles(
+    page: page,
+    pageSize: pageSize,
+    cancelToken: cancelToken,
+  );
 }

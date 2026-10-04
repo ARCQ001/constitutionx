@@ -6,6 +6,7 @@
 
 import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
+import 'package:constitutionx/features/articles/application/articles_list.dart';
 import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/features/articles/data/remote_article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
@@ -90,8 +91,8 @@ void main() {
 
     final state = container.read(articlesControllerProvider);
 
-    expect(state, isA<ViewInitial<List<ArticleSummary>>>());
-    expect(state, isNot(isA<ViewLoading<List<ArticleSummary>>>()));
+    expect(state, isA<ViewInitial<ArticleList>>());
+    expect(state, isNot(isA<ViewLoading<ArticleList>>()));
   });
 
   test('passes through Loading before resolving', () async {
@@ -104,8 +105,8 @@ void main() {
 
     await container.read(articlesControllerProvider.notifier).load();
 
-    expect(observed.first, isA<ViewLoading<List<ArticleSummary>>>());
-    expect(observed.last, isA<ViewSuccess<List<ArticleSummary>>>());
+    expect(observed.first, isA<ViewLoading<ArticleList>>());
+    expect(observed.last, isA<ViewSuccess<ArticleList>>());
   });
 
   test('a non-empty result becomes Success carrying the data', () async {
@@ -114,8 +115,8 @@ void main() {
     await container.read(articlesControllerProvider.notifier).load();
 
     final state = container.read(articlesControllerProvider);
-    expect(state, isA<ViewSuccess<List<ArticleSummary>>>());
-    expect((state as ViewSuccess<List<ArticleSummary>>).data, hasLength(1));
+    expect(state, isA<ViewSuccess<ArticleList>>());
+    expect((state as ViewSuccess<ArticleList>).data.items, hasLength(1));
   });
 
   test(
@@ -127,7 +128,7 @@ void main() {
 
       expect(
         container.read(articlesControllerProvider),
-        isA<ViewEmpty<List<ArticleSummary>>>(),
+        isA<ViewEmpty<ArticleList>>(),
       );
     },
   );
@@ -140,8 +141,8 @@ void main() {
     await container.read(articlesControllerProvider.notifier).load();
 
     final state = container.read(articlesControllerProvider);
-    expect(state, isA<ViewError<List<ArticleSummary>>>());
-    final error = state as ViewError<List<ArticleSummary>>;
+    expect(state, isA<ViewError<ArticleList>>());
+    final error = state as ViewError<ArticleList>;
     expect(error.retryable, isTrue);
     expect(error.message, AppErrorCode.upstreamUnavailable.message);
   });
@@ -154,8 +155,7 @@ void main() {
     await container.read(articlesControllerProvider.notifier).load();
 
     final state =
-        container.read(articlesControllerProvider)
-            as ViewError<List<ArticleSummary>>;
+        container.read(articlesControllerProvider) as ViewError<ArticleList>;
     expect(state.retryable, isFalse);
   });
 
@@ -169,8 +169,7 @@ void main() {
       await container.read(articlesControllerProvider.notifier).load();
 
       final state =
-          container.read(articlesControllerProvider)
-              as ViewError<List<ArticleSummary>>;
+          container.read(articlesControllerProvider) as ViewError<ArticleList>;
       for (final forbidden in [
         'AppError',
         'Exception',
@@ -193,7 +192,7 @@ void main() {
     expect(repository.calls, 2);
     expect(
       container.read(articlesControllerProvider),
-      isA<ViewSuccess<List<ArticleSummary>>>(),
+      isA<ViewSuccess<ArticleList>>(),
     );
   });
 

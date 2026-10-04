@@ -5,9 +5,12 @@
 /// [ViewInitial] is deliberately distinct from [ViewLoading] — it renders
 /// nothing and triggers the first load.
 ///
-/// Phase 1 binds a repository that returns no Articles, so this screen honestly
-/// shows its empty state until Phase 5 supplies the API. No Article is
-/// fabricated to make the screen look populated (REQ-AGT-003, section 41.5).
+/// No Article is fabricated to make the screen look populated (REQ-AGT-003,
+/// section 41.5): until verified Articles are served, it shows its empty state.
+///
+/// Phase 5 pages through the list (REQ-PERF-003): the next page is asked for
+/// at about 70% scroll depth, while it loads one skeleton row follows the list,
+/// and a failure keeps every loaded row and offers an inline retry.
 ///
 /// Phase 4 adds the session's two actions: "Sign in" on an error that cannot
 /// be retried (ADR 0007, D13), and "Sign out" in the app bar, after a
@@ -33,6 +36,7 @@ import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/models/view_state.dart';
 import '../../auth/application/auth_controller.dart';
 import '../application/articles_controller.dart';
+import '../application/articles_list.dart';
 import '../domain/article_summary.dart';
 
 class ArticlesScreen extends ConsumerStatefulWidget {
@@ -100,12 +104,16 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
       ),
       body: SafeArea(
         child: switch (state) {
-          ViewInitial<List<ArticleSummary>>() => const SizedBox.shrink(),
-          ViewLoading<List<ArticleSummary>>() => const _ArticlesSkeleton(),
-          ViewSuccess<List<ArticleSummary>>(:final data) => _ArticlesList(
-            articles: data,
+          ViewInitial<ArticleList>() => const SizedBox.shrink(),
+          ViewLoading<ArticleList>() => const _ArticlesSkeleton(),
+          ViewSuccess<ArticleList>(:final data) => _ArticlesList(
+            list: data,
+            onLoadMore: () =>
+                ref.read(articlesControllerProvider.notifier).loadNextPage(),
+            onSignIn: () =>
+                ref.read(authControllerProvider.notifier).endSession(),
           ),
-          ViewEmpty<List<ArticleSummary>>() => AppEmptyState(
+          ViewEmpty<ArticleList>() => AppEmptyState(
             icon: Icons.menu_book_outlined,
             title: 'No Articles yet',
             message:
@@ -115,7 +123,7 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
             onAction: () =>
                 ref.read(articlesControllerProvider.notifier).load(),
           ),
-          ViewError<List<ArticleSummary>>(:final message, retryable: true) =>
+          ViewError<ArticleList>(:final message, retryable: true) =>
             AppErrorState(
               message: message,
               onRetry: () =>
@@ -123,7 +131,7 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
             ),
           // Retrying cannot help, and on this list that means the session has
           // ended: the next action is to sign in again (ADR 0007, D13).
-          ViewError<List<ArticleSummary>>(:final message) => AppErrorState(
+          ViewError<ArticleList>(:final message) => AppErrorState(
             message: message,
             onRetry: () =>
                 ref.read(authControllerProvider.notifier).endSession(),
@@ -157,33 +165,165 @@ class _ArticlesSkeleton extends StatelessWidget {
   }
 }
 
-class _ArticlesList extends StatelessWidget {
-  const _ArticlesList({required this.articles});
+/// How far down the list the next page is asked for (REQ-PERF-003: "about
+/// 70% scroll depth"), as a share of the scrollable extent.
+@visibleForTesting
+const nextPageDepth = 0.7;
 
-  final List<ArticleSummary> articles;
+class _ArticlesList extends StatefulWidget {
+  const _ArticlesList({
+    required this.list,
+    required this.onLoadMore,
+    required this.onSignIn,
+  });
+
+  final ArticleList list;
+  final VoidCallback onLoadMore;
+  final VoidCallback onSignIn;
+
+  @override
+  State<_ArticlesList> createState() => _ArticlesListState();
+}
+
+class _ArticlesListState extends State<_ArticlesList> {
+  final _scroll = ScrollController();
+
+  /// Each row's widget, by Article id. Handing the list the same widget again
+  /// lets Flutter skip that row entirely, so appending a page builds only the
+  /// new rows: a parent rebuild does not redraw the list (section 30.2).
+  final _rows = <String, (ArticleSummary, Widget)>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_maybeLoadMore);
+    _checkAfterLayout();
+  }
+
+  @override
+  void didUpdateWidget(_ArticlesList old) {
+    super.didUpdateWidget(old);
+    _checkAfterLayout();
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// A list too short to scroll, or already past the depth when a page lands,
+  /// sends no scroll event: so look again once it is laid out.
+  void _checkAfterLayout() =>
+      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeLoadMore());
+
+  void _maybeLoadMore() {
+    final list = widget.list;
+    if (!mounted || !_scroll.hasClients) return;
+    if (!list.hasNext || list.next is! NextPageIdle) return;
+    final position = _scroll.position;
+    if (position.pixels >= position.maxScrollExtent * nextPageDepth) {
+      widget.onLoadMore();
+    }
+  }
+
+  Widget _row(ArticleSummary article) {
+    final cached = _rows[article.id];
+    if (cached != null && cached.$1 == article) return cached.$2;
+    final row = RepaintBoundary(
+      key: ValueKey<String>(article.id),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          0,
+          AppSpacing.md,
+          AppSpacing.xs,
+        ),
+        child: ArticleListItem(article: article),
+      ),
+    );
+    _rows[article.id] = (article, row);
+    return row;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final ArticleList(:items, :next) = widget.list;
+    final footer = switch (next) {
+      NextPageIdle() => null,
+      NextPageLoading() => const _NextPageLoading(),
+      NextPageFailed(:final message, :final retryable) => _NextPageFailed(
+        message: message,
+        actionLabel: retryable ? 'Try again' : 'Sign in',
+        actionIcon: retryable ? Icons.refresh : Icons.login,
+        // Retrying cannot help a page that is not retryable either: on this
+        // list that means signing in again (ADR 0007, D13).
+        onAction: retryable ? widget.onLoadMore : widget.onSignIn,
+      ),
+    };
     // REQ-PERF-002: builder-based, so only visible rows are built and the
     // whole dataset is never materialised into widgets.
     return ListView.builder(
+      controller: _scroll,
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      itemCount: articles.length,
-      itemBuilder: (context, index) {
-        final article = articles[index];
-        return RepaintBoundary(
-          key: ValueKey<String>(article.id),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              0,
-              AppSpacing.md,
-              AppSpacing.xs,
-            ),
-            child: ArticleListItem(article: article),
+      itemCount: items.length + (footer == null ? 0 : 1),
+      itemBuilder: (context, index) =>
+          index < items.length ? _row(items[index]) : footer!,
+    );
+  }
+}
+
+/// One skeleton row after the list while the next page loads (REQ-UIX-008).
+class _NextPageLoading extends StatelessWidget {
+  const _NextPageLoading();
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Loading more Articles',
+    child: const Padding(
+      padding: EdgeInsets.only(bottom: AppSpacing.xs),
+      child: AppListItemSkeleton(),
+    ),
+  );
+}
+
+/// The next page failed: the message and one action, below the loaded rows.
+class _NextPageFailed extends StatelessWidget {
+  const _NextPageFailed({
+    required this.message,
+    required this.actionLabel,
+    required this.actionIcon,
+    required this.onAction,
+  });
+
+  final String message;
+  final String actionLabel;
+  final IconData actionIcon;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        children: [
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
           ),
-        );
-      },
+          const SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label: actionLabel,
+            icon: actionIcon,
+            variant: AppButtonVariant.secondary,
+            onPressed: onAction,
+          ),
+        ],
+      ),
     );
   }
 }
