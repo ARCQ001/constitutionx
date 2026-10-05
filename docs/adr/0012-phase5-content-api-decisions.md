@@ -462,3 +462,31 @@ changing its wording (ADR 0001).
 | 7 P5-C1, P5-C2 | P5-C2 confirmed (OA10). P5-C1 accepted with the approved contract (OA2) |
 | 8 `purpose.md` v3.3 | Approved (OA12); scope above |
 | 9 Device | POCO M4 Pro (OA11) |
+
+## Results addendum: G5 (2026-10-05)
+
+Appended under ADR 0001 (append-only): nothing above this section is edited. It
+records gate G5 only; G1–G4 and G6 are recorded when Phase 5 closes. The evidence is
+in `docs/evidence/phase5/README.md`, measured on `2bf7701`.
+
+- **Device (amended G5; OA3, OA9, OA11):** POCO M4 Pro, Android 13, 90 Hz, profile
+  build, Sign-in → Articles list only. 6 valid runs of 6. Route push to the first
+  painted destination frame: 123.2, 44.9, 86.2, 78.3, 55.5 and 52.4 ms (median 66.9,
+  worst 123.2), against ≤ 400 ms. No frame was painted blank at non-zero opacity. In
+  6 of 6 runs the first painted frame showed the skeleton.
+- **ADR 0011 carry-over:** met. Articles loaded through the real repository over the
+  LAN development backend (the list painted 82–231 ms after the push, after 1–3
+  skeleton frames), and step 1 was re-measured to first paint.
+- **Backend (the Phase 4 method; owner Option B: the 30 committed, verified Part III
+  records as the test content):** p95 at 8 concurrent: `GET /articles` 65.16 ms,
+  `GET /articles/{id}` 39.02 ms, `?page_size=100` 59.69 ms, `?number=21A` 52.75 ms,
+  all ≤ 300 ms. Largest response 8,364 bytes against 524,288; all 30 detail responses
+  within 512 KB; 30 of 30 returned official texts identical to the committed text.
+- **G5: passed.**
+- **ADR 0008 is superseded by this record.** Its steps: (1) measured on a physical
+  mid-range device in a profile build, six runs — done; (2) a skeleton in the first
+  frame after the transition — observed, as the approved first-painted skeleton
+  (OA3), in 6 of 6 runs; (3) the numbers recorded against ≤ 400 ms in the Phase 5
+  evidence — done; (4) superseded — done here. The requirement it verified (§30.1,
+  REQ-UIX-008) is unchanged.
+- **This record remains Accepted.**

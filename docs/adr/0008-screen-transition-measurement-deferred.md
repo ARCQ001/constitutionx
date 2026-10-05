@@ -1,6 +1,6 @@
 # ADR 0008 — The screen-transition budget is verified when a real navigation path exists
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR 0012
 - **Date:** 2026-09-26
 - **Phase:** 1 (verification deferred)
 - **Requirements:** REQ-PERF-005 (§30.1 "Screen transition to first content ≤ 400 ms
