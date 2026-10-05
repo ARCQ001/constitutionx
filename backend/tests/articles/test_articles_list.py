@@ -2,8 +2,9 @@
 REQ-CNT-003, REQ-SEC-011, REQ-PERF-004; ADR 0012.
 
 Authentication, served rows only, the list projection, pagination bounds, the
-allow-listed filters and sorts, validation that never echoes a value, and a
-constant statement count whatever the page size.
+allow-listed filters and sorts, validation that never echoes a value, a
+constant statement count whatever the page size, and a crash that is a 500 with no
+stack trace.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ import pytest
 from fastapi import FastAPI
 from httpx import AsyncClient, Response
 
+from app.api.v1.articles.dependencies import get_articles_service
 from app.db.models.enums import VerificationStatus
 from tests.articles.conftest import (
     ARTICLES,
@@ -327,3 +329,26 @@ async def test_a_page_costs_the_same_statements_whatever_its_size(
     page_query = thirty[-1]
     assert "official_text" not in page_query  # REQ-API-008: list columns only
     assert "key_points" not in page_query
+
+
+# ------------------------------------------------------------- crash (500)
+
+
+@pytest.mark.parametrize("path_suffix", ["", "/00000000-0000-4000-8000-000000000000"])
+async def test_a_crash_is_500_with_no_stack_trace(
+    app: FastAPI, client: AsyncClient, reader: SignedIn, path_suffix: str
+) -> None:
+    def explode() -> None:
+        raise RuntimeError("internal detail: /srv/app/articles.py line 1")
+
+    app.dependency_overrides[get_articles_service] = explode
+    try:
+        response = await client.get(f"{ARTICLES}{path_suffix}", headers=auth(reader))
+    finally:
+        app.dependency_overrides.pop(get_articles_service, None)
+
+    assert response.status_code == 500
+    assert response.json()["error"]["code"] == "INTERNAL_ERROR"
+    assert response.json()["error"]["details"] == []
+    for leak in ("Traceback", "RuntimeError", "internal detail", "articles.py"):
+        assert leak not in response.text
