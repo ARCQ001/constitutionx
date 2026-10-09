@@ -146,6 +146,57 @@ void main() {
     expect(blocks.last, startsWith('${_raise('1')} Ins. by the Constitution'));
   });
 
+  testWidgets('pending-amendment notes render as notes after the rule, each '
+      'matched to its marker (Article 22)', (tester) async {
+    final handle = tester.ensureSemantics();
+    final text = partIIITexts['22']!;
+    final [body, notesText] = text.split(OfficialText.notesSeparator);
+    final notes = notesText.split('\n');
+    // As committed: five notes, every one a pending amendment.
+    expect(notes, hasLength(5));
+    expect(notes, everyElement(contains('shall stand')));
+    await _pump(tester, text);
+
+    final paragraphs = body.split('\n').length;
+    final blocks = _blocks(tester);
+    final texts = tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byType(OfficialTextView),
+            matching: find.byType(Text),
+          ),
+        )
+        .toList();
+    final textTheme = Theme.of(
+      tester.element(find.byType(OfficialTextView)),
+    ).textTheme;
+    expect(find.byType(Divider), findsOneWidget);
+    expect(blocks, hasLength(paragraphs + notes.length));
+    for (final (index, note) in notes.indexed) {
+      final n = index + 1;
+      // A note, not body text: after the rule, in the note style, opened by
+      // its raised number.
+      expect(
+        blocks[paragraphs + index],
+        _shown(note.replaceFirst('[^$n]: ', '[^$n] ')),
+      );
+      expect(
+        texts[paragraphs + index].style?.fontSize,
+        textTheme.bodySmall?.fontSize,
+      );
+      // Its marker, raised in the body: the two are paired by number.
+      expect(body, contains('[^$n]'));
+      expect(
+        blocks.take(paragraphs).where((b) => b.contains(_raise('$n'))),
+        isNotEmpty,
+      );
+      expect(find.bySemanticsLabel(RegExp('^note $n ')), findsOneWidget);
+    }
+    expect(texts.first.style?.fontSize, textTheme.bodyLarge?.fontSize);
+    expect(textTheme.bodySmall?.fontSize, isNot(textTheme.bodyLarge?.fontSize));
+    handle.dispose();
+  });
+
   testWidgets('a text without notes has no rule', (tester) async {
     await _pump(tester, partIIITexts['12']!);
 
