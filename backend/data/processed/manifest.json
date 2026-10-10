@@ -1,4 +1,84 @@
 {
+  "learn_modules": {
+    "derived_from": {
+      "path": "backend/data/processed/part_iii_articles.jsonl",
+      "sha256": "5e3c6ee9b2fbbc95886861a4f14d26549adea613a43e0b019c59cf5900a3a882"
+    },
+    "extractor": {
+      "command": "python -m scripts.extract_part_iii --pdf <approved PDF>",
+      "laparams": {
+        "boxes_flow": 0.5,
+        "char_margin": 2.0,
+        "line_margin": 0.5,
+        "line_overlap": 0.5,
+        "word_margin": 0.1
+      },
+      "pdfminer.six": "20260107",
+      "rules": [
+        "One module per titled printed sub-heading of Part III, in printed order (ADR 0013, A1, A4).",
+        "The title is the body sub-heading exactly as printed, brackets included (A2).",
+        "The omitted sub-heading '* * * *' is no module; it is listed under unmapped_headings (A1).",
+        "Every module's topic is 'Fundamental Rights' (A3); objective and body are null (P3).",
+        "article_numbers: the Articles printed under the heading, less those marked omitted (A8).",
+        "source_checksum names the approved PDF as content_source.checksum does (P1).",
+        "review_sha256: SHA-256 of the record's canonical JSON without that field (A10)."
+      ],
+      "version": "1"
+    },
+    "output": {
+      "not_linked": [
+        "31",
+        "31D",
+        "32A"
+      ],
+      "path": "backend/data/processed/learn_modules.jsonl",
+      "records": 8,
+      "relations": 27,
+      "sha256": "0e8fa182ec1f7532373e128c4745326b11250743f0551bddc71066de77d46063",
+      "titles": [
+        "General",
+        "Right to Equality",
+        "Right to Freedom",
+        "Right against Exploitation",
+        "Right to Freedom of Religion",
+        "Cultural and Educational Rights",
+        "[Saving of Certain Laws]",
+        "Right to Constitutional Remedies"
+      ],
+      "verification": "none: unreviewed extraction output (ADR 0013 A9, A10)"
+    },
+    "source": {
+      "authority": "Government of India, Ministry of Law and Justice, Legislative Department",
+      "citation": "The Constitution of India [As on 1st May, 2026] 2026",
+      "contents_pdf_pages": [
+        5,
+        6
+      ],
+      "document": "The Constitution of India",
+      "effective_date": "2026-05-01",
+      "part_iii_pdf_pages": [
+        37,
+        51
+      ],
+      "part_iii_printed_pages": [
+        6,
+        20
+      ],
+      "sha256": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+      "version": "2026-05-01"
+    },
+    "unmapped_headings": [
+      {
+        "articles": [
+          "31"
+        ],
+        "heading": "* * * *",
+        "pdf_page": 47,
+        "printed_page": 16,
+        "reason": "omitted sub-heading, no title: no module (ADR 0013, A1)"
+      }
+    ]
+  },
   "part_iii_articles": {
     "anomalies": [
       {
