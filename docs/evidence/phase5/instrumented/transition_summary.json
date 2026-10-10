@@ -1,0 +1,20 @@
+{
+  "transition_summary": {
+    "runs_attempted": 6,
+    "runs_valid": 6,
+    "invalid_reasons": [],
+    "every_valid_run_within_400_ms": true,
+    "no_blank_painted_frame": true,
+    "first_painted_frame_skeleton_or_list": true,
+    "skeleton_in_first_painted_frame_runs": 6,
+    "oa3_ms_median": 66.8775,
+    "oa3_ms_worst": 123.158,
+    "environment_in_app": {
+      "accessibility_disable_animations": false,
+      "semantics_enabled": true,
+      "text_scale_factor": 1.0,
+      "platform_brightness": "dark",
+      "refresh_rate_hz": 90.0
+    }
+  }
+}

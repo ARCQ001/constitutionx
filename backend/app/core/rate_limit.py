@@ -1,12 +1,14 @@
 """Sliding-window rate limiting — §9.6 (REQ-API-010), REQ-API-011; ADR 0011
-(D1, D2, D3, D18, B12, C6); Stage 4 decisions S4-D3 to S4-D5, S4-D8 to S4-D10.
+(D1, D2, D3, D18, B12, C6); Stage 4 decisions S4-D3 to S4-D5, S4-D8 to S4-D10;
+ADR 0012 (the content-read group).
 
-Three groups, counted per subject in Redis only, never in process memory, so
+Four groups, counted per subject in Redis only, never in process memory, so
 every worker shares the same counts:
 
 - login: 5 per 60 s and 20 per 3,600 s, per socket-peer IP + casefolded email;
 - register: 3 per 3,600 s, per socket-peer IP;
-- refresh: 30 per 3,600 s, per verified refresh-token ``sub``.
+- refresh: 30 per 3,600 s, per verified refresh-token ``sub``;
+- content_read: 300 per 60 s, per authenticated user (§9.6 "Content reads").
 
 A subject reaches Redis only as ``IdentifierHasher.digest(rl:<group>, ...)``, so
 no raw IP, email or user id is ever stored. Each window is a sorted set
@@ -35,6 +37,7 @@ import ipaddress
 import logging
 import secrets
 import time
+import uuid
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from itertools import batched
@@ -74,6 +77,7 @@ class RateLimitGroup:
 LOGIN = RateLimitGroup("login", HashPurpose.RL_LOGIN, (Window(5, 60), Window(20, 3_600)))
 REGISTER = RateLimitGroup("register", HashPurpose.RL_REGISTER, (Window(3, 3_600),))
 REFRESH = RateLimitGroup("refresh", HashPurpose.RL_REFRESH, (Window(30, 3_600),))
+CONTENT_READ = RateLimitGroup("content_read", HashPurpose.RL_CONTENT_READ, (Window(300, 60),))
 
 # KEYS[i] is window i's sorted set. ARGV[1] is now (ms), ARGV[2] this request's
 # entry id (S4-D10), and ARGV[1 + 2i], ARGV[2 + 2i] window i's limit and length
@@ -211,7 +215,7 @@ def _now_ms() -> int:
 
 
 class RateLimiter:
-    """The three §9.6 checks. Each returns if the request may go on and raises 429 if not.
+    """The four §9.6 checks. Each returns if the request may go on and raises 429 if not.
 
     A check records its decision for the response headers (C6) before it
     returns or raises, so a later 4xx carries them too.
@@ -238,6 +242,10 @@ class RateLimiter:
         if claims.type is not TokenType.REFRESH:
             raise ValueError("check_refresh takes verified refresh-token claims only")
         await self._check(REFRESH, str(claims.sub))
+
+    async def check_content_read(self, user_id: uuid.UUID) -> None:
+        """Per user: after bearer authentication, before the content query (ADR 0012)."""
+        await self._check(CONTENT_READ, str(user_id))
 
     async def _check(self, group: RateLimitGroup, subject: str) -> None:
         if not self._enabled:

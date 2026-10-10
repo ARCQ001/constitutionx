@@ -9,6 +9,7 @@ import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/core/security/session_signal.dart';
 import 'package:constitutionx/core/security/session_tokens.dart';
 import 'package:constitutionx/core/security/token_store.dart';
+import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
 import 'package:constitutionx/features/auth/application/auth_controller.dart';
 import 'package:constitutionx/features/auth/application/auth_state.dart';
@@ -207,7 +208,9 @@ void main() {
 
         await container.read(authControllerProvider.notifier).signOut();
 
-        final logout = app.api.requests.first;
+        final [load, logout, ...] = app.api.requests;
+        expect(load.path, articlesPath);
+        expect(logout.path, '/auth/logout');
         expect(logout.headers['Authorization'], 'Bearer access-1');
         expect(logout.data, {'refresh_token': 'refresh-1'});
         expect(container.read(authControllerProvider), _signedOut);
@@ -312,7 +315,8 @@ void main() {
 
     expect(container.read(authControllerProvider), _signedOut);
     expect(app.store.stored, isNull);
-    expect(app.api.requests, isEmpty);
+    // Only the load that made the state to purge: ending sent nothing.
+    expect([for (final r in app.api.requests) r.path], [articlesPath]);
     _expectPurged(container);
   });
 }

@@ -17,6 +17,7 @@ const _locations = [
   AppRoutes.articles,
   AppRoutes.signIn,
   AppRoutes.gallery,
+  '/articles/fixture-1',
   '/unknown',
 ];
 
@@ -26,10 +27,12 @@ void main() {
       (_signedOut, AppRoutes.articles): AppRoutes.signIn,
       (_signedOut, AppRoutes.signIn): null,
       (_signedOut, AppRoutes.gallery): null, // public in debug builds
+      (_signedOut, '/articles/fixture-1'): AppRoutes.signIn, // deep link
       (_signedOut, '/unknown'): AppRoutes.signIn,
       (_signedIn, AppRoutes.articles): null,
       (_signedIn, AppRoutes.signIn): AppRoutes.articles,
       (_signedIn, AppRoutes.gallery): null,
+      (_signedIn, '/articles/fixture-1'): null,
       (_signedIn, '/unknown'): null,
     };
     for (final MapEntry(key: (auth, location), value: target)
@@ -76,6 +79,11 @@ void main() {
       expect(authRedirect(_signedOut, location), AppRoutes.signIn);
     }
     expect(authRedirect(_signedIn, AppRoutes.signIn), AppRoutes.articles);
+  });
+
+  test("an Article's location is under Articles, its id one path segment", () {
+    expect(AppRoutes.article('fixture-1'), '/articles/fixture-1');
+    expect(AppRoutes.article('a/b?c'), '/articles/a%2Fb%3Fc');
   });
 
   test('the debug default follows the build: tests run in debug', () {

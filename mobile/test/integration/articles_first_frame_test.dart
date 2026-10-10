@@ -16,7 +16,12 @@
 import 'dart:async';
 
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
+import 'package:constitutionx/features/articles/application/articles_list.dart';
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
+import 'package:constitutionx/features/articles/domain/article_detail.dart';
+import 'package:constitutionx/features/articles/domain/article_page.dart';
+import 'package:constitutionx/core/errors/app_error.dart';
+import 'package:dio/dio.dart';
 import 'package:constitutionx/features/articles/domain/article_summary.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/main.dart';
@@ -63,13 +68,25 @@ class _HeldRepository implements ArticleRepository {
   var fetches = 0;
 
   @override
-  Future<List<ArticleSummary>> fetchArticles({
+  Future<ArticlePage> fetchArticles({
     int page = 1,
     int pageSize = 20,
-  }) {
+    CancelToken? cancelToken,
+  }) async {
     fetches++;
-    return answer.future;
+    final items = await answer.future;
+    return ArticlePage(
+      items: items,
+      page: page,
+      pageSize: pageSize,
+      total: items.length,
+      hasNext: false,
+    );
   }
+
+  @override
+  Future<ArticleDetail> fetchArticle(String id, {CancelToken? cancelToken}) =>
+      throw const AppError(AppErrorCode.notFound);
 }
 
 /// Starts [app] signed out, signs in with a scripted success, then steps one
@@ -109,7 +126,7 @@ void main() {
     await _signInUntilArticlesOnstage(tester, app);
 
     expect(_articles, findsOneWidget);
-    expect(_articlesState(tester), isA<ViewLoading<List<ArticleSummary>>>());
+    expect(_articlesState(tester), isA<ViewLoading<ArticleList>>());
     expect(_inArticles(find.byType(AppListItemSkeleton)), findsWidgets);
     expect(_inArticles(find.text('No Articles yet')), findsNothing);
     expect(repository.fetches, 1);
@@ -142,7 +159,7 @@ void main() {
     // The bound repository returns no Articles, before any frame could show
     // the loading state.
     expect(_shownStates(), ['empty state']);
-    expect(_articlesState(tester), isA<ViewEmpty<List<ArticleSummary>>>());
+    expect(_articlesState(tester), isA<ViewEmpty<ArticleList>>());
 
     await tester.pumpAndSettle();
   });

@@ -1,9 +1,9 @@
 # CONSTITUTIONX — MASTER ENGINEERING SPECIFICATION
 
 **Document ID:** CX-SPEC
-**Version:** 3.2
+**Version:** 3.3
 **Status:** NORMATIVE — binding on all contributors and AI coding agents
-**Supersedes:** v3.1
+**Supersedes:** v3.2
 **Ship target:** Closed testing live on Google Play by 30 September 2026 (§52)
 **Project type:** Greenfield. Built from scratch. No legacy code reused.
 **Stack (frozen):** Flutter/Dart · Riverpod · GoRouter · Dio · Freezed · Drift · Python/FastAPI ·
@@ -50,6 +50,15 @@ PostgreSQL · Redis · Pinecone · Google Gemini · Object Storage + CDN · GitH
 | Area | v3.1 | v3.2 |
 |---|---|---|
 | Identifier hashing | "`user_id` is hashed", method unspecified | **REQ-OBS-003 keyed HMAC-SHA-256 with a dedicated backend-only `IDENTIFIER_HASH_SECRET` (§39)** |
+
+**v3.2 → v3.3**
+
+| Area | v3.2 | v3.3 |
+|---|---|---|
+| Content read API | endpoints listed, contract unspecified | **§9.8 REQ-API-013: auth, filters, sorts, projections, provenance, `*_NOT_FOUND` codes (§34)** |
+| Authoritative text format | unspecified | **REQ-CNT-010 `official_text` as printed: fixed paragraph, italic and note grammar** |
+| Verification evidence | `content_review` row | **REQ-CNT-011 review ledger tied to the SHA-256 of the reviewed text and its source pages** |
+| PDF extraction | unspecified | **REQ-ING-008 span-level, checksum-verified, deterministic; `pdfminer.six` in scripts only (§8.2)** |
 
 **Module registry is still frozen at 20 (§4).** Video is a content type within Visual Learning, not a new
 module. Recommendation is a capability of Progress + Analytics, not a new module.
@@ -347,6 +356,7 @@ majors. `pubspec.lock` committed.
 | Media delivery | CDN with signed URLs |
 | Background jobs | Worker process consuming a Redis-backed queue |
 | Source control / CI | GitHub + GitHub Actions |
+| PDF text extraction | `pdfminer.six`, in `backend/scripts/` only; never imported by `app/` (REQ-ING-008) |
 
 **REQ-TECH-004.** Firebase, or any second backend, MUST NOT be introduced for data, auth or storage.
 PostgreSQL is the system of record. **Firebase Cloud Messaging MAY be used solely as push-notification
@@ -451,6 +461,44 @@ health       GET  /health/live /health/ready
 ```
 
 No endpoint outside this registry without updating this document.
+
+### 9.8 Content read contract (REQ-API-013)
+
+Applies to `GET /articles`, `/cases`, `/institutions` and `/concepts`, and to their `/{id}` detail routes (§9.7).
+
+- Every route requires a bearer access token (§32.1) and counts against the "Content reads" group (§9.6).
+  Responses keep `Cache-Control: no-store` (REQ-SEC-011). Content `ETag` and caching are deferred to the
+  offline cache (§31).
+- Only rows that are `verified` and not superseded are served (REQ-CNT-003). A row that exists but is not
+  served is reported as not found.
+- Pagination follows §9.4. Any of these returns 400 `VALIDATION_FAILED`, naming the parameter but never
+  echoing its value:
+  - an unknown query parameter;
+  - a filter value that does not match its pattern;
+  - a sort outside the allow-list;
+  - a malformed `{id}`.
+- Every sort breaks ties on `id`.
+
+| Collection | Filters | Sorts (default first) |
+|---|---|---|
+| `articles` | `part` (`^[IVXL]+[A-Z]?$`), `number` (`^[0-9]{1,3}[A-Z]{0,2}$`, exact) | `number`, `-number`. Order is by numeric prefix, then suffix: 21 < 21A < 22 |
+| `cases` | `year` (integer) | `name`, `-name`, `year`, `-year` |
+| `institutions` | — | `name`, `-name` |
+| `concepts` | — | `name`, `-name` |
+
+**List items** carry `id`, the entity's identifying fields and the governance fields `verification_status`,
+`reviewed_at` and `source_id`. Heavy fields stay on detail (REQ-API-008). The identifying fields are:
+
+- article: `number`, `part`, `chapter`, `title`;
+- case: `name`, `year`;
+- institution and concept: `name`.
+
+**Detail** returns every §10 field of the entity except `reviewer_id`, plus
+`source: {id, authority, document, source_type, version, effective_date}` (provenance, §12). Articles also
+return `supersedes_id` and `superseded_by_id`.
+
+**Not found:** `ARTICLE_NOT_FOUND`, `CASE_NOT_FOUND`, `INSTITUTION_NOT_FOUND` and `CONCEPT_NOT_FOUND`, each
+404 (§34).
 
 ---
 
@@ -708,6 +756,8 @@ draft → in_review → verified → (superseded | retired)
 | REQ-CNT-007 | `content_source.licence_note` MUST be filled before ingestion. If licensing or permission is unclear, the document MUST NOT be ingested (§41.4). |
 | REQ-CNT-008 | Video follows the same lifecycle; a re-encoded or re-edited video is a **new version**, never an in-place overwrite of the storage key. |
 | REQ-CNT-009 | "Reviewer" is a named human role with a defined process — see §50. `verification_status = verified` without a real `reviewer_id` is a data-integrity violation, not a shortcut. |
+| REQ-CNT-010 | `article.official_text` holds the whole Article as printed in the source, starting with its number and heading, in this fixed form: one paragraph per printed clause, sub-clause, proviso or Explanation; brackets and omission asterisks as printed; italic runs as `_…_`; each footnote or pending-amendment marker as `[^n]`, numbered from 1 in order within the Article; after the body, a line `---`, then one `[^n]: <note as printed>` per note. Printed text, including evident misprints, MUST NOT be corrected. An omitted Article is stored with the source's omission note. |
+| REQ-CNT-011 | A review decision applies only to the exact text reviewed. Every decision is recorded in a committed review ledger with the reviewer, the decision, notes, the source page(s) and the SHA-256 of the reviewed `official_text`. Applying a decision whose fingerprint does not match the stored text MUST fail. |
 
 ---
 
@@ -727,6 +777,7 @@ Video path: `video → transcript (reviewed) → segment chunking → metadata �
 | REQ-ING-005 | Idempotent and resumable. `--dry-run` supported. Writes a verification report: documents, chunks, token stats, embeddings, failures, checksums. |
 | REQ-ING-006 | Canonical output `backend/data/processed/canonical-constitution_chunks.jsonl`; authoritative namespace `constitutionx-authoritative`. Derived/experimental content uses a separate namespace and NEVER touches the authoritative one. |
 | REQ-ING-007 | Every chunk carries the full metadata object below; a missing field is a failure, not a warning. |
+| REQ-ING-008 | PDF text is extracted with `pdfminer.six` (§8.2) at span level: font size, italics and symbol fonts are used, so that a footnote marker is never read as part of an Article number. The source PDF's SHA-256 is verified before it is read, and the PDF stays git-ignored (REQ-GIT-015). Two runs on the same file MUST produce byte-identical output. |
 
 ```json
 { "chunk_id": "str", "document": "str", "source_id": "uuid", "source_type": "str",
@@ -1367,6 +1418,7 @@ One catalog: `backend/app/core/errors.py` + `mobile/lib/core/errors/`.
 | `MEDIA_NOT_READY` | "This video isn't available yet. Please check back soon." |
 | `MEDIA_URL_EXPIRED` | "Playback link expired. Tap play again." |
 | `OFFLINE` | "You're offline. Showing saved content." |
+| `ARTICLE_NOT_FOUND`, `CASE_NOT_FOUND`, `INSTITUTION_NOT_FOUND`, `CONCEPT_NOT_FOUND` | "We couldn't find what you were looking for." |
 
 **REQ-ERR-002.** Forbidden in user-facing strings: exception class names, file paths, line numbers, SQL,
 provider error codes, internal IDs. **REQ-ERR-003.** Every error state offers a next action.

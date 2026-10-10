@@ -1,9 +1,10 @@
 """ConstitutionX API entrypoint — §7.2.
 
 Mounts configuration, structured logging, request correlation, the security
-headers, CORS, the error taxonomy, the database, Redis, the health probes and
-the authentication endpoints. The module registry in §4 and the endpoint
-registry in §9.7 bound what may ever be added here.
+headers, CORS, the error taxonomy, the database, Redis, the health probes, the
+authentication endpoints and the content reads (Articles, Cases, Institutions,
+Concepts). The module registry in §4 and the endpoint registry in §9.7 bound
+what may ever be added here.
 
 Served as a factory so importing this module has no side effect and a missing
 variable fails at start, not at import time::
@@ -20,8 +21,12 @@ from contextlib import AbstractAsyncContextManager, asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.v1.articles.routes import router as articles_router
 from app.api.v1.auth.routes import router as auth_router
+from app.api.v1.cases.routes import router as cases_router
+from app.api.v1.concepts.routes import router as concepts_router
 from app.api.v1.health.routes import router as health_router
+from app.api.v1.institutions.routes import router as institutions_router
 from app.core.config import Settings, get_settings
 from app.core.denylist import AccessTokenDenylist
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
@@ -121,4 +126,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(health_router, prefix=resolved.api_base_path)
     app.include_router(auth_router, prefix=resolved.api_base_path)
+    app.include_router(articles_router, prefix=resolved.api_base_path)
+    app.include_router(cases_router, prefix=resolved.api_base_path)
+    app.include_router(institutions_router, prefix=resolved.api_base_path)
+    app.include_router(concepts_router, prefix=resolved.api_base_path)
     return app

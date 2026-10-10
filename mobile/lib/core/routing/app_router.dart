@@ -10,11 +10,16 @@
 /// signed in, sign-in leads to Articles. There is no `from` parameter, so no
 /// redirect ever goes to a location someone else supplied. Auth code never
 /// navigates: the guard re-runs whenever the auth state changes.
+///
+/// One Article is `/articles/:id`, a child of Articles, so the guard covers it
+/// like every other private route, and a deep link opens it over the list,
+/// which Back returns to (ADR 0012, mobile contract).
 library;
 
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/articles/presentation/article_detail_screen.dart';
 import '../../features/articles/presentation/articles_screen.dart';
 import '../../features/auth/application/auth_state.dart';
 import '../../features/auth/presentation/sign_in_screen.dart';
@@ -24,6 +29,9 @@ abstract final class AppRoutes {
   static const String articles = '/';
   static const String signIn = '/sign-in';
   static const String gallery = '/_gallery';
+
+  /// Article [id]'s detail, under Articles.
+  static String article(String id) => '/articles/${Uri.encodeComponent(id)}';
 }
 
 /// Where [location] leads for [auth], or null to stay there. [debug] is
@@ -53,6 +61,14 @@ GoRouter buildRouter({ValueListenable<AuthState>? auth}) {
         path: AppRoutes.articles,
         name: 'articles',
         builder: (context, state) => const ArticlesScreen(),
+        routes: <RouteBase>[
+          GoRoute(
+            path: 'articles/:id',
+            name: 'article',
+            builder: (context, state) =>
+                ArticleDetailScreen(articleId: state.pathParameters['id']!),
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.signIn,

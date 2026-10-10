@@ -36,6 +36,10 @@ class AppListTile extends StatelessWidget {
       button: onTap != null,
       label: semanticLabel,
       excludeSemantics: semanticLabel != null,
+      // A label replaces the children, the InkWell's tap with them, so the tap
+      // is given here. Without one the InkWell's tap stays, and must not be
+      // doubled.
+      onTap: semanticLabel != null ? onTap : null,
       child: Material(
         color: Colors.transparent,
         child: InkWell(

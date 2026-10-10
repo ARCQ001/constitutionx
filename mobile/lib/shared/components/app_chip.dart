@@ -72,6 +72,8 @@ class AppChip extends StatelessWidget {
       selected: selected,
       label: label,
       excludeSemantics: true,
+      // excludeSemantics drops the InkWell's tap, so it is given here.
+      onTap: onTap,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.pill),

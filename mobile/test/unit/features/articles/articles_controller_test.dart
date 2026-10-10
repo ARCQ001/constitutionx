@@ -6,12 +6,20 @@
 
 import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
-import 'package:constitutionx/features/articles/data/empty_article_repository.dart';
+import 'package:constitutionx/features/articles/application/articles_list.dart';
+import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
+import 'package:constitutionx/features/articles/data/remote_article_repository.dart';
 import 'package:constitutionx/features/articles/domain/article_repository.dart';
+import 'package:constitutionx/features/articles/domain/article_detail.dart';
+import 'package:constitutionx/features/articles/domain/article_page.dart';
+import 'package:dio/dio.dart';
 import 'package:constitutionx/features/articles/domain/article_summary.dart';
 import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/fake_api_adapter.dart';
+import '../../../support/fake_auth_app.dart';
 
 /// Returns a fixed list. The values are test fixtures, not constitutional
 /// claims, and never leave the test binary (REQ-AGT-003).
@@ -22,13 +30,24 @@ class _FakeRepository implements ArticleRepository {
   int calls = 0;
 
   @override
-  Future<List<ArticleSummary>> fetchArticles({
+  Future<ArticlePage> fetchArticles({
     int page = 1,
     int pageSize = 20,
+    CancelToken? cancelToken,
   }) async {
     calls++;
-    return articles;
+    return ArticlePage(
+      items: articles,
+      page: page,
+      pageSize: pageSize,
+      total: articles.length,
+      hasNext: false,
+    );
   }
+
+  @override
+  Future<ArticleDetail> fetchArticle(String id, {CancelToken? cancelToken}) =>
+      throw const AppError(AppErrorCode.notFound);
 }
 
 class _FailingRepository implements ArticleRepository {
@@ -37,12 +56,17 @@ class _FailingRepository implements ArticleRepository {
   final AppError error;
 
   @override
-  Future<List<ArticleSummary>> fetchArticles({
+  Future<ArticlePage> fetchArticles({
     int page = 1,
     int pageSize = 20,
+    CancelToken? cancelToken,
   }) async {
     throw error;
   }
+
+  @override
+  Future<ArticleDetail> fetchArticle(String id, {CancelToken? cancelToken}) =>
+      throw const AppError(AppErrorCode.notFound);
 }
 
 const _article = ArticleSummary(
@@ -67,8 +91,8 @@ void main() {
 
     final state = container.read(articlesControllerProvider);
 
-    expect(state, isA<ViewInitial<List<ArticleSummary>>>());
-    expect(state, isNot(isA<ViewLoading<List<ArticleSummary>>>()));
+    expect(state, isA<ViewInitial<ArticleList>>());
+    expect(state, isNot(isA<ViewLoading<ArticleList>>()));
   });
 
   test('passes through Loading before resolving', () async {
@@ -81,8 +105,8 @@ void main() {
 
     await container.read(articlesControllerProvider.notifier).load();
 
-    expect(observed.first, isA<ViewLoading<List<ArticleSummary>>>());
-    expect(observed.last, isA<ViewSuccess<List<ArticleSummary>>>());
+    expect(observed.first, isA<ViewLoading<ArticleList>>());
+    expect(observed.last, isA<ViewSuccess<ArticleList>>());
   });
 
   test('a non-empty result becomes Success carrying the data', () async {
@@ -91,8 +115,8 @@ void main() {
     await container.read(articlesControllerProvider.notifier).load();
 
     final state = container.read(articlesControllerProvider);
-    expect(state, isA<ViewSuccess<List<ArticleSummary>>>());
-    expect((state as ViewSuccess<List<ArticleSummary>>).data, hasLength(1));
+    expect(state, isA<ViewSuccess<ArticleList>>());
+    expect((state as ViewSuccess<ArticleList>).data.items, hasLength(1));
   });
 
   test(
@@ -104,7 +128,7 @@ void main() {
 
       expect(
         container.read(articlesControllerProvider),
-        isA<ViewEmpty<List<ArticleSummary>>>(),
+        isA<ViewEmpty<ArticleList>>(),
       );
     },
   );
@@ -117,8 +141,8 @@ void main() {
     await container.read(articlesControllerProvider.notifier).load();
 
     final state = container.read(articlesControllerProvider);
-    expect(state, isA<ViewError<List<ArticleSummary>>>());
-    final error = state as ViewError<List<ArticleSummary>>;
+    expect(state, isA<ViewError<ArticleList>>());
+    final error = state as ViewError<ArticleList>;
     expect(error.retryable, isTrue);
     expect(error.message, AppErrorCode.upstreamUnavailable.message);
   });
@@ -131,8 +155,7 @@ void main() {
     await container.read(articlesControllerProvider.notifier).load();
 
     final state =
-        container.read(articlesControllerProvider)
-            as ViewError<List<ArticleSummary>>;
+        container.read(articlesControllerProvider) as ViewError<ArticleList>;
     expect(state.retryable, isFalse);
   });
 
@@ -146,8 +169,7 @@ void main() {
       await container.read(articlesControllerProvider.notifier).load();
 
       final state =
-          container.read(articlesControllerProvider)
-              as ViewError<List<ArticleSummary>>;
+          container.read(articlesControllerProvider) as ViewError<ArticleList>;
       for (final forbidden in [
         'AppError',
         'Exception',
@@ -170,25 +192,35 @@ void main() {
     expect(repository.calls, 2);
     expect(
       container.read(articlesControllerProvider),
-      isA<ViewSuccess<List<ArticleSummary>>>(),
+      isA<ViewSuccess<ArticleList>>(),
     );
   });
 
-  group('the temporary Phase 1 repository', () {
-    test('returns no Articles and fabricates nothing (section 41.5)', () async {
-      const repository = EmptyArticleRepository();
-
-      expect(await repository.fetchArticles(), isEmpty);
-      expect(await repository.fetchArticles(page: 5, pageSize: 100), isEmpty);
-    });
-
-    test('is what Phase 1 binds by default', () {
-      final container = ProviderContainer();
-      addTearDown(container.dispose);
+  group('the bound repository (ADR 0006: the Phase 5 swap)', () {
+    test('is the API repository', () async {
+      final app = await FakeAuthApp.start();
 
       expect(
-        container.read(articleRepositoryProvider),
-        isA<EmptyArticleRepository>(),
+        app.container().read(articleRepositoryProvider),
+        isA<RemoteArticleRepository>(),
+      );
+    });
+
+    test("reads the API through the app's own client, with the bearer, "
+        'and invents nothing', () async {
+      final app = await FakeAuthApp.start();
+      app.api.on('GET', articlesPath, (_) => json(200, noArticlesPage));
+
+      final page = await app
+          .container()
+          .read(articleRepositoryProvider)
+          .fetchArticles();
+
+      expect(page.items, isEmpty);
+      expect(app.api.count('GET', articlesPath), 1);
+      expect(
+        app.api.bearers('GET', articlesPath).single,
+        startsWith('Bearer '),
       );
     });
   });

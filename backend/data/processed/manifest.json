@@ -1,0 +1,154 @@
+{
+  "part_iii_articles": {
+    "anomalies": [
+      {
+        "kind": "note_label_without_full_stop",
+        "label": "2",
+        "printed_page": 11
+      },
+      {
+        "article": "19",
+        "context": " omitted by s.2, _ibid_",
+        "kind": "no_space_before_digit"
+      },
+      {
+        "article": "19",
+        "kind": "note_cites_ibid"
+      },
+      {
+        "article": "22",
+        "kind": "note_cites_ibid"
+      },
+      {
+        "article": "31A",
+        "body": "Saving of laws providing for acquisition of estates, etc",
+        "contents": "Saving of Laws providing for acquisition of estates, etc.",
+        "kind": "title_differs_from_contents"
+      },
+      {
+        "article": "31A",
+        "joined": "tenure-holder,",
+        "kind": "hyphen_line_join"
+      },
+      {
+        "article": "31A",
+        "context": "]: Subs. by s.2(ii), _i",
+        "kind": "no_space_before_digit"
+      },
+      {
+        "article": "31A",
+        "kind": "note_cites_ibid"
+      },
+      {
+        "article": "31D",
+        "context": "ndment_) _Act,_1977_, s_",
+        "kind": "no_space_before_digit"
+      },
+      {
+        "article": "31D",
+        "context": "s_. 2 (_w.e.f._13-4-1978",
+        "kind": "no_space_before_digit"
+      }
+    ],
+    "extractor": {
+      "command": "python -m scripts.extract_part_iii --pdf <approved PDF>",
+      "laparams": {
+        "boxes_flow": 0.5,
+        "char_margin": 2.0,
+        "line_margin": 0.5,
+        "line_overlap": 0.5,
+        "word_margin": 0.1
+      },
+      "pdfminer.six": "20260107",
+      "rules": [
+        "Lines join with one space, or with none after a line ending in a hyphen or an em dash.",
+        "Whitespace runs collapse to one space (PDF justification, not text).",
+        "Italic stretches are written _..._; italic stretches without a letter or digit are plain.",
+        "Bold is not marked; the bold heading is the title.",
+        "Superscript markers become [^n], numbered per Article by first appearance (H1, H3, H4).",
+        "Each note is one line '[^n]: <text>'; its printed line breaks are joined by the same rules.",
+        "Centred sub-headings, the omitted sub-heading's asterisks and page numbers are not text.",
+        "Omitted Articles take their title from the contents, which print '—Omitted.' (A2).",
+        "Nothing is corrected: spelling, punctuation, brackets and numbering are as printed (H5)."
+      ],
+      "version": "1"
+    },
+    "output": {
+      "numbers": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "21A",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "31A",
+        "31B",
+        "31C",
+        "31D",
+        "32",
+        "32A",
+        "33",
+        "34",
+        "35"
+      ],
+      "omitted": [
+        "31",
+        "31D",
+        "32A"
+      ],
+      "path": "backend/data/processed/part_iii_articles.jsonl",
+      "records": 30,
+      "sha256": "5e3c6ee9b2fbbc95886861a4f14d26549adea613a43e0b019c59cf5900a3a882",
+      "verification": "none: unreviewed extraction output (ADR 0012 A5, OA16)"
+    },
+    "source": {
+      "authority": "Government of India, Ministry of Law and Justice, Legislative Department",
+      "citation": "The Constitution of India [As on 1st May, 2026] 2026",
+      "contents_pdf_pages": [
+        5,
+        6
+      ],
+      "document": "The Constitution of India",
+      "effective_date": "2026-05-01",
+      "part_iii_pdf_pages": [
+        37,
+        51
+      ],
+      "part_iii_printed_pages": [
+        6,
+        20
+      ],
+      "sha256": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+      "version": "2026-05-01"
+    },
+    "subheading_notes": [
+      {
+        "heading": "* * * *",
+        "note": "Sub-heading \"Right to Property\" omitted by s. 5, _ibid._ (w.e.f. 20-6-1979).",
+        "pdf_page": 47,
+        "printed_page": 16
+      },
+      {
+        "heading": "[Saving of Certain Laws]",
+        "note": "Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 3 (w.e.f. 3-1-1977).",
+        "pdf_page": 47,
+        "printed_page": 16
+      }
+    ]
+  }
+}

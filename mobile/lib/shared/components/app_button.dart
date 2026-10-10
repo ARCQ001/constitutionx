@@ -102,6 +102,8 @@ class AppButton extends StatelessWidget {
       // The spinner has no text, so the label must still reach a screen reader.
       label: isLoading ? '$label, loading' : label,
       excludeSemantics: true,
+      // excludeSemantics drops the InkWell's tap, so it is given here.
+      onTap: _isEnabled ? onPressed : null,
       child: Opacity(
         opacity: _isDimmed ? AppOpacity.disabled : 1,
         child: Material(
@@ -169,6 +171,8 @@ class AppIconButton extends StatelessWidget {
       enabled: onPressed != null,
       label: semanticLabel,
       excludeSemantics: true,
+      // excludeSemantics drops the InkWell's tap, so it is given here.
+      onTap: onPressed,
       child: InkWell(
         onTap: onPressed,
         borderRadius: BorderRadius.circular(AppRadius.pill),

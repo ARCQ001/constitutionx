@@ -2,44 +2,30 @@
 // REQ-DS-006; ADR 0011 (Mobile).
 //
 // The app is built the way main builds it, through bootstrap, over a fake
-// token store: signed in unless a test starts it signed out.
+// token store and a scripted API: signed in unless a test starts it signed
+// out.
 
-import 'package:constitutionx/core/config/app_config.dart';
 import 'package:constitutionx/core/routing/app_router.dart';
 import 'package:constitutionx/core/theme/app_theme.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/features/auth/presentation/sign_in_screen.dart';
-import 'package:constitutionx/main.dart';
 import 'package:constitutionx/shared/gallery/component_gallery_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/fake_token_store.dart';
+import '../support/fake_auth_app.dart';
 
-const _config = AppConfig(
-  apiBaseUrl: 'https://api.example.test',
-  environment: AppEnvironment.development,
-);
-
-Future<Widget> _app({bool signedIn = true}) async {
-  final store = FakeTokenStore(
-    stored: signedIn ? sessionOf('access-1', 'refresh-1') : null,
-  );
-  final overrides = await bootstrap(
-    config: _config,
-    store: store,
-    clock: () => fixtureTime,
-  );
-  return ProviderScope(overrides: overrides, child: const ConstitutionXApp());
-}
+Future<Widget> _app({bool signedIn = true}) async =>
+    (await FakeAuthApp.start(signedIn: signedIn)).widget;
 
 void main() {
   testWidgets('declares both light and dark themes (REQ-UIX-013)', (
     tester,
   ) async {
     await tester.pumpWidget(await _app());
+    await tester.pumpAndSettle();
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.theme?.brightness, Brightness.light);
@@ -50,6 +36,7 @@ void main() {
   testWidgets('both themes splash with InkRipple, which needs no runtime '
       'shader on the first tap (REQ-PERF-001)', (tester) async {
     await tester.pumpWidget(await _app());
+    await tester.pumpAndSettle();
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.theme?.splashFactory, same(InkRipple.splashFactory));
@@ -58,6 +45,7 @@ void main() {
 
   testWidgets('ships without the debug banner (REQ-ENV-003)', (tester) async {
     await tester.pumpWidget(await _app());
+    await tester.pumpAndSettle();
 
     expect(
       tester

@@ -32,6 +32,9 @@ dev = [
   "httpx==0.28.1",
   "ruff==0.16.6",
   "mypy==2.3.1",
+  # Script-only PDF text extraction (REQ-ING-008, ADR 0012 OA13): imported by
+  # backend/scripts/part_iii/ alone, never by app/. Not a runtime dependency.
+  "pdfminer.six==20260107",
 ]
 
 [build-system]

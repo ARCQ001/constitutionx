@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:constitutionx/core/theme/app_spacing.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
+import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/features/auth/presentation/sign_in_screen.dart';
 import 'package:constitutionx/main.dart';
@@ -62,7 +63,8 @@ void main() {
 
     expect(find.byType(ArticlesScreen), findsOneWidget);
     expect(app.store.stored?.accessToken, 'access-1');
-    expect(app.api.requests, isEmpty);
+    // Only the list's own load: Cancel sent nothing.
+    expect([for (final r in app.api.requests) r.path], [articlesPath]);
     handle.dispose();
   });
 
@@ -79,7 +81,8 @@ void main() {
     await tester.tap(_confirm);
     await tester.pumpAndSettle();
 
-    final logout = app.api.requests.single;
+    final [load, logout] = app.api.requests;
+    expect(load.path, articlesPath);
     expect(logout.path, '/auth/logout');
     expect(logout.headers['Authorization'], 'Bearer access-1');
     expect(logout.data, {'refresh_token': 'refresh-1'});
