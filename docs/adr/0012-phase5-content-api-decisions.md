@@ -490,3 +490,66 @@ in `docs/evidence/phase5/README.md`, measured on `2bf7701`.
   evidence — done; (4) superseded — done here. The requirement it verified (§30.1,
   REQ-UIX-008) is unchanged.
 - **This record remains Accepted.**
+
+## Results addendum: G1–G4 and the G6 status
+
+Appended under ADR 0001 (append-only): nothing above this section is edited. G5 is
+recorded in the addendum above. The evidence is in `docs/evidence/phase5/README.md`.
+
+### Gates
+
+- **G1 API: passed.** Every clause has its tests, listed in the evidence. "No stack
+  trace in a 500" was covered for content routes only by the app-wide crash tests;
+  `test_a_crash_is_500_with_no_stack_trace` makes it explicit for the Articles list and
+  detail (`75ef1ff`).
+- **G2 Data: passed.** The extraction file and manifest are committed, `--verify` is
+  byte-identical, all 30 numbers are present (no 731D or 132A), the grammar is valid,
+  the loader is idempotent and never overwrites a verified row, and CI stages 11 and 12
+  load and validate the file.
+- **G3 Verification: passed.** 30 of 30 Articles approved by the named reviewer (OA1),
+  each `content_review` bound to its text fingerprint (OA17); no rejections. Confirmed
+  read-only against the development database on 2026-10-10. Staging and production are
+  not loaded.
+- **G4 Mobile: passed.** The repository swap, pagination, the detail screen's four
+  states, the `notFound` action and the renderer are tested. Pending-amendment notes were
+  covered only implicitly; a named Article 22 test makes them explicit (`4470f6d`). The
+  coverage gates are met.
+- **G5 Performance: passed** (the addendum above).
+- **G6 Close: not yet met.** Done: CI is green on each pushed commit;
+  `docs/evidence/phase5/` is complete; ADR 0008 is closed on the G5 physical evidence
+  (`5cf8dac`); this addendum is appended. Remaining: the PR to `develop`, which follows
+  this commit with the owner's approval. Phase 5 is not closed until then.
+
+### Decisions and deviations recorded for G6
+
+- **D-M1 (ADR 0006):** ADR 0006 expected the repository interface to survive the swap
+  unchanged. Phase 5 changed it: `fetchArticles` returns an `ArticlePage` carrying the
+  server's `hasNext`, and `fetchArticle(id)` was added. The existing implementers were
+  updated in the same commit (`6d7b2f0`), at compile level only.
+- **Accessibility fix** (`eadd72f`): the shared tappable controls announced as buttons
+  but offered no tap action to assistive technology; each now gives its semantics node
+  the tap. An unlabelled `AppListTile` keeps its own tap, never doubled.
+- **G5 backend method:** the Phase 4 method, with the committed, verified Part III
+  records as the test content (owner Option B). The timed detail workload is Article
+  21A; the largest detail, Article 22, was sized but not timed.
+- **Device captures:** list, detail and not-found, taken on the POCO M4 Pro. No skeleton
+  still: it lasts about 1–3 frames and no delay is added to hold it (OA3); the G5 frame
+  log and the tests evidence it.
+
+### Open findings
+
+- **An inert `AppChip` reads its label twice.** Not fixed in Phase 5.
+- **Two development refresh-token sessions** of the dedicated device-test account remain
+  unrevoked and unexpired, expiring on 2026-11-04 and 2026-11-09 (UTC). Their raw tokens
+  are not retrievable, `POST /auth/logout` revokes only the family presented, and no
+  supported account-preserving revoke-all mechanism exists, so they are left to expire
+  (owner decision). The G5 evidence does not depend on them. Future device-test
+  harnesses must sign out at the end of every run, including the final one, and verify
+  the logout before cleanup.
+
+### Unchanged
+
+- P5-C1, P5-C2 and P5-C3 stay as recorded above. No content caching (OA10).
+- Article detail is built and tested, but not a gated device path (OA9).
+- ADR 0009's accepted limitation extends to Phase 5's new UI: no TalkBack walkthrough.
+- **This record remains Accepted.**
