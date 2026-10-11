@@ -164,7 +164,13 @@ void main() {
     await tester.pumpAndSettle();
     await _scrollTo(tester, 1);
     await tester.pumpAndSettle();
-    expect(find.text(AppErrorCode.offline.message), findsOneWidget);
+    // The rows loaded so far stay, and the message says so (interim
+    // offline wording: no offline cache exists yet).
+    expect(
+      find.text(AppErrorCode.offline.messageKeepingContent),
+      findsOneWidget,
+    );
+    expect(find.textContaining('saved content'), findsNothing);
     expect(_tryAgain, findsOneWidget);
     expect(repository.pages, [1, 2]); // a failure is not retried by itself
     _position(tester).jumpTo(0);
@@ -172,6 +178,9 @@ void main() {
     expect(find.text('Fixture article 1.0'), findsOneWidget);
 
     await _scrollTo(tester, 1);
+    // The kept-content message is two lines; bring the action fully in view.
+    await tester.ensureVisible(_tryAgain);
+    await tester.pump();
     await tester.tap(_tryAgain);
     await tester.pump();
     expect(repository.pages, [1, 2, 2]);

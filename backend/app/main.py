@@ -27,6 +27,7 @@ from app.api.v1.cases.routes import router as cases_router
 from app.api.v1.concepts.routes import router as concepts_router
 from app.api.v1.health.routes import router as health_router
 from app.api.v1.institutions.routes import router as institutions_router
+from app.api.v1.learn.routes import router as learn_router
 from app.core.config import Settings, get_settings
 from app.core.denylist import AccessTokenDenylist
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
@@ -130,4 +131,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(cases_router, prefix=resolved.api_base_path)
     app.include_router(institutions_router, prefix=resolved.api_base_path)
     app.include_router(concepts_router, prefix=resolved.api_base_path)
+    app.include_router(learn_router, prefix=resolved.api_base_path)
     return app

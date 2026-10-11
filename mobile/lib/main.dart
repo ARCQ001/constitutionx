@@ -22,6 +22,8 @@ import 'features/articles/application/articles_controller.dart';
 import 'features/auth/application/auth_controller.dart';
 import 'features/auth/application/auth_state.dart';
 import 'features/auth/application/auth_use_cases.dart';
+import 'features/learn/application/learn_controller.dart';
+import 'features/profile/application/profile_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,7 +54,11 @@ Future<List<Override>> bootstrap({
   return [
     appConfigProvider.overrideWithValue(config),
     activeSessionProvider.overrideWithValue(session),
-    userScopedProvidersProvider.overrideWithValue([articlesControllerProvider]),
+    userScopedProvidersProvider.overrideWithValue([
+      articlesControllerProvider,
+      learnControllerProvider,
+      profileControllerProvider,
+    ]),
   ];
 }
 

@@ -10,12 +10,27 @@
 ///
 /// REQ-ERR-003: every error state offers a next action, which is what
 /// [isRetryable] drives in the UI.
+///
+/// **Interim departure from section 34 (offline).** Section 34 gives `OFFLINE`
+/// one wording, "You're offline. Showing saved content." That is true only once
+/// the section 31 offline cache exists, and it does not yet: nothing is saved
+/// for offline use. Until it is built, the client says what is actually so, in
+/// two states:
+///
+/// - nothing is on screen ([AppErrorCode.message]): "You're offline. Connect to
+///   the internet and try again.";
+/// - content loaded earlier in this session is still on screen
+///   ([AppErrorCode.messageKeepingContent]): it says that content stays, and
+///   that more needs a connection.
+///
+/// Neither claims saved or queued data. The section 34 wording returns with
+/// the offline cache (REQ-CACHE-001–010), which remains required.
 library;
 
 import 'package:flutter/foundation.dart';
 
 /// The error codes this client understands — section 34 and section 9.3, plus
-/// the four that ADR 0011 (K2) adds for the auth endpoints.
+/// the five that ADR 0011 (K2) adds for the auth endpoints.
 enum AppErrorCode {
   internal,
   upstreamUnavailable,
@@ -26,6 +41,7 @@ enum AppErrorCode {
   invalidCredentials,
   accountDisabled,
   accountDeletionPending,
+  emailAlreadyRegistered,
   validationFailed;
 
   /// The user-safe message for this code, straight from the section 34 table.
@@ -38,15 +54,29 @@ enum AppErrorCode {
       "You've made a lot of requests. Please wait a moment and try again.",
     AppErrorCode.authSessionExpired =>
       'Your session expired. Please sign in again.',
-    AppErrorCode.offline => "You're offline. Showing saved content.",
+    // Interim (see the library comment): no offline cache exists yet.
+    AppErrorCode.offline =>
+      "You're offline. Connect to the internet and try again.",
     AppErrorCode.notFound => "We couldn't find what you were looking for.",
     // ADR 0011 (K2): the backend catalog's wording, verbatim.
     AppErrorCode.invalidCredentials => 'The email or password is incorrect.',
     AppErrorCode.accountDisabled => 'This account has been disabled.',
     AppErrorCode.accountDeletionPending =>
       "This account is scheduled for deletion and can't be used.",
+    AppErrorCode.emailAlreadyRegistered =>
+      'An account with this email already exists.',
     AppErrorCode.validationFailed =>
       "Some of the information sent isn't valid.",
+  };
+
+  /// The message for a failure that leaves earlier content on screen, such as
+  /// a next page that could not load. Only [offline] reads differently: what
+  /// is shown stays, and more needs a connection. Never a claim of saved data.
+  String get messageKeepingContent => switch (this) {
+    AppErrorCode.offline =>
+      "You're offline. What's already shown stays here; connect to the "
+          'internet to load more.',
+    _ => message,
   };
 
   /// Whether retrying the same action could plausibly succeed.
@@ -64,6 +94,8 @@ enum AppErrorCode {
     // changed from here (ADR 0011, K2).
     AppErrorCode.invalidCredentials => true,
     AppErrorCode.validationFailed => true,
+    // Registering with another email can succeed (K3).
+    AppErrorCode.emailAlreadyRegistered => true,
     AppErrorCode.accountDisabled => false,
     AppErrorCode.accountDeletionPending => false,
   };
@@ -79,8 +111,12 @@ class AppError implements Exception {
 
   final AppErrorCode code;
 
-  /// The only string that may be rendered to a user.
+  /// The only string that may be rendered to a user when nothing else is on
+  /// screen.
   String get message => code.message;
+
+  /// The string to render when earlier content stays on screen.
+  String get messageKeepingContent => code.messageKeepingContent;
 
   bool get isRetryable => code.isRetryable;
 

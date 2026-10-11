@@ -16,6 +16,8 @@ import 'package:constitutionx/features/auth/application/auth_state.dart';
 import 'package:constitutionx/features/auth/application/auth_use_cases.dart';
 import 'package:constitutionx/features/auth/domain/auth_repository.dart';
 import 'package:constitutionx/features/auth/domain/credentials.dart';
+import 'package:constitutionx/features/learn/application/learn_controller.dart';
+import 'package:constitutionx/features/profile/application/profile_controller.dart';
 import 'package:constitutionx/main.dart';
 import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:dio/dio.dart';
@@ -294,7 +296,7 @@ void main() {
   });
 
   test('this feature lists no user-scoped provider itself; the composition '
-      'root lists Articles (S10-D5)', () async {
+      'root lists Articles, Learn and Profile (S10-D5)', () async {
     final bare = ProviderContainer();
     addTearDown(bare.dispose);
     final app = await FakeAuthApp.start();
@@ -302,6 +304,8 @@ void main() {
     expect(bare.read(userScopedProvidersProvider), isEmpty);
     expect(app.container().read(userScopedProvidersProvider), [
       articlesControllerProvider,
+      learnControllerProvider,
+      profileControllerProvider,
     ]);
   });
 

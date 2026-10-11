@@ -272,6 +272,10 @@ _ARTICLES = {  # Phase 5 content reads (§9.8, ADR 0012)
     (f"{TEST_BASE_PATH}/concepts", frozenset({"GET"})),
     (f"{TEST_BASE_PATH}/concepts/{{id}}", frozenset({"GET"})),
 }
+_LEARN = {  # Phase 6 Learn reads (ADR 0013, "API contract")
+    (f"{TEST_BASE_PATH}/learn/modules", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/learn/modules/{{id}}", frozenset({"GET"})),
+}
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),
     ("/docs", frozenset({"GET", "HEAD"})),
@@ -282,9 +286,9 @@ _DOCS = {
 @pytest.mark.parametrize(
     ("env", "expected"),
     [
-        (Environment.PRODUCTION, _HEALTH | _AUTH | _ARTICLES),
-        (Environment.STAGING, _HEALTH | _AUTH | _ARTICLES | _DOCS),
-        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _ARTICLES | _DOCS),
+        (Environment.PRODUCTION, _HEALTH | _AUTH | _ARTICLES | _LEARN),
+        (Environment.STAGING, _HEALTH | _AUTH | _ARTICLES | _LEARN | _DOCS),
+        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _ARTICLES | _LEARN | _DOCS),
     ],
 )
 def test_create_app_exposes_exactly_the_allowed_routes(

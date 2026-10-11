@@ -52,6 +52,7 @@ AppErrorCode _forCode(String code) => switch (code) {
   'AUTH_INVALID_CREDENTIALS' => AppErrorCode.invalidCredentials,
   'FORBIDDEN_ACCOUNT_DISABLED' => AppErrorCode.accountDisabled,
   'FORBIDDEN_ACCOUNT_DELETION_PENDING' => AppErrorCode.accountDeletionPending,
+  'CONFLICT_EMAIL_ALREADY_REGISTERED' => AppErrorCode.emailAlreadyRegistered,
   'VALIDATION_FAILED' => AppErrorCode.validationFailed,
   'RATE_LIMITED' => AppErrorCode.rateLimited,
   'UPSTREAM_UNAVAILABLE' => AppErrorCode.upstreamUnavailable,

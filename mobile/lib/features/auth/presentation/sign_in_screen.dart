@@ -10,13 +10,16 @@
 /// A failure shows its catalog message in a live region, so it is announced.
 /// A retryable one leaves the form ready to send again. One that is not (a
 /// disabled account, or one being deleted) also offers "Use a different
-/// account", the only next step there is. Nothing here navigates: once signed
-/// in, the redirect guard moves on (REQ-FE-009).
+/// account", the only next step there is. "Create an account" opens
+/// registration. Nothing here navigates on success: once signed in, the
+/// redirect guard moves on (REQ-FE-009).
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
@@ -59,6 +62,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         .findFirstFocus(FocusScope.of(context), ignoreCurrentFocus: true)
         ?.requestFocus();
   }
+
+  /// To registration; its "I already have an account" comes back here.
+  void _createAccount() => context.go(AppRoutes.register);
 
   @override
   Widget build(BuildContext context) {
@@ -134,6 +140,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       isFullWidth: true,
                     ),
                   ],
+                  const SizedBox(height: AppSpacing.xs),
+                  AppButton(
+                    label: 'Create an account',
+                    variant: AppButtonVariant.tertiary,
+                    onPressed: busy ? null : _createAccount,
+                    isFullWidth: true,
+                  ),
                 ],
               ),
             ),

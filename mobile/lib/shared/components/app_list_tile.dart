@@ -1,4 +1,9 @@
 /// List row — REQ-DS-003: leading, title, subtitle, trailing, tap feedback.
+///
+/// REQ-A11Y-005: at large text sizes a trailing widget such as a badge cannot
+/// shrink, and beside the title it would push the row past the screen's edge.
+/// From [stackTrailingAtTextScale] up it goes beneath the title instead, so
+/// the row grows taller rather than overflowing.
 library;
 
 import 'package:flutter/material.dart';
@@ -7,6 +12,9 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+
+/// The text scale from which a row's trailing widget sits beneath its title.
+const stackTrailingAtTextScale = 1.3;
 
 class AppListTile extends StatelessWidget {
   const AppListTile({
@@ -32,6 +40,9 @@ class AppListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final stacked =
+        trailing != null &&
+        MediaQuery.textScalerOf(context).scale(1) >= stackTrailingAtTextScale;
     return Semantics(
       button: onTap != null,
       label: semanticLabel,
@@ -79,10 +90,14 @@ class AppListTile extends StatelessWidget {
                           ),
                         ),
                       ],
+                      if (stacked) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        trailing!,
+                      ],
                     ],
                   ),
                 ),
-                if (trailing != null) ...[
+                if (trailing != null && !stacked) ...[
                   const SizedBox(width: AppSpacing.sm),
                   trailing!,
                 ],

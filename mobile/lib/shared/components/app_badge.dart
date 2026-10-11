@@ -66,9 +66,13 @@ class AppBadge extends StatelessWidget {
           children: [
             Icon(icon, size: AppIconSize.sm, color: foreground),
             const SizedBox(width: AppSpacing.xxs),
-            Text(
-              text,
-              style: AppTypography.labelSmall.copyWith(color: foreground),
+            // REQ-A11Y-005: at large text sizes the label wraps within the
+            // space it is given, instead of pushing past the screen's edge.
+            Flexible(
+              child: Text(
+                text,
+                style: AppTypography.labelSmall.copyWith(color: foreground),
+              ),
             ),
           ],
         ),
