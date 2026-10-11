@@ -116,12 +116,12 @@ jobs:
         image: postgres:18.6
         env:
           POSTGRES_USER: constitutionx_ci
-          POSTGRES_DB: constitutionx_test
+          POSTGRES_DB: constitutionx_v3_test
           POSTGRES_HOST_AUTH_METHOD: trust
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U constitutionx_ci -d constitutionx_test"
+          --health-cmd "pg_isready -U constitutionx_ci -d constitutionx_v3_test"
           --health-interval 5s --health-timeout 5s --health-retries 10
       # Redis tests run against a real, throwaway Redis (ADR 0011, K5). The
       # version is PROVISIONAL, like PostgreSQL's, and matches the development
@@ -136,7 +136,10 @@ jobs:
           --health-cmd "redis-cli ping"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      TEST_DATABASE_URL: postgresql+asyncpg://constitutionx_ci@localhost:5432/constitutionx_test
+      TEST_DATABASE_URL: postgresql+asyncpg://constitutionx_ci@localhost:5432/constitutionx_v3_test
+      # Never connected, like the build job's placeholder: it lets the test-database
+      # guard prove that its target is not the application's database (ADR 0010).
+      DATABASE_URL: postgresql+asyncpg://placeholder@127.0.0.1:9/unused
       # The suite's own logical database (ADR 0011, D16).
       TEST_REDIS_URL: redis://localhost:6379/15
     steps:
@@ -440,6 +443,16 @@ jobs:
           python -m scripts.validate_part_iii
           python -m scripts.part_iii_review_sheet --check
           python scripts/validate_seed.py
+
+      - name: "12 - Learn modules: committed records and module ledger (no database)"
+        run: |
+          set -euo pipefail
+          # ADR 0013 (A10; addendum R1-R7). Check the committed Learn module
+          # records, their provenance and every review fingerprint, and the
+          # module review ledger against them. --artifact-only opens no database
+          # connection and applies nothing; decisions not yet applied are not
+          # failures.
+          python -m scripts.validate_learn_modules --artifact-only
 
   # ------------------------------------------------------------------- 13
   build:

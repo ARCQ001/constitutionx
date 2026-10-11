@@ -425,3 +425,52 @@ The project owner reviewed this record and approved it on 2026-10-10:
    `5d81fed016978f460a74a2d92369f62789396eee9b4c596da60c2469842fdca4`).
 
 **This record is Accepted.**
+
+## Addendum: relation eligibility at load and review, order, duplicates (2026-10-11)
+
+Appended under ADR 0001 (append-only): nothing above this section is edited. Owner decisions
+of 2026-10-11, made while planning commit 3.
+
+### Context
+
+A8 (c) requires a linked Article to be served "in the database being loaded", and "Relation
+enforcement" says the loader stops if a committed link's Article is missing or unserved. CI
+stage 12 loads the Part III Articles as drafts and never applies reviews, so no Article is
+served there: under that wording the module loader could never run in CI, and CI would never
+check the modules or their relations.
+
+### Decisions
+
+- **R1 Load.** The loader links a module only to an Article that is (a) one of the 30 committed
+  Part III records, (b) not marked `omitted`, and (c) loaded for the approved source and
+  identical to its committed record. It does not require the Article to be verified. If a
+  committed link's Article is missing or differs, the loader stops and reports it; it never
+  drops or substitutes a link. This replaces A8 (c) and the last paragraph of "Relation
+  enforcement" for loading.
+- **R2 Review.** Approving a module is refused unless every one of its linked Articles is
+  `verified` and not superseded when the decision is applied.
+- **R3 Validation.** The validator fails any `verified` module that has a linked Article that
+  is not `verified`, or is superseded.
+- **R4 Serving (existing behaviour only).** No Learn route exists yet: nothing in the
+  application reads `learning_module` or `content_relation`, so no learning module is
+  currently served. The existing Articles API serves only Articles with
+  `verification_status = verified` and `superseded_by_id IS NULL`
+  (`app/repositories/articles_repo.py`, REQ-CNT-003). Implementing module serving and serving
+  Articles through Learn modules under the approved API contract is separate follow-up work
+  (Commit 5), not part of this addendum.
+- **R5 Order.** `content_relation` has no order column, and none is added (no migration). The
+  committed record's `article_numbers` is the canonical order; the served order is derived from
+  the Articles list order (P2). The database check is exact membership: a missing, extra,
+  reversed, wrong-type, wrong-endpoint or dangling relation fails.
+- **R6 Module slots.** With no database constraint on `(source_id, order_index)`, the loader and
+  the validator enforce exactly one module per slot 1–8; write runs lock the source row for
+  their transaction.
+- **R7 Duplicate decisions.** A repeated decision, or any decision for a module after its
+  approval, is refused. A rejection followed by an approval, in that order, is allowed while
+  the fingerprint still matches the committed record.
+
+### Unchanged
+
+A1–A10 otherwise, P1–P6, the 27 relations, Articles 31, 31D and 32A never linked, the owner as
+designated Content Reviewer (A9) and review integrity (A10). `docs/purpose.md` v3.3 is not
+modified.

@@ -19,6 +19,8 @@ MANIFEST_KEY = "part_iii_articles"
 LEARN_OUTPUT_NAME = "learn_modules.jsonl"
 LEARN_MANIFEST_KEY = "learn_modules"
 LEDGER_PATH = PROCESSED_DIR / "reviews" / "part_iii.jsonl"
+LEARN_LEDGER_PATH = PROCESSED_DIR / "reviews" / "learn_modules.jsonl"
+LEARN_SHEET_PATH = PROCESSED_DIR / "reviews" / "learn_modules_review_sheet.md"
 
 SOURCE = {
     "authority": "Government of India, Ministry of Law and Justice, Legislative Department",
