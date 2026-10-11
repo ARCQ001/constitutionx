@@ -12,7 +12,11 @@ applies before the database. Logout and ``/me`` are bearer-protected through
 password, and every attempt counts against the sign-in limit for the account's
 stored email, applied before any password work (S8-D6, S8-D14). ``/me`` takes
 identity from the principal only, and its 401s all name the Bearer scheme
-(S8-D5). Every error is an ``AppError`` rendered by the shared handlers.
+(S8-D5). ``POST /deletion/cancel`` restores a pending-deletion account with
+its sign-in credentials (§47.1): no bearer, since the deletion revoked every
+session, and the sign-in limit for the email given applies before any
+password work, as for login. Every error is an ``AppError`` rendered by the
+shared handlers.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from app.api.v1.auth.dependencies import CurrentPrincipal, Service, bearer_chall
 from app.core.deps import get_rate_limiter
 from app.core.rate_limit import RateLimiter
 from app.schemas.auth import (
+    CancelDeletionRequest,
     DeleteAccountRequest,
     DeletionRequested,
     LoginRequest,
@@ -78,6 +83,24 @@ async def login(
     await limiter.check_login(request, body.email)
     user_agent = request.headers.get("user-agent")
     return Envelope(data=await service.login(body, user_agent=user_agent))
+
+
+@router.post(
+    "/deletion/cancel",
+    response_model=Envelope[TokenPair],
+    responses=_errors(400, 401, 403, 409, 429, 503),
+    summary="Cancel a pending account deletion",
+)
+async def cancel_deletion(
+    body: CancelDeletionRequest, request: Request, limiter: Limiter, service: Service
+) -> Envelope[TokenPair]:
+    """200 with a new ``TokenPair`` once the account is active again. The sign-in
+    limit counts every attempt, unknown emails included, before the password is
+    checked. 409 if the account is already active; 403 if it is disabled or its
+    deletion window has passed."""
+    await limiter.check_login(request, body.email)
+    user_agent = request.headers.get("user-agent")
+    return Envelope(data=await service.cancel_deletion(body, user_agent=user_agent))
 
 
 @router.post(

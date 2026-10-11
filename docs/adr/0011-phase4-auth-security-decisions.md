@@ -828,3 +828,144 @@ expected ADR 0008 to be superseded at this gate.
 - **ADR 0008 remains Accepted.** Step 2 was not observed and step 4 is not done;
   its verification is carried to Phase 5 as above.
 - **This record remains Accepted.**
+
+## Addendum: account deletion cancellation (2026-10-11)
+
+Appended under ADR 0001 (append-only): nothing above this section is edited. Recorded
+in Phase 6 on branch `feature/p06-learn`, while the implementation was still
+uncommitted: it has passed the authorised auth and Redis suites locally, but not yet
+CI. This addendum supersedes only the earlier exclusion of "the grace period and
+cancellation" (Scope, **Out**). Every other decision of this record stands, including
+B2 and B3, D5 to D7, the S8 residuals and the error catalog. Purge is still not built:
+ADR 0010 C1 continues to block it (B3, L1), and D7's requirement that it ship before
+the first `purge_after` passes still applies.
+
+### Contract
+
+| Item | Contract |
+|---|---|
+| Endpoint | `POST /api/v1/auth/deletion/cancel` (§47.1: "the user MAY cancel by signing in and confirming") |
+| Authentication | None. The deletion request revoked every session, so the account proves itself with its credentials. The request carries no bearer, and a 401 never leads to a refresh (S9-D3) |
+| Request | `CancelDeletionRequest`: `email`, `password`. The same fields and rules as `LoginRequest` (K1); unknown fields are 400 |
+| Success | **200** `{"data": TokenPair, "meta": {}}`: a new session, as from login |
+| Rate limit | The sign-in limit (5 per minute and 20 per hour per IP + account email), shared with `POST /auth/login`. It counts every attempt, unknown emails included, before any password work |
+| Refusals | 400 `VALIDATION_FAILED`; 401 `AUTH_INVALID_CREDENTIALS`, identical for an unknown email and a wrong password, after one Argon2 verification either way; 409 `CONFLICT_INVALID_TRANSITION` for an account already active; 403 `FORBIDDEN_ACCOUNT_DISABLED`; 403 `FORBIDDEN_ACCOUNT_DELETION_PENDING` once the window has passed; 429 `RATE_LIMITED`; 503 `UPSTREAM_UNAVAILABLE`; 500 `INTERNAL_ERROR` for missing account data |
+| Disclosure | No status is told before a correct password. Past the window the answer says only that the account is still scheduled for deletion, never that a purge has started |
+
+No new error code is added: the refusals reuse the K2 and section 34 codes.
+
+### Deadline
+
+Restoration is allowed only while `now < purge_after`; at `purge_after` itself it is
+too late. `now` is the application clock, the same clock that wrote `purge_after`
+(D7, S8-D8). It is read **after** the account row is locked, so a request that waited
+on that lock across the deadline is too late.
+
+### Transaction and locking
+
+- Cancellation verifies the password with no lock held, then locks the account row
+  `FOR UPDATE` until it commits. In that one transaction, it:
+  - restores the account (status `active`, `deletion_requested_at` and `purge_after`
+    cleared), in a statement that matches only a still-pending account inside its
+    window;
+  - revokes every refresh token still live. The S8-D10 and S8-D16 residuals could
+    leave one, harmless only while the account was not active;
+  - starts the new session;
+  - writes the Redis boundary (below) before the commit.
+- **Login** now reads its account `FOR KEY SHARE`, held from that read to its commit.
+  - That lock conflicts only with `FOR UPDATE`. A restoration therefore waits for
+    every sign-in already under way, and that sign-in's tokens are then revoked and
+    covered by the boundary.
+  - Sign-ins, profile writes and deletion requests take `FOR NO KEY UPDATE`, so they
+    still do not wait on one another.
+  - The clause is pinned by a test, because SQLAlchemy renders
+    `with_for_update(key_share=True)` alone as `FOR NO KEY UPDATE`.
+- **Refresh** is unchanged. It holds its token row `FOR UPDATE` to the commit, and a
+  deletion's revocation waits on that row. A refresh begun before a deletion
+  therefore commits before that deletion can, and so before any restoration.
+- Lock order is the account row, then token rows.
+- A purge, once built, must lock the account `FOR UPDATE` under its own eligibility
+  condition (`status = 'deletion_requested' AND purge_after <= now`), re-checked once
+  the lock is granted, on the same clock. The tests use a transaction of that shape;
+  they do not verify a purge job, which does not exist.
+
+### Access-token boundary (Redis)
+
+- Access tokens carry whole-second `iat` and no session id (Security design, Tokens), so an old token can
+  share the new session's second. With clocks differing between instances, an old
+  token can even be stamped later than the new one.
+- A restoration writes `cx:deny-before:<user id> = "<second>:<jti>"`, where:
+  - `second` is the later of the new access token's `iat` and the account's latest
+    refresh-token issue time. Every access token is issued with a refresh token, no
+    later than it;
+  - `jti` is the new access token's.
+- From then on, an access token of that account is refused if its `iat` is at or
+  before `second`, unless its `jti` is the one recorded.
+- The authentication check reads this key together with the single-token denylist
+  entry, in one round trip.
+- One Lua script writes it atomically:
+  - it never replaces a later boundary with an earlier one; a refused write leaves
+    the key and its expiry untouched;
+  - it never shortens the key's expiry;
+  - at an equal second, the later write's token is the one kept.
+- **Expiry.** A covered token is valid only before `second + L`, where `L` is the
+  configured access lifetime and verification has no leeway. The key is kept for
+  `second − first.iat + L + 1 + 60` seconds: until at least `second + L + 61` on the
+  restoring instance's clock.
+
+### Failure across PostgreSQL and Redis
+
+The two share no transaction, and none is claimed.
+
+- **Redis failure:** the boundary write fails before the commit, so the transaction
+  rolls back. The account stays pending and the response is 503.
+- **Commit failure after the boundary write:** no token reaches the caller, the
+  restoration and the new refresh row roll back, and the boundary remains. It refuses
+  only tokens the still-pending account could not use anyway.
+
+### Assumptions
+
+- Every instance's clock, and Redis's, is within **60 seconds**
+  (`CLOCK_SKEW_SECONDS`) of the clock that issued the restoration's token.
+- Redis keeps the boundary key for its full lifetime, as B12 already assumes for the
+  denylist.
+- Beyond either assumption, protection is not claimed.
+
+### Known limitation: legitimate-session rejection
+
+A legitimate access token of the account issued at or before the boundary second is
+also refused:
+
+- a sign-in elsewhere, or a refresh of the new session, inside the restoration's own
+  second;
+- or one stamped later than that second by a clock that runs ahead.
+
+**Client behaviour:** the client refreshes once and retries once (S9-D3); that retry's
+401 is final. The user then sees "Your session expired. Please sign in again." and
+must sign in again, which works once the boundary second has passed. No old token is
+ever revived.
+
+Removing this would need a session-generation identity in the token, which means a
+schema and token-format change. That is not decided here.
+
+### Mobile
+
+- A sign-in answered `FORBIDDEN_ACCOUNT_DELETION_PENDING` explains restoration and
+  offers "Restore my account". An explicit confirmation dialog appears before
+  anything is sent.
+- The credentials come only from the on-screen fields: never stored, logged or put
+  in a route.
+- Only the freshly issued tokens are installed, after every user-scoped provider is
+  reset (REQ-CACHE-010).
+- A 409 (the account already restored, after a lost answer) falls back to signing in
+  with the same credentials.
+- Past the window, the screen says the account can no longer be restored.
+- The deletion screen, its confirmation and its receipt say the account can be
+  restored by signing in before the purge date.
+
+### Audit
+
+Success logs `auth_deletion_cancelled` after the commit, with the request's
+`user_id_hash` (REQ-OBS-002, REQ-OBS-003) and no credential or email. That log event
+is the audit record. There is no durable audit store: section 10 defines none, and
+adding one would be a specification change.

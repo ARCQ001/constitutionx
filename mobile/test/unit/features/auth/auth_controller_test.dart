@@ -68,6 +68,12 @@ class _BrokenRepository implements AuthRepository {
       throw UnimplementedError();
 
   @override
+  Future<SessionTokens> cancelDeletion(
+    Credentials c, {
+    CancelToken? cancelToken,
+  }) => throw UnimplementedError();
+
+  @override
   Future<void> signOut(SessionTokens tokens) => throw StateError('a defect');
 }
 

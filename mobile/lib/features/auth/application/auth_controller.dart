@@ -35,6 +35,13 @@ final signInProvider = Provider<SignIn>(
   ),
 );
 
+final restoreAccountProvider = Provider<RestoreAccount>(
+  (ref) => RestoreAccount(
+    ref.watch(authRepositoryProvider),
+    ref.watch(activeSessionProvider),
+  ),
+);
+
 final signOutProvider = Provider<SignOut>(
   (ref) => SignOut(
     ref.watch(authRepositoryProvider),
@@ -84,6 +91,22 @@ class AuthController extends Notifier<AuthState> {
     return update;
   }
 
+  /// Restores an account whose deletion is pending and signs in to it
+  /// (§47.1). Every user-scoped provider is reset first, so nothing held from
+  /// before can show. Throws as [RestoreAccount] does.
+  Future<TokenUpdate> restoreAccount(
+    Credentials credentials, {
+    CancelToken? cancelToken,
+  }) async {
+    _resetUserScoped();
+    final update = await ref.read(restoreAccountProvider)(
+      credentials,
+      cancelToken: cancelToken,
+    );
+    if (update != TokenUpdate.discarded) state = const AuthState.signedIn();
+    return update;
+  }
+
   /// "Sign out" (D14): logout, then signed out whatever the server answered.
   Future<void> signOut() async {
     try {
@@ -101,9 +124,13 @@ class AuthController extends Notifier<AuthState> {
   }
 
   void _ended() {
+    _resetUserScoped();
+    state = const AuthState.signedOut();
+  }
+
+  void _resetUserScoped() {
     for (final provider in ref.read(userScopedProvidersProvider)) {
       ref.invalidate(provider);
     }
-    state = const AuthState.signedOut();
   }
 }

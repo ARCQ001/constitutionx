@@ -152,7 +152,11 @@ void main() {
       expect(find.text('• $item'), findsOneWidget);
     }
     expect(find.textContaining('not personal data'), findsOneWidget);
-    expect(find.textContaining('undo'), findsNothing); // nothing promised
+    // Restoring is offered by sign-in (§47.1), and the screen says how.
+    expect(
+      find.textContaining('restore your account by signing in again'),
+      findsOneWidget,
+    );
     expect(app.api.requests.length, before);
   });
 
@@ -222,6 +226,10 @@ void main() {
     expect(app.api.requests.last.data, {'password': 'fixture password'});
     expect(find.text('Deletion requested'), findsOneWidget);
     expect(find.textContaining('10 November 2026'), findsOneWidget);
+    expect(
+      find.textContaining('you can restore it by signing in again'),
+      findsOneWidget,
+    );
     await _tap(tester, _button('OK'));
 
     expect(find.byType(SignInScreen), findsOneWidget);

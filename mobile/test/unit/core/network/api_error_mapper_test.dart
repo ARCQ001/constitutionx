@@ -26,6 +26,8 @@ void main() {
       'AUTH_TOKEN_INVALID': AppErrorCode.authSessionExpired,
       'AUTH_INVALID_CREDENTIALS': AppErrorCode.invalidCredentials,
       'FORBIDDEN_ACCOUNT_DISABLED': AppErrorCode.accountDisabled,
+      // A step not available now, such as cancelling a deletion twice.
+      'CONFLICT_INVALID_TRANSITION': AppErrorCode.invalidTransition,
       // Registration's answer for a registered email (K3).
       'CONFLICT_EMAIL_ALREADY_REGISTERED': AppErrorCode.emailAlreadyRegistered,
       'FORBIDDEN_ACCOUNT_DELETION_PENDING': AppErrorCode.accountDeletionPending,
@@ -41,7 +43,6 @@ void main() {
       'INTERNAL_ERROR': AppErrorCode.internal,
       // No client entry: internal (K2's rule for unknown codes).
       'FORBIDDEN_NOT_PERMITTED': AppErrorCode.internal,
-      'CONFLICT_INVALID_TRANSITION': AppErrorCode.internal,
       'METHOD_NOT_ALLOWED': AppErrorCode.internal,
       'A_CODE_FROM_THE_FUTURE': AppErrorCode.internal,
     };
@@ -185,6 +186,10 @@ void main() {
       AppErrorCode.emailAlreadyRegistered: (
         'An account with this email already exists.',
         true,
+      ),
+      AppErrorCode.invalidTransition: (
+        "That option isn't available at this step.",
+        false,
       ),
       AppErrorCode.validationFailed: (
         "Some of the information sent isn't valid.",

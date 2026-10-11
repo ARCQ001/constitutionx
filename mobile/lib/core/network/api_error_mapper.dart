@@ -53,6 +53,7 @@ AppErrorCode _forCode(String code) => switch (code) {
   'FORBIDDEN_ACCOUNT_DISABLED' => AppErrorCode.accountDisabled,
   'FORBIDDEN_ACCOUNT_DELETION_PENDING' => AppErrorCode.accountDeletionPending,
   'CONFLICT_EMAIL_ALREADY_REGISTERED' => AppErrorCode.emailAlreadyRegistered,
+  'CONFLICT_INVALID_TRANSITION' => AppErrorCode.invalidTransition,
   'VALIDATION_FAILED' => AppErrorCode.validationFailed,
   'RATE_LIMITED' => AppErrorCode.rateLimited,
   'UPSTREAM_UNAVAILABLE' => AppErrorCode.upstreamUnavailable,

@@ -4,8 +4,10 @@
 /// Says plainly what deleting the account does before anything is sent: the
 /// account stops working at once and every session ends, and after 30 days the
 /// account and everything kept for it are permanently deleted. Constitutional
-/// content is not personal data and is not affected (REQ-ACC-005). Nothing
-/// here promises a way to undo the request: the app has none.
+/// content is not personal data and is not affected (REQ-ACC-005). Until the
+/// purge date the account can be restored by signing in again (§47.1; the
+/// sign-in screen offers it), and the screen, the confirmation and the receipt
+/// say so.
 ///
 /// The password confirms the request (D6). "Delete my account" asks once more
 /// in a dialog that names what is deleted; only "Delete" there sends the
@@ -66,7 +68,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       title: 'Delete your account?',
       message:
           'Your account stops working now and is permanently deleted after '
-          '30 days, with ${deletedData.join(', ')}.',
+          '30 days, with ${deletedData.join(', ')}. Until then you can '
+          'restore it by signing in again.',
       confirmLabel: 'Delete',
       cancelLabel: 'Cancel',
       isDestructive: true,
@@ -85,7 +88,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
           title: 'Deletion requested',
           message:
               'Your account will be permanently deleted on '
-              '${humanDate(data.purgeAfter)}. You have been signed out.',
+              '${humanDate(data.purgeAfter)}. Until then, you can restore it '
+              'by signing in again. You have been signed out.',
         );
       } finally {
         // The tokens are already gone; this resets every user's data too.
@@ -142,6 +146,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                 ),
               const SizedBox(height: AppSpacing.sm),
               Text(
+                'Until then you can restore your account by signing in again. '
                 'Constitutional content, such as Articles and Learn modules, is '
                 'not personal data and is not affected.',
                 style: textTheme.bodyMedium?.copyWith(

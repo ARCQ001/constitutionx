@@ -12,6 +12,7 @@ import 'auth_dtos.dart';
 
 const loginPath = '/auth/login';
 const logoutPath = '/auth/logout';
+const cancelDeletionPath = '/auth/deletion/cancel';
 
 class AuthRemoteDataSource {
   const AuthRemoteDataSource(this._dio);
@@ -26,6 +27,23 @@ class AuthRemoteDataSource {
   }) async {
     final response = await _dio.post<Object?>(
       loginPath,
+      data: request.toJson(),
+      cancelToken: cancelToken,
+    );
+    return switch (response.data) {
+      {'data': final Object? data} => data,
+      _ => null,
+    };
+  }
+
+  /// `POST /auth/deletion/cancel` with the sign-in credentials: the answer's
+  /// `data`, a `TokenPair` (§47.1). Throws `DioException`.
+  Future<Object?> cancelDeletion(
+    LoginRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _dio.post<Object?>(
+      cancelDeletionPath,
       data: request.toJson(),
       cancelToken: cancelToken,
     );

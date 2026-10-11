@@ -7,6 +7,7 @@ library;
 import 'package:dio/dio.dart';
 
 import '../../../core/errors/app_error.dart';
+import '../../../core/security/session_tokens.dart';
 import '../../../core/security/token_store.dart';
 import '../domain/auth_repository.dart';
 import '../domain/credentials.dart';
@@ -28,6 +29,38 @@ class SignIn {
       credentials,
       cancelToken: cancelToken,
     );
+    return _session.start(tokens);
+  }
+}
+
+/// Restores an account whose deletion is pending and holds its new session
+/// (§47.1).
+///
+/// If the account is already active — an earlier attempt succeeded but its
+/// answer was lost, say — the same credentials sign in instead, so a retry
+/// never strands a restored account. Only the freshly issued tokens are held.
+class RestoreAccount {
+  const RestoreAccount(this._repository, this._session);
+
+  final AuthRepository _repository;
+  final ActiveSession _session;
+
+  /// Throws as [AuthRepository.cancelDeletion] does, except that an account
+  /// already active is signed in to.
+  Future<TokenUpdate> call(
+    Credentials credentials, {
+    CancelToken? cancelToken,
+  }) async {
+    SessionTokens tokens;
+    try {
+      tokens = await _repository.cancelDeletion(
+        credentials,
+        cancelToken: cancelToken,
+      );
+    } on AppError catch (error) {
+      if (error.code != AppErrorCode.invalidTransition) rethrow;
+      tokens = await _repository.signIn(credentials, cancelToken: cancelToken);
+    }
     return _session.start(tokens);
   }
 }

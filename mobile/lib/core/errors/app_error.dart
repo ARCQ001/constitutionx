@@ -42,6 +42,7 @@ enum AppErrorCode {
   accountDisabled,
   accountDeletionPending,
   emailAlreadyRegistered,
+  invalidTransition,
   validationFailed;
 
   /// The user-safe message for this code, straight from the section 34 table.
@@ -65,6 +66,9 @@ enum AppErrorCode {
       "This account is scheduled for deletion and can't be used.",
     AppErrorCode.emailAlreadyRegistered =>
       'An account with this email already exists.',
+    // Section 34, verbatim.
+    AppErrorCode.invalidTransition =>
+      "That option isn't available at this step.",
     AppErrorCode.validationFailed =>
       "Some of the information sent isn't valid.",
   };
@@ -96,6 +100,8 @@ enum AppErrorCode {
     AppErrorCode.validationFailed => true,
     // Registering with another email can succeed (K3).
     AppErrorCode.emailAlreadyRegistered => true,
+    // The same step cannot become available by repeating it.
+    AppErrorCode.invalidTransition => false,
     AppErrorCode.accountDisabled => false,
     AppErrorCode.accountDeletionPending => false,
   };

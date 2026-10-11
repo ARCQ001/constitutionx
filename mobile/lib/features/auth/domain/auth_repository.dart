@@ -22,6 +22,19 @@ abstract interface class AuthRepository {
     CancelToken? cancelToken,
   });
 
+  /// Restores an account whose deletion is pending, with its sign-in
+  /// [credentials], and returns the new session's tokens (§47.1). No earlier
+  /// session comes back. An account already active is
+  /// `AppError(AppErrorCode.invalidTransition)`; one past its window stays
+  /// `AppError(AppErrorCode.accountDeletionPending)`.
+  ///
+  /// Throws `AppError` on failure, or [SignInCancelled] when [cancelToken]
+  /// was cancelled first.
+  Future<SessionTokens> cancelDeletion(
+    Credentials credentials, {
+    CancelToken? cancelToken,
+  });
+
   /// Ends on the server the session [tokens] belong to: the access token is
   /// denylisted and the refresh token's chain revoked (K1). Throws `AppError`.
   Future<void> signOut(SessionTokens tokens);

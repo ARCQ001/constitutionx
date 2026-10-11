@@ -1,7 +1,8 @@
 /// Bearer authentication and refresh-once — REQ-FE-006; ADR 0011 (Mobile, C8,
 /// C10, K2); Stage 9 decisions S9-D3 and S9-D10; S8-D5.
 ///
-/// Every request except sign-in, registration and refresh carries the current
+/// Every request except sign-in, registration, deletion cancellation and
+/// refresh carries the current
 /// access token, read from [ActiveSession] in memory. A 401 ends a session only
 /// when its code says so — `AUTH_SESSION_EXPIRED` or `AUTH_TOKEN_INVALID`, or
 /// no readable code at all — never because of the status or the
@@ -22,7 +23,12 @@ import 'api_error_mapper.dart';
 import 'token_refresher.dart';
 
 /// The paths that never carry a token and never lead to a refresh (S9-D3).
-const unauthenticatedPaths = {'/auth/login', '/auth/register', refreshPath};
+const unauthenticatedPaths = {
+  '/auth/login',
+  '/auth/register',
+  '/auth/deletion/cancel', // a pending deletion has no session (§47.1)
+  refreshPath,
+};
 
 const _sessionEndingCodes = {'AUTH_SESSION_EXPIRED', 'AUTH_TOKEN_INVALID'};
 const _sentToken = 'cx_bearer'; // the access token this attempt carried

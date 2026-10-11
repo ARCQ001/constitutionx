@@ -10,7 +10,10 @@
 /// A failure shows its catalog message in a live region, so it is announced.
 /// A retryable one leaves the form ready to send again. One that is not (a
 /// disabled account, or one being deleted) also offers "Use a different
-/// account", the only next step there is. "Create an account" opens
+/// account", the only next step there is. An account whose deletion is pending
+/// is told what restoring it means and offered "Restore my account", which asks
+/// for confirmation and then uses the credentials still in the fields — never
+/// stored or passed anywhere else (§47.1). "Create an account" opens
 /// registration. Nothing here navigates on success: once signed in, the
 /// redirect guard moves on (REQ-FE-009).
 library;
@@ -24,6 +27,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/components/app_button.dart';
+import '../../../shared/components/app_overlays.dart';
 import '../../../shared/components/app_text_field.dart';
 import '../../../shared/models/view_state.dart';
 import '../application/sign_in_controller.dart';
@@ -61,6 +65,23 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     FocusTraversalGroup.of(context)
         .findFirstFocus(FocusScope.of(context), ignoreCurrentFocus: true)
         ?.requestFocus();
+  }
+
+  /// Confirms, then restores the pending-deletion account with what is typed.
+  Future<void> _restore() async {
+    final confirmed = await AppDialog.show(
+      context,
+      title: 'Restore your account?',
+      message:
+          'This cancels your deletion request. Your account and everything '
+          "kept for it stay, and you'll be signed in.",
+      confirmLabel: 'Restore',
+      cancelLabel: 'Cancel',
+    );
+    if (confirmed != true || !mounted) return;
+    await ref
+        .read(signInControllerProvider.notifier)
+        .restore(email: _email.text, password: _password.text);
   }
 
   /// To registration; its "I already have an account" comes back here.
@@ -124,11 +145,31 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     const SizedBox(height: AppSpacing.md),
                     _Failure(failure.message),
                   ],
+                  if (form.restorable) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'You asked to delete this account. Within 30 days of '
+                      'that request you can restore it: the deletion is '
+                      "cancelled and you're signed in.",
+                      style: AppTypography.bodyMedium,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppButton(
+                      label: 'Restore my account',
+                      icon: Icons.restore,
+                      onPressed: busy ? null : _restore,
+                      isLoading: busy,
+                      isFullWidth: true,
+                    ),
+                  ],
                   const SizedBox(height: AppSpacing.lg),
                   AppButton(
                     label: 'Sign in',
-                    onPressed: _submit,
-                    isLoading: busy,
+                    variant: form.restorable
+                        ? AppButtonVariant.secondary
+                        : AppButtonVariant.primary,
+                    onPressed: form.restorable && busy ? null : _submit,
+                    isLoading: busy && !form.restorable,
                     isFullWidth: true,
                   ),
                   if (failure?.retryable == false) ...[

@@ -257,6 +257,7 @@ _AUTH = {
     (f"{TEST_BASE_PATH}/auth/register", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/login", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/refresh", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/auth/deletion/cancel", frozenset({"POST"})),  # §47.1
     (f"{TEST_BASE_PATH}/auth/logout", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"GET"})),
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"PATCH"})),
