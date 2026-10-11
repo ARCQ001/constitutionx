@@ -24,8 +24,8 @@ from scripts.part_iii.learn_checks import learn_database_problems
 from scripts.part_iii.learn_ledger import LearnLedgerEntry
 from scripts.part_iii.learn_load import LearnSnapshot
 from scripts.part_iii.learn_review import ArticleState, ModuleState, Reviewer, ReviewSnapshot
-from tests.unit.test_learn_load_plan import ARTICLE_IDS, MODULE_IDS, OTHER_SOURCE, full
-from tests.unit.test_learn_review_plan import (
+from tests.unit.learn_load_builders import ARTICLE_IDS, MODULE_IDS, OTHER_SOURCE, full
+from tests.unit.learn_review_builders import (
     EMAIL,
     LEARN,
     NOW,

@@ -213,20 +213,21 @@ characters.
 
 Missing, unparseable, ambiguous or non-compliant configuration stops the run. Every test
 that uses the fixture errors with `Refusing to touch the database: <rule>`, and nothing is
-migrated or deleted. None of these tests is skipped (REQ-CI-002, P3-D14 / A6). An example
-using placeholder values only:
+migrated or deleted. None of these tests is skipped (REQ-CI-002, P3-D14 / A6). Locally,
+in the shell or the git-ignored `backend/.env`:
 
-```dotenv
-DATABASE_URL=postgresql+asyncpg://constitutionx_dev:<password>@localhost:5432/constitutionx_dev
-TEST_DATABASE_URL=postgresql+asyncpg://constitutionx_dev:<password>@localhost:5432/constitutionx_v3_test
-```
+- `DATABASE_URL`: a `postgresql+asyncpg://` URL for the application database, such as
+  `constitutionx_dev`, so never `constitutionx_v3_test`.
+- `TEST_DATABASE_URL`: a `postgresql+asyncpg://` URL with no query string, a loopback host
+  and the database `constitutionx_v3_test`.
 
 ### CI
 
 The backend job's PostgreSQL service now creates `constitutionx_v3_test`: `POSTGRES_DB`,
 the `pg_isready` health check and `TEST_DATABASE_URL` all name it. It is still a throwaway
 container with trust authentication (P3-D13). The job also sets a placeholder
-`DATABASE_URL=postgresql+asyncpg://placeholder@127.0.0.1:9/unused`, like the build job's.
+`DATABASE_URL`, like the build job's (see `.github/workflows/ci.yml`), on the loopback
+address and port 9.
 It names a different effective database (`unused`), which is what the guard's comparison
 needs. Port 9, the discard port, is intended to make it unusable as an application
 connection target. The guard itself does not connect to `DATABASE_URL`: it only parses
