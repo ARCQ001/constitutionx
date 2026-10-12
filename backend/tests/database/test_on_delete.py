@@ -18,13 +18,14 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from app.db.models import Base
 from app.db.models.content import Article, ContentReview, ContentSource
-from app.db.models.enums import ContentType, ProgressStatus, ReviewAction
+from app.db.models.enums import ContentType, IdempotencyEndpoint, ProgressStatus, ReviewAction
 from app.db.models.identity import (
     Achievement,
     Bookmark,
     DeviceToken,
     ProgressItem,
     RefreshToken,
+    RequestIdempotency,
     User,
     UserAchievement,
     UserProgress,
@@ -97,6 +98,21 @@ async def _user_with_everything(session: AsyncSession) -> User:
         session, QuizAttempt(user_id=uid, quiz_id=quiz.id, idempotency_key="k")
     )
     await factories.add(session, Answer(attempt_id=attempt.id, question_id=question.id))
+    await factories.add(
+        session,
+        RequestIdempotency(  # spec v3.4 (migration 0008): the attempt's durable record
+            user_id=uid,
+            endpoint=IdempotencyEndpoint.QUIZ_ATTEMPTS,
+            idempotency_key="fixture-key-0001",
+            payload_fingerprint="0" * 64,
+            content_type=ContentType.QUIZ,
+            content_id=quiz.id,
+            quiz_attempt_id=attempt.id,
+            xp_awarded=0,
+            xp_total=0,
+            streak_days=0,
+        ),
+    )
     return user
 
 
@@ -104,7 +120,12 @@ async def test_deleting_a_user_removes_every_row_keyed_to_them(session: AsyncSes
     """REQ-ACC-004 / REQ-ACC-007: after deletion no table holds that user_id."""
     user = await _user_with_everything(session)
     user_tables = [table for table in Base.metadata.sorted_tables if "user_id" in table.columns]
-    assert len(user_tables) == 11
+    assert len(user_tables) == 12  # §10's 11 and request_idempotency (spec v3.4, migration 0008)
+    for user_table in user_tables:  # the fixture really wrote a row to every one of them
+        present = await session.execute(
+            select(func.count()).select_from(user_table).where(user_table.c.user_id == user.id)
+        )
+        assert present.scalar_one() >= 1, user_table.name
 
     await session.execute(delete(User).where(User.id == user.id))
 
