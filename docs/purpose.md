@@ -1,9 +1,9 @@
 # CONSTITUTIONX — MASTER ENGINEERING SPECIFICATION
 
 **Document ID:** CX-SPEC
-**Version:** 3.3
+**Version:** 3.4
 **Status:** NORMATIVE — binding on all contributors and AI coding agents
-**Supersedes:** v3.2
+**Supersedes:** v3.3
 **Ship target:** Closed testing live on Google Play by 30 September 2026 (§52)
 **Project type:** Greenfield. Built from scratch. No legacy code reused.
 **Stack (frozen):** Flutter/Dart · Riverpod · GoRouter · Dio · Freezed · Drift · Python/FastAPI ·
@@ -59,6 +59,15 @@ PostgreSQL · Redis · Pinecone · Google Gemini · Object Storage + CDN · GitH
 | Authoritative text format | unspecified | **REQ-CNT-010 `official_text` as printed: fixed paragraph, italic and note grammar** |
 | Verification evidence | `content_review` row | **REQ-CNT-011 review ledger tied to the SHA-256 of the reviewed text and its source pages** |
 | PDF extraction | unspecified | **REQ-ING-008 span-level, checksum-verified, deterministic; `pdfminer.six` in scripts only (§8.2)** |
+
+**v3.3 → v3.4** (ADR 0014; owner approval for these sections only)
+
+| Area | v3.3 | v3.4 |
+|---|---|---|
+| Request idempotency | "stored unique on (user_id, endpoint, key)", no table | **§9.5 `request_idempotency` (§10.1): durable binding + original result, same transaction as the effects; Redis is a result cache only** |
+| Write rate limits | none named | **§9.6 progress writes 120/min + 1,000/hour; quiz attempts 20/min + 120/hour, per user** |
+| Quiz attempt history | score only; `given_answer` without a contract | **§10.7 `quiz_version`, answer snapshots; §11 `GivenAnswer`; REQ-QZ-006 replays from the attempt alone** |
+| XP values | "live in `xp_table.py`" | **REQ-XP-010 the decided values; repeat cap per rolling 24 hours of server time** |
 
 **Module registry is still frozen at 20 (§4).** Video is a content type within Visual Learning, not a new
 module. Recommendation is a capability of Progress + Analytics, not a new module.
@@ -415,6 +424,20 @@ Retryable state changes (XP, quiz submission, role-play decision, progress sync,
 `Idempotency-Key` and return the original result for a repeated key within 24 hours. Stored unique on
 `(user_id, endpoint, key)`.
 
+**REQ-API-014 (v3.4).** For `POST /progress/events` and `POST /quizzes/{id}/attempts` the store is the
+`request_idempotency` table (§10.1). The key is 8–128 characters of `A-Z a-z 0-9 . _ : -`. Its row holds a
+SHA-256 fingerprint of the canonical payload — the target resource included — and the original business result,
+and is written in the **same transaction** as the request's effects:
+
+- the same key and payload return the original result (`meta.replayed: true`; a quiz replay is 200) and apply
+  nothing, at any age;
+- the same key with another payload is 409 `CONFLICT_IDEMPOTENCY_KEY_REUSED`, at any age;
+- a request that rolls back leaves no row, so its retry keeps every reward it is eligible for.
+
+Redis may cache a committed result for the 24-hour window; it is never the source of the binding or of reward
+deduplication, and a Redis failure never changes a result. Rows are deleted with the account (REQ-ACC-004);
+no other expiry exists until a retry-horizon retention policy is approved.
+
 ### 9.6 Rate limits (REQ-API-010)
 
 Redis-backed, shared across workers. Headers: `X-RateLimit-Limit`, `-Remaining`, `-Reset`.
@@ -430,6 +453,8 @@ Redis-backed, shared across workers. Headers: `X-RateLimit-Limit`, `-Remaining`,
 | Semantic search | 60/hour | user |
 | Playback URL issuance | 120/hour | user |
 | Content reads | 300/min | user |
+| Progress writes (`POST /progress/events`) | 120/min, 1,000/hour | user |
+| Quiz attempts (`POST /quizzes/{id}/attempts`) | 20/min, 120/hour | user |
 
 **REQ-API-011.** In-process rate limiting is forbidden in any multi-worker environment.
 
@@ -530,6 +555,13 @@ xp_event(id, user_id FK, event_type TEXT, activity_id TEXT, xp_amount INT CHECK 
      idempotency_key TEXT NOT NULL, created_at)
      UNIQUE (user_id, idempotency_key)              ← REQ-XP-001
      INDEX (user_id, created_at DESC)
+
+request_idempotency(id, user_id FK CASCADE, endpoint ENUM(progress.events, quiz.attempts),
+     idempotency_key TEXT CHECK (8–128 chars), payload_fingerprint TEXT CHECK (64 hex chars),
+     content_type ENUM, content_id UUID, quiz_attempt_id FK→quiz_attempt CASCADE NULL,
+     progress_status ENUM NULL, completed_at NULL, xp_awarded INT ≥ 0, xp_total INT ≥ 0,
+     streak_days INT ≥ 0, created_at)
+     UNIQUE (user_id, endpoint, idempotency_key)  ← REQ-API-014 (v3.4)
 
 progress_item(id, user_id FK, content_type ENUM, content_id UUID,
      status ENUM(not_started,in_progress,completed), score NUMERIC(5,2) NULL, completed_at NULL)
@@ -683,12 +715,20 @@ question(id, quiz_id FK, question_type ENUM(mcq, true_false, scenario, article_m
      explanation TEXT NOT NULL, difficulty, reference_type ENUM NULL, reference_id UUID NULL,
      origin ENUM(human, ai_generated), verification_status ENUM, reviewer_id, reviewed_at)
 quiz_attempt(id, user_id FK, quiz_id FK, score NUMERIC(5,2), total INT, correct INT,
-     started_at, submitted_at, idempotency_key TEXT) UNIQUE (user_id, idempotency_key)
-answer(id, attempt_id FK, question_id FK, given_answer JSONB, is_correct BOOL)
+     started_at, submitted_at, idempotency_key TEXT,
+     quiz_version TEXT NULL CHECK (64 hex chars)) UNIQUE (user_id, idempotency_key)   ← v3.4
+answer(id, attempt_id FK, question_id FK, given_answer JSONB → GivenAnswer, is_correct BOOL,
+     correct_answer_snapshot JSONB NULL → CorrectAnswer, explanation_snapshot TEXT NULL)   ← v3.4
 ```
 
 **REQ-QZ-001.** `question.correct_answer` MUST NEVER appear in any response served before submission.
 A test MUST assert this for every question type.
+
+**REQ-QZ-006 (v3.4).** An attempt stores what it was graded against: the quiz `version` it was submitted
+for, and per answer the canonical `given_answer`, `is_correct`, the correct answer and the explanation. A
+result — first or replayed — is built from those rows alone, never from current question content. Attempts
+written before v3.4 return their stored score, counts and XP with `history_available: false` and `null`
+choices, keys and explanations; nothing is reconstructed from current content.
 
 ---
 
@@ -714,6 +754,8 @@ The Dart side has the matching Freezed model.
 | `decision_outcome.citations` | `CitationList` | `{"citations":[Citation]}` — `Citation` per §16.1 |
 | `question.options` | `QuestionOptions` | `{"options":[{"id":"str","text":"str"}]}` |
 | `question.correct_answer` | `CorrectAnswer` | `{"option_ids":["str"]}` or `{"pairs":[{"left":"str","right":"str"}]}` or `{"boolean": bool}` |
+| `answer.given_answer` (v3.4) | `GivenAnswer` | `{"option_ids":["str"]}` (non-empty, unique, sorted) or `{"boolean": bool}` — supported question types only |
+| `answer.correct_answer_snapshot` (v3.4) | `CorrectAnswer` | as `question.correct_answer`, copied at grading |
 | `video.renditions` | `RenditionList` | §11.9 below |
 | `video_transcript.segments` | `TranscriptSegments` | §11.10 below |
 | analytics `properties` | `AnalyticsProperties` | allow-listed keys only, no free text (§24.4) |
@@ -1087,6 +1129,7 @@ original result and awards no second XP.
 | REQ-XP-007 | All XP values live in `domain/gamification/xp_table.py`. No XP number inline in a service, route or widget. |
 | REQ-XP-008 | Two simultaneous requests for the same event result in exactly one award. Concurrency test required. |
 | REQ-XP-009 | The LLM never determines XP, levels, streaks or achievements. |
+| REQ-XP-010 (v3.4) | First completion: Article 5, Learn module 20, quiz 10 + 2 per correct answer. Repeat: 1, 2 and 2, at most once per activity per local date, and at most 10 repeat XP per rolling 24 hours of server time (immune to profile timezone edits). `started` earns 0. No level formula is defined. |
 
 ---
 
@@ -1419,6 +1462,8 @@ One catalog: `backend/app/core/errors.py` + `mobile/lib/core/errors/`.
 | `MEDIA_URL_EXPIRED` | "Playback link expired. Tap play again." |
 | `OFFLINE` | "You're offline. Showing saved content." |
 | `ARTICLE_NOT_FOUND`, `CASE_NOT_FOUND`, `INSTITUTION_NOT_FOUND`, `CONCEPT_NOT_FOUND` | "We couldn't find what you were looking for." |
+| `CONFLICT_IDEMPOTENCY_KEY_REUSED` (v3.4) | "This request key was already used for a different request." |
+| `CONFLICT_QUIZ_CHANGED` (v3.4) | "This quiz has changed. Reload it before submitting." |
 
 **REQ-ERR-002.** Forbidden in user-facing strings: exception class names, file paths, line numbers, SQL,
 provider error codes, internal IDs. **REQ-ERR-003.** Every error state offers a next action.

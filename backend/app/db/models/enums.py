@@ -141,6 +141,13 @@ class QuestionType(StrEnum):
     ROLE_PLAY_DECISION = "role_play_decision"
 
 
+class IdempotencyEndpoint(StrEnum):
+    """§9.5: the endpoint scope of a durable idempotency record (migration 0008)."""
+
+    PROGRESS_EVENTS = "progress.events"
+    QUIZ_ATTEMPTS = "quiz.attempts"
+
+
 class QuestionOrigin(StrEnum):
     HUMAN = "human"
     AI_GENERATED = "ai_generated"
@@ -161,3 +168,4 @@ CAPTION_FORMAT = pg_enum(CaptionFormat, "caption_format")
 QUIZ_STATUS = pg_enum(QuizStatus, "quiz_status")
 QUESTION_TYPE = pg_enum(QuestionType, "question_type")
 QUESTION_ORIGIN = pg_enum(QuestionOrigin, "question_origin")
+IDEMPOTENCY_ENDPOINT = pg_enum(IdempotencyEndpoint, "idempotency_endpoint")

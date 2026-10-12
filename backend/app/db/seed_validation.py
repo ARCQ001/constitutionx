@@ -9,8 +9,10 @@ Checks the integrity rules §38 names, over whatever rows the database holds:
 * **REQ-RP-001** — every ``decision_outcome.next_node_id`` is a node of the
   same ``role_play_scenario`` as the option it follows.
 * **REQ-A11Y-004** — no ``visual_node.text_alternative`` is blank.
-* **§11** — every stored JSONB value validates against its model, and a column
-  with no §11 contract (``answer.given_answer``) holds no value at all.
+* **§11** — every stored JSONB value validates against its model (since spec v3.4
+  that includes ``answer.given_answer`` → ``GivenAnswer`` and
+  ``answer.correct_answer_snapshot`` → ``CorrectAnswer``), and a column with no §11
+  contract, if one is ever added, holds no value at all.
 
 JSONB is read raw, bypassing the validating column type, so an invalid row is
 reported instead of aborting the run. A report names tables, row ids and the

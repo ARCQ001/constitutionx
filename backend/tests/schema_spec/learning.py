@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from tests.schema_spec.spec import UNSPECIFIED, Table, governance, jsonb, opt, ref, req
+from tests.schema_spec.spec import Table, governance, jsonb, opt, ref, req
 
 TABLES: dict[str, Table] = {
     # ------------------------------------------------------------------ §10.3
@@ -256,15 +256,19 @@ TABLES: dict[str, Table] = {
             "started_at": opt("timestamptz"),
             "submitted_at": opt("timestamptz"),
             "idempotency_key": req("text"),
+            "quiz_version": opt("text"),  # v3.4 (0008)
         },
         unique=(("user_id", "idempotency_key"),),
+        checks=("char_length(quiz_version) = 64",),
     ),
     "answer": Table(
         columns={
             "attempt_id": ref("quiz_attempt", "CASCADE"),
             "question_id": ref("question", "RESTRICT", nullable=True),
-            "given_answer": jsonb(UNSPECIFIED),  # fail-closed: C3 / A4
+            "given_answer": jsonb("GivenAnswer"),  # v3.4: resolves C3 for gradable types
             "is_correct": opt("bool"),
+            "correct_answer_snapshot": jsonb("CorrectAnswer"),  # v3.4 (0008)
+            "explanation_snapshot": opt("text"),  # v3.4 (0008)
         },
     ),
 }

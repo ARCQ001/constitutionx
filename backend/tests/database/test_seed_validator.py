@@ -156,8 +156,10 @@ async def test_an_invalid_jsonb_value_fails(session: AsyncSession, db: AsyncConn
     assert SENSITIVE not in format_report(report)
 
 
-async def test_any_given_answer_value_fails(session: AsyncSession, db: AsyncConnection) -> None:
-    """C3 / A4: a value in the contract-less column is a violation even if it got in."""
+async def test_a_given_answer_outside_its_contract_fails(
+    session: AsyncSession, db: AsyncConnection
+) -> None:
+    """Spec v3.4: ``answer.given_answer`` is checked against ``GivenAnswer``."""
     user = await factories.user(session)
     quiz, question = await factories.quiz_with_question(session)
     attempt = await factories.add(
@@ -172,7 +174,7 @@ async def test_any_given_answer_value_fails(session: AsyncSession, db: AsyncConn
     report = await validate(db)
 
     assert _checks(report) == [JSONB_CONTRACTS]
-    assert "given_answer has no §11 contract" in report.violations[0].reason
+    assert "given_answer does not match GivenAnswer" in report.violations[0].reason
 
 
 def test_the_report_lists_counts_and_violations() -> None:

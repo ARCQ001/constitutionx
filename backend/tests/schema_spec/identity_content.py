@@ -64,6 +64,32 @@ TABLES: dict[str, Table] = {
         checks=("xp_amount > 0",),
         indexes={"ix_xp_event_user_id_created_at": ("user_id", "created_at DESC")},
     ),
+    # §9.5 / §10.1, spec v3.4 (migration 0008, ADR 0014)
+    "request_idempotency": Table(
+        columns={
+            "user_id": ref("user", "CASCADE"),
+            "endpoint": req("idempotency_endpoint"),
+            "idempotency_key": req("text"),
+            "payload_fingerprint": req("text"),
+            "content_type": req("content_type"),
+            "content_id": req("uuid"),
+            "quiz_attempt_id": ref("quiz_attempt", "CASCADE", nullable=True),
+            "progress_status": opt("progress_status"),
+            "completed_at": opt("timestamptz"),
+            "xp_awarded": req("int4"),
+            "xp_total": req("int4"),
+            "streak_days": req("int4"),
+        },
+        unique=(("user_id", "endpoint", "idempotency_key"),),
+        checks=(
+            "char_length(idempotency_key) >= 8",
+            "char_length(idempotency_key) <= 128",
+            "char_length(payload_fingerprint) = 64",
+            "xp_awarded >= 0",
+            "xp_total >= 0",
+            "streak_days >= 0",
+        ),
+    ),
     "progress_item": Table(
         columns={
             "user_id": ref("user", "CASCADE"),

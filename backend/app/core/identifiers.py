@@ -29,6 +29,8 @@ class HashPurpose(StrEnum):
     RL_REGISTER = "rl:register"
     RL_REFRESH = "rl:refresh"
     RL_CONTENT_READ = "rl:content_read"  # Phase 5 (ADR 0012)
+    RL_PROGRESS_WRITE = "rl:progress_write"  # Phase 6 (ADR 0014)
+    RL_QUIZ_ATTEMPT = "rl:quiz_attempt"  # Phase 6 (ADR 0014)
 
 
 class IdentifierHasher:

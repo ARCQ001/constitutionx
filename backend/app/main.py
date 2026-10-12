@@ -25,9 +25,12 @@ from app.api.v1.articles.routes import router as articles_router
 from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.cases.routes import router as cases_router
 from app.api.v1.concepts.routes import router as concepts_router
+from app.api.v1.gamification.routes import router as gamification_router
 from app.api.v1.health.routes import router as health_router
 from app.api.v1.institutions.routes import router as institutions_router
 from app.api.v1.learn.routes import router as learn_router
+from app.api.v1.progress.routes import router as progress_router
+from app.api.v1.quiz.routes import router as quiz_router
 from app.core.config import Settings, get_settings
 from app.core.denylist import AccessTokenDenylist
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
@@ -132,4 +135,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(institutions_router, prefix=resolved.api_base_path)
     app.include_router(concepts_router, prefix=resolved.api_base_path)
     app.include_router(learn_router, prefix=resolved.api_base_path)
+    app.include_router(progress_router, prefix=resolved.api_base_path)
+    app.include_router(gamification_router, prefix=resolved.api_base_path)
+    app.include_router(quiz_router, prefix=resolved.api_base_path)
     return app

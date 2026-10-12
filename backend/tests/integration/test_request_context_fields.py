@@ -277,6 +277,14 @@ _LEARN = {  # Phase 6 Learn reads (ADR 0013, "API contract")
     (f"{TEST_BASE_PATH}/learn/modules", frozenset({"GET"})),
     (f"{TEST_BASE_PATH}/learn/modules/{{id}}", frozenset({"GET"})),
 }
+_PROGRESS = {  # Phase 6 progress, XP and quiz (§9.7)
+    (f"{TEST_BASE_PATH}/progress/events", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/progress", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/gamification/summary", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/quizzes", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/quizzes/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/quizzes/{{id}}/attempts", frozenset({"POST"})),
+}
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),
     ("/docs", frozenset({"GET", "HEAD"})),
@@ -287,9 +295,9 @@ _DOCS = {
 @pytest.mark.parametrize(
     ("env", "expected"),
     [
-        (Environment.PRODUCTION, _HEALTH | _AUTH | _ARTICLES | _LEARN),
-        (Environment.STAGING, _HEALTH | _AUTH | _ARTICLES | _LEARN | _DOCS),
-        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _ARTICLES | _LEARN | _DOCS),
+        (Environment.PRODUCTION, _HEALTH | _AUTH | _ARTICLES | _LEARN | _PROGRESS),
+        (Environment.STAGING, _HEALTH | _AUTH | _ARTICLES | _LEARN | _PROGRESS | _DOCS),
+        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _ARTICLES | _LEARN | _PROGRESS | _DOCS),
     ],
 )
 def test_create_app_exposes_exactly_the_allowed_routes(

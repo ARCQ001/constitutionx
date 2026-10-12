@@ -1,5 +1,5 @@
 """JSONB validation on write, against PostgreSQL — REQ-JSN-001, REQ-JSN-002;
-ADR 0010 C3 / A4 (``answer.given_answer`` fails closed).
+spec v3.4 ``GivenAnswer`` for ``answer.given_answer`` (resolving ADR 0010 C3 for gradable types).
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models.identity import Achievement, User
 from app.db.models.quiz import Answer, QuizAttempt
 from app.db.models.scenario import ScenarioSession
-from app.db.types import JsonbContractMissingError
 from app.schemas.jsonb.gamification import AchievementCriteria
+from app.schemas.jsonb.quiz import CorrectAnswer, GivenAnswer
 from app.schemas.jsonb.scenario import Fact, ScenarioOption, ScenarioResult
 from tests.database import factories
 
@@ -108,21 +108,51 @@ async def test_a_nested_engine_result_round_trips(session: AsyncSession) -> None
     assert row.result == result
 
 
-async def test_given_answer_refuses_every_value(session: AsyncSession) -> None:
-    """ADR 0010 A4: fail closed until §11 defines the contract (C3)."""
+async def test_given_answer_refuses_a_value_outside_its_contract(session: AsyncSession) -> None:
+    """Spec v3.4 ``GivenAnswer`` (resolving C3 for gradable types): option ids or a
+    boolean, canonical; ``pairs``, unknown keys and unsorted ids are refused."""
     user = await factories.user(session)
     quiz, question = await factories.quiz_with_question(session)
     attempt = await factories.add(
         session, QuizAttempt(user_id=user.id, quiz_id=quiz.id, idempotency_key="k")
     )
 
-    error = await _refused_write(
-        session,
-        Answer(attempt_id=attempt.id, question_id=question.id, given_answer={"option_ids": ["a"]}),
-    )
+    invalids: list[dict[str, Any]] = [
+        {"pairs": [{"left": "a", "right": "b"}]},
+        {"option_ids": ["b", "a"]},
+        {"option_ids": []},
+        {"boolean": "true"},
+        {"any": "value"},
+    ]
+    for invalid in invalids:
+        error = await _refused_write(
+            session, Answer(attempt_id=attempt.id, question_id=question.id, given_answer=invalid)
+        )
+        assert isinstance(error, ValidationError), invalid
 
-    assert isinstance(error, JsonbContractMissingError)
-    assert "answer.given_answer" in str(error)
+
+async def test_given_answer_and_snapshot_round_trip(session: AsyncSession) -> None:
+    user = await factories.user(session)
+    quiz, question = await factories.quiz_with_question(session)
+    attempt = await factories.add(
+        session, QuizAttempt(user_id=user.id, quiz_id=quiz.id, idempotency_key="k")
+    )
+    given = GivenAnswer.model_validate({"option_ids": ["a", "b"]})
+    key = CorrectAnswer.model_validate({"option_ids": ["b"]})
+
+    answer = await factories.add(
+        session,
+        Answer(
+            attempt_id=attempt.id,
+            question_id=question.id,
+            given_answer=given,
+            correct_answer_snapshot=key,
+            explanation_snapshot="Fixture explanation",
+        ),
+    )
+    await session.refresh(answer)  # re-read through the column types
+
+    assert (answer.given_answer, answer.correct_answer_snapshot) == (given, key)
 
 
 async def test_given_answer_may_be_null(session: AsyncSession) -> None:

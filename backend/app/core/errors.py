@@ -64,6 +64,10 @@ class ErrorCode(StrEnum):
     CASE_NOT_FOUND = "CASE_NOT_FOUND"
     INSTITUTION_NOT_FOUND = "INSTITUTION_NOT_FOUND"
     CONCEPT_NOT_FOUND = "CONCEPT_NOT_FOUND"
+    # Raisable — progress, XP and quiz writes (REQ-API-009, REQ-QZ-005). Wording
+    # decided in Phase 6 under the owner's delegated authority (2026-10-12).
+    CONFLICT_IDEMPOTENCY_KEY_REUSED = "CONFLICT_IDEMPOTENCY_KEY_REUSED"
+    CONFLICT_QUIZ_CHANGED = "CONFLICT_QUIZ_CHANGED"
     # Raisable, but outside §9.3: the table has no row for HTTP 405. Recorded
     # as a contract gap for a later controlled specification update.
     METHOD_NOT_ALLOWED = "METHOD_NOT_ALLOWED"
@@ -87,7 +91,9 @@ class ErrorSpec:
 # §34 messages are copied verbatim. VALIDATION_FAILED, RESOURCE_NOT_FOUND and
 # METHOD_NOT_ALLOWED are not in §34; their wording was approved for Phase 2.
 # The Phase 4 authentication codes are not in §34 either; their wording was
-# approved in ADR 0011 (K2) and is copied from it verbatim.
+# approved in ADR 0011 (K2) and is copied from it verbatim. The two Phase 6
+# write conflicts are not in §34; their wording was decided on 2026-10-12 under the
+# owner's delegated authority.
 # OFFLINE is in §34 but is produced only by the client, so it is not here.
 CATALOG: dict[ErrorCode, ErrorSpec] = {
     ErrorCode.VALIDATION_FAILED: ErrorSpec(400, "Some of the information sent isn't valid."),
@@ -118,6 +124,12 @@ CATALOG: dict[ErrorCode, ErrorSpec] = {
     ErrorCode.CASE_NOT_FOUND: ErrorSpec(404, "We couldn't find what you were looking for."),
     ErrorCode.INSTITUTION_NOT_FOUND: ErrorSpec(404, "We couldn't find what you were looking for."),
     ErrorCode.CONCEPT_NOT_FOUND: ErrorSpec(404, "We couldn't find what you were looking for."),
+    ErrorCode.CONFLICT_IDEMPOTENCY_KEY_REUSED: ErrorSpec(
+        409, "This request key was already used for a different request."
+    ),
+    ErrorCode.CONFLICT_QUIZ_CHANGED: ErrorSpec(
+        409, "This quiz has changed. Reload it before submitting."
+    ),
     ErrorCode.AI_INSUFFICIENT_EVIDENCE: ErrorSpec(
         None, "I couldn't find enough source material to answer that reliably."
     ),

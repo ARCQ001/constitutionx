@@ -252,3 +252,21 @@ rename, has not yet been validated by a GitHub Actions run.
   are always refused.
 - The guard checks names, not contents. The foreign-table and unknown-revision check above
   still runs after it.
+
+## Addendum: `answer.given_answer` contract (2026-10-12)
+
+Appended under ADR 0001 (append-only): nothing above this section is edited. Recorded in
+Phase 6 with migration 0008 and spec v3.4; the decisions are in ADR 0014.
+
+- **C3 is resolved for the gradable question types only.** Spec v3.4 §11 gives
+  `answer.given_answer` the model `GivenAnswer`: `{"option_ids": [...]}` (non-empty, unique,
+  sorted) for `mcq` and `scenario`, `{"boolean": b}` for `true_false`. The column is no
+  longer fail-closed; it is validated like every other JSONB column, and CI stage 12 checks
+  stored values against the model. REQ-JSN-001 now holds for all 22 JSONB columns
+  (0008 adds `answer.correct_answer_snapshot`, bound to `CorrectAnswer`).
+- **Not resolved:** the shape of a given answer for the `*_match` types (§11 does not say
+  which options are left and which right), and for `visual_interpretation`,
+  `video_interpretation` and `role_play_decision`, whose modules are not built. A quiz
+  containing any of these types is still not served. `A4`'s fail-closed type
+  (`UnspecifiedJSONB`) remains available for any future unspecified column.
+- Every other conflict in this record (C1, C2, C4 to C12) is unchanged.

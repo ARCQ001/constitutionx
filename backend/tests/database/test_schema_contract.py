@@ -109,9 +109,10 @@ def live(migrated_url: SecretStr) -> LiveSchema:
     return asyncio.run(read())
 
 
-def test_all_39_section_10_tables_exist(live: LiveSchema) -> None:
+def test_all_40_tables_exist(live: LiveSchema) -> None:
+    """§10's 39, and ``request_idempotency`` (spec v3.4, migration 0008)."""
     assert set(live.tables) == set(TABLES)
-    assert len(live.tables) == 39
+    assert len(live.tables) == 40
 
 
 @pytest.mark.parametrize("name", sorted(TABLES))
@@ -170,7 +171,8 @@ def test_indexes_are_exactly_section_10s(live: LiveSchema, name: str) -> None:
 
 def test_enum_types_and_their_values(live: LiveSchema) -> None:
     """P3-D7 / P3-D8 / A3; REQ-CNT-002; REQ-MOD-003."""
-    assert len(live.enums) == 18
+    assert len(live.enums) == 19
+    assert live.enums["idempotency_endpoint"] == ["progress.events", "quiz.attempts"]  # 0008
     assert live.enums["verification_status"] == [
         "draft",
         "in_review",
@@ -207,8 +209,8 @@ def test_no_column_holds_binary_data(live: LiveSchema) -> None:
             assert udt != "bytea", (name, column_name)
 
 
-def test_the_21_jsonb_columns_are_exactly_section_10s(live: LiveSchema) -> None:
-    """REQ-JSN-001: 21 JSONB columns — 20 bound to a §11 model, 1 without a contract (C3)."""
+def test_the_22_jsonb_columns_are_exactly_section_10s(live: LiveSchema) -> None:
+    """REQ-JSN-001: 22 JSONB columns, every one bound to a §11 model since spec v3.4."""
     found = {
         (name, column_name)
         for name, live_table in live.tables.items()
@@ -222,4 +224,4 @@ def test_the_21_jsonb_columns_are_exactly_section_10s(live: LiveSchema) -> None:
         if col.udt == "jsonb"
     }
     assert found == expected
-    assert len(found) == 21
+    assert len(found) == 22
