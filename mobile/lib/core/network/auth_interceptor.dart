@@ -14,12 +14,24 @@
 /// the one shared refresh. The retry is marked, so its own 401 is final. A
 /// refused refresh fails the request as an expired session; an unavailable one
 /// fails it with the retryable error that stopped the refresh.
+///
+/// A request marked with [ownBearerExtra] carries that access token instead of
+/// the session's, and is never refreshed or retried: it is how tokens issued
+/// but never held (an account switch the user cancelled) end on the server.
+///
+/// A request marked with an owner ([requestOwnerExtra], the session `sub` that
+/// queued it) is refused before it is sent — every attempt, the retry after a
+/// refresh included — unless the current session belongs to that owner. One
+/// user's queued work is therefore never sent under another user's session.
 library;
 
 import 'package:dio/dio.dart';
 
+import '../errors/app_error.dart';
+import '../security/session_owner.dart';
 import '../security/token_store.dart';
 import 'api_error_mapper.dart';
+import 'idempotency.dart';
 import 'token_refresher.dart';
 
 /// The paths that never carry a token and never lead to a refresh (S9-D3).
@@ -29,6 +41,9 @@ const unauthenticatedPaths = {
   '/auth/deletion/cancel', // a pending deletion has no session (§47.1)
   refreshPath,
 };
+
+/// Marks a request that carries its own access token (see the library note).
+const ownBearerExtra = 'cx_own_bearer';
 
 const _sessionEndingCodes = {'AUTH_SESSION_EXPIRED', 'AUTH_TOKEN_INVALID'};
 const _sentToken = 'cx_bearer'; // the access token this attempt carried
@@ -53,6 +68,21 @@ class AuthInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     options.headers.remove('Authorization');
     options.extra.remove(_sentToken);
+    final own = options.extra[ownBearerExtra];
+    if (own is String) {
+      // Never the session's token, and no refresh: [_sentToken] stays unset.
+      options.headers['Authorization'] = 'Bearer $own';
+      return handler.next(options);
+    }
+    final owner = options.extra[requestOwnerExtra];
+    if (owner != null && sessionOwnerOf(_session.tokens) != owner) {
+      return handler.reject(
+        DioException(
+          requestOptions: options,
+          error: const AppError(AppErrorCode.authSessionExpired),
+        ),
+      );
+    }
     final token = _session.tokens?.accessToken;
     if (token != null && !_isUnauthenticated(options)) {
       options.headers['Authorization'] = 'Bearer $token';

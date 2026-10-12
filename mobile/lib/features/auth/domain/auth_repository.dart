@@ -38,6 +38,11 @@ abstract interface class AuthRepository {
   /// Ends on the server the session [tokens] belong to: the access token is
   /// denylisted and the refresh token's chain revoked (K1). Throws `AppError`.
   Future<void> signOut(SessionTokens tokens);
+
+  /// Ends on the server a session whose [tokens] were issued but never held
+  /// on this device (an account switch the user cancelled), with their own
+  /// access token. Throws `AppError`.
+  Future<void> discard(SessionTokens tokens);
 }
 
 /// A sign-in cancelled because its screen went away (REQ-FE-010). Nobody is

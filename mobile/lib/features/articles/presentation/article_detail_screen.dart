@@ -26,6 +26,8 @@ import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_section_header.dart';
 import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/models/view_state.dart';
+import '../../progress/domain/progress.dart';
+import '../../progress/presentation/progress_panel.dart';
 import '../application/article_detail_controller.dart';
 import '../domain/article_detail.dart';
 import 'official_text_view.dart';
@@ -146,6 +148,11 @@ class _ArticleDetailBody extends StatelessWidget {
                 color: colors.onSurfaceVariant,
               ),
             ),
+          const SizedBox(height: AppSpacing.lg),
+          ProgressPanel(
+            item: ContentKey(ProgressContent.article, article.id),
+            noun: 'Article',
+          ),
           const SizedBox(height: AppSpacing.lg),
           _Provenance(source: article.source),
         ],

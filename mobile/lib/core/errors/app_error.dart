@@ -30,7 +30,11 @@ library;
 import 'package:flutter/foundation.dart';
 
 /// The error codes this client understands — section 34 and section 9.3, plus
-/// the five that ADR 0011 (K2) adds for the auth endpoints.
+/// the five that ADR 0011 (K2) adds for the auth endpoints and the two write
+/// conflicts of spec v3.4. The last two are the client's own and never come
+/// from the server: a sign-in to another account that the user did not
+/// confirm, and one stopped because this device could not remove the other
+/// account's saved work (REQ-CACHE-010).
 enum AppErrorCode {
   internal,
   upstreamUnavailable,
@@ -43,7 +47,11 @@ enum AppErrorCode {
   accountDeletionPending,
   emailAlreadyRegistered,
   invalidTransition,
-  validationFailed;
+  validationFailed,
+  idempotencyKeyReused,
+  quizChanged,
+  accountSwitchCancelled,
+  localDataCleanupFailed;
 
   /// The user-safe message for this code, straight from the section 34 table.
   String get message => switch (this) {
@@ -71,6 +79,18 @@ enum AppErrorCode {
       "That option isn't available at this step.",
     AppErrorCode.validationFailed =>
       "Some of the information sent isn't valid.",
+    // Spec v3.4 section 34, verbatim.
+    AppErrorCode.idempotencyKeyReused =>
+      'This request key was already used for a different request.',
+    AppErrorCode.quizChanged =>
+      'This quiz has changed. Reload it before submitting.',
+    // Client-only (see the enum note).
+    AppErrorCode.accountSwitchCancelled =>
+      "You weren't signed in. The other account's updates are still on this "
+          'device.',
+    AppErrorCode.localDataCleanupFailed =>
+      "This device couldn't remove the other account's saved updates, so you "
+          "weren't signed in. Please try again.",
   };
 
   /// The message for a failure that leaves earlier content on screen, such as
@@ -104,6 +124,13 @@ enum AppErrorCode {
     AppErrorCode.invalidTransition => false,
     AppErrorCode.accountDisabled => false,
     AppErrorCode.accountDeletionPending => false,
+    // Sending the same request again cannot change the answer: the user
+    // reloads the quiz, or starts a new attempt.
+    AppErrorCode.idempotencyKeyReused => false,
+    AppErrorCode.quizChanged => false,
+    // Signing in again asks again; a cleanup that failed can succeed.
+    AppErrorCode.accountSwitchCancelled => true,
+    AppErrorCode.localDataCleanupFailed => true,
   };
 }
 

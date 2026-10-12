@@ -76,18 +76,20 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 
 void main() {
   testWidgets('signed in, the shell offers exactly the working modules: '
-      'Articles, Learn and Profile', (tester) async {
+      'Home, Articles, Learn, Quizzes and Profile; Articles stays the first '
+      'screen', (tester) async {
     await _start(tester);
 
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(bar.destinations, hasLength(3));
-    for (final label in ['Articles', 'Learn', 'Profile']) {
+    expect(bar.destinations, hasLength(5));
+    for (final label in ['Home', 'Articles', 'Learn', 'Quizzes', 'Profile']) {
       expect(_tab(label), findsOneWidget);
     }
-    for (final future in ['Home', 'Quiz', 'AI Teacher', 'Progress']) {
+    for (final future in ['AI Teacher', 'Progress', 'Scenario', 'Role Play']) {
       expect(_tab(future), findsNothing, reason: 'no placeholder for $future');
     }
     expect(find.byType(ArticlesScreen), findsOneWidget);
+    expect(_selectedTab(tester), 1);
   });
 
   testWidgets('Learn → module → Article pushes the canonical /articles/:id; '
@@ -111,7 +113,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_location(tester), AppRoutes.learnModule(moduleId(7)));
     expect(find.byType(LearnModuleScreen), findsOneWidget);
-    expect(_selectedTab(tester), 1); // still in Learn
+    expect(_selectedTab(tester), 2); // still in Learn
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(_location(tester), AppRoutes.learn);
@@ -147,7 +149,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_location(tester), AppRoutes.articles);
     expect(find.byType(ArticlesScreen), findsOneWidget);
-    expect(_selectedTab(tester), 0);
+    expect(_selectedTab(tester), 1); // Articles
   });
 
   testWidgets('an Article a module links but the server no longer serves '

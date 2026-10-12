@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/progress_fakes.dart';
 import '../support/detail_article_repository.dart';
 import '../support/part_iii_texts.dart';
 
@@ -40,7 +41,10 @@ Future<DetailArticleRepository> _open(
   router.go(AppRoutes.article(_id));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [articleRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        articleRepositoryProvider.overrideWithValue(repository),
+        ...noProgress,
+      ],
       child: MaterialApp.router(
         theme: AppTheme.light(),
         routerConfig: router,

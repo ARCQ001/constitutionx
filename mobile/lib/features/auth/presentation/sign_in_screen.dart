@@ -31,6 +31,7 @@ import '../../../shared/components/app_overlays.dart';
 import '../../../shared/components/app_text_field.dart';
 import '../../../shared/models/view_state.dart';
 import '../application/sign_in_controller.dart';
+import 'account_switch_guard.dart';
 
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({super.key});
@@ -99,96 +100,98 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         (message: message, retryable: retryable),
       ),
     };
-    return Scaffold(
-      appBar: AppBar(title: const Text('Sign in')),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: AutofillGroup(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppTextField(
-                    label: 'Email',
-                    controller: _email,
-                    keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.email],
-                    textInputAction: TextInputAction.next,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    errorText: form.emailProblem?.message,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  AppTextField(
-                    label: 'Password',
-                    controller: _password,
-                    obscureText: _obscured,
-                    autofillHints: const [AutofillHints.password],
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _submit(),
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    errorText: form.passwordProblem?.message,
-                    suffix: AppIconButton(
-                      icon: _obscured
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                      semanticLabel: _obscured
-                          ? 'Show password'
-                          : 'Hide password',
-                      onPressed: () => setState(() => _obscured = !_obscured),
-                    ),
-                  ),
-                  if (failure != null) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    _Failure(failure.message),
-                  ],
-                  if (form.restorable) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      'You asked to delete this account. Within 30 days of '
-                      'that request you can restore it: the deletion is '
-                      "cancelled and you're signed in.",
-                      style: AppTypography.bodyMedium,
+    return AccountSwitchGuard(
+      child: Scaffold(
+        appBar: AppBar(title: const Text('Sign in')),
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: AutofillGroup(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AppTextField(
+                      label: 'Email',
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
+                      textInputAction: TextInputAction.next,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      errorText: form.emailProblem?.message,
                     ),
                     const SizedBox(height: AppSpacing.md),
+                    AppTextField(
+                      label: 'Password',
+                      controller: _password,
+                      obscureText: _obscured,
+                      autofillHints: const [AutofillHints.password],
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _submit(),
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      errorText: form.passwordProblem?.message,
+                      suffix: AppIconButton(
+                        icon: _obscured
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        semanticLabel: _obscured
+                            ? 'Show password'
+                            : 'Hide password',
+                        onPressed: () => setState(() => _obscured = !_obscured),
+                      ),
+                    ),
+                    if (failure != null) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      _Failure(failure.message),
+                    ],
+                    if (form.restorable) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        'You asked to delete this account. Within 30 days of '
+                        'that request you can restore it: the deletion is '
+                        "cancelled and you're signed in.",
+                        style: AppTypography.bodyMedium,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      AppButton(
+                        label: 'Restore my account',
+                        icon: Icons.restore,
+                        onPressed: busy ? null : _restore,
+                        isLoading: busy,
+                        isFullWidth: true,
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.lg),
                     AppButton(
-                      label: 'Restore my account',
-                      icon: Icons.restore,
-                      onPressed: busy ? null : _restore,
-                      isLoading: busy,
+                      label: 'Sign in',
+                      variant: form.restorable
+                          ? AppButtonVariant.secondary
+                          : AppButtonVariant.primary,
+                      onPressed: form.restorable && busy ? null : _submit,
+                      isLoading: busy && !form.restorable,
                       isFullWidth: true,
                     ),
-                  ],
-                  const SizedBox(height: AppSpacing.lg),
-                  AppButton(
-                    label: 'Sign in',
-                    variant: form.restorable
-                        ? AppButtonVariant.secondary
-                        : AppButtonVariant.primary,
-                    onPressed: form.restorable && busy ? null : _submit,
-                    isLoading: busy && !form.restorable,
-                    isFullWidth: true,
-                  ),
-                  if (failure?.retryable == false) ...[
+                    if (failure?.retryable == false) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      AppButton(
+                        label: 'Use a different account',
+                        variant: AppButtonVariant.secondary,
+                        onPressed: _useDifferentAccount,
+                        isFullWidth: true,
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.xs),
                     AppButton(
-                      label: 'Use a different account',
-                      variant: AppButtonVariant.secondary,
-                      onPressed: _useDifferentAccount,
+                      label: 'Create an account',
+                      variant: AppButtonVariant.tertiary,
+                      onPressed: busy ? null : _createAccount,
                       isFullWidth: true,
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.xs),
-                  AppButton(
-                    label: 'Create an account',
-                    variant: AppButtonVariant.tertiary,
-                    onPressed: busy ? null : _createAccount,
-                    isFullWidth: true,
-                  ),
-                ],
+                ),
               ),
             ),
           ),

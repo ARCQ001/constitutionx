@@ -32,6 +32,9 @@ void main() {
       'CONFLICT_EMAIL_ALREADY_REGISTERED': AppErrorCode.emailAlreadyRegistered,
       'FORBIDDEN_ACCOUNT_DELETION_PENDING': AppErrorCode.accountDeletionPending,
       'VALIDATION_FAILED': AppErrorCode.validationFailed,
+      // Spec v3.4: the two write conflicts.
+      'CONFLICT_IDEMPOTENCY_KEY_REUSED': AppErrorCode.idempotencyKeyReused,
+      'CONFLICT_QUIZ_CHANGED': AppErrorCode.quizChanged,
       'RATE_LIMITED': AppErrorCode.rateLimited,
       'UPSTREAM_UNAVAILABLE': AppErrorCode.upstreamUnavailable,
       'RESOURCE_NOT_FOUND': AppErrorCode.notFound,
@@ -193,6 +196,26 @@ void main() {
       ),
       AppErrorCode.validationFailed: (
         "Some of the information sent isn't valid.",
+        true,
+      ),
+      // Spec v3.4 section 34, verbatim; neither is fixed by sending again.
+      AppErrorCode.idempotencyKeyReused: (
+        'This request key was already used for a different request.',
+        false,
+      ),
+      AppErrorCode.quizChanged: (
+        'This quiz has changed. Reload it before submitting.',
+        false,
+      ),
+      // The client's own (REQ-CACHE-010): signing in again can succeed.
+      AppErrorCode.accountSwitchCancelled: (
+        "You weren't signed in. The other account's updates are still on "
+            'this device.',
+        true,
+      ),
+      AppErrorCode.localDataCleanupFailed: (
+        "This device couldn't remove the other account's saved updates, so "
+            "you weren't signed in. Please try again.",
         true,
       ),
     };

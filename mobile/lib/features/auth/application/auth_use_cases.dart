@@ -11,16 +11,19 @@ import '../../../core/security/session_tokens.dart';
 import '../../../core/security/token_store.dart';
 import '../domain/auth_repository.dart';
 import '../domain/credentials.dart';
+import 'account_switch.dart';
 
 /// Exchanges credentials for a session and holds it.
 class SignIn {
-  const SignIn(this._repository, this._session);
+  const SignIn(this._repository, this._admit);
 
   final AuthRepository _repository;
-  final ActiveSession _session;
+  final AdmitSession _admit;
 
   /// Stores the new session before it is used, or holds it for this run if
-  /// storage fails (S9-D6). Throws as [AuthRepository.signIn] does.
+  /// storage fails (S9-D6) — once any account switch is confirmed and
+  /// cleaned up ([AdmitSession]). Throws as [AuthRepository.signIn] does, or
+  /// `accountSwitchCancelled` / `localDataCleanupFailed`.
   Future<TokenUpdate> call(
     Credentials credentials, {
     CancelToken? cancelToken,
@@ -29,7 +32,7 @@ class SignIn {
       credentials,
       cancelToken: cancelToken,
     );
-    return _session.start(tokens);
+    return _admit(tokens);
   }
 }
 
@@ -40,10 +43,10 @@ class SignIn {
 /// answer was lost, say — the same credentials sign in instead, so a retry
 /// never strands a restored account. Only the freshly issued tokens are held.
 class RestoreAccount {
-  const RestoreAccount(this._repository, this._session);
+  const RestoreAccount(this._repository, this._admit);
 
   final AuthRepository _repository;
-  final ActiveSession _session;
+  final AdmitSession _admit;
 
   /// Throws as [AuthRepository.cancelDeletion] does, except that an account
   /// already active is signed in to.
@@ -61,7 +64,7 @@ class RestoreAccount {
       if (error.code != AppErrorCode.invalidTransition) rethrow;
       tokens = await _repository.signIn(credentials, cancelToken: cancelToken);
     }
-    return _session.start(tokens);
+    return _admit(tokens);
   }
 }
 

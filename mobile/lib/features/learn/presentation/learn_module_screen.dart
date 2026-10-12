@@ -28,6 +28,8 @@ import '../../../shared/components/app_section_header.dart';
 import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/formatting/dates.dart';
 import '../../../shared/models/view_state.dart';
+import '../../progress/domain/progress.dart';
+import '../../progress/presentation/progress_panel.dart';
 import '../application/learn_module_controller.dart';
 import '../domain/learn_module.dart';
 
@@ -170,6 +172,11 @@ class _ModuleBody extends StatelessWidget {
                 onTap: () => onOpenArticle(article),
               ),
             ),
+        const SizedBox(height: AppSpacing.lg),
+        ProgressPanel(
+          item: ContentKey(ProgressContent.learnModule, module.id),
+          noun: 'module',
+        ),
         const SizedBox(height: AppSpacing.lg),
         _ModuleProvenance(source: module.source),
       ],

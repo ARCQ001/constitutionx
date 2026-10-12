@@ -8,6 +8,7 @@ library;
 
 import 'package:dio/dio.dart';
 
+import '../../../core/network/auth_interceptor.dart';
 import 'auth_dtos.dart';
 
 const loginPath = '/auth/login';
@@ -53,8 +54,14 @@ class AuthRemoteDataSource {
     };
   }
 
-  /// `POST /auth/logout`, answered 204 with no body. Throws `DioException`.
-  Future<void> logout(LogoutRequest request) async {
-    await _dio.post<Object?>(logoutPath, data: request.toJson());
+  /// `POST /auth/logout`, answered 204 with no body. With [bearer], that
+  /// access token is sent instead of the session's (tokens never held).
+  /// Throws `DioException`.
+  Future<void> logout(LogoutRequest request, {String? bearer}) async {
+    await _dio.post<Object?>(
+      logoutPath,
+      data: request.toJson(),
+      options: bearer == null ? null : Options(extra: {ownBearerExtra: bearer}),
+    );
   }
 }

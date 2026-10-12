@@ -20,7 +20,9 @@ library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/cache/local_user_data.dart';
 import '../../../core/errors/app_error.dart';
+import '../../../core/security/session_owner.dart';
 import '../../../shared/models/view_state.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/application/account_providers.dart';
@@ -70,10 +72,24 @@ class DeleteAccountController extends Notifier<DeleteAccountForm> {
     final repository = ref.read(accountRepositoryProvider);
     final dropTokens = ref.read(endSessionProvider);
     final auth = ref.read(authControllerProvider.notifier);
+    final localData = ref.read(localUserDataProvider);
+    final owner = ref.read(sessionOwnerProvider)();
     try {
       final receipt = await repository.requestDeletion(password);
       // The account's sessions are over on the server (D7): none stays here.
+      // Dropped first, so no write for this owner can start after the purge.
       await dropTokens();
+      // The account is going: nothing it queued on this device stays
+      // (REQ-CACHE-010). A failed request never reaches here, so its pending
+      // work and its session are kept.
+      if (owner != null) {
+        try {
+          await localData.purge(owner);
+        } on Exception {
+          // Unwritable database: the rows stay owned and are never sent for
+          // anyone else.
+        }
+      }
       if (!ref.mounted) {
         await auth.endSession(); // no screen left to show the receipt
         return;

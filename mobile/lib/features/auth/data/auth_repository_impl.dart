@@ -75,4 +75,16 @@ class AuthRepositoryImpl implements AuthRepository {
       throw appErrorFor(error) ?? const AppError(AppErrorCode.internal);
     }
   }
+
+  @override
+  Future<void> discard(SessionTokens tokens) async {
+    try {
+      await _remote.logout(
+        LogoutRequest(refreshToken: tokens.refreshToken),
+        bearer: tokens.accessToken,
+      );
+    } on DioException catch (error) {
+      throw appErrorFor(error) ?? const AppError(AppErrorCode.internal);
+    }
+  }
 }

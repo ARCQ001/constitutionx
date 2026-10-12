@@ -13,9 +13,11 @@
 /// whenever the auth state changes.
 ///
 /// Signed in, the app is a shell with one bottom-navigation destination per
-/// working module — Articles, Learn and Profile — each keeping its own back
-/// stack ([AppShell]). A module joins the navigation only once it works end to
-/// end against its real API; nothing is shown as a placeholder.
+/// working module — Home, Articles, Learn, Quizzes and Profile — each keeping
+/// its own back stack ([AppShell]). A module joins the navigation only once it
+/// works end to end against its real API; nothing is shown as a placeholder.
+/// Articles (`/`) stays the landing route, so every existing link and the
+/// first screen after sign-in are unchanged; Home is one tap away.
 ///
 /// One Article is `/articles/:id`, a child of Articles, so a deep link opens it
 /// over the list, which Back returns to (ADR 0012, mobile contract). It is
@@ -23,7 +25,9 @@
 /// tab: a module's Article row pushes the same `/articles/:id` (ADR 0013, P6),
 /// and Back pops it to reveal that module, still in its tab, and then Learn.
 /// One Learn module is `/learn/:moduleId`, over Learn. Profile's edit and
-/// delete screens are children of Profile.
+/// delete screens are children of Profile. One quiz is `/quizzes/:quizId`,
+/// over Quizzes; its result belongs to that screen, not to a route, so a link
+/// can never open a result out of context.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -35,11 +39,15 @@ import '../../features/articles/presentation/articles_screen.dart';
 import '../../features/auth/application/auth_state.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/sign_in_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
 import '../../features/learn/presentation/learn_module_screen.dart';
 import '../../features/learn/presentation/learn_screen.dart';
 import '../../features/profile/presentation/delete_account_screen.dart';
 import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/progress/presentation/progress_sync_host.dart';
+import '../../features/quiz/presentation/quiz_list_screen.dart';
+import '../../features/quiz/presentation/quiz_screen.dart';
 import '../../shared/components/app_navigation.dart';
 import '../../shared/gallery/component_gallery_screen.dart';
 
@@ -50,7 +58,9 @@ enum ArticleOrigin { articles, learnModule }
 
 abstract final class AppRoutes {
   static const String articles = '/';
+  static const String home = '/home';
   static const String learn = '/learn';
+  static const String quizzes = '/quizzes';
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
   static const String deleteAccount = '/profile/delete';
@@ -63,6 +73,9 @@ abstract final class AppRoutes {
 
   /// Learn module [id], under Learn.
   static String learnModule(String id) => '/learn/${Uri.encodeComponent(id)}';
+
+  /// Quiz [id], under Quizzes.
+  static String quiz(String id) => '/quizzes/${Uri.encodeComponent(id)}';
 }
 
 /// Where [location] leads for [auth], or null to stay there. [debug] is
@@ -83,6 +96,11 @@ String? authRedirect(
 /// The bottom-navigation destinations, in [AppShell] branch order.
 const shellDestinations = <AppNavDestination>[
   AppNavDestination(
+    label: 'Home',
+    icon: Icons.home_outlined,
+    selectedIcon: Icons.home,
+  ),
+  AppNavDestination(
     label: 'Articles',
     icon: Icons.menu_book_outlined,
     selectedIcon: Icons.menu_book,
@@ -91,6 +109,11 @@ const shellDestinations = <AppNavDestination>[
     label: 'Learn',
     icon: Icons.school_outlined,
     selectedIcon: Icons.school,
+  ),
+  AppNavDestination(
+    label: 'Quizzes',
+    icon: Icons.quiz_outlined,
+    selectedIcon: Icons.quiz,
   ),
   AppNavDestination(
     label: 'Profile',
@@ -108,7 +131,8 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: shell,
+      // Drains queued progress on resume and after sign-in (section 31).
+      body: ProgressSyncHost(child: shell),
       bottomNavigationBar: AppNavBar(
         destinations: shellDestinations,
         selectedIndex: shell.currentIndex,
@@ -135,6 +159,15 @@ GoRouter buildRouter({ValueListenable<AuthState>? auth}) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                name: 'home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -172,6 +205,23 @@ GoRouter buildRouter({ValueListenable<AuthState>? auth}) {
                     builder: (context, state) => LearnModuleScreen(
                       moduleId: state.pathParameters['moduleId']!,
                     ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.quizzes,
+                name: 'quizzes',
+                builder: (context, state) => const QuizListScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: ':quizId',
+                    name: 'quiz',
+                    builder: (context, state) =>
+                        QuizScreen(quizId: state.pathParameters['quizId']!),
                   ),
                 ],
               ),

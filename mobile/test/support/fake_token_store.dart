@@ -5,6 +5,7 @@
 // with the fake API so tests can assert the order of writes and requests.
 
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:constitutionx/core/security/session_tokens.dart';
 import 'package:constitutionx/core/security/token_store.dart';
@@ -60,3 +61,14 @@ SessionTokens sessionOf(String access, String refresh) => SessionTokens(
   accessExpiresAt: fixtureTime.add(const Duration(minutes: 15)),
   refreshExpiresAt: fixtureTime.add(const Duration(days: 30)),
 );
+
+/// A JWT-shaped access token whose `sub` is [owner] — enough for the app to
+/// tell whose session it is (`sessionOwnerOf`); never verified on the device.
+/// [n] makes tokens of the same owner differ (a refresh).
+String jwtFor(String owner, {int n = 1}) {
+  String part(Map<String, Object> json) =>
+      base64Url.encode(utf8.encode(jsonEncode(json))).replaceAll('=', '');
+  return '${part({'alg': 'HS256', 'typ': 'JWT'})}.'
+      '${part({'sub': owner, 'jti': 'fixture-$n', 'type': 'access'})}.'
+      'fixture-signature';
+}
