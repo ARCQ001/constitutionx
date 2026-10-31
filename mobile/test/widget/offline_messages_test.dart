@@ -67,20 +67,21 @@ void main() {
 
   testWidgets('Articles, nothing loaded: connect and try again, with "Try '
       'again" that loads the list', (tester) async {
-    var calls = 0;
+    var online = false; // offline until the user retries
     await _start(
       tester,
       script: (api) => api.on(
         'GET',
         articlesPath,
-        (request) => ++calls == 1
-            ? offline(request)
-            : json(200, partIIIPage(request.queryParameters['page'] as int)),
+        (request) => online
+            ? json(200, partIIIPage(request.queryParameters['page'] as int))
+            : offline(request),
       ),
     );
 
     expect(find.text(_empty), findsOneWidget);
     _noSavedClaim();
+    online = true;
     await tester.tap(find.widgetWithText(AppButton, 'Try again'));
     await tester.pumpAndSettle();
     expect(find.text(_empty), findsNothing);

@@ -1,6 +1,8 @@
 // Error mapping and the client catalog — section 34 (REQ-ERR-001, REQ-ERR-002,
 // REQ-ERR-003); ADR 0011 (K2 mobile catalog); Stage 9 decision S9-D5.
 
+import 'dart:io';
+
 import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/core/network/api_error_mapper.dart';
 import 'package:dio/dio.dart';
@@ -90,6 +92,35 @@ void main() {
       final noResponse = _of(DioExceptionType.badResponse);
       expect(appErrorFor(noResponse), const AppError(AppErrorCode.internal));
     });
+  });
+
+  test('a connection that broke before any answer is offline, so a screen '
+      'can fall back to its device copy; any other unknown failure is '
+      'internal', () {
+    DioException unknown(Object cause) => DioException(
+      requestOptions: _request,
+      type: DioExceptionType.unknown,
+      error: cause,
+    );
+    expect(
+      appErrorFor(unknown(const SocketException('Connection reset by peer'))),
+      const AppError(AppErrorCode.offline),
+    );
+    expect(
+      appErrorFor(
+        unknown(
+          const HttpException(
+            'Connection closed before full header was '
+            'received',
+          ),
+        ),
+      ),
+      const AppError(AppErrorCode.offline),
+    );
+    expect(
+      appErrorFor(unknown(const FormatException('bad'))),
+      const AppError(AppErrorCode.internal),
+    );
   });
 
   test(

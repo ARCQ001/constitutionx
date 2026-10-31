@@ -130,7 +130,7 @@ void main() {
 
   testWidgets('a failed next page keeps the loaded rows, and its retry adds '
       'the next page once, with no duplicate', (tester) async {
-    var pageTwoCalls = 0;
+    var online = false; // offline until the user retries
     final app = await _start(
       tester,
       script: (api) => api.on('GET', learnModulesPath, (request) {
@@ -140,9 +140,9 @@ void main() {
             modulesPage([1, 2, 3, 4, 5, 6], total: 8, hasNext: true),
           );
         }
-        return ++pageTwoCalls == 1
-            ? offline(request)
-            : json(200, modulesPage([6, 7, 8], page: 2, total: 8));
+        return online
+            ? json(200, modulesPage([6, 7, 8], page: 2, total: 8))
+            : offline(request);
       }),
     );
 
@@ -150,13 +150,16 @@ void main() {
     // asked for at once, and fails.
     expect(find.widgetWithText(AppButton, 'Try again'), findsOneWidget);
     expect(_rows(), findsNWidgets(6));
+    online = true;
     await tester.tap(find.widgetWithText(AppButton, 'Try again'));
     await tester.pumpAndSettle();
 
     expect(_titles(tester), [
       for (var order = 1; order <= 8; order++) moduleTitle(order),
     ]);
-    expect(app.api.count('GET', learnModulesPath), 3);
+    // page 1; page 2 failed (attempted twice: a broken connection gets one more
+    // try); page 2 once more on "Try again"
+    expect(app.api.count('GET', learnModulesPath), 4);
   });
 
   testWidgets('a module shows its title, linked Articles in served order and '
@@ -247,18 +250,18 @@ void main() {
   testWidgets('a module that fails to load can be retried in place', (
     tester,
   ) async {
-    var calls = 0;
+    var online = false; // offline until the user retries
     await _start(
       tester,
       location: AppRoutes.learnModule(moduleId(1)),
       script: (api) => api.on(
         'GET',
         modulePath(1),
-        (request) =>
-            ++calls == 1 ? offline(request) : json(200, moduleDetail(1)),
+        (request) => online ? json(200, moduleDetail(1)) : offline(request),
       ),
     );
 
+    online = true;
     await tester.tap(find.widgetWithText(AppButton, 'Try again'));
     await tester.pumpAndSettle();
 

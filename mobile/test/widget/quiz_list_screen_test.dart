@@ -85,15 +85,12 @@ void main() {
   testWidgets('a failed next page keeps the list and offers "Try again"', (
     tester,
   ) async {
-    var failNext = true;
+    var online = false; // the next page is offline until the user retries
     await _open(tester, (request) {
       if (_pageOf(request) == 1) {
         return json(200, _page(1, count: 20, next: true));
       }
-      if (failNext) {
-        failNext = false;
-        offlineRoute(request);
-      }
+      if (!online) offlineRoute(request);
       return json(200, _page(2, count: 2));
     });
 
@@ -104,6 +101,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(QuizListItem), findsWidgets, reason: 'kept');
 
+    online = true;
     await tester.tap(find.widgetWithText(AppButton, 'Try again'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Fixture quiz 2.2'), 400);

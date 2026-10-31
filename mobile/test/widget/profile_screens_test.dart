@@ -80,18 +80,19 @@ void main() {
       ..physicalSize = const Size(1080, 3200)
       ..devicePixelRatio = 2;
     addTearDown(tester.view.reset);
-    var calls = 0;
+    var online = false; // offline until the user retries
     final app = await FakeAuthApp.start();
     scriptPartIII(app.api);
     app.api.on(
       'GET',
       '/auth/me',
-      (request) => ++calls == 1 ? offline(request) : json(200, _profile()),
+      (request) => online ? json(200, _profile()) : offline(request),
     );
     await tester.pumpWidget(app.widget);
     await tester.pumpAndSettle();
     await _tap(tester, find.text('Profile').last);
 
+    online = true;
     await _tap(tester, _button('Try again'));
 
     expect(find.text('Fixture Reader'), findsOneWidget);

@@ -96,10 +96,13 @@ void main() {
       await expectLater(dio.get<Object?>(path), throwsA(isA<DioException>()));
     }
 
-    expect(lines, hasLength(3));
+    // one line per attempt: the unreachable read is attempted twice (a broken
+    // connection gets one more try), each attempt logged on its own
+    expect(lines, hasLength(4));
     expect(lines[0], matches(RegExp(r'^POST /api/v1/me 201 \d+ms$')));
     expect(lines[1], matches(RegExp(r'^GET /api/v1/gone 404 \d+ms$')));
     expect(lines[2], matches(RegExp(r'^GET /api/v1/away - \d+ms$')));
+    expect(lines[3], matches(RegExp(r'^GET /api/v1/away - \d+ms$')));
     final all = lines.join('\n');
     for (final private in [
       'access-1',
