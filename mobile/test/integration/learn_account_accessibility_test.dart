@@ -179,6 +179,13 @@ void main() {
       'sentence each (REQ-A11Y-008)', (tester) async {
     final handle = tester.ensureSemantics();
     await _start(tester, AppRoutes.learn);
+    // The Constitution entry comes first (ADR 0019): the row may be below it.
+    await tester.scrollUntilVisible(
+      _moduleRow(2),
+      100,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
 
     expect(
       tester.getSemantics(_moduleRow(2)),

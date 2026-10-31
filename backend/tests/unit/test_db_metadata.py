@@ -153,8 +153,10 @@ def test_constraint_and_index_names_are_valid_and_unique() -> None:
     for table in Base.metadata.tables.values():
         ddl = str(CreateTable(table).compile(dialect=DIALECT))
         names += re.findall(r"CONSTRAINT (\w+)", ddl)
+        # the name the DDL uses ("CREATE [UNIQUE] INDEX <name> ...", so not a fixed word index)
         names += [
-            str(CreateIndex(index).compile(dialect=DIALECT)).split()[2] for index in table.indexes
+            re.search(r"INDEX (\w+)", str(CreateIndex(index).compile(dialect=DIALECT))).group(1)  # type: ignore[union-attr]
+            for index in table.indexes
         ]
 
     assert names

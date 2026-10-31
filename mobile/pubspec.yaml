@@ -62,6 +62,10 @@ dependencies:
   drift: 2.34.4
   drift_flutter: 0.3.1
 
+  # HLS video playback (section 8.1 "HLS-capable player package, pinned"; ExoPlayer on
+  # Android). Flutter team package; 2.11.1 (2026-03-10) is the newest that supports our Flutter SDK.
+  video_player: 2.11.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

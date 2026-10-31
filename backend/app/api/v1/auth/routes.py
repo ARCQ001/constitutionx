@@ -24,10 +24,12 @@ from __future__ import annotations
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request, Response
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth.dependencies import CurrentPrincipal, Service, bearer_challenge
-from app.core.deps import get_rate_limiter
+from app.core.deps import get_db_session, get_rate_limiter, get_redis
 from app.core.rate_limit import RateLimiter
+from app.core.redis import RedisClient
 from app.schemas.auth import (
     CancelDeletionRequest,
     DeleteAccountRequest,
@@ -41,6 +43,7 @@ from app.schemas.auth import (
     UserProfile,
 )
 from app.schemas.envelope import Envelope, ErrorEnvelope
+from app.services.account_export_service import export_account
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -144,6 +147,23 @@ async def me(principal: CurrentPrincipal, service: Service) -> Envelope[UserProf
     """200 with the caller's ``UserProfile``, read again from the database (S8-D2)."""
     async with bearer_challenge():
         return Envelope(data=await service.me(principal))
+
+
+@router.get(
+    "/me/export",
+    response_model=Envelope[dict[str, Any]],
+    responses=_errors(401, 429, 503),
+    summary="Export your data",
+)
+async def export_me(
+    principal: CurrentPrincipal,
+    session: Annotated[AsyncSession, Depends(get_db_session)],
+    redis: Annotated[RedisClient, Depends(get_redis)],
+) -> Envelope[dict[str, Any]]:
+    """200 with the caller's own data (REQ-ACC-008, spec v3.5 C9); one export per 24 hours,
+    a second is 429 with ``Retry-After``."""
+    async with bearer_challenge():
+        return Envelope(data=await export_account(session, redis, principal.user_id))
 
 
 @router.patch(

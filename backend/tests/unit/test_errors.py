@@ -28,7 +28,17 @@ _PREFIX_STATUS = {
     "CONFLICT_": 409,
     "UNPROCESSABLE_": 422,
 }
-_EXACT_STATUS = {"RATE_LIMITED": 429, "INTERNAL_ERROR": 500, "UPSTREAM_UNAVAILABLE": 503}
+_EXACT_STATUS = {
+    "RATE_LIMITED": 429,
+    "INTERNAL_ERROR": 500,
+    "UPSTREAM_UNAVAILABLE": 503,
+    # Spec v3.5 §9.3 (ADR 0016)
+    "AI_INSUFFICIENT_EVIDENCE": 422,
+    "AI_CITATION_VALIDATION_FAILED": 502,
+    "AI_UPSTREAM_TIMEOUT": 504,
+    # Owner decision 2026-10-19: only for callers allowed to see the video's state.
+    "MEDIA_NOT_READY": 409,
+}
 
 # §34, verbatim.
 _SPEC_MESSAGES = {
@@ -42,6 +52,7 @@ _SPEC_MESSAGES = {
     ErrorCode.AI_CITATION_VALIDATION_FAILED: (
         "I couldn't verify sources for that answer, so I'm not showing it."
     ),
+    ErrorCode.AI_UPSTREAM_TIMEOUT: "The AI Teacher took too long to answer. Please try again.",
     ErrorCode.RATE_LIMITED: "You've made a lot of requests. Please wait a moment and try again.",
     ErrorCode.CONFLICT_INVALID_TRANSITION: "That option isn't available at this step.",
     ErrorCode.AUTH_SESSION_EXPIRED: "Your session expired. Please sign in again.",
@@ -53,12 +64,9 @@ _SPEC_MESSAGES = {
     ErrorCode.CONCEPT_NOT_FOUND: "We couldn't find what you were looking for.",
 }
 
+# Spec v3.5 (ADR 0016) gave three of them a §9.3 status; these remain reserved.
 _REQ_API_005 = {
-    ErrorCode.AI_INSUFFICIENT_EVIDENCE,
-    ErrorCode.AI_CITATION_VALIDATION_FAILED,
-    ErrorCode.AI_UPSTREAM_TIMEOUT,
     ErrorCode.AI_UNSAFE_REQUEST,
-    ErrorCode.MEDIA_NOT_READY,
     ErrorCode.MEDIA_URL_EXPIRED,
 }
 
@@ -153,7 +161,7 @@ def test_the_req_api_005_codes_are_reserved_not_raisable() -> None:
 
 
 def test_codes_without_a_section_34_message_have_none_invented() -> None:
-    assert CATALOG[ErrorCode.AI_UPSTREAM_TIMEOUT].message is None
+    # AI_UPSTREAM_TIMEOUT gained its §34 wording in spec v3.5 (ADR 0016).
     assert CATALOG[ErrorCode.AI_UNSAFE_REQUEST].message is None
 
 

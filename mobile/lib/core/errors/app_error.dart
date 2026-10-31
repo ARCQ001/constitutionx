@@ -50,6 +50,9 @@ enum AppErrorCode {
   validationFailed,
   idempotencyKeyReused,
   quizChanged,
+  aiInsufficientEvidence,
+  aiCitationValidationFailed,
+  aiUpstreamTimeout,
   accountSwitchCancelled,
   localDataCleanupFailed;
 
@@ -84,6 +87,13 @@ enum AppErrorCode {
       'This request key was already used for a different request.',
     AppErrorCode.quizChanged =>
       'This quiz has changed. Reload it before submitting.',
+    // Spec v3.5 section 34 (ADR 0016), verbatim.
+    AppErrorCode.aiInsufficientEvidence =>
+      "I couldn't find enough source material to answer that reliably.",
+    AppErrorCode.aiCitationValidationFailed =>
+      "I couldn't verify sources for that answer, so I'm not showing it.",
+    AppErrorCode.aiUpstreamTimeout =>
+      'The AI Teacher took too long to answer. Please try again.',
     // Client-only (see the enum note).
     AppErrorCode.accountSwitchCancelled =>
       "You weren't signed in. The other account's updates are still on this "
@@ -128,6 +138,10 @@ enum AppErrorCode {
     // reloads the quiz, or starts a new attempt.
     AppErrorCode.idempotencyKeyReused => false,
     AppErrorCode.quizChanged => false,
+    // Rephrasing can find sources; a retry can pass validation or finish in time.
+    AppErrorCode.aiInsufficientEvidence => true,
+    AppErrorCode.aiCitationValidationFailed => true,
+    AppErrorCode.aiUpstreamTimeout => true,
     // Signing in again asks again; a cleanup that failed can succeed.
     AppErrorCode.accountSwitchCancelled => true,
     AppErrorCode.localDataCleanupFailed => true,

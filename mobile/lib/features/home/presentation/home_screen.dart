@@ -242,6 +242,30 @@ class _Destinations extends StatelessWidget {
         'Check what you know',
         AppRoutes.quizzes,
       ),
+      (
+        Icons.ondemand_video_outlined,
+        'Videos',
+        'Watch, pause and pick up where you left off',
+        AppRoutes.videos,
+      ),
+      (
+        Icons.auto_awesome_outlined,
+        'AI Teacher',
+        'Ask with sources, in English or Hindi',
+        AppRoutes.aiTeacher,
+      ),
+      (
+        Icons.gavel_outlined,
+        'Real-life scenarios',
+        'How the Constitution applies to a situation',
+        AppRoutes.scenarios,
+      ),
+      (
+        Icons.theater_comedy_outlined,
+        'Role Play',
+        'Act as a constitutional office',
+        AppRoutes.rolePlayList,
+      ),
       (Icons.person_outline, 'Profile', 'Your account', AppRoutes.profile),
     ];
     return Column(
@@ -256,7 +280,12 @@ class _Destinations extends StatelessWidget {
                 title: title,
                 subtitle: subtitle,
                 semanticLabel: '$title, $subtitle',
-                onTap: () => context.go(route),
+                onTap: () =>
+                    route == AppRoutes.rolePlayList ||
+                        route == AppRoutes.aiTeacher ||
+                        route == AppRoutes.videos
+                    ? context.push(route)
+                    : context.go(route),
               ),
             ),
           ),

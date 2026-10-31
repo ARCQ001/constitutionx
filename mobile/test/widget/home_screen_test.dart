@@ -127,6 +127,12 @@ void main() {
           matching: find.text('Home'),
         ),
       );
+      // Home kept its scroll position, so the summary is above the fold.
+      expect(find.text('Check what you know'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.bySemanticsLabel('25 XP earned'),
+        -300,
+      );
       expect(find.bySemanticsLabel('25 XP earned'), findsOneWidget);
       expect(appRouter(tester).state.uri.path, AppRoutes.home);
     },

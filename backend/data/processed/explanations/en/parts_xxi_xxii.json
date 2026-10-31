@@ -1,0 +1,756 @@
+[
+ {
+  "key": "article:369",
+  "body": {
+   "goal": "Know Parliament's temporary power over certain State List matters after 1950.",
+   "explanation": "For five years from the commencement, Article 369 let Parliament make laws on certain matters as if they were in the Concurrent List. The matters were trade, commerce, production, supply and distribution within a State of listed goods (cotton and woollen textiles, raw cotton, cotton seed, paper, food-stuffs, cattle fodder, coal, iron, steel and mica), together with related offences, court jurisdiction (except the Supreme Court's) and fees. A law that Parliament could make only because of this Article ceased to have effect, to the extent of that incompetency, at the end of the five years, except for things already done.",
+   "who": [
+    "Parliament",
+    "States",
+    "Producers and traders of the listed goods"
+   ],
+   "conditions": [
+    "The power lasted five years from the commencement.",
+    "Laws depending on it lapsed afterwards, except for things already done."
+   ],
+   "example": "Suppose Parliament passed a law in 1951 controlling the distribution of coal within States. That law relied on Article 369 and would lapse, so far as it depended on this Article, after five years.",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "The Concurrent and State Lists."
+    },
+    {
+     "ref": "article:246",
+     "why": "Distribution of legislative power."
+    }
+   ],
+   "recap": "For five years after 1950, Parliament could legislate on listed essential goods as if they were Concurrent List matters."
+  },
+  "text_sha256": "3602d9d225d150d8f4c722e7cbe439c5128febc402ee745a2a8c0a299dcd19d0"
+ },
+ {
+  "key": "article:370",
+  "body": {
+   "goal": "Understand Article 370 as this edition prints it, with its notes.",
+   "explanation": "The edition prints Article 370's original text, headed \"Temporary provisions with respect to the State of Jammu and Kashmir\". As printed, it limited Parliament's power to make laws for the State, applied other provisions only with exceptions and modifications ordered by the President, and let the President declare by notification that the Article would cease to be operative. The edition's first note records C.O. 273. Under that order, made on Parliament's recommendation, all clauses of Article 370 ceased to be operative from 6 August 2019, except a replacement text. That text says that all provisions of the Constitution, as amended, apply to Jammu and Kashmir without modifications or exceptions. Appendix III prints the order, and Appendix II prints C.O. 272. Read the printed text together with these notes and Appendices.",
+   "who": [
+    "The President",
+    "Parliament",
+    "Jammu and Kashmir"
+   ],
+   "conditions": [
+    "The printed text is the original Article; the notes record the later orders.",
+    "Read Appendices II and III with this Article."
+   ],
+   "example": "Suppose a reader sees the original clause limiting Parliament's power in Jammu and Kashmir. The printed note then explains that, from 6 August 2019, only the replacement text in C.O. 273 is operative.",
+   "connections": [
+    {
+     "ref": "appendix:II",
+     "why": "C.O. 272, which applies the Constitution and modifies Article 367."
+    },
+    {
+     "ref": "appendix:III",
+     "why": "C.O. 273, the declaration under clause (3)."
+    },
+    {
+     "ref": "article:1",
+     "why": "Name and territory of the Union."
+    }
+   ],
+   "recap": "The edition prints the original Article 370 and records in its notes that, from 6 August 2019, only the C.O. 273 replacement text is operative."
+  },
+  "text_sha256": "3516430e1560ceeadaffff93bf694621cae2acd89f77076a5db763ab5c4c19b2"
+ },
+ {
+  "key": "article:371",
+  "body": {
+   "goal": "Understand the special provisions for Maharashtra and Gujarat.",
+   "explanation": "Article 371(2) lets the President, by order, give the Governor of Maharashtra or Gujarat special responsibility for three things. The first is setting up separate development boards for Vidarbha, Marathwada and the rest of Maharashtra, or for Saurashtra, Kutch and the rest of Gujarat, with an annual report on each board placed before the Assembly. The second is equitable allocation of development funds across these areas. The third is equitable facilities for technical education and vocational training and adequate opportunities for State employment across them, all subject to the needs of the State as a whole. Clause (1) is printed as omitted.",
+   "who": [
+    "The President",
+    "The Governors of Maharashtra and Gujarat",
+    "The regions named in the Article"
+   ],
+   "conditions": [
+    "Special responsibility arises only by a presidential order.",
+    "Allocations and opportunities are subject to the requirements of the State as a whole.",
+    "Board reports go to the Assembly every year."
+   ],
+   "example": "Suppose people in one region of Maharashtra say development funds are unfairly allocated. A development board under a presidential order, with an annual report to the Assembly, is the mechanism this Article provides.",
+   "connections": [
+    {
+     "ref": "article:371J",
+     "why": "A similar provision for Karnataka."
+    },
+    {
+     "ref": "article:163",
+     "why": "The Governor's functions and discretion."
+    }
+   ],
+   "recap": "The President may make the Governors of Maharashtra and Gujarat responsible for regional development boards and fair allocation across regions."
+  },
+  "text_sha256": "9069ab7a67949fbbbeb45d28f701b88bb25aa39a68520365ac7c5410aa7a221d"
+ },
+ {
+  "key": "article:371A",
+  "body": {
+   "goal": "Understand the special provisions for Nagaland.",
+   "explanation": "Under clause (1)(a), no Act of Parliament applies to Nagaland on Naga religious or social practices, customary law and procedure, civil and criminal justice under customary law, or ownership and transfer of land and its resources, unless the Nagaland Assembly so decides by resolution. Under clause (1)(b), the Governor has special responsibility for law and order while certain internal disturbances continue, acting in individual judgment after consulting the Council of Ministers, until the President ends it. Other provisions deal with central funds in demands for grants and with a regional council for Tuensang district. Clause (2) set special arrangements for Tuensang district: administration by the Governor, a Minister for Tuensang affairs, and the Governor's final say. These applied for ten years after the State was formed, or longer as notified. Clause (3) allowed orders to remove difficulties for three years.",
+   "who": [
+    "The Nagaland Legislative Assembly",
+    "The Governor of Nagaland",
+    "The President",
+    "The people of Tuensang district"
+   ],
+   "conditions": [
+    "Acts of Parliament on the listed subjects need an Assembly resolution to apply.",
+    "The Governor's special responsibility lasts until the President directs otherwise.",
+    "The Tuensang arrangements were time-limited, extendable on the regional council's recommendation."
+   ],
+   "example": "Suppose Parliament passes a law on land transfer. It would not apply in Nagaland unless the Nagaland Assembly passes a resolution adopting it.",
+   "connections": [
+    {
+     "ref": "article:371G",
+     "why": "A similar protection for Mizoram."
+    },
+    {
+     "ref": "article:170",
+     "why": "Composition of Assemblies, modified for Nagaland."
+    }
+   ],
+   "recap": "Parliament's laws on Naga customs, customary law and land apply in Nagaland only if its Assembly agrees, and the Governor has special law-and-order duties."
+  },
+  "text_sha256": "50a3820037f3910103dce870c18b92d625631475f1a0c192772c364eeb617ab0"
+ },
+ {
+  "key": "article:371B",
+  "body": {
+   "goal": "Know the special provision for Assam's tribal-area legislators.",
+   "explanation": "Article 371B lets the President, by order, provide for a committee of the Assam Legislative Assembly made up of members elected from the tribal areas in Part I of the table to paragraph 20 of the Sixth Schedule, plus other members specified in the order. The order may also modify the Assembly's rules of procedure so that the committee can be constituted and function properly.",
+   "who": [
+    "The President",
+    "The Assam Legislative Assembly",
+    "Members elected from Assam's tribal areas"
+   ],
+   "conditions": [
+    "The committee is created by a presidential order.",
+    "The tribal areas are those in Part I of the Sixth Schedule table."
+   ],
+   "example": "Suppose the Assembly is considering matters affecting the tribal areas. A committee under this Article lets members from those areas examine them together.",
+   "connections": [
+    {
+     "ref": "schedule:sixth",
+     "why": "The tribal areas of Assam."
+    },
+    {
+     "ref": "article:371C",
+     "why": "A similar committee for Manipur's Hill Areas."
+    }
+   ],
+   "recap": "The President may create an Assam Assembly committee of members from tribal areas, with matching procedural rules."
+  },
+  "text_sha256": "b32fdf9e2680879e34bf0c6747140b0ad08d52dd02711d697ab1054c7b8cbd88"
+ },
+ {
+  "key": "article:371C",
+  "body": {
+   "goal": "Understand the special provision for Manipur's Hill Areas.",
+   "explanation": "Clause (1) lets the President, by order, provide for a committee of the Manipur Legislative Assembly made up of members elected from the Hill Areas. The order may also modify the Government's rules of business and the Assembly's rules of procedure, and give the Governor special responsibility so that the committee functions properly. Clause (2) requires the Governor to report to the President on the administration of the Hill Areas every year or when asked, and extends the Union's executive power to giving directions on administering them. The President declares by order which areas are Hill Areas.",
+   "who": [
+    "The President",
+    "The Governor of Manipur",
+    "Members elected from the Hill Areas",
+    "The Union Government"
+   ],
+   "conditions": [
+    "The committee and the Governor's responsibility come from a presidential order.",
+    "The Governor reports annually or when required.",
+    "Hill Areas are those the President declares."
+   ],
+   "example": "Suppose the Union is concerned about services in Manipur's Hill Areas. It can rely on the Governor's report and give directions on their administration.",
+   "connections": [
+    {
+     "ref": "article:371B",
+     "why": "A similar committee for Assam."
+    },
+    {
+     "ref": "article:163",
+     "why": "The Governor's functions."
+    }
+   ],
+   "recap": "Manipur may have an Assembly committee for the Hill Areas, the Governor reports on them, and the Union may give directions."
+  },
+  "text_sha256": "4f813feaaf7c137c8ecb3d6d25ebeb97ac1491a895f2dee3c6437b771b9e99eb"
+ },
+ {
+  "key": "article:371D",
+  "body": {
+   "goal": "Understand the special provisions for Andhra Pradesh and Telangana on jobs and education.",
+   "explanation": "Clause (1) lets the President, by order, provide for equitable opportunities in public employment and education for people from different parts of Andhra Pradesh or Telangana. Under clause (2), the order may organise posts into local cadres, define local areas for direct recruitment and for university admission, and set preferences or reservations for local residents or students. Clauses (3) to (8) allow an Administrative Tribunal for service matters. Its final orders take effect on the State Government's confirmation or after three months, and the Government may modify or annul them by a special order laid before the Legislature. The High Court has no superintendence over the Tribunal, and the President may abolish it. Clause (9) validates certain past appointments despite residence rules, and clause (10) overrides other provisions.",
+   "who": [
+    "The President",
+    "The Governments of Andhra Pradesh and Telangana",
+    "Residents and students of local areas",
+    "The Administrative Tribunal"
+   ],
+   "conditions": [
+    "Arrangements are made by presidential order, having regard to each State's needs.",
+    "Special orders modifying the Tribunal's decisions must give reasons and be laid before the Legislature.",
+    "Only the Supreme Court retains jurisdiction over matters within the Tribunal's jurisdiction."
+   ],
+   "example": "Suppose a candidate who studied in one part of Telangana applies to a university there. A presidential order under this Article could give preference to candidates who studied in that local area.",
+   "connections": [
+    {
+     "ref": "article:371E",
+     "why": "Central University in Andhra Pradesh."
+    },
+    {
+     "ref": "article:323A",
+     "why": "Administrative tribunals, which may repeal or amend orders under clause (3)."
+    },
+    {
+     "ref": "article:16",
+     "why": "Equality of opportunity in public employment."
+    }
+   ],
+   "recap": "The President may secure fair local opportunities in jobs and education in Andhra Pradesh and Telangana, including through an Administrative Tribunal."
+  },
+  "text_sha256": "62454aefefce4a6aae6a880310619f43a4038031ee241066fc7fe53ac06b09b8"
+ },
+ {
+  "key": "article:371E",
+  "body": {
+   "goal": "Know Parliament's power to establish a University in Andhra Pradesh.",
+   "explanation": "Article 371E lets Parliament, by law, provide for the establishment of a University in the State of Andhra Pradesh. The title describes it as a Central University.",
+   "who": [
+    "Parliament",
+    "The State of Andhra Pradesh"
+   ],
+   "conditions": [
+    "The University is established by a law of Parliament."
+   ],
+   "example": "Suppose Parliament passes an Act setting up a university in Andhra Pradesh. Article 371E expressly supports that law.",
+   "connections": [
+    {
+     "ref": "article:371D",
+     "why": "Special provisions for Andhra Pradesh and Telangana."
+    }
+   ],
+   "recap": "Parliament may by law establish a University in Andhra Pradesh."
+  },
+  "text_sha256": "fa5997a0c76bc195689a95d73fed7d738d36854c7d5c2ed7085134b7de4d07ec"
+ },
+ {
+  "key": "article:371F",
+  "body": {
+   "goal": "Understand the special provisions for Sikkim.",
+   "explanation": "Article 371F made special arrangements when Sikkim became a State under the Constitution (Thirty-sixth Amendment) Act, 1975 (the \"appointed day\"). The Assembly must have at least thirty members. The Assembly elected in April 1974 became the State Assembly, with a four-year term counted from the appointed day. Sikkim got one seat in the House of the People until Parliament provides otherwise. Parliament may reserve Assembly seats to protect different sections of the population. The Governor has special responsibility for peace and for the social and economic advancement of all sections, acting in discretion subject to presidential directions. Property, courts, officers and existing laws carried over. Courts cannot hear disputes on pre-1975 treaties relating to Sikkim, subject to Article 143. The President could adapt laws and remove difficulties within two years, and may extend other enactments to Sikkim by notification.",
+   "who": [
+    "The Sikkim Legislative Assembly",
+    "The Governor of Sikkim",
+    "The President",
+    "Parliament",
+    "Different sections of Sikkim's population"
+   ],
+   "conditions": [
+    "The Assembly must have at least thirty members.",
+    "The Governor's discretion is subject to presidential directions.",
+    "The powers to adapt laws and remove difficulties lasted two years.",
+    "The court bar on old treaties is subject to Article 143."
+   ],
+   "example": "Suppose Parliament wants to keep seats in the Sikkim Assembly that only candidates from a particular community may contest. Clause (f) allows Parliament to provide for this.",
+   "connections": [
+    {
+     "ref": "article:143",
+     "why": "Presidential reference, preserved despite the court bar."
+    },
+    {
+     "ref": "article:172",
+     "why": "Duration of State Legislatures, modified for the first Sikkim Assembly."
+    },
+    {
+     "ref": "article:363",
+     "why": "A similar court bar for treaties with former Rulers."
+    }
+   ],
+   "recap": "Sikkim's entry as a State came with special arrangements for its Assembly, representation, the Governor's responsibility and continuity of laws."
+  },
+  "text_sha256": "b7d0172dd9e8c1d175977bd2ca51590beafd6801938a3bb19efd6ca6211cff3b"
+ },
+ {
+  "key": "article:371G",
+  "body": {
+   "goal": "Understand the special provisions for Mizoram.",
+   "explanation": "Article 371G says no Act of Parliament on Mizo religious or social practices, Mizo customary law and procedure, civil and criminal justice under Mizo customary law, or ownership and transfer of land applies to Mizoram unless its Legislative Assembly so decides by resolution. Central Acts already in force in the Union territory of Mizoram before the Constitution (Fifty-third Amendment) Act, 1986 are not affected. The Assembly must have at least forty members.",
+   "who": [
+    "The Mizoram Legislative Assembly",
+    "Parliament",
+    "The Mizo people"
+   ],
+   "conditions": [
+    "Acts of Parliament on the listed subjects need an Assembly resolution to apply.",
+    "Central Acts in force before the 1986 Amendment continue."
+   ],
+   "example": "Suppose Parliament passes a new law on land ownership. It would apply in Mizoram only if the Mizoram Assembly passes a resolution adopting it.",
+   "connections": [
+    {
+     "ref": "article:371A",
+     "why": "A similar protection for Nagaland."
+    }
+   ],
+   "recap": "Parliament's laws on Mizo customs, customary law and land apply in Mizoram only if its Assembly agrees."
+  },
+  "text_sha256": "a5d314f2fd708ffb6cc89e96b130ef0d8319e138c12aa7cb2118151d03dec5fb"
+ },
+ {
+  "key": "article:371H",
+  "body": {
+   "goal": "Understand the special provisions for Arunachal Pradesh.",
+   "explanation": "Article 371H gives the Governor of Arunachal Pradesh special responsibility for law and order. The Governor acts in individual judgment after consulting the Council of Ministers. The Governor's decision on whether a matter falls within this responsibility is final, and actions cannot be challenged on that ground. The President may end the special responsibility on being satisfied it is no longer needed. The Legislative Assembly must have at least thirty members.",
+   "who": [
+    "The Governor of Arunachal Pradesh",
+    "The Council of Ministers",
+    "The President"
+   ],
+   "conditions": [
+    "The Governor must consult the Council of Ministers before acting in individual judgment.",
+    "The responsibility continues until the President directs otherwise."
+   ],
+   "example": "Suppose a serious law-and-order situation arises in the State. The Governor would consult the Council of Ministers but could decide the action in individual judgment.",
+   "connections": [
+    {
+     "ref": "article:371A",
+     "why": "A similar law-and-order responsibility in Nagaland."
+    },
+    {
+     "ref": "article:163",
+     "why": "The Governor's functions and discretion."
+    }
+   ],
+   "recap": "The Governor of Arunachal Pradesh has special responsibility for law and order, and its Assembly must have at least thirty members."
+  },
+  "text_sha256": "eabe4701f97b94a427f9dfdf1fcc46f2ae6b9f7c10d0b1ba3d9cae1bfd99f8e2"
+ },
+ {
+  "key": "article:371I",
+  "body": {
+   "goal": "Know the special provision for Goa's Legislative Assembly.",
+   "explanation": "Article 371-I says that, despite anything in the Constitution, the Legislative Assembly of Goa shall consist of not less than thirty members. This sets a floor lower than the general minimum of sixty members in Article 170.",
+   "who": [
+    "The Goa Legislative Assembly"
+   ],
+   "conditions": [
+    "The Assembly must have at least thirty members."
+   ],
+   "example": "Suppose someone points out that Goa's Assembly has fewer than sixty seats. Article 371-I allows this, since Goa needs only thirty.",
+   "connections": [
+    {
+     "ref": "article:170",
+     "why": "The general rule on the size of Assemblies."
+    }
+   ],
+   "recap": "Goa's Legislative Assembly must have at least thirty members."
+  },
+  "text_sha256": "e7efc32abce2548bdf293cefa466a27ae369c8b5e49156cdf12b66798a5baa54"
+ },
+ {
+  "key": "article:371J",
+  "body": {
+   "goal": "Understand the special provisions for the Hyderabad-Karnataka region.",
+   "explanation": "Clause (1) lets the President, by order, give the Governor of Karnataka special responsibility for three things. The first is a separate development board for the Hyderabad-Karnataka region, with an annual report to the Assembly. The second is equitable allocation of development funds to the region. The third is equitable opportunities for its people in public employment, education and vocational training, subject to the needs of the State as a whole. Clause (2) lets such an order reserve a proportion of seats in the region's educational and vocational institutions for students belonging to the region by birth or domicile. It also lets the order reserve a proportion of identified State posts in the region for people belonging to it.",
+   "who": [
+    "The President",
+    "The Governor of Karnataka",
+    "People of the Hyderabad-Karnataka region"
+   ],
+   "conditions": [
+    "Arrangements are made by presidential order.",
+    "Reservations are for people belonging to the region by birth or domicile.",
+    "Allocations are subject to the requirements of the State as a whole."
+   ],
+   "example": "Suppose a student born in the Hyderabad-Karnataka region applies to an engineering college there. An order under clause (2) may reserve a proportion of seats for such students.",
+   "connections": [
+    {
+     "ref": "article:371",
+     "why": "Similar provisions for Maharashtra and Gujarat."
+    },
+    {
+     "ref": "article:16",
+     "why": "Equality of opportunity in public employment."
+    }
+   ],
+   "recap": "The President may give Karnataka's Governor responsibility for the Hyderabad-Karnataka region's development and for local reservations in education and jobs."
+  },
+  "text_sha256": "b927724d5544cec1fd3d2ffbd3be1afe46b82e49ed4d85556021ec2c873a3883"
+ },
+ {
+  "key": "article:372",
+  "body": {
+   "goal": "Understand how laws in force before 1950 continued.",
+   "explanation": "Clause (1) says that, although the Constitution repealed the enactments in Article 395, all law in force in India just before the commencement continues until altered, repealed or amended by a competent Legislature or authority, subject to the Constitution. Clause (2) let the President, by order, adapt and modify such laws to bring them into line with the Constitution, and such adaptations cannot be questioned in court. Under clause (3), this presidential power ended three years after the commencement, and Legislatures may still amend adapted laws. The Explanations clarify that \"law in force\" includes laws not yet in operation, that laws with extra-territorial effect keep it, that temporary laws are not extended, and that provincial Ordinances lapse six weeks after the first Assembly meeting.",
+   "who": [
+    "Legislatures and competent authorities",
+    "The President",
+    "Everyone subject to pre-1950 laws"
+   ],
+   "conditions": [
+    "Continued laws are subject to the other provisions of the Constitution.",
+    "The President's power to adapt ended three years after the commencement.",
+    "Temporary laws expire on their original dates."
+   ],
+   "example": "Suppose a pre-1950 law on contracts is still in use. Article 372 is why it continues, unless a competent Legislature has changed it.",
+   "connections": [
+    {
+     "ref": "article:395",
+     "why": "The enactments repealed by the Constitution."
+    },
+    {
+     "ref": "article:13",
+     "why": "Pre-Constitution laws inconsistent with fundamental rights are void to that extent."
+    },
+    {
+     "ref": "article:372A",
+     "why": "A later power to adapt laws after the Seventh Amendment."
+    }
+   ],
+   "recap": "Laws in force before 1950 continue until changed, and the President could adapt them for three years."
+  },
+  "text_sha256": "e08066f77efa03950b6e40750e3f7cac170828efa6b224d0e3d282321904f0f5"
+ },
+ {
+  "key": "article:372A",
+  "body": {
+   "goal": "Know the President's power to adapt laws after the Seventh Amendment.",
+   "explanation": "Article 372A let the President, by order made before 1 November 1957, adapt and modify laws in force just before the Constitution (Seventh Amendment) Act, 1956, to bring them into line with the Constitution as amended. Such adaptations cannot be questioned in court, and competent Legislatures may still repeal or amend the adapted laws.",
+   "who": [
+    "The President",
+    "Legislatures and competent authorities"
+   ],
+   "conditions": [
+    "Orders had to be made before 1 November 1957.",
+    "Legislatures may later repeal or amend adapted laws."
+   ],
+   "example": "Suppose a law referred to the old categories of States changed in 1956. An order under Article 372A could adapt the law to the new structure.",
+   "connections": [
+    {
+     "ref": "article:372",
+     "why": "The original power to adapt pre-1950 laws."
+    }
+   ],
+   "recap": "The President could adapt laws to the 1956 reorganisation by orders made before 1 November 1957."
+  },
+  "text_sha256": "a27c58c5bf8ed59bc6bf1f136b270dcb2b5cb4bb0da9044cfc3c13104305c21f"
+ },
+ {
+  "key": "article:373",
+  "body": {
+   "goal": "Understand the transitional power over preventive detention.",
+   "explanation": "Article 373 provided that, until Parliament made provision under Article 22(7) or for one year from the commencement, whichever was earlier, Article 22 would be read with references to Parliament in clauses (4) and (7) replaced by the President, and references to a law of Parliament replaced by an order of the President.",
+   "who": [
+    "The President",
+    "Parliament",
+    "Persons under preventive detention"
+   ],
+   "conditions": [
+    "It lasted until Parliament legislated under Article 22(7), or one year, whichever came first."
+   ],
+   "example": "Suppose, in early 1950, Parliament had not yet legislated under Article 22(7). The President's order filled that role for the interim.",
+   "connections": [
+    {
+     "ref": "article:22",
+     "why": "Protection against arrest and detention."
+    }
+   ],
+   "recap": "For a short transition, the President's orders took the place of Parliament's laws under Article 22(4) and (7)."
+  },
+  "text_sha256": "be41e7851ce1c5599f434ad6351afa80b2c97063428cf3ef93b9294e1578781f"
+ },
+ {
+  "key": "article:374",
+  "body": {
+   "goal": "Know how the Federal Court and Privy Council work moved to the Supreme Court.",
+   "explanation": "Clause (1) made the Federal Court's Judges, unless they chose otherwise, Judges of the Supreme Court, with salaries and rights under Article 125. Clause (2) transferred cases pending in the Federal Court to the Supreme Court and gave earlier Federal Court judgments the same force as Supreme Court judgments. Clause (3) preserved His Majesty in Council's jurisdiction so far as authorised by law, treating its later orders as Supreme Court orders. Clause (4) ended the jurisdiction of the authority functioning as the Privy Council in a Part B State and transferred its pending cases to the Supreme Court. Parliament may make further provision by law.",
+   "who": [
+    "Judges of the Federal Court",
+    "The Supreme Court",
+    "Litigants with pending cases"
+   ],
+   "conditions": [
+    "Judges could elect otherwise.",
+    "His Majesty in Council's jurisdiction continued only so far as authorised by law."
+   ],
+   "example": "Suppose an appeal was pending in the Federal Court on 25 January 1950. On the commencement, it moved to the Supreme Court, which decided it.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "Establishment of the Supreme Court."
+    },
+    {
+     "ref": "article:125",
+     "why": "Salaries of Supreme Court Judges."
+    }
+   ],
+   "recap": "Federal Court Judges and cases moved to the Supreme Court, and earlier Federal Court judgments kept their force."
+  },
+  "text_sha256": "6f7f4cb302601d611c7e0b8d272c3210a4eac798b314718292772acff6e24ae0"
+ },
+ {
+  "key": "article:375",
+  "body": {
+   "goal": "Know that courts and officials continued after the Constitution began.",
+   "explanation": "Article 375 says all courts of civil, criminal and revenue jurisdiction and all judicial, executive and ministerial authorities and officers throughout India continue to exercise their functions, subject to the provisions of the Constitution.",
+   "who": [
+    "Courts across India",
+    "Judicial, executive and ministerial officers"
+   ],
+   "conditions": [
+    "They continue subject to the provisions of the Constitution."
+   ],
+   "example": "Suppose a district court was hearing a case on 25 January 1950. Article 375 meant it kept working the next day, now subject to the Constitution.",
+   "connections": [
+    {
+     "ref": "article:372",
+     "why": "Continuance of existing laws."
+    }
+   ],
+   "recap": "Courts and officials continued their work after 1950, subject to the Constitution."
+  },
+  "text_sha256": "c5dcda4a63246d14fe473a779a7de24df4e2e210b681b5abe85ef9eb5f269e42"
+ },
+ {
+  "key": "article:376",
+  "body": {
+   "goal": "Know how High Court Judges continued after 1950.",
+   "explanation": "Clause (1) made Judges of a High Court in a Province, unless they chose otherwise, Judges of the High Court in the corresponding State, with salaries and rights under Article 221, despite Article 217(2). Such a Judge could be appointed Chief Justice of that or any other High Court even if not a citizen of India. Clause (2) did the same for High Courts in Indian States corresponding to Part B States, letting those Judges continue for a period the President fixed. Clause (3) excludes acting and additional Judges.",
+   "who": [
+    "Judges of High Courts in Provinces and Indian States",
+    "The President"
+   ],
+   "conditions": [
+    "Judges could elect otherwise.",
+    "Acting and additional Judges are not covered."
+   ],
+   "example": "Suppose a Judge of a provincial High Court was not an Indian citizen in 1950. Article 376 still allowed that Judge to become Chief Justice.",
+   "connections": [
+    {
+     "ref": "article:217",
+     "why": "Qualifications and appointment of High Court Judges."
+    },
+    {
+     "ref": "article:221",
+     "why": "Salaries of High Court Judges."
+    }
+   ],
+   "recap": "Pre-1950 High Court Judges continued as Judges of the corresponding State High Courts."
+  },
+  "text_sha256": "8f412d68cd516e6c7e74f517226553ac2dc3f1912ee181b69765c55e4d18df42"
+ },
+ {
+  "key": "article:377",
+  "body": {
+   "goal": "Know how the Auditor-General's office continued.",
+   "explanation": "Article 377 made the Auditor-General of India holding office just before the commencement, unless he chose otherwise, the Comptroller and Auditor-General of India. He became entitled to salary and rights under Article 148(3) and could continue for the term that applied to him before.",
+   "who": [
+    "The Auditor-General of India in office in 1950"
+   ],
+   "conditions": [
+    "He could elect otherwise.",
+    "His term continued as previously determined."
+   ],
+   "example": "Suppose the Auditor-General had two years left in office in January 1950. Under Article 377 he became the Comptroller and Auditor-General and served out those two years.",
+   "connections": [
+    {
+     "ref": "article:148",
+     "why": "The Comptroller and Auditor-General of India."
+    }
+   ],
+   "recap": "The pre-1950 Auditor-General became the Comptroller and Auditor-General, keeping his original term."
+  },
+  "text_sha256": "11cc1deff9e275ad0ef9c435a616123f6d56b4adebfe38ece7ea10443f8fabb4"
+ },
+ {
+  "key": "article:378",
+  "body": {
+   "goal": "Know how Public Service Commission members continued after 1950.",
+   "explanation": "Clause (1) made members of the Dominion Public Service Commission, unless they chose otherwise, members of the Union Public Service Commission. Clause (2) made members of provincial or joint provincial Commissions members of the corresponding State or Joint State Commission. In each case they continue for their terms under the earlier rules, despite Article 316(1) and (2) but subject to the proviso to Article 316(2).",
+   "who": [
+    "Members of pre-1950 Public Service Commissions"
+   ],
+   "conditions": [
+    "Members could elect otherwise.",
+    "Their terms followed the earlier rules, subject to the proviso to Article 316(2)."
+   ],
+   "example": "Suppose a member of a provincial Commission had a term running to 1952. That member became a member of the corresponding State Commission until then.",
+   "connections": [
+    {
+     "ref": "article:315",
+     "why": "Public Service Commissions for the Union and the States."
+    },
+    {
+     "ref": "article:316",
+     "why": "Appointment and term of members."
+    }
+   ],
+   "recap": "Pre-1950 Public Service Commission members continued in the new Commissions for their original terms."
+  },
+  "text_sha256": "714d2f9356154e6101144da8402e994d156e29d1848db9f880814cfbc92a3c99"
+ },
+ {
+  "key": "article:378A",
+  "body": {
+   "goal": "Know the special rule on the first Andhra Pradesh Assembly's term.",
+   "explanation": "Article 378A says that, despite Article 172, the Legislative Assembly of Andhra Pradesh constituted under sections 28 and 29 of the States Reorganisation Act, 1956 continues, unless dissolved sooner, for five years from the date referred to in section 29 and no longer. The end of that period operates as its dissolution.",
+   "who": [
+    "The Andhra Pradesh Legislative Assembly constituted in 1956"
+   ],
+   "conditions": [
+    "The five years run from the date referred to in section 29 of the States Reorganisation Act, 1956."
+   ],
+   "example": "Suppose someone asks why the Assembly formed in 1956 had a fixed end date. Article 378A set its term at five years from the date in section 29.",
+   "connections": [
+    {
+     "ref": "article:172",
+     "why": "General rule on duration of State Legislatures."
+    }
+   ],
+   "recap": "The Andhra Pradesh Assembly formed in 1956 lasted five years from the date in the States Reorganisation Act."
+  },
+  "text_sha256": "53608590e41a4e5d392c5f2aa826a92b18619af338077eb26f937bc031faa4ef"
+ },
+ {
+  "key": "article:392",
+  "body": {
+   "goal": "Understand the President's power to remove transitional difficulties.",
+   "explanation": "Clause (1) let the President, by order, direct that the Constitution have effect with adaptations (modification, addition or omission) for a specified period. The purpose was to remove difficulties, particularly in moving from the Government of India Act, 1935 to the Constitution. No such order could be made after the first meeting of Parliament duly constituted under Chapter II of Part V. Orders had to be laid before Parliament. Clause (3) let the Governor-General exercise this power, and those under Article 324, Article 367(3) and Article 391, before the commencement.",
+   "who": [
+    "The President",
+    "The Governor-General before the commencement",
+    "Parliament"
+   ],
+   "conditions": [
+    "The power ended at the first meeting of the duly constituted Parliament.",
+    "Orders had to be laid before Parliament."
+   ],
+   "example": "Suppose, in 1950, a provision could not work because a body it named did not yet exist. The President could adapt the Constitution temporarily under Article 392.",
+   "connections": [
+    {
+     "ref": "article:394",
+     "why": "Article 392 came into force at once."
+    },
+    {
+     "ref": "article:395",
+     "why": "Repeal of the Government of India Act, 1935."
+    }
+   ],
+   "recap": "The President could adapt the Constitution temporarily to ease the transition, until the first properly constituted Parliament met."
+  },
+  "text_sha256": "285ab94ffe0422c005584ec13515d8f4afcbf38a24934b444e80807ece4990e2"
+ },
+ {
+  "key": "article:393",
+  "body": {
+   "goal": "Know the Constitution's short title.",
+   "explanation": "Article 393 says this Constitution may be called the Constitution of India.",
+   "who": [
+    "Everyone referring to the Constitution"
+   ],
+   "conditions": [
+    "This Article came into force at once under Article 394."
+   ],
+   "example": null,
+   "connections": [
+    {
+     "ref": "article:394",
+     "why": "Commencement of the Constitution."
+    }
+   ],
+   "recap": "The Constitution's short title is the Constitution of India."
+  },
+  "text_sha256": "0b9894ffd1565f89d632e04e834af7feafd0e1ac14a07ba5b408e8a8651865f9"
+ },
+ {
+  "key": "article:394",
+  "body": {
+   "goal": "Know when the Constitution came into force.",
+   "explanation": "Article 394 says that this Article and Articles 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392 and 393 came into force at once. The rest of the Constitution came into force on 26 January 1950, which the Constitution calls \"the commencement of this Constitution\".",
+   "who": [
+    "Everyone applying the Constitution"
+   ],
+   "conditions": [
+    "Some provisions, such as citizenship and elections, came into force at once.",
+    "The rest came into force on 26 January 1950."
+   ],
+   "example": "Suppose a provision speaks of \"ten years from the commencement of this Constitution\". Article 394 fixes the starting date as 26 January 1950.",
+   "connections": [
+    {
+     "ref": "article:5",
+     "why": "Citizenship, which came into force at once."
+    },
+    {
+     "ref": "article:324",
+     "why": "The Election Commission, which came into force at once."
+    },
+    {
+     "ref": "article:393",
+     "why": "Short title."
+    }
+   ],
+   "recap": "A few provisions came into force at once, and the rest on 26 January 1950, the commencement."
+  },
+  "text_sha256": "73d59105bb4144e2c4477d3372d71965bfb96fe445839434779f3f7360bacea2"
+ },
+ {
+  "key": "article:394A",
+  "body": {
+   "goal": "Understand the authoritative Hindi text of the Constitution.",
+   "explanation": "Clause (1) requires the President to publish the Hindi translation of the Constitution signed by the members of the Constituent Assembly, modified to match the language, style and terms of Central Acts in Hindi and including all amendments made before publication. It also requires a Hindi translation of every amendment made in English. Clause (2) says each translation is to be construed to have the same meaning as the original, and the President must have it revised if difficulty arises. Clause (3) makes the published translations the authoritative text in Hindi for all purposes.",
+   "who": [
+    "The President",
+    "Readers and users of the Hindi text"
+   ],
+   "conditions": [
+    "The translation must have the same meaning as the original.",
+    "The President must revise it if difficulty arises in construing it."
+   ],
+   "example": "Suppose a Hindi reader wants the authoritative Hindi wording of an amendment. Article 394A makes the translation published under the President's authority that text.",
+   "connections": [
+    {
+     "ref": "article:343",
+     "why": "Hindi as the official language of the Union."
+    },
+    {
+     "ref": "article:348",
+     "why": "English as the language of authoritative legal texts."
+    }
+   ],
+   "recap": "The President publishes the Hindi translation of the Constitution and its amendments, which is the authoritative Hindi text."
+  },
+  "text_sha256": "17663ad1c54d73c7910b46ed903fd626230b36dce412f3124e5013b3c2e567a7"
+ },
+ {
+  "key": "article:395",
+  "body": {
+   "goal": "Know which earlier laws the Constitution repealed.",
+   "explanation": "Article 395 repeals the Indian Independence Act, 1947 and the Government of India Act, 1935, together with all enactments amending or supplementing the 1935 Act. The Abolition of Privy Council Jurisdiction Act, 1949 is expressly excluded from the repeal.",
+   "who": [
+    "Everyone subject to law in India"
+   ],
+   "conditions": [
+    "The Abolition of Privy Council Jurisdiction Act, 1949 is not repealed."
+   ],
+   "example": "Suppose someone asks whether the Government of India Act, 1935 still governs India's structure. Article 395 repealed it.",
+   "connections": [
+    {
+     "ref": "article:372",
+     "why": "Other existing laws continue despite these repeals."
+    },
+    {
+     "ref": "article:392",
+     "why": "Removing difficulties in the transition from the 1935 Act."
+    }
+   ],
+   "recap": "The Constitution repealed the Indian Independence Act, 1947 and the Government of India Act, 1935, but not the 1949 Privy Council Act."
+  },
+  "text_sha256": "1b7b3db839c89a9d22e29c919a341bdd19fb8584f3be3e85a294588bd0049c74"
+ }
+]

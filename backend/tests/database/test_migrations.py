@@ -26,10 +26,25 @@ from app.core.config import Settings
 from tests.database.conftest import alembic_config
 from tests.schema_spec import TABLES
 
-REVISIONS = ["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008"]
+REVISIONS = [
+    "0001",
+    "0002",
+    "0003",
+    "0004",
+    "0005",
+    "0006",
+    "0007",
+    "0008",
+    "0009",
+    "0010",
+    "0011",
+    "0012",
+    "0013",
+    "0014",
+]
 # Tables and enum types that exist once each revision is applied.
-TABLES_AFTER = [9, 17, 20, 24, 28, 35, 39, 40]
-ENUMS_AFTER = [4, 8, 9, 11, 13, 15, 18, 19]
+TABLES_AFTER = [9, 17, 20, 24, 28, 35, 39, 40, 40, 46, 46, 46, 50, 53]
+ENUMS_AFTER = [4, 8, 9, 11, 13, 15, 18, 19, 19, 23, 23, 23, 23, 23]
 BOOKKEEPING = {"alembic_version"}
 
 
@@ -71,7 +86,7 @@ def test_the_chain_is_linear_and_starts_at_revision_1(migrated_url: SecretStr) -
     (spec v3.4, ADR 0014)."""
     scripts = ScriptDirectory.from_config(alembic_config(migrated_url))
 
-    assert scripts.get_heads() == ["0008"]
+    assert scripts.get_heads() == ["0014"]
     first = scripts.get_revision("0001")
     assert first is not None
     assert first.down_revision is None
@@ -91,8 +106,8 @@ def test_upgrade_and_downgrade_are_clean_on_a_fresh_database(migrated_url: Secre
     command.upgrade(config, "head")
     upgraded = state(migrated_url)
     assert upgraded.tables == set(TABLES)
-    assert len(upgraded.tables) == 40
-    assert len(upgraded.enums) == 19
+    assert len(upgraded.tables) == 53  # 40, §10.8's six (0010, ADR 0016), 0013's four, 0014's three
+    assert len(upgraded.enums) == 23
     assert upgraded.citext is True
 
     command.downgrade(config, "base")

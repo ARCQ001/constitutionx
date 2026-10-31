@@ -39,7 +39,28 @@ from app.core.request_context import get_request_id, get_user_id_hash, is_user_i
 # ``record_user_id_hash``); one passed through ``extra`` is kept only if it is
 # a 64-character lower-case hex hash, so a raw id can never be logged
 # (REQ-OBS-003; ADR 0011, S4-D6).
-_FIELDS = ("user_id_hash", "latency_ms", "status_code", "error_code", "method", "path")
+_FIELDS = (
+    "user_id_hash",
+    "latency_ms",
+    "status_code",
+    "error_code",
+    "method",
+    "path",
+    # AI and media evidence: outcomes, counts and stage timings only — never text.
+    "outcome",
+    "kind",
+    "status",
+    "generation_ms",
+    "embedding_ms",
+    "vector_ms",
+    "other_ms",
+    "model_calls",
+    "embedding_calls",
+    "tokens_in",
+    "tokens_out",
+    "thought_tokens",
+    "retrieved",
+)
 
 # --- key/value redaction ----------------------------------------------------
 #

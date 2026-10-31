@@ -1,0 +1,313 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "scenario_key": "rp-arrest-article-22",
+      "origin": "ai_generated",
+      "role": {
+        "name": "Officer in charge of a police station (illustrative)",
+        "description": "An imagined officer in charge of a police station, used to show the protections Article 22 gives a person who is arrested.",
+        "constitutional_basis": "Article 22(1) and (2) set out what must happen once a person is arrested and detained in custody; Article 22(3) states when those two clauses do not apply.",
+        "powers": [],
+        "limitations": [
+          {
+            "title": "Grounds of arrest",
+            "description": "A person who is arrested may not be detained in custody without being informed, as soon as may be, of the grounds for the arrest.",
+            "article_refs": ["22"]
+          },
+          {
+            "title": "Legal practitioner of choice",
+            "description": "A person who is arrested may not be denied the right to consult, and to be defended by, a legal practitioner of their choice.",
+            "article_refs": ["22"]
+          },
+          {
+            "title": "Twenty-four hours",
+            "description": "A person arrested and detained in custody must be produced before the nearest magistrate within twenty-four hours, excluding the journey to the court, and may not be detained beyond that period without a magistrate's authority.",
+            "article_refs": ["22"]
+          }
+        ]
+      },
+      "title": "An arrest at the station",
+      "description": "A person is arrested on suspicion of theft. Decide what happens in the first day of custody.",
+      "version": "1",
+      "nodes": [
+        {
+          "key": "grounds",
+          "situation": "You are the officer in charge. R has just been arrested at 10:00 on suspicion of theft under the ordinary criminal law and brought to the station. R is not an enemy alien, and R has not been arrested or detained under any law providing for preventive detention. R asks why they have been arrested.",
+          "terminal": false
+        },
+        {
+          "key": "lawyer",
+          "situation": "R now asks to speak to a lawyer of their own choice before anything else happens.",
+          "terminal": false
+        },
+        {
+          "key": "deadline",
+          "situation": "It is 09:00 the next morning, 23 hours after the arrest. The nearest magistrate's court is a short drive away. No magistrate has authorised any further custody.",
+          "terminal": false
+        },
+        {
+          "key": "exception",
+          "situation": "Article 22(3) says clauses (1) and (2) do not apply to a person who is for the time being an enemy alien, or to a person arrested or detained under a law providing for preventive detention. The facts given at the start settle both: R is not an enemy alien, and R was not arrested or detained under a preventive-detention law. Neither exception applies.",
+          "terminal": false
+        },
+        {
+          "key": "end",
+          "situation": "The scenario ends here. Look back over your decisions and their sources.",
+          "terminal": true
+        }
+      ],
+      "options": [
+        {
+          "key": "grounds-tell",
+          "node": "grounds",
+          "order": 0,
+          "title": "Tell R the grounds of the arrest now",
+          "action": "Explain to R why they have been arrested.",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "Article 22(1): no person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest.",
+            "consequence": "R knows why they are being held and can respond to it.",
+            "next": "lawyer",
+            "score_delta": 4,
+            "references": [{"article_number": "22", "clause": "(1)", "pdf_page": 42, "printed_page": 11}]
+          }
+        },
+        {
+          "key": "grounds-silent",
+          "node": "grounds",
+          "order": 1,
+          "title": "Keep R in custody without saying why",
+          "action": "Hold R and give no reason for the arrest.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "Article 22(1) forbids detaining an arrested person in custody without informing them, as soon as may be, of the grounds for the arrest.",
+            "consequence": "Holding R without telling them the grounds would go against Article 22(1).",
+            "next": "lawyer",
+            "score_delta": -4,
+            "references": [{"article_number": "22", "clause": "(1)", "pdf_page": 42, "printed_page": 11}]
+          }
+        },
+        {
+          "key": "lawyer-allow",
+          "node": "lawyer",
+          "order": 0,
+          "title": "Let R consult the lawyer of their choice",
+          "action": "Arrange for R to speak to their chosen lawyer.",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "Article 22(1): an arrested person shall not be denied the right to consult, and to be defended by, a legal practitioner of their choice.",
+            "consequence": "R can take advice from the lawyer they chose.",
+            "next": "deadline",
+            "score_delta": 3,
+            "references": [{"article_number": "22", "clause": "(1)", "pdf_page": 42, "printed_page": 11}]
+          }
+        },
+        {
+          "key": "lawyer-refuse",
+          "node": "lawyer",
+          "order": 1,
+          "title": "Refuse until questioning is over",
+          "action": "Tell R they may not speak to a lawyer yet.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "Article 22(1) says an arrested person shall not be denied the right to consult, and to be defended by, a legal practitioner of their choice.",
+            "consequence": "Refusing R a lawyer of their choice would go against Article 22(1).",
+            "next": "deadline",
+            "score_delta": -4,
+            "references": [{"article_number": "22", "clause": "(1)", "pdf_page": 42, "printed_page": 11}]
+          }
+        },
+        {
+          "key": "deadline-produce",
+          "node": "deadline",
+          "order": 0,
+          "title": "Produce R before the nearest magistrate now",
+          "action": "Take R to the nearest magistrate's court within 24 hours of the arrest (journey time to the court excluded).",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "Article 22(2): every person arrested and detained in custody shall be produced before the nearest magistrate within twenty-four hours of the arrest, excluding the time needed for the journey to the court.",
+            "consequence": "Whether R stays in custody is now for the magistrate.",
+            "next": "end",
+            "score_delta": 4,
+            "references": [{"article_number": "22", "clause": "(2)", "pdf_page": 43, "printed_page": 12}]
+          }
+        },
+        {
+          "key": "deadline-keep",
+          "node": "deadline",
+          "order": 1,
+          "title": "Keep R another day without a magistrate",
+          "action": "Hold R beyond 24 hours (journey time to the court excluded) with no magistrate's authority.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "Article 22(2) says no person arrested shall be detained in custody beyond twenty-four hours (excluding the journey to the court) without the authority of a magistrate.",
+            "consequence": "Holding R beyond that period without a magistrate's authority would go against Article 22(2).",
+            "next": "end",
+            "score_delta": -5,
+            "references": [{"article_number": "22", "clause": "(2)", "pdf_page": 43, "printed_page": 12}]
+          }
+        },
+        {
+          "key": "deadline-check",
+          "node": "deadline",
+          "order": 2,
+          "title": "First check whether an exception applies",
+          "action": "Look at Article 22(3) before deciding.",
+          "outcome": {
+            "status": "conditional",
+            "explanation": "Article 22(3) lists the only cases where clauses (1) and (2) do not apply: an enemy alien, or a person arrested or detained under a preventive-detention law. Whether the 24-hour rule applies depends on those facts.",
+            "consequence": "You check the facts of R's arrest against Article 22(3).",
+            "next": "exception",
+            "score_delta": 1,
+            "references": [{"article_number": "22", "clause": "(3)", "pdf_page": 43, "printed_page": 12}]
+          }
+        },
+        {
+          "key": "exception-produce",
+          "node": "exception",
+          "order": 0,
+          "title": "Produce R before the nearest magistrate now",
+          "action": "Take R to the nearest magistrate's court within 24 hours of the arrest (journey time to the court excluded).",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "No Article 22(3) exception applies to R, so Article 22(2) applies: R must be produced before the nearest magistrate within twenty-four hours of the arrest, excluding the time necessary for the journey from the place of arrest to the magistrate's court.",
+            "consequence": "Whether R stays in custody is now for the magistrate.",
+            "next": "end",
+            "score_delta": 3,
+            "references": [
+              {"article_number": "22", "clause": "(2)", "pdf_page": 43, "printed_page": 12},
+              {"article_number": "22", "clause": "(3)", "pdf_page": 43, "printed_page": 12}
+            ]
+          }
+        },
+        {
+          "key": "exception-keep",
+          "node": "exception",
+          "order": 1,
+          "title": "Keep R another day without a magistrate",
+          "action": "Hold R beyond 24 hours (journey time to the court excluded) with no magistrate's authority.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "No Article 22(3) exception applies to R, so Article 22(2) forbids detaining R beyond twenty-four hours, excluding the time necessary for the journey from the place of arrest to the magistrate's court, without the authority of a magistrate.",
+            "consequence": "Holding R beyond that period would go against Article 22(2).",
+            "next": "end",
+            "score_delta": -5,
+            "references": [
+              {"article_number": "22", "clause": "(2)", "pdf_page": 43, "printed_page": 12},
+              {"article_number": "22", "clause": "(3)", "pdf_page": 43, "printed_page": 12}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scenario_key": "rp-public-well-articles-15-17",
+      "origin": "ai_generated",
+      "role": {
+        "name": "Head of a village council (illustrative)",
+        "description": "An imagined head of a village council responsible for a public well, used to show how Articles 15(2) and 17 apply.",
+        "constitutional_basis": "Article 15(2)(b) bars any disability or restriction on the use of wells maintained out of State funds or dedicated to public use on grounds only of religion, race, caste, sex or place of birth; Article 17 abolishes untouchability and forbids its practice in any form.",
+        "powers": [],
+        "limitations": [
+          {
+            "title": "Use of public wells",
+            "description": "No citizen may, on grounds only of religion, race, caste, sex or place of birth, be subject to any restriction on the use of wells maintained wholly or partly out of State funds or dedicated to the use of the general public.",
+            "article_refs": ["15"]
+          },
+          {
+            "title": "Untouchability",
+            "description": "Untouchability is abolished and its practice in any form is forbidden; enforcing any disability arising out of it is an offence punishable in accordance with law.",
+            "article_refs": ["17"]
+          }
+        ]
+      },
+      "title": "Water from the village well",
+      "description": "Some residents want to keep one community away from a well paid for out of public funds. Decide how the council responds.",
+      "version": "1",
+      "nodes": [
+        {
+          "key": "demand",
+          "situation": "You head the village council. The village well was built and is maintained out of public funds. Some residents demand that families of one caste, who are Indian citizens like the other families in the village, be stopped from drawing water from it.",
+          "terminal": false
+        },
+        {
+          "key": "notice",
+          "situation": "A few days later, a group puts up a notice at the well saying members of that community must not touch the bucket, and calls them \"untouchable\".",
+          "terminal": false
+        },
+        {
+          "key": "end",
+          "situation": "The scenario ends here. Look back over your decisions and their sources.",
+          "terminal": true
+        }
+      ],
+      "options": [
+        {
+          "key": "demand-open",
+          "node": "demand",
+          "order": 0,
+          "title": "Keep the well open to every resident",
+          "action": "Refuse the demand and keep the well open to all.",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "Article 15(2)(b): no citizen shall, on grounds only of religion, race, caste, sex or place of birth, be subject to any restriction with regard to the use of wells maintained wholly or partly out of State funds or dedicated to the use of the general public.",
+            "consequence": "Every family can keep drawing water from the well.",
+            "next": "notice",
+            "score_delta": 4,
+            "references": [{"article_number": "15", "clause": "(2)", "pdf_page": 37, "printed_page": 6}, {"article_number": "15", "clause": "(2)(b)", "pdf_page": 38, "printed_page": 7}]
+          }
+        },
+        {
+          "key": "demand-bar",
+          "node": "demand",
+          "order": 1,
+          "title": "Stop those families from using the well",
+          "action": "Agree to the demand and bar the families of that caste.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "Article 15(2)(b) forbids subjecting any citizen, on grounds only of caste, to a restriction on the use of a well maintained out of State funds or dedicated to public use.",
+            "consequence": "Barring those families would go against Article 15(2)(b).",
+            "next": "notice",
+            "score_delta": -5,
+            "references": [{"article_number": "15", "clause": "(2)", "pdf_page": 37, "printed_page": 6}, {"article_number": "15", "clause": "(2)(b)", "pdf_page": 38, "printed_page": 7}]
+          }
+        },
+        {
+          "key": "notice-remove",
+          "node": "notice",
+          "order": 0,
+          "title": "Remove the notice and report it",
+          "action": "Take the notice down and report what happened to the authorities.",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "Article 17: untouchability is abolished and its practice in any form is forbidden; the enforcement of any disability arising out of untouchability is an offence punishable in accordance with law.",
+            "consequence": "The notice no longer bars anyone, and the matter can be dealt with in accordance with law.",
+            "next": "end",
+            "score_delta": 4,
+            "references": [{"article_number": "17", "clause": null, "pdf_page": 40, "printed_page": 9}]
+          }
+        },
+        {
+          "key": "notice-enforce",
+          "node": "notice",
+          "order": 1,
+          "title": "Have the well-keeper enforce the notice",
+          "action": "Tell the well-keeper to turn those families away as the notice says.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "Article 17 forbids the practice of untouchability in any form and makes the enforcement of any disability arising out of untouchability an offence punishable in accordance with law; Article 15(2)(b) also bars a caste-based restriction on the use of a public well.",
+            "consequence": "Enforcing the notice would be enforcing a disability arising out of untouchability, which Article 17 makes an offence.",
+            "next": "end",
+            "score_delta": -5,
+            "references": [
+              {"article_number": "17", "clause": null, "pdf_page": 40, "printed_page": 9},
+              {"article_number": "15", "clause": "(2)", "pdf_page": 37, "printed_page": 6},
+              {"article_number": "15", "clause": "(2)(b)", "pdf_page": 38, "printed_page": 7}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

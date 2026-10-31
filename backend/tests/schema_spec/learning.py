@@ -102,6 +102,9 @@ TABLES: dict[str, Table] = {
             "completed": req("bool", default="false"),
             "completed_at": opt("timestamptz"),
             "last_watched_at": opt("timestamptz"),
+            # Proposed migration 0012 (owner review pending)
+            "last_session_at": opt("timestamptz"),
+            "last_report_seq": opt("int4"),
         },
         unique=(("user_id", "video_id"),),
         indexes={"ix_video_progress_user_id_last_watched_at": ("user_id", "last_watched_at DESC")},
@@ -116,6 +119,13 @@ TABLES: dict[str, Table] = {
             "initial_context": opt("text"),
             "source_id": ref("content_source", "RESTRICT"),
             "version": opt("text"),
+            # Review (proposed D7, migration 0011)
+            "verification_status": req(
+                "verification_status", default="'draft'::verification_status"
+            ),
+            "reviewer_id": ref("user", "RESTRICT", nullable=True),
+            "reviewed_at": opt("timestamptz"),
+            "supersedes_id": ref("scenario", "RESTRICT", nullable=True),
         },
     ),
     "scenario_rule": Table(
@@ -130,6 +140,12 @@ TABLES: dict[str, Table] = {
             "priority": req("int4", default="100"),
             "version": opt("text"),
             "effective_date": opt("date"),
+            # Review (proposed D7, migration 0011)
+            "verification_status": req(
+                "verification_status", default="'draft'::verification_status"
+            ),
+            "reviewer_id": ref("user", "RESTRICT", nullable=True),
+            "reviewed_at": opt("timestamptz"),
         },
     ),
     "scenario_outcome": Table(
@@ -159,6 +175,12 @@ TABLES: dict[str, Table] = {
             "powers": jsonb("PowerList"),
             "limitations": jsonb("LimitationList"),
             "source_id": ref("content_source", "RESTRICT"),
+            # Review (migration 0009, ADR 0015)
+            "verification_status": req(
+                "verification_status", default="'draft'::verification_status"
+            ),
+            "reviewer_id": ref("user", "RESTRICT", nullable=True),
+            "reviewed_at": opt("timestamptz"),
         },
         unique=(("name",),),
     ),
@@ -168,7 +190,16 @@ TABLES: dict[str, Table] = {
             "title": opt("text"),
             "description": opt("text"),
             "initial_state": jsonb("RoleplayState"),
+            # Review and versioning (migration 0009, ADR 0015)
+            "verification_status": req(
+                "verification_status", default="'draft'::verification_status"
+            ),
+            "reviewer_id": ref("user", "RESTRICT", nullable=True),
+            "reviewed_at": opt("timestamptz"),
+            "version": req("text", default="'1'::text"),
+            "supersedes_id": ref("role_play_scenario", "RESTRICT", nullable=True),
         },
+        unique=(("role_id", "title", "version"),),
     ),
     "decision_node": Table(
         columns={
@@ -216,6 +247,11 @@ TABLES: dict[str, Table] = {
             "option_id": ref("decision_option", "RESTRICT", nullable=True),
             "status": opt("text"),  # A2 / C5
             "score_delta": opt("int4"),
+            # History (migration 0009, ADR 0015)
+            "explanation_snapshot": opt("text"),
+            "consequence_snapshot": opt("text"),
+            "citations_snapshot": jsonb("CitationList"),
+            "rubric_version": opt("text"),
         },
         indexes={"ix_role_play_step_session_id_created_at": ("session_id", "created_at")},
     ),

@@ -1,0 +1,1154 @@
+[
+ {
+  "key": "article:168",
+  "body": {
+   "goal": "Know what a State Legislature consists of and which States have two Houses.",
+   "explanation": "Every State has a Legislature consisting of the Governor and, in the States named in clause (1)(a) — as printed, Andhra Pradesh, Bihar, Madhya Pradesh, Maharashtra, Karnataka, Tamil Nadu, Telangana and Uttar Pradesh — two Houses, and in other States one House. Where there are two Houses, they are the Legislative Council and the Legislative Assembly; a single House is the Legislative Assembly (clause 2). The printed list carries notes on changes, so read it with them.",
+   "who": [
+    "Governors",
+    "Legislative Assemblies",
+    "Legislative Councils in the listed States"
+   ],
+   "conditions": [
+    "Which States have Councils follows the printed list and its notes; Parliament may change it under Article 169."
+   ],
+   "example": "Suppose a student asks whether a State has a Legislative Council. Article 168(1)(a), read with its notes, gives the answer.",
+   "connections": [
+    {
+     "ref": "article:169",
+     "why": "Creating or abolishing Councils."
+    },
+    {
+     "ref": "article:79",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "Each State Legislature is the Governor plus an Assembly, and in some States also a Council."
+  },
+  "text_sha256": "f33e444e6c22b45b23a318d761669adab2cb6e12639b66b7924edacb31571e8e"
+ },
+ {
+  "key": "article:169",
+  "body": {
+   "goal": "Understand how a Legislative Council is created or abolished.",
+   "explanation": "Parliament may by law abolish a State's Legislative Council or create one where none exists, if the State's Legislative Assembly passes a resolution for it by a majority of its total membership and two-thirds of members present and voting (clause 1). The law may amend the Constitution as needed and include consequential provisions (clause 2), and is not an amendment for the purposes of Article 368 (clause 3).",
+   "who": [
+    "Parliament",
+    "The State Legislative Assembly"
+   ],
+   "conditions": [
+    "The Assembly's special-majority resolution comes first.",
+    "Not an Article 368 amendment."
+   ],
+   "example": "Imagine a State Assembly resolves by the required majority to create a Council. Parliament may then pass an ordinary law creating it.",
+   "connections": [
+    {
+     "ref": "article:168",
+     "why": "Which States have Councils."
+    },
+    {
+     "ref": "article:368",
+     "why": "Not applicable to such laws."
+    }
+   ],
+   "recap": "On the Assembly's special-majority resolution, Parliament may by ordinary law create or abolish a Legislative Council."
+  },
+  "text_sha256": "e075533fbfd65842bfd3fda775e66b7e581431abd142d829460395fa61aaeaa1"
+ },
+ {
+  "key": "article:170",
+  "body": {
+   "goal": "Learn how State Legislative Assemblies are composed.",
+   "explanation": "Subject to Article 333, each Assembly has not more than 500 and not less than 60 members directly elected from territorial constituencies (clause 1). Constituencies are drawn so that the population per seat is, so far as practicable, the same throughout the State (clause 2), with population taken from the census as the Explanation and its proviso specify. Further clauses provide for readjustment after censuses, with the total seats and constituency boundaries frozen on stated census bases until the first post-2026 census figures are published.",
+   "who": [
+    "Voters in each State",
+    "Legislative Assemblies"
+   ],
+   "conditions": [
+    "Between 60 and 500 members.",
+    "Equal population per seat \"so far as practicable\".",
+    "Readjustment is postponed as the provisos specify."
+   ],
+   "example": "Suppose a State's constituencies differ greatly in population. Clause (2) requires them to be as equal as practicable when they are drawn.",
+   "connections": [
+    {
+     "ref": "article:82",
+     "why": "The parallel freeze for the House of the People."
+    },
+    {
+     "ref": "article:332",
+     "why": "Reservation of seats in Assemblies."
+    }
+   ],
+   "recap": "Assemblies have 60 to 500 directly elected members from constituencies of roughly equal population, readjusted as the provisos allow."
+  },
+  "text_sha256": "cdc00bef6ec56272f6c2948cdf43ac37f30eeec07c80812f72e719b12a3818ca"
+ },
+ {
+  "key": "article:171",
+  "body": {
+   "goal": "Learn how Legislative Councils are composed.",
+   "explanation": "A Council's membership may not exceed one-third of the Assembly's, and is never less than forty (clause 1). Until Parliament provides otherwise (clause 2): about one-third are elected by members of local authorities; about one-twelfth by graduates of three years' standing; about one-twelfth by teachers of three years' standing in secondary schools and higher institutions; about one-third by the Assembly members from persons who are not Assembly members; and the rest are nominated by the Governor from persons with special knowledge or practical experience in literature, science, art, co-operative movement and social service (clauses 3 and 5). Elections are by proportional representation through the single transferable vote (clause 4).",
+   "who": [
+    "Local authority members, graduates and teachers as electorates",
+    "Legislative Assembly members",
+    "The Governor",
+    "Parliament"
+   ],
+   "conditions": [
+    "At most one-third of the Assembly; at least forty.",
+    "Composition as in clause (3) until Parliament provides otherwise."
+   ],
+   "example": "Imagine a teacher in a secondary school for four years. They may vote in the teachers' constituency for the Legislative Council.",
+   "connections": [
+    {
+     "ref": "article:168",
+     "why": "States with Councils."
+    },
+    {
+     "ref": "article:172",
+     "why": "Councils are not dissolved."
+    }
+   ],
+   "recap": "Councils are up to a third of the Assembly's size (minimum forty), elected by local bodies, graduates, teachers and MLAs, with some nominated members."
+  },
+  "text_sha256": "231209bd62e62d054faa5571a8edc2710138a286d1630ff08e2338b7627832c5"
+ },
+ {
+  "key": "article:172",
+  "body": {
+   "goal": "Know how long State Legislatures last.",
+   "explanation": "A Legislative Assembly continues for five years from its first meeting unless dissolved sooner; the end of five years operates as dissolution; during a Proclamation of Emergency Parliament may extend it by law up to one year at a time, and not beyond six months after the Proclamation ends (clause 1). A Legislative Council is not dissolved; about one-third retire every second year as Parliament provides (clause 2).",
+   "who": [
+    "Legislative Assemblies",
+    "Legislative Councils",
+    "Parliament"
+   ],
+   "conditions": [
+    "Extension only during an Emergency, within the stated limits."
+   ],
+   "example": "Suppose an Assembly first met five years ago. Without an Emergency extension it stands dissolved.",
+   "connections": [
+    {
+     "ref": "article:83",
+     "why": "The parallel for Parliament."
+    },
+    {
+     "ref": "article:174",
+     "why": "Earlier dissolution by the Governor."
+    }
+   ],
+   "recap": "Assemblies last five years (extendable only in an Emergency); Councils are permanent, a third retiring every two years."
+  },
+  "text_sha256": "68ce6cd2ad0ecbe732205eeb5b06b8c12f000691e0c6271e598ecf48bd675e9a"
+ },
+ {
+  "key": "article:173",
+  "body": {
+   "goal": "Learn the qualifications for State Legislature membership.",
+   "explanation": "To be chosen, a person must be a citizen and make the Third Schedule oath or affirmation before a person authorised by the Election Commission; be at least twenty-five for the Assembly or thirty for the Council; and have other qualifications prescribed by Parliament's law.",
+   "who": [
+    "Candidates for State Legislatures",
+    "The Election Commission",
+    "Parliament"
+   ],
+   "conditions": [
+    "Age twenty-five (Assembly) or thirty (Council)."
+   ],
+   "example": "Imagine a twenty-seven-year-old citizen. They can stand for the Assembly but not yet for the Council.",
+   "connections": [
+    {
+     "ref": "article:84",
+     "why": "Parliament's equivalent."
+    },
+    {
+     "ref": "article:191",
+     "why": "Disqualifications."
+    }
+   ],
+   "recap": "Citizen, takes the oath, aged twenty-five (Assembly) or thirty (Council), with other legal qualifications."
+  },
+  "text_sha256": "a640c06c7aeef04afaa4899014c73a4864062915f365c99aa798f92d5906e70f"
+ },
+ {
+  "key": "article:174",
+  "body": {
+   "goal": "Know who summons, prorogues and dissolves the State Legislature.",
+   "explanation": "The Governor summons the House or each House to meet at such time and place as the Governor thinks fit, with no more than six months between sessions (clause 1), and may prorogue the House or either House and dissolve the Legislative Assembly (clause 2).",
+   "who": [
+    "The Governor",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "No more than six months between sessions.",
+    "Only the Assembly can be dissolved."
+   ],
+   "example": "Suppose a session ended in June. The next must begin before the end of December.",
+   "connections": [
+    {
+     "ref": "article:85",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:163",
+     "why": "Advice of the Council of Ministers."
+    }
+   ],
+   "recap": "The Governor summons and prorogues the Legislature, within six-month gaps, and may dissolve the Assembly."
+  },
+  "text_sha256": "2fcbfdf41b552d3cfb987b0e3dd4315925dddcf3f92e4f7ee161005be67567d5"
+ },
+ {
+  "key": "article:175",
+  "body": {
+   "goal": "Understand the Governor's right to address and send messages to the Legislature.",
+   "explanation": "The Governor may address the Assembly, or either House or both together where there is a Council, and require members' attendance (clause 1); and may send messages about a pending Bill or otherwise, which the House must consider with all convenient despatch (clause 2).",
+   "who": [
+    "The Governor",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Matters in a message must be considered promptly."
+   ],
+   "example": "Imagine the Governor sends a message about a pending Bill. The House must take it up with all convenient despatch.",
+   "connections": [
+    {
+     "ref": "article:86",
+     "why": "The President's equivalent."
+    }
+   ],
+   "recap": "The Governor may address and message the Legislature, which must consider the matters raised promptly."
+  },
+  "text_sha256": "091fd9495989addeefc80e6d5f681192c14cb9c7da14847b33a0b4039e6d6ee0"
+ },
+ {
+  "key": "article:176",
+  "body": {
+   "goal": "Know when the Governor must address the Legislature.",
+   "explanation": "At the start of the first session after each general election to the Assembly, and the first session each year, the Governor addresses the Assembly (or both Houses together) and informs the Legislature of the causes of its summons (clause 1). The rules allot time for discussing the address (clause 2).",
+   "who": [
+    "The Governor",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Required after each general election and at the first session each year."
+   ],
+   "example": "Suppose a new Assembly has been elected. Its first session opens with the Governor's address.",
+   "connections": [
+    {
+     "ref": "article:87",
+     "why": "The President's special address."
+    }
+   ],
+   "recap": "The Governor addresses the Legislature at the first session after an election and each year."
+  },
+  "text_sha256": "4430bd60f84d6e74aea0a3a4572f61873a03161b4c50d479b778c908ad2b8e85"
+ },
+ {
+  "key": "article:177",
+  "body": {
+   "goal": "Understand Ministers' and the Advocate-General's right to take part in the State Legislature.",
+   "explanation": "Every Minister and the Advocate-General may speak and take part in the Assembly (or both Houses) and in committees of which they are named members, but this Article does not give them a vote.",
+   "who": [
+    "State Ministers",
+    "The Advocate-General"
+   ],
+   "conditions": [
+    "No vote by virtue of this Article."
+   ],
+   "example": "Imagine a Minister who is a member of the Council. Under Article 177 they can speak in the Assembly, but not vote there.",
+   "connections": [
+    {
+     "ref": "article:88",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:165",
+     "why": "The Advocate-General."
+    }
+   ],
+   "recap": "Ministers and the Advocate-General may speak in both Houses and committees, without a vote under this Article."
+  },
+  "text_sha256": "4f70f3348f4127050aed0c7ba292e6b99ec8964922193cd828de4ca0a4409a20"
+ },
+ {
+  "key": "article:178",
+  "body": {
+   "goal": "Know how the Assembly's Speaker and Deputy Speaker are chosen.",
+   "explanation": "Every Legislative Assembly chooses two of its members as Speaker and Deputy Speaker as soon as may be, and chooses again whenever either office is vacant.",
+   "who": [
+    "Assembly members",
+    "The Speaker",
+    "The Deputy Speaker"
+   ],
+   "conditions": [
+    "Both must be Assembly members."
+   ],
+   "example": "Suppose a new Assembly meets. It elects its Speaker and Deputy Speaker from its members.",
+   "connections": [
+    {
+     "ref": "article:93",
+     "why": "The Lok Sabha equivalent."
+    }
+   ],
+   "recap": "Each Assembly elects a Speaker and Deputy Speaker from its members."
+  },
+  "text_sha256": "b984ae0211267c7646e46c33271a8738cdf17b0a8e1998d79366fa91b2a7a3b5"
+ },
+ {
+  "key": "article:179",
+  "body": {
+   "goal": "Know how the Assembly's Speaker and Deputy Speaker leave office.",
+   "explanation": "Each vacates office on ceasing to be an Assembly member; may resign in writing (Speaker to Deputy Speaker and vice versa); and may be removed by a resolution passed by a majority of all then members after at least fourteen days' notice. On dissolution, the Speaker stays until immediately before the new Assembly's first meeting.",
+   "who": [
+    "The Speaker",
+    "The Deputy Speaker",
+    "Assembly members"
+   ],
+   "conditions": [
+    "Removal: majority of all members, fourteen days' notice.",
+    "The Speaker continues through dissolution."
+   ],
+   "example": "Imagine the Assembly is dissolved for elections. The Speaker continues until just before the new Assembly first meets.",
+   "connections": [
+    {
+     "ref": "article:94",
+     "why": "The Lok Sabha equivalent."
+    }
+   ],
+   "recap": "Speaker and Deputy Speaker leave by losing membership, resigning, or removal by a majority of all members after notice."
+  },
+  "text_sha256": "bd6c7b3305b73df785d8ccd95043bdfad51021b9a474506d9383524941330637"
+ },
+ {
+  "key": "article:180",
+  "body": {
+   "goal": "Know who acts for the Assembly's Speaker.",
+   "explanation": "While the Speaker's office is vacant, the Deputy Speaker performs its duties, or if that too is vacant, a member the Governor appoints (clause 1). When the Speaker is absent from a sitting, the Deputy Speaker acts, or a person under the rules, or one the Assembly determines (clause 2).",
+   "who": [
+    "The Deputy Speaker",
+    "A member appointed by the Governor"
+   ],
+   "conditions": [
+    "Clause (1) covers vacancy; clause (2) absence."
+   ],
+   "example": "Suppose both offices are vacant. The Governor appoints a member to perform the Speaker's duties.",
+   "connections": [
+    {
+     "ref": "article:95",
+     "why": "The Lok Sabha equivalent."
+    }
+   ],
+   "recap": "The Deputy Speaker or another person as provided acts for the Speaker."
+  },
+  "text_sha256": "32e3fbd8e505fa0bc62cf503811eaf6fccfbe3c023a7a3d844477f3a8aed34e6"
+ },
+ {
+  "key": "article:181",
+  "body": {
+   "goal": "Understand who presides when the Assembly Speaker's or Deputy Speaker's removal is considered.",
+   "explanation": "While a resolution for removing the Speaker (or Deputy Speaker) is considered, that officer does not preside, and Article 180(2) applies (clause 1). The Speaker may speak and take part and, despite Article 189, may vote only in the first instance, not on an equality of votes (clause 2).",
+   "who": [
+    "The Speaker",
+    "The Deputy Speaker",
+    "Assembly members"
+   ],
+   "conditions": [
+    "No casting vote for the Speaker in these proceedings."
+   ],
+   "example": "Imagine a removal motion against the Speaker. Someone else presides; the Speaker may vote once but not break a tie.",
+   "connections": [
+    {
+     "ref": "article:96",
+     "why": "The Lok Sabha equivalent."
+    }
+   ],
+   "recap": "A presiding officer facing removal does not preside; the Speaker may vote in the first instance only."
+  },
+  "text_sha256": "4700ebb07c9a08d7e130fc3a07a6d6e824f8965548da9716cc14e6f489319f3f"
+ },
+ {
+  "key": "article:182",
+  "body": {
+   "goal": "Know how a Legislative Council's Chairman and Deputy Chairman are chosen.",
+   "explanation": "Every Legislative Council chooses two of its members as Chairman and Deputy Chairman as soon as may be, and again whenever either office falls vacant.",
+   "who": [
+    "Council members",
+    "The Chairman",
+    "The Deputy Chairman"
+   ],
+   "conditions": [
+    "Unlike the Council of States, the Council elects its own Chairman."
+   ],
+   "example": "Suppose a Council's Chairman resigns. The Council elects a new Chairman from its members.",
+   "connections": [
+    {
+     "ref": "article:89",
+     "why": "Compare the Council of States."
+    }
+   ],
+   "recap": "Each Legislative Council elects its own Chairman and Deputy Chairman."
+  },
+  "text_sha256": "8d42abac7de8c07be0230a82d8cdf74f7af8892de5cddbd8cd2fb39617d32587"
+ },
+ {
+  "key": "article:183",
+  "body": {
+   "goal": "Know how the Council's Chairman and Deputy Chairman leave office.",
+   "explanation": "Each vacates office on ceasing to be a Council member; may resign in writing (Chairman to Deputy Chairman and vice versa); and may be removed by a resolution passed by a majority of all then members after at least fourteen days' notice.",
+   "who": [
+    "The Chairman",
+    "The Deputy Chairman",
+    "Council members"
+   ],
+   "conditions": [
+    "Removal needs a majority of all members and fourteen days' notice."
+   ],
+   "example": "Imagine members seek to remove the Chairman. They must give fourteen days' notice and win a majority of all members.",
+   "connections": [
+    {
+     "ref": "article:179",
+     "why": "The Assembly equivalent."
+    }
+   ],
+   "recap": "Chairman and Deputy Chairman leave by losing membership, resigning, or removal by a majority of all members after notice."
+  },
+  "text_sha256": "1b86a2e4ab04cf0e9e6ba87ea8286217aee956630210fc8c7a8a0b610b9b70e7"
+ },
+ {
+  "key": "article:184",
+  "body": {
+   "goal": "Know who acts for the Council's Chairman.",
+   "explanation": "While the Chairman's office is vacant, the Deputy Chairman performs its duties, or if that too is vacant, a member the Governor appoints (clause 1). When the Chairman is absent, the Deputy Chairman acts, or a person under the rules, or one the Council determines (clause 2).",
+   "who": [
+    "The Deputy Chairman",
+    "A member appointed by the Governor"
+   ],
+   "conditions": [
+    "Clause (1) covers vacancy; clause (2) absence."
+   ],
+   "example": "Suppose the Chairman is absent from a sitting. The Deputy Chairman presides.",
+   "connections": [
+    {
+     "ref": "article:180",
+     "why": "The Assembly equivalent."
+    }
+   ],
+   "recap": "The Deputy Chairman or another person as provided acts for the Chairman."
+  },
+  "text_sha256": "0f0b9fed0e4940738a53a16f98bd3844bac9ef6635dd77175393d966e45e4372"
+ },
+ {
+  "key": "article:185",
+  "body": {
+   "goal": "Understand who presides when the Council Chairman's or Deputy Chairman's removal is considered.",
+   "explanation": "While a removal resolution against the Chairman (or Deputy Chairman) is considered, that officer does not preside, and Article 184(2) applies (clause 1). The Chairman may speak and take part and, despite Article 189, may vote only in the first instance, not on an equality of votes (clause 2).",
+   "who": [
+    "The Chairman",
+    "The Deputy Chairman",
+    "Council members"
+   ],
+   "conditions": [
+    "No casting vote in these proceedings."
+   ],
+   "example": "Imagine a removal motion against the Chairman. The Chairman does not preside and cannot break a tie.",
+   "connections": [
+    {
+     "ref": "article:181",
+     "why": "The Assembly equivalent."
+    }
+   ],
+   "recap": "A Council presiding officer facing removal does not preside and has no casting vote."
+  },
+  "text_sha256": "dcea073e1a81a2ca813afe11dad21fdf6ad446294e6a163a38949e874ad858de"
+ },
+ {
+  "key": "article:186",
+  "body": {
+   "goal": "Know how State presiding officers' salaries are fixed.",
+   "explanation": "The Speaker and Deputy Speaker of the Assembly and the Chairman and Deputy Chairman of the Council receive salaries and allowances fixed by the State Legislature's law, and until then those in the Second Schedule.",
+   "who": [
+    "State presiding officers",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Fixed by State law; Second Schedule meanwhile."
+   ],
+   "example": "Suppose the State Legislature revises the Speaker's salary by law. That law then applies.",
+   "connections": [
+    {
+     "ref": "article:97",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "State presiding officers' salaries are fixed by State law."
+  },
+  "text_sha256": "7f242cba0a2260bf2c3b68e3b4a1c205f4f1129e66169ed511c6f3433de41857"
+ },
+ {
+  "key": "article:187",
+  "body": {
+   "goal": "Understand the State Legislature's secretariat.",
+   "explanation": "Each House has separate secretarial staff, though common posts may be created (clause 1). The State Legislature may regulate their recruitment and conditions by law (clause 2), and until then the Governor may make rules after consulting the Speaker or Chairman, subject to later law (clause 3).",
+   "who": [
+    "Legislature secretariat staff",
+    "The State Legislature",
+    "The Governor"
+   ],
+   "conditions": [
+    "The Governor's rules apply only until the Legislature legislates."
+   ],
+   "example": "Imagine an Assembly secretariat recruits staff. It follows the State's law or, meanwhile, the Governor's rules.",
+   "connections": [
+    {
+     "ref": "article:98",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "Each House has its own secretariat, regulated by State law or meanwhile by the Governor's rules."
+  },
+  "text_sha256": "8c1ac881fec0d13ff46ef3d90b37e119b914b8e842799a6d3fc2a9ddd8cb67f9"
+ },
+ {
+  "key": "article:188",
+  "body": {
+   "goal": "Know that State legislators take an oath before taking their seats.",
+   "explanation": "Every member of the Assembly or Council, before taking the seat, makes and subscribes before the Governor or a person the Governor appoints the oath or affirmation in the Third Schedule.",
+   "who": [
+    "State legislators",
+    "The Governor or the person appointed"
+   ],
+   "conditions": [
+    "Required before taking the seat."
+   ],
+   "example": "Suppose a newly elected MLA wants to vote on the first day. They must first make the Third Schedule oath.",
+   "connections": [
+    {
+     "ref": "schedule:third",
+     "why": "The form of oath."
+    },
+    {
+     "ref": "article:193",
+     "why": "Penalty for sitting without it."
+    }
+   ],
+   "recap": "State legislators take the Third Schedule oath before sitting."
+  },
+  "text_sha256": "2e6b39880e75dcb454b9dc4c9423e2f5a7a5ce2f99adeb4d15eb1ff7a05fa3e4"
+ },
+ {
+  "key": "article:189",
+  "body": {
+   "goal": "Understand voting, vacancies and quorum in State Legislatures.",
+   "explanation": "Unless the Constitution says otherwise, questions are decided by a majority of members present and voting, excluding the presiding officer, who has a casting vote on a tie (clause 1). A House may act despite vacancies, and proceedings stay valid even if an unentitled person took part (clause 2). Until the Legislature provides otherwise, the quorum is ten members or one-tenth of the House, whichever is greater (clause 3), and without a quorum the presiding officer must adjourn or suspend the sitting (clause 4).",
+   "who": [
+    "State legislators",
+    "Presiding officers"
+   ],
+   "conditions": [
+    "Quorum: ten members or one-tenth, whichever is greater, until changed by law."
+   ],
+   "example": "Imagine an Assembly of 60 members. Its quorum would be ten, because ten is greater than one-tenth (six).",
+   "connections": [
+    {
+     "ref": "article:100",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "Majority of those present and voting, casting vote for the presiding officer, valid despite vacancies, quorum of ten or one-tenth."
+  },
+  "text_sha256": "54e3dcfd3ba766d6cef2b33ef78144b4c3f3e672618adcf767e561b7cfd9dfdd"
+ },
+ {
+  "key": "article:190",
+  "body": {
+   "goal": "Know when a State legislator's seat becomes vacant.",
+   "explanation": "No one may be a member of both Houses of a State Legislature, and the Legislature provides for vacating one seat (clause 1). No one may sit in the Legislatures of two or more States; if chosen to more than one, all the seats fall vacant after the period in the President's rules unless the person first resigns all but one (clause 2). A seat falls vacant on disqualification under Article 191, or on a resignation accepted by the Speaker or Chairman, who must not accept one found not to be voluntary or genuine (clause 3). Prolonged absence of sixty days without permission may lead to the seat being declared vacant (clause 4).",
+   "who": [
+    "State legislators",
+    "Speakers and Chairmen",
+    "The President (rules)"
+   ],
+   "conditions": [
+    "Resignation must be voluntary and genuine to be accepted."
+   ],
+   "example": "Suppose a person is elected to the Assemblies of two States. Unless they resign from all but one in time, both seats fall vacant.",
+   "connections": [
+    {
+     "ref": "article:101",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:191",
+     "why": "Disqualifications."
+    }
+   ],
+   "recap": "No double membership; seats fall vacant on disqualification, accepted genuine resignation, or unexcused absence."
+  },
+  "text_sha256": "3dff92218d7c3630ce43e08f7ffdc301542841b12fa685946c37947d201042fa"
+ },
+ {
+  "key": "article:191",
+  "body": {
+   "goal": "Learn the grounds of disqualification from State Legislatures.",
+   "explanation": "A person is disqualified from being chosen as, or being, a State legislator if they hold an office of profit under the Union or a State (except one the State Legislature declares not disqualifying); are of unsound mind and so declared by a court; are an undischarged insolvent; are not a citizen, have voluntarily acquired foreign citizenship or acknowledge foreign allegiance; or are disqualified by Parliament's law (clause 1). Being a Union or State Minister is not an office of profit. Disqualification under the Tenth Schedule also applies (clause 2).",
+   "who": [
+    "Candidates and members of State Legislatures"
+   ],
+   "conditions": [
+    "Ministers are excepted from office of profit.",
+    "Defection disqualifications come from the Tenth Schedule."
+   ],
+   "example": "Imagine an MLA who accepts a salaried post in a government department not exempted by law. That office of profit disqualifies them.",
+   "connections": [
+    {
+     "ref": "article:192",
+     "why": "Who decides."
+    },
+    {
+     "ref": "article:102",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "schedule:tenth",
+     "why": "Defection."
+    }
+   ],
+   "recap": "Office of profit, unsound mind, insolvency, citizenship issues, statutory grounds and defection disqualify State legislators."
+  },
+  "text_sha256": "f21e981a839f6964bc626148945090e014501636fce125d67c579c3a539f7703"
+ },
+ {
+  "key": "article:192",
+  "body": {
+   "goal": "Know who decides questions of disqualification of State legislators.",
+   "explanation": "A question whether a State legislator has become subject to a disqualification under Article 191(1) is referred to the Governor, whose decision is final (clause 1); before deciding, the Governor must obtain the Election Commission's opinion and act according to it (clause 2).",
+   "who": [
+    "The Governor",
+    "The Election Commission"
+   ],
+   "conditions": [
+    "The Governor acts according to the Election Commission's opinion."
+   ],
+   "example": "Suppose an MLA is alleged to be an undischarged insolvent. The question goes to the Governor, who decides as the Election Commission advises.",
+   "connections": [
+    {
+     "ref": "article:103",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "The Governor finally decides Article 191(1) questions, acting on the Election Commission's opinion."
+  },
+  "text_sha256": "ce8ebeb2c0beaf0e92c404e90acd8af8d4f681a5fda8231959c0e4ddcc5f75b7"
+ },
+ {
+  "key": "article:193",
+  "body": {
+   "goal": "Know the penalty for sitting or voting improperly in a State Legislature.",
+   "explanation": "A person who sits or votes as a State legislator before the Article 188 oath, or knowing they are unqualified, disqualified or prohibited by Parliament's or the State's law, is liable to five hundred rupees a day, recoverable as a debt due to the State.",
+   "who": [
+    "Persons sitting or voting as State legislators"
+   ],
+   "conditions": [
+    "Per day of sitting or voting."
+   ],
+   "example": "Imagine someone votes for two days before taking the oath. They are liable to a thousand rupees.",
+   "connections": [
+    {
+     "ref": "article:104",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "Improper sitting or voting costs five hundred rupees a day, recoverable by the State."
+  },
+  "text_sha256": "997edc2efea56a283cd5ed8c1ecae236e3f93f23baacb0d0dbf6f3773c69968a"
+ },
+ {
+  "key": "article:194",
+  "body": {
+   "goal": "Understand the privileges of State Legislatures and their members.",
+   "explanation": "Subject to the Constitution and procedural rules, there is freedom of speech in every State Legislature (clause 1). No member is liable in court for anything said or any vote given in the Legislature or its committees, nor anyone for publications made under a House's authority (clause 2). Other privileges are as the State Legislature defines by law, and until then those existing before section 26 of the Forty-fourth Amendment came into force (clause 3); they also apply to others entitled to speak, such as the Advocate-General (clause 4).",
+   "who": [
+    "State legislators",
+    "Committees",
+    "Ministers and the Advocate-General when taking part"
+   ],
+   "conditions": [
+    "Freedom of speech is subject to the Constitution and the rules."
+   ],
+   "example": "Suppose an MLA says something in a debate that a person finds offensive. Clause (2) protects the MLA from court proceedings for it.",
+   "connections": [
+    {
+     "ref": "article:105",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:211",
+     "why": "No discussion of judges' conduct."
+    }
+   ],
+   "recap": "Free speech and immunity for proceedings in State Legislatures, with other privileges defined by State law."
+  },
+  "text_sha256": "17a191154c395668ad18485094ba33144dcf8fad876ba35fa5fc9c6ac50ac58d"
+ },
+ {
+  "key": "article:195",
+  "body": {
+   "goal": "Know how State legislators' salaries are fixed.",
+   "explanation": "Members of the Assembly and Council receive salaries and allowances determined by the State Legislature's law, and until then those that applied to members of the corresponding Provincial Assembly.",
+   "who": [
+    "State legislators",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Determined by State law."
+   ],
+   "example": "Imagine a State law revising MLA allowances. Members are paid under that law.",
+   "connections": [
+    {
+     "ref": "article:106",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "State legislators' pay is set by the State Legislature by law."
+  },
+  "text_sha256": "7cdc8a7f176df691fab6dd4d138b868da4f6cdbb00a940e8b5b5a3db3adaa629"
+ },
+ {
+  "key": "article:196",
+  "body": {
+   "goal": "Understand how State Bills are introduced, passed and when they lapse.",
+   "explanation": "Except for Money Bills and certain financial Bills, a Bill may originate in either House where there is a Council (clause 1). Subject to Articles 197 and 198, a Bill passes only when both Houses agree (clause 2). Prorogation does not make a Bill lapse (clause 3). A Bill pending in the Council and not passed by the Assembly does not lapse on the Assembly's dissolution (clause 4); a Bill pending in the Assembly, or passed by it and pending in the Council, lapses on dissolution (clause 5).",
+   "who": [
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Money and financial Bills cannot start in the Council.",
+    "Lapse depends on where the Bill is pending."
+   ],
+   "example": "Suppose the Assembly passes a Bill that is pending in the Council when the Assembly is dissolved. It lapses.",
+   "connections": [
+    {
+     "ref": "article:197",
+     "why": "The Council's limited power over ordinary Bills."
+    },
+    {
+     "ref": "article:107",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "State Bills may start in either House (money matters excepted), need both Houses' agreement subject to Article 197, and may lapse on dissolution."
+  },
+  "text_sha256": "e7f8d3b4c16a05cdbbd858c35f8bf44ed6d4d23a7b61d5a424777ebfb2c6ba8e"
+ },
+ {
+  "key": "article:197",
+  "body": {
+   "goal": "Understand that a Legislative Council can only delay ordinary Bills.",
+   "explanation": "If the Council rejects an Assembly Bill, does not pass it within three months of its being laid, or passes it with amendments the Assembly rejects, the Assembly may pass it again, with or without the Council's amendments, and send it back (clause 1). If the Council then rejects it, does not pass it within one month, or makes amendments the Assembly rejects, the Bill is deemed passed by both Houses in the form the Assembly passed it the second time (clause 2). Unlike Parliament (Article 108), there is no joint sitting here. This does not apply to Money Bills (clause 3).",
+   "who": [
+    "The Legislative Assembly",
+    "The Legislative Council"
+   ],
+   "conditions": [
+    "Three months the first time, one month the second.",
+    "Not for Money Bills."
+   ],
+   "example": "Imagine a Council keeps rejecting an Assembly Bill. After the Assembly passes it a second time and a month passes, it is deemed passed in the Assembly's form.",
+   "connections": [
+    {
+     "ref": "article:108",
+     "why": "Parliament resolves deadlocks by joint sittings instead."
+    },
+    {
+     "ref": "article:198",
+     "why": "Money Bills."
+    }
+   ],
+   "recap": "The Council can hold an ordinary Bill three months, and one more month after the Assembly passes it again; then the Assembly's form prevails."
+  },
+  "text_sha256": "f5de6e4c547a1fb71e4a65dbb262c350516e4b10c753bc420723d211f162a09f"
+ },
+ {
+  "key": "article:198",
+  "body": {
+   "goal": "Know the special procedure for State Money Bills.",
+   "explanation": "A Money Bill cannot be introduced in a Legislative Council (clause 1). After the Assembly passes it, the Council must return it with recommendations within fourteen days, and the Assembly may accept or reject them (clause 2). Accepted recommendations become part of the Bill; otherwise it stands as the Assembly passed it (clauses 3 and 4). If not returned in fourteen days, it is deemed passed in the Assembly's form (clause 5).",
+   "who": [
+    "The Legislative Assembly",
+    "The Legislative Council"
+   ],
+   "conditions": [
+    "The Council may only recommend, within fourteen days."
+   ],
+   "example": "Suppose a Council recommends changes to a State tax Bill. The Assembly may reject them, and the Bill stands as the Assembly passed it.",
+   "connections": [
+    {
+     "ref": "article:109",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:199",
+     "why": "What a Money Bill is."
+    }
+   ],
+   "recap": "State Money Bills start in the Assembly; the Council may only recommend within fourteen days."
+  },
+  "text_sha256": "9024c23f430ccaf53fd1ae5378eb94369f5b0bfd3202b64edf444762160b687d"
+ },
+ {
+  "key": "article:199",
+  "body": {
+   "goal": "Know what a State Money Bill is and who decides.",
+   "explanation": "A Bill is a Money Bill if it contains only provisions on State taxes; State borrowing, guarantees and financial obligations; custody of and payments into or out of the State's Consolidated or Contingency Fund; appropriation from the Consolidated Fund; charging expenditure on it; receipts into the State's Consolidated Fund or public account or audit of State accounts; and incidental matters (clause 1). Fines, fees and local taxes do not alone make one (clause 2). The Speaker of the Assembly decides finally (clause 3) and certifies the Bill (clause 4).",
+   "who": [
+    "The Speaker of the Legislative Assembly",
+    "State Legislatures",
+    "The Governor"
+   ],
+   "conditions": [
+    "\"Only\" these matters; the Speaker's decision is final."
+   ],
+   "example": "Imagine a Bill solely changing the rate of a State tax. It is a Money Bill.",
+   "connections": [
+    {
+     "ref": "article:110",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "A State Money Bill deals only with State taxes, borrowing, Funds and appropriation; the Speaker decides finally."
+  },
+  "text_sha256": "c50b1b24e0f7e32183c71c702b3fb8e7b07599353aafbe55bd88c98fff90ce67"
+ },
+ {
+  "key": "article:200",
+  "body": {
+   "goal": "Understand the Governor's options when a State Bill is presented for assent.",
+   "explanation": "A Bill passed by the State Legislature is presented to the Governor, who declares assent, withholds assent, or reserves it for the President's consideration. For a Bill that is not a Money Bill, the Governor may as soon as possible return it with a message asking for reconsideration; if passed again, the Governor must not withhold assent. The Governor must not assent to, but must reserve, a Bill that in the Governor's opinion would so derogate from the powers of the High Court as to endanger its constitutional position.",
+   "who": [
+    "The Governor",
+    "The State Legislature",
+    "The President"
+   ],
+   "conditions": [
+    "Return is not available for Money Bills.",
+    "After reconsideration and re-passing, assent cannot be withheld.",
+    "Bills endangering the High Court's position must be reserved."
+   ],
+   "example": "Suppose a State Bill would curtail the High Court's powers drastically. The Governor must reserve it for the President rather than assent.",
+   "connections": [
+    {
+     "ref": "article:201",
+     "why": "What happens to reserved Bills."
+    },
+    {
+     "ref": "article:111",
+     "why": "The President's assent to Union Bills."
+    }
+   ],
+   "recap": "The Governor assents, withholds assent, returns a non-Money Bill once, or reserves it for the President — and must reserve Bills endangering the High Court."
+  },
+  "text_sha256": "049ffbdc9eef1bb11b9d570a33b09cf44cb1cbfe5a6c41f231e392c7d68d2e9d"
+ },
+ {
+  "key": "article:201",
+  "body": {
+   "goal": "Know what happens to Bills reserved for the President.",
+   "explanation": "When a Governor reserves a Bill, the President declares assent or withholds it. For a non-Money Bill, the President may direct the Governor to return it to the Legislature with a message; the Legislature must reconsider it within six months, and if passed again it is presented again to the President for consideration.",
+   "who": [
+    "The President",
+    "The Governor",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Reconsideration within six months.",
+    "After re-passing it goes back to the President's consideration."
+   ],
+   "example": "Imagine the President returns a reserved State Bill with suggestions. The Legislature has six months to reconsider, after which the Bill returns to the President.",
+   "connections": [
+    {
+     "ref": "article:200",
+     "why": "Reservation by the Governor."
+    },
+    {
+     "ref": "article:254",
+     "why": "Assent and repugnancy with Union law."
+    }
+   ],
+   "recap": "The President assents to or withholds assent from reserved State Bills, and may send non-Money Bills back for reconsideration within six months."
+  },
+  "text_sha256": "b9950b297341aebf353dcc6db1ef9119bc9eff0546c5261053431251a8db40c2"
+ },
+ {
+  "key": "article:202",
+  "body": {
+   "goal": "Learn about the State's annual financial statement (budget).",
+   "explanation": "For every financial year the Governor causes the State's estimated receipts and expenditure to be laid before the Legislature (clause 1). It shows separately expenditure charged on the State's Consolidated Fund and other expenditure, distinguishing revenue expenditure (clause 2). Clause (3) lists charged expenditure, such as the Governor's emoluments, presiding officers' salaries, debt charges, High Court Judges' salaries and allowances, sums to satisfy court decrees, and other items listed.",
+   "who": [
+    "The Governor",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Charged expenditure is not voted (Article 203)."
+   ],
+   "example": "Suppose a State presents its budget. That is the annual financial statement under Article 202.",
+   "connections": [
+    {
+     "ref": "article:112",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:203",
+     "why": "Voting on estimates."
+    }
+   ],
+   "recap": "Every year the State's estimated receipts and spending are laid before the Legislature, separating charged from voted expenditure."
+  },
+  "text_sha256": "d60fcd8c871bb1ee5f0acba62fc92b5044883b8c4da487db25f5f6b34fa9281f"
+ },
+ {
+  "key": "article:203",
+  "body": {
+   "goal": "Understand how the State Legislature deals with the estimates.",
+   "explanation": "Charged expenditure is not voted by the Assembly, though it may be discussed (clause 1). Other expenditure is presented as demands for grants to the Assembly, which may assent, refuse, or reduce (clause 2). Demands are made only on the Governor's recommendation (clause 3).",
+   "who": [
+    "The Legislative Assembly",
+    "The Governor"
+   ],
+   "conditions": [
+    "Only the Assembly votes demands."
+   ],
+   "example": "Imagine the Assembly wishes to cut a department's grant. It may assent subject to a reduction.",
+   "connections": [
+    {
+     "ref": "article:113",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "Charged spending is discussed, not voted; other spending is voted by the Assembly on the Governor's recommendation."
+  },
+  "text_sha256": "f3892f8f909901f8428a377f10c9bff1cf1126376038d2c8b3bf46a8431f086f"
+ },
+ {
+  "key": "article:204",
+  "body": {
+   "goal": "Understand State Appropriation Bills.",
+   "explanation": "After grants are made, an Appropriation Bill provides for withdrawing from the State's Consolidated Fund the money for the grants and charged expenditure, within the amounts stated (clause 1). No amendment may vary grant amounts or destinations or charged amounts; the presiding officer's decision on admissibility is final (clause 2). Subject to Articles 205 and 206, no money is withdrawn from the Consolidated Fund except under appropriation made by law (clause 3).",
+   "who": [
+    "The State Legislature",
+    "The presiding officer",
+    "The State Government"
+   ],
+   "conditions": [
+    "Withdrawal needs an appropriation law."
+   ],
+   "example": "Suppose a department wants to spend its granted funds. It needs the State Appropriation Act first.",
+   "connections": [
+    {
+     "ref": "article:114",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:266",
+     "why": "The Consolidated Fund of the State."
+    }
+   ],
+   "recap": "A State Appropriation Act authorises withdrawals; no money leaves the State's Consolidated Fund without such a law."
+  },
+  "text_sha256": "56da8ff22821fbae2aced13eeab104d3d19a0f254a04c307afd215c9389ad321"
+ },
+ {
+  "key": "article:205",
+  "body": {
+   "goal": "Know how extra State spending during the year is authorised.",
+   "explanation": "If a grant proves insufficient, a new unforeseen service needs money, or more than the granted amount has been spent, the Governor causes a further statement to be laid or an excess demand presented to the Assembly (clause 1); Articles 202 to 204 apply to these (clause 2).",
+   "who": [
+    "The Governor",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Same procedure as the annual budget."
+   ],
+   "example": "Imagine floods need extra relief money mid-year. A supplementary statement is laid before the Legislature.",
+   "connections": [
+    {
+     "ref": "article:115",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "Supplementary, additional and excess State spending follows further statements or demands under the budget procedure."
+  },
+  "text_sha256": "35c1d983d761c8fabebc380d736ebdf513113378571eab0101732679f9862f85"
+ },
+ {
+  "key": "article:206",
+  "body": {
+   "goal": "Understand State votes on account, votes of credit and exceptional grants.",
+   "explanation": "The Assembly may make an advance grant for part of a year pending the budget, a grant for an unexpected demand that cannot be detailed, and an exceptional grant outside any year's current service; the Legislature may authorise withdrawal by law (clause 1). Articles 203 and 204 apply (clause 2).",
+   "who": [
+    "The Legislative Assembly",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Withdrawals still need a law."
+   ],
+   "example": "Suppose a State budget cannot pass before April. A vote on account lets spending continue for some months.",
+   "connections": [
+    {
+     "ref": "article:116",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "The Assembly may make advance, credit and exceptional grants, authorised by law."
+  },
+  "text_sha256": "dbd9baeb9e5a7c3beadac34a197c341a0c129de43df0eef774fd9f122f2d651b"
+ },
+ {
+  "key": "article:207",
+  "body": {
+   "goal": "Know the special rules for State financial Bills.",
+   "explanation": "A Bill or amendment on matters in Article 199(1)(a) to (f) needs the Governor's recommendation and cannot be introduced in a Council, except that amendments reducing or abolishing a tax need no recommendation (clause 1). Fines, fees and local taxes do not alone trigger this (clause 2). A Bill involving expenditure from the State's Consolidated Fund cannot be passed unless the Governor has recommended its consideration (clause 3).",
+   "who": [
+    "The Governor",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Governor's recommendation required, except for tax reductions or abolitions."
+   ],
+   "example": "Imagine a member's Bill creating a new State-funded scheme. It cannot pass without the Governor's recommendation for its consideration.",
+   "connections": [
+    {
+     "ref": "article:117",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "State money Bills need the Governor's recommendation and cannot start in the Council; spending Bills need a recommendation to be considered."
+  },
+  "text_sha256": "83934fb696086b5f487e426698e48a33951b7fe4f06a6a1378837330ed64aad8"
+ },
+ {
+  "key": "article:208",
+  "body": {
+   "goal": "Understand how State Legislatures make their rules.",
+   "explanation": "Each House may make rules for its procedure and business, subject to the Constitution (clause 1). Until then, the Provincial Legislature's rules applied with modifications by the Speaker or Chairman (clause 2). Where there is a Council, the Governor, after consulting the Speaker and Chairman, may make rules on communications between the Houses (clause 3).",
+   "who": [
+    "Each House",
+    "The Governor",
+    "Speaker and Chairman"
+   ],
+   "conditions": [
+    "Rules must conform to the Constitution."
+   ],
+   "example": "Suppose an Assembly updates its rules on question hour. It does so under Article 208(1).",
+   "connections": [
+    {
+     "ref": "article:118",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:209",
+     "why": "Financial procedure by law."
+    }
+   ],
+   "recap": "Each House makes its own rules; the Governor makes rules on communication between two Houses."
+  },
+  "text_sha256": "a9bd5318baa142673dd429ebd37b5af0211c9f1674ad8567ba217342f93b39a3"
+ },
+ {
+  "key": "article:209",
+  "body": {
+   "goal": "Know that a State Legislature may regulate financial procedure by law.",
+   "explanation": "For timely completion of financial business, the State Legislature may by law regulate procedure on financial matters and Appropriation Bills; such a law prevails over inconsistent rules.",
+   "who": [
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Limited to financial matters; the law prevails over rules."
+   ],
+   "example": "Imagine a State law sets a timetable for passing demands for grants. It overrides conflicting House rules.",
+   "connections": [
+    {
+     "ref": "article:119",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "A State may regulate financial procedure by law, overriding inconsistent rules."
+  },
+  "text_sha256": "5c35dd48af8844b3af7067d620ed55347fb003113839d1779657f06204ac680b"
+ },
+ {
+  "key": "article:210",
+  "body": {
+   "goal": "Know the languages used in a State Legislature.",
+   "explanation": "Subject to Article 348, business in a State Legislature is transacted in the State's official language or languages, or Hindi, or English, and the presiding officer may allow a member to speak in their mother-tongue (clause 1). Unless the Legislature provided otherwise, \"or in English\" was to drop out after fifteen years, with longer periods for certain States as the proviso states (clause 2).",
+   "who": [
+    "State legislators",
+    "Presiding officers",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Mother-tongue with permission.",
+    "Clause (2) applies unless State law provides otherwise."
+   ],
+   "example": "Suppose a member cannot express themselves adequately in the State's official language, Hindi or English. The Speaker may permit their mother-tongue.",
+   "connections": [
+    {
+     "ref": "article:120",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:345",
+     "why": "Official languages of a State."
+    }
+   ],
+   "recap": "State Legislatures work in the State's official language, Hindi or English, with permission for one's mother-tongue."
+  },
+  "text_sha256": "a970876674cf14c4c695bbe076ab8d2124d5c673cb0f6867fbedd331eca76091"
+ },
+ {
+  "key": "article:211",
+  "body": {
+   "goal": "Understand the restriction on discussing judges in a State Legislature.",
+   "explanation": "No discussion may take place in a State Legislature on the conduct of any Judge of the Supreme Court or of a High Court in discharging duties. Unlike Article 121 for Parliament, there is no exception, because removal of judges is a matter for Parliament.",
+   "who": [
+    "State legislators",
+    "Judges"
+   ],
+   "conditions": [
+    "No exception is stated."
+   ],
+   "example": "Imagine an MLA wants to criticise a High Court Judge's conduct of a case. Article 211 forbids that discussion in the State Legislature.",
+   "connections": [
+    {
+     "ref": "article:121",
+     "why": "Parliament's rule, which allows discussion on a removal motion."
+    }
+   ],
+   "recap": "State Legislatures may not discuss judges' official conduct at all."
+  },
+  "text_sha256": "858b08489320f5715e2cfc2fe53f445a932dd37fc7d44cb68b3cd647ec0ddddb"
+ },
+ {
+  "key": "article:212",
+  "body": {
+   "goal": "Know that courts do not inquire into a State Legislature's internal procedure.",
+   "explanation": "The validity of proceedings in a State Legislature cannot be questioned for alleged procedural irregularity (clause 1), and officers or members regulating procedure, business or order are not subject to any court's jurisdiction for exercising those powers (clause 2).",
+   "who": [
+    "Courts",
+    "Presiding officers and members regulating procedure"
+   ],
+   "conditions": [
+    "Covers irregularity of procedure."
+   ],
+   "example": "Suppose a vote was taken by voice rather than division contrary to a rule. The proceedings cannot be challenged in court on that ground alone.",
+   "connections": [
+    {
+     "ref": "article:122",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "Courts cannot question State legislative proceedings for procedural irregularity, nor the officers regulating them."
+  },
+  "text_sha256": "2371a3e9f6cc31d181887cbd4e5eb071d87992ec4b8801de23b4895aeaae8621"
+ }
+]

@@ -32,6 +32,7 @@ import '../../progress/domain/progress.dart';
 import '../../progress/presentation/progress_panel.dart';
 import '../application/learn_module_controller.dart';
 import '../domain/learn_module.dart';
+import 'lesson_body.dart';
 
 class LearnModuleScreen extends ConsumerStatefulWidget {
   const LearnModuleScreen({required this.moduleId, super.key});
@@ -146,7 +147,7 @@ class _ModuleBody extends StatelessWidget {
         ],
         if (body != null) ...[
           const SizedBox(height: AppSpacing.lg),
-          Text(body, style: textTheme.bodyLarge),
+          LessonBody(body: body),
         ],
         const SizedBox(height: AppSpacing.lg),
         AppSectionHeader(

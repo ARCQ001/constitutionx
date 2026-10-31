@@ -39,10 +39,17 @@ its tables) and Redis (WSL, ADR 0011 K5;
 application logical database 0 — a separate demo database number is safer). Keep an
 Ubuntu window open: WSL stops when idle.
 
+**Do not run `alembic upgrade head` on the demo database.** Migration 0014 was approved by the
+owner and applied to the demo by explicit revision on 31 Oct; the demo is at the code's head
+(0014). Any future migration needs its own approval, backup and rehearsal. Start everything with
+the launcher at the repository root, which never migrates. `backend/.env.demo` also switches on
+Role Play written decisions (`ROLE_PLAY_CUSTOM_DECISIONS_ENABLED=true`, 31 Oct), which need
+internet for the Gemini free tier:
+
 ```powershell
-.venv\Scripts\python -m alembic upgrade head          # schema to 0008 (writes the demo DB)
-.venv\Scripts\uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
-# check: GET http://127.0.0.1:8000/api/v1/health/live  and  /api/v1/health/ready
+powershell -ExecutionPolicy Bypass -File .\start-demo.ps1
+# starts WSL (Redis), Chroma on 127.0.0.1:8001, the backend on 127.0.0.1:8000 with
+# backend/.env.demo (constitutionx_demo, Redis db 1), then adb reverse to the POCO and a readiness check
 ```
 
 Bind to `127.0.0.1` only. A physical device reaches it through `adb reverse` (below),

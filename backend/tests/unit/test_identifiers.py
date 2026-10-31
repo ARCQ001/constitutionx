@@ -118,6 +118,10 @@ def test_the_purpose_labels_are_exactly_the_approved_ones() -> None:
         "rl:content_read",
         "rl:progress_write",
         "rl:quiz_attempt",
+        "rl:role_play_decision",  # ADR 0015, §9.6
+        "rl:ai_teacher",  # ADR 0016, §9.6
+        "rl:ai_document",  # ADR 0016, §9.6 v3.5
+        "rl:scenario",  # §9.6 Scenario Engine
     }
 
 

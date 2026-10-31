@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "status": "draft — unreviewed; drafted by an AI agent; nothing here is approved, loaded or served",
+  "scenarios": [
+    {
+      "scenario_key": "scn-arrest-article-22",
+      "origin": "ai_generated",
+      "title": "Arrested and held at a police station",
+      "description": "Describe an arrest. For three actions an officer might take, the Rule Engine shows what Article 22(1) or 22(2) says about each action on the facts you give; these are assessments of possible actions, not findings that anything happened. If Article 22(3) applies (an enemy alien, or arrest or detention under a preventive-detention law), clauses (1) and (2) do not apply and this limited rule set cannot determine whether an action is lawful: the result is 'unknown', and other provisions have not been evaluated.",
+      "category": "arrest_and_detention",
+      "difficulty": "beginner",
+      "initial_context": "Describe what happened after the arrest: whether the person was told why, whether they asked for a lawyer, how long they have been held, and under what kind of law they were arrested, if you know.",
+      "version": "2",
+      "facts": [
+        {"key": "arrested", "question": "Was the person arrested?"},
+        {"key": "enemy_alien", "question": "Is the person, for the time being, an enemy alien?"},
+        {"key": "preventive_detention", "question": "Was the person arrested or detained under a law providing for preventive detention?"},
+        {"key": "custody_over_24h", "question": "Has the person been held for more than 24 hours since the arrest, not counting the time needed for the journey to the magistrate's court?"},
+        {"key": "magistrate_authorised", "question": "Has a magistrate authorised the person's further custody?"}
+      ],
+      "rules": [
+        {
+          "rule_key": "grounds-prohibited",
+          "action": "Keeping the arrested person in custody without telling them the grounds of arrest",
+          "status": "prohibited",
+          "priority": 100,
+          "condition": {"all": [
+            {"fact": "arrested", "op": "eq", "value": true},
+            {"fact": "enemy_alien", "op": "eq", "value": false},
+            {"fact": "preventive_detention", "op": "eq", "value": false}
+          ], "any": []},
+          "required_facts": ["arrested", "enemy_alien", "preventive_detention"],
+          "explanation": "Paraphrase: under Article 22(1), a person who is arrested may not be held in custody without being told, as soon as may be, the grounds for the arrest.",
+          "quotes": ["No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest"],
+          "references": [{"article_number": "22", "clause": "(1)", "pdf_page": 42, "printed_page": 11}]
+        },
+        {
+          "rule_key": "lawyer-prohibited",
+          "action": "Refusing the arrested person the right to consult a legal practitioner of their choice",
+          "status": "prohibited",
+          "priority": 100,
+          "condition": {"all": [
+            {"fact": "arrested", "op": "eq", "value": true},
+            {"fact": "enemy_alien", "op": "eq", "value": false},
+            {"fact": "preventive_detention", "op": "eq", "value": false}
+          ], "any": []},
+          "required_facts": ["arrested", "enemy_alien", "preventive_detention"],
+          "explanation": "Paraphrase: under Article 22(1), a person who is arrested may not be denied the right to consult, and to be defended by, a legal practitioner of their choice.",
+          "quotes": ["nor shall he be denied the right to consult, and to be defended by, a legal practitioner of his choice"],
+          "references": [{"article_number": "22", "clause": "(1)", "pdf_page": 42, "printed_page": 11}]
+        },
+        {
+          "rule_key": "custody-24h-prohibited",
+          "action": "Keeping the arrested person in custody beyond 24 hours (journey time to the court excluded) without a magistrate's authority",
+          "status": "prohibited",
+          "priority": 100,
+          "condition": {"all": [
+            {"fact": "arrested", "op": "eq", "value": true},
+            {"fact": "enemy_alien", "op": "eq", "value": false},
+            {"fact": "preventive_detention", "op": "eq", "value": false},
+            {"fact": "custody_over_24h", "op": "eq", "value": true},
+            {"fact": "magistrate_authorised", "op": "eq", "value": false}
+          ], "any": []},
+          "required_facts": ["arrested", "enemy_alien", "preventive_detention", "custody_over_24h", "magistrate_authorised"],
+          "explanation": "Paraphrase: under Article 22(2), a person who is arrested and detained in custody must be produced before the nearest magistrate within twenty-four hours of the arrest, not counting the time needed for the journey from the place of arrest to the magistrate's court, and may not be held beyond that period without a magistrate's authority.",
+          "quotes": [
+            "shall be produced before the nearest magistrate within a period of twenty-four hours of such arrest excluding the time necessary for the journey from the place of arrest to the court of the magistrate",
+            "no such person shall be detained in custody beyond the said period without the authority of a magistrate"
+          ],
+          "references": [{"article_number": "22", "clause": "(2)", "pdf_page": 43, "printed_page": 12}]
+        }
+      ]
+    }
+  ]
+}

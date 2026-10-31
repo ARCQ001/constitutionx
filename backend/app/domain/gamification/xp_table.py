@@ -20,7 +20,10 @@ The rules this module encodes:
   from the server's own grading (REQ-QZ-003); a retake is a repeat.
 - Starting something earns nothing.
 
-Role Play session score is not XP (§19.3) and nothing here reads it.
+Role Play session score is not XP (§19.3) and nothing here reads it. A completed Role Play
+session earns XP once per user per scenario (owner decision D2, 2026-10-17, ADR 0015), keyed
+to the scenario's first version so a corrected version never awards the same user again;
+there is no repeat award.
 """
 
 from __future__ import annotations
@@ -39,6 +42,7 @@ class Activity(StrEnum):
     ARTICLE = "article"
     LESSON = "learn_module"
     QUIZ = "quiz"
+    ROLE_PLAY = "role_play_scenario"  # ADR 0015 (D2)
 
 
 class XpEventType(StrEnum):
@@ -50,12 +54,14 @@ class XpEventType(StrEnum):
     LESSON_REVISITED = "lesson_revisited"
     QUIZ_COMPLETED = "quiz_completed"
     QUIZ_RETAKEN = "quiz_retaken"
+    ROLE_PLAY_COMPLETED = "role_play_completed"  # ADR 0015 (D2): first completion only
 
 
 FIRST_EVENT: dict[Activity, XpEventType] = {
     Activity.ARTICLE: XpEventType.ARTICLE_EXPLORED,
     Activity.LESSON: XpEventType.LESSON_COMPLETED,
     Activity.QUIZ: XpEventType.QUIZ_COMPLETED,
+    Activity.ROLE_PLAY: XpEventType.ROLE_PLAY_COMPLETED,
 }
 REPEAT_EVENT: dict[Activity, XpEventType] = {
     Activity.ARTICLE: XpEventType.ARTICLE_REVISITED,
@@ -69,6 +75,7 @@ FIRST_AWARD: dict[Activity, int] = {
     Activity.ARTICLE: 5,
     Activity.LESSON: 20,
     Activity.QUIZ: 10,  # plus QUIZ_CORRECT_ANSWER_BONUS per correct answer
+    Activity.ROLE_PLAY: 15,  # owner decision D2, 2026-10-17 (ADR 0015); no repeat award
 }
 QUIZ_CORRECT_ANSWER_BONUS = 2
 REPEAT_AWARD: dict[Activity, int] = {

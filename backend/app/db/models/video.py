@@ -109,6 +109,11 @@ class VideoProgress(Record, Base):
     completed: Mapped[bool] = mapped_column(server_default=false())
     completed_at: Mapped[datetime | None]
     last_watched_at: Mapped[datetime | None]
+    # Proposed migration 0012 (owner review pending): server-verifiable report ordering.
+    # Deferred, so a database still at 0011 is never asked for them while the
+    # VIDEO_PROGRESS_SESSIONS switch is off.
+    last_session_at: Mapped[datetime | None] = mapped_column(deferred=True)
+    last_report_seq: Mapped[int | None] = mapped_column(deferred=True)
 
     __table_args__ = (UniqueConstraint("user_id", "video_id"),)
 

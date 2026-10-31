@@ -1,4 +1,58 @@
 {
+  "canonical_chunks": {
+    "chunks": 33,
+    "embedding_dim": 768,
+    "embedding_model": "gemini-embedding-2",
+    "namespace": "constitutionx-authoritative",
+    "output": "canonical-constitution_chunks.jsonl",
+    "params": {
+      "estimator": "ceil(chars/4)",
+      "max_tokens": 900,
+      "overlap": "one paragraph",
+      "target_tokens": 700
+    },
+    "sha256": "318ab49c8dde9c5da40ec371bf348c4ed77db817807cf0c3c7936a7a537894d3",
+    "tokens_max": 839,
+    "tokens_total": 8531
+  },
+  "constitution_inventory": {
+    "counts": {
+      "by_kind": {
+        "appendix": 3,
+        "article": 506,
+        "chapter": 23,
+        "part": 26,
+        "preamble": 1,
+        "schedule": 12,
+        "schedule_part": 14,
+        "subheading": 39
+      },
+      "omitted_by_kind": {
+        "article": 34,
+        "part": 1,
+        "schedule_part": 1
+      }
+    },
+    "format": "constitution-inventory-1",
+    "path": "backend/data/processed/constitution_inventory.json",
+    "sha256": "0223aa56ca3ec5fffbd46333b7344dbcc9872a71cf4fc1e16505bc14749c78c0",
+    "source": {
+      "sha256": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b"
+    },
+    "status": "source inventory; not content review"
+  },
+  "constitution_text": {
+    "exceptions": 0,
+    "exceptions_sha256": "a413256535243564020ee5e259f1b8fe4e39896d26889c6029361872c65e672f",
+    "extractor_version": "1",
+    "path": "backend/data/processed/constitution_text.jsonl",
+    "records": 624,
+    "sha256": "e8abebb80bef91186923f06d9f60a7dc6d614c3d3b53a9d31c0f6b6f938c7d90",
+    "source": {
+      "sha256": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b"
+    },
+    "status": "extraction for review; not verified, not published"
+  },
   "learn_modules": {
     "derived_from": {
       "path": "backend/data/processed/part_iii_articles.jsonl",
@@ -230,5 +284,310 @@
         "printed_page": 16
       }
     ]
+  },
+  "part_v_executive_articles": {
+    "anomalies": [
+      {
+        "article": "74",
+        "context": " Act, 1976, s.13, for c",
+        "kind": "no_space_before_digit"
+      },
+      {
+        "article": "77",
+        "context": " Act, 1976, s.14 (w.e.f",
+        "kind": "no_space_before_digit"
+      }
+    ],
+    "extractor": {
+      "command": "python -m scripts.part_v.extract --pdf <approved PDF>",
+      "laparams": {
+        "boxes_flow": 0.5,
+        "char_margin": 2.0,
+        "line_margin": 0.5,
+        "line_overlap": 0.5,
+        "word_margin": 0.1
+      },
+      "layout_corrections": [
+        {
+          "after": "advice was tendered by Ministers to the President",
+          "article": "74",
+          "before": "advice was tendered by\nMinisters to the President"
+        }
+      ],
+      "pdfminer.six": "20260107",
+      "placement": "part V, chapter I (the shared pipeline's 'III' and null replaced)",
+      "printed_pages": "not printed on these pages; source_pages.derived_printed is PDF page - 31 (ADR 0012), a labelled derived reference only (owner decision, 20 Oct 2026)",
+      "rules": [
+        "Lines join with one space, or with none after a line ending in a hyphen or an em dash.",
+        "Whitespace runs collapse to one space (PDF justification, not text).",
+        "Italic stretches are written _..._; italic stretches without a letter or digit are plain.",
+        "Bold is not marked; the bold heading is the title.",
+        "Superscript markers become [^n], numbered per Article by first appearance (H1, H3, H4).",
+        "Each note is one line '[^n]: <text>'; its printed line breaks are joined by the same rules.",
+        "Centred sub-headings, the omitted sub-heading's asterisks and page numbers are not text.",
+        "Omitted Articles take their title from the contents, which print '—Omitted.' (A2).",
+        "Nothing is corrected: spelling, punctuation, brackets and numbering are as printed (H5)."
+      ],
+      "scope": "Part V, Chapter I: Articles 52-53 (PDF 57, cut at Article 54) and 74-78 (PDF 65-67, from 'Council of Ministers', cut at 'CHAPTER II'); Articles 54-73 not extracted (stacked oath layout in Articles 60 and 69)",
+      "version": "1"
+    },
+    "output": {
+      "numbers": [
+        "52",
+        "53",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78"
+      ],
+      "path": "backend/data/processed/part_v_executive_articles.jsonl",
+      "records": 7,
+      "sha256": "962421ae5a39aaf1ea599f5ea70c3af5bd772557cd84311936fa479f38ca9a59",
+      "verification": "none: unreviewed extraction output"
+    },
+    "source": {
+      "sha256": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b"
+    },
+    "subheading_notes": []
+  },
+  "pm_sources_draft": {
+    "anomalies": [
+      {
+        "article": "59",
+        "body": "Conditions of President's office",
+        "contents": "Conditions of President’s office.",
+        "kind": "title_differs_from_contents"
+      },
+      {
+        "article": "61",
+        "joined": "two-thirds",
+        "kind": "hyphen_line_join"
+      },
+      {
+        "article": "65",
+        "joined": "Vice-President",
+        "kind": "hyphen_line_join"
+      },
+      {
+        "article": "68",
+        "body": "Time of holding election to fill vacancy in the office of Vice- President and the term of office of person elected to fill casual vacancy",
+        "contents": "Time of holding election to fill vacancy in the office of Vice-President and the term of office of person elected to fill casual vacancy.",
+        "kind": "title_differs_from_contents"
+      },
+      {
+        "article": "68",
+        "joined": "Vice-President",
+        "kind": "hyphen_line_join"
+      },
+      {
+        "article": "352",
+        "kind": "note_cites_ibid"
+      },
+      {
+        "article": "356",
+        "kind": "note_cites_ibid"
+      }
+    ],
+    "isolated": [
+      {
+        "item": "Article 60",
+        "pdf_pages": [
+          59,
+          60
+        ],
+        "reason": "the oath's alternatives are printed stacked; no faithful text rule",
+        "status": "visual verification"
+      },
+      {
+        "item": "Article 69",
+        "pdf_pages": [
+          62
+        ],
+        "reason": "the oath's alternatives are printed stacked; no faithful text rule",
+        "status": "visual verification"
+      },
+      {
+        "item": "Second Schedule",
+        "pdf_pages": [
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299
+        ],
+        "reason": "a Schedule of salaries and allowances, not Articles",
+        "status": "visual verification"
+      },
+      {
+        "item": "Third Schedule",
+        "pdf_pages": [
+          300,
+          301,
+          302,
+          303
+        ],
+        "reason": "forms of oaths and affirmations, printed as forms",
+        "status": "visual verification"
+      },
+      {
+        "item": "Tenth Schedule",
+        "pdf_pages": [
+          376,
+          377,
+          378,
+          379
+        ],
+        "reason": "a Schedule of paragraphs, not Articles",
+        "status": "visual verification"
+      },
+      {
+        "item": "Articles 70-73",
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "reason": "extraction refused: Article 71: no heading found",
+        "status": "visual verification"
+      },
+      {
+        "item": "Articles 85-88",
+        "pdf_pages": [
+          71,
+          72
+        ],
+        "reason": "extraction refused: Article 85: no heading found",
+        "status": "visual verification"
+      },
+      {
+        "item": "Article 123",
+        "pdf_pages": [
+          87,
+          88
+        ],
+        "reason": "extraction refused: PDF page 87: note text before any note label",
+        "status": "visual verification"
+      }
+    ],
+    "output": {
+      "numbers": [
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "352",
+        "356",
+        "360"
+      ],
+      "path": "backend/data/processed/pm_sources_draft.jsonl",
+      "records": 24,
+      "sha256": "dbbcaa315d4a786eccf615bdca26276ab323c4ab67630b644f224db95e45cad0"
+    },
+    "pages": "PDF pages; any reference page in a record is derived (PDF page - 31)",
+    "sections": [
+      {
+        "name": "Articles 54-59",
+        "numbers": [
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59"
+        ],
+        "result": "extracted"
+      },
+      {
+        "name": "Articles 61-68",
+        "numbers": [
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68"
+        ],
+        "result": "extracted"
+      },
+      {
+        "name": "Articles 70-73",
+        "result": "isolated"
+      },
+      {
+        "name": "Articles 85-88",
+        "result": "isolated"
+      },
+      {
+        "name": "Articles 111-117",
+        "numbers": [
+          "111",
+          "112",
+          "113",
+          "114",
+          "115",
+          "116",
+          "117"
+        ],
+        "result": "extracted"
+      },
+      {
+        "name": "Article 123",
+        "result": "isolated"
+      },
+      {
+        "name": "Article 352",
+        "numbers": [
+          "352"
+        ],
+        "result": "extracted"
+      },
+      {
+        "name": "Article 356",
+        "numbers": [
+          "356"
+        ],
+        "result": "extracted"
+      },
+      {
+        "name": "Article 360",
+        "numbers": [
+          "360"
+        ],
+        "result": "extracted"
+      }
+    ],
+    "source": {
+      "sha256": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b"
+    },
+    "status": "draft extraction, unreviewed; not verified, not published (owner, 2026-10-19)"
   }
 }

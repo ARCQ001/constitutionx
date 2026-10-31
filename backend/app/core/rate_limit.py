@@ -88,6 +88,14 @@ PROGRESS_WRITE = RateLimitGroup(
 QUIZ_ATTEMPT = RateLimitGroup(
     "quiz_attempt", HashPurpose.RL_QUIZ_ATTEMPT, (Window(20, 60), Window(120, 3_600))
 )
+ROLE_PLAY_DECISION = RateLimitGroup(
+    "role_play_decision", HashPurpose.RL_ROLE_PLAY_DECISION, (Window(60, 3_600),)
+)
+AI_TEACHER = RateLimitGroup(
+    "ai_teacher", HashPurpose.RL_AI_TEACHER, (Window(20, 3_600), Window(200, 86_400))
+)
+AI_DOCUMENT = RateLimitGroup("ai_document", HashPurpose.RL_AI_DOCUMENT, (Window(5, 86_400),))
+SCENARIO = RateLimitGroup("scenario", HashPurpose.RL_SCENARIO, (Window(15, 3_600),))
 
 # KEYS[i] is window i's sorted set. ARGV[1] is now (ms), ARGV[2] this request's
 # entry id (S4-D10), and ARGV[1 + 2i], ARGV[2 + 2i] window i's limit and length
@@ -265,6 +273,22 @@ class RateLimiter:
     async def check_quiz_attempt(self, user_id: uuid.UUID) -> None:
         """Per user: after authentication and validation, before any idempotency lookup."""
         await self._check(QUIZ_ATTEMPT, str(user_id))
+
+    async def check_role_play_decision(self, user_id: uuid.UUID) -> None:
+        """Per user, 60 per hour (§9.6): before any idempotency lookup, so replays count."""
+        await self._check(ROLE_PLAY_DECISION, str(user_id))
+
+    async def check_ai_teacher(self, user_id: uuid.UUID) -> None:
+        """Per user, 20 per hour and 200 per day (§9.6), before any model call."""
+        await self._check(AI_TEACHER, str(user_id))
+
+    async def check_ai_document(self, user_id: uuid.UUID) -> None:
+        """Per user, 5 uploads per day (§9.6 v3.5), before the body is read into Redis."""
+        await self._check(AI_DOCUMENT, str(user_id))
+
+    async def check_scenario(self, user_id: uuid.UUID) -> None:
+        """Per user, 15 per hour (§9.6 "Scenario Engine"), before any model call."""
+        await self._check(SCENARIO, str(user_id))
 
     async def _check(self, group: RateLimitGroup, subject: str) -> None:
         if not self._enabled:

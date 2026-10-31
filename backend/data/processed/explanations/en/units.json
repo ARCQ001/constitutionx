@@ -1,0 +1,869 @@
+[
+ {
+  "key": "preamble",
+  "body": {
+   "goal": "Understand what the Preamble says about who made the Constitution and what it aims to secure.",
+   "explanation": "The Preamble opens with \"WE, THE PEOPLE OF INDIA\": the people resolve to constitute India into a Sovereign Socialist Secular Democratic Republic and adopt, enact and give the Constitution to themselves, in the Constituent Assembly on 26 November 1949. It names the aims to be secured for all citizens: justice (social, economic and political); liberty of thought, expression, belief, faith and worship; equality of status and of opportunity; and fraternity, assuring the dignity of the individual and the unity and integrity of the Nation. The edition's notes record that \"SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC\" and \"unity and integrity of the Nation\" were substituted by the Constitution (Forty-second Amendment) Act, 1976, for the earlier wording.",
+   "who": [
+    "The people of India, in whose name the Constitution is given",
+    "All citizens, for whom its aims are to be secured"
+   ],
+   "conditions": [
+    "The Preamble states aims; the Articles that follow set out the rules that carry them out.",
+    "Two phrases were substituted by the Forty-second Amendment, as the printed notes record."
+   ],
+   "example": "Suppose a student asks what \"equality of opportunity\" in the Preamble leads to in practice. Articles 14 to 16 in Part III set out equality before law and equality of opportunity in public employment.",
+   "connections": [
+    {
+     "ref": "article:14",
+     "why": "Equality before law."
+    },
+    {
+     "ref": "article:19",
+     "why": "Freedoms of speech, expression and other liberties."
+    },
+    {
+     "ref": "article:25",
+     "why": "Freedom of conscience and religion."
+    },
+    {
+     "ref": "article:394",
+     "why": "When the Constitution came into force."
+    }
+   ],
+   "recap": "The Preamble records that the people of India gave themselves the Constitution, resolving to constitute India into a Sovereign Socialist Secular Democratic Republic and to secure to all its citizens justice, liberty and equality, and to promote among them fraternity."
+  },
+  "text_sha256": "1d11b93599922010718ed1113822a09b9e9ba8b3ca809a2202d8ce3af136e168"
+ },
+ {
+  "key": "schedule:first",
+  "body": {
+   "goal": "Know what the First Schedule lists and why it matters.",
+   "explanation": "The First Schedule, referred to in Articles 1 and 4, lists the States (Part I) and the Union territories (Part II), and describes the territory of each. Article 1 says the territory of India comprises the territories of the States, the Union territories in the First Schedule and other acquired territories. Laws under Articles 2 and 3 that form, alter or rename States amend this Schedule, as Article 4 provides.",
+   "who": [
+    "States and Union territories",
+    "Parliament, when it forms or changes States"
+   ],
+   "conditions": [
+    "Changes made by laws under Articles 2 and 3 are not amendments for Article 368 (Article 4(2))."
+   ],
+   "example": "Suppose Parliament passes a law creating a new State out of part of an existing one. The First Schedule is amended by that law to add the new State and redefine the old one.",
+   "connections": [
+    {
+     "ref": "article:1",
+     "why": "Name and territory of the Union."
+    },
+    {
+     "ref": "article:4",
+     "why": "Laws under Articles 2 and 3 amend this Schedule."
+    },
+    {
+     "ref": "schedule_part:first/I",
+     "why": "The States."
+    },
+    {
+     "ref": "schedule_part:first/II",
+     "why": "The Union territories."
+    },
+    {
+     "ref": "article:2",
+     "why": "Admission or establishment of new States."
+    },
+    {
+     "ref": "article:368",
+     "why": "Changes under Articles 2 and 3 are not amendments for this Article."
+    }
+   ],
+   "recap": "The First Schedule names the States and Union territories and describes their territories."
+  },
+  "text_sha256": "c59db7176e4f10d04628365e0fd4d16ac2131140a92033b42b9536f99de1b640"
+ },
+ {
+  "key": "schedule_part:first/I",
+  "body": {
+   "goal": "Understand how the First Schedule describes each State's territory.",
+   "explanation": "Part I lists the States, numbered 1 to 28 in this edition, each with a description of its territory. The descriptions mostly refer to earlier laws: the territory a Province or State comprised before the Constitution began, or the territories specified in a section of a reorganisation Act (for example, the States Reorganisation Act, 1956, or later Acts that created States). Several entries add or exclude territories under the Constitution (One Hundredth Amendment) Act, 2015, which concerns the India–Bangladesh boundary. Some entries are printed as omitted (asterisks), and the notes record when entries were added, renumbered or changed.",
+   "who": [
+    "Each State",
+    "Parliament, which changes State territories by law"
+   ],
+   "conditions": [
+    "A territory description is read with the law it refers to.",
+    "Entries printed with asterisks are omitted entries, as the notes explain."
+   ],
+   "example": "Suppose someone wants to know which areas form a State created in 2000. Its entry refers to a section of the reorganisation Act that created it, which specifies the territories.",
+   "connections": [
+    {
+     "ref": "schedule:first",
+     "why": "The Schedule this Part belongs to."
+    },
+    {
+     "ref": "article:3",
+     "why": "Formation of new States and alteration of areas."
+    },
+    {
+     "ref": "appendix:I",
+     "why": "The One Hundredth Amendment Act referred to in some entries."
+    }
+   ],
+   "recap": "Part I lists the 28 States and describes each State's territory, mostly by reference to earlier laws."
+  },
+  "text_sha256": "0a9008839567a7cc04f82f942376b1bb3b1f7489f22d2659805a6a2e8908ca79"
+ },
+ {
+  "key": "schedule_part:first/II",
+  "body": {
+   "goal": "Understand how the First Schedule describes the Union territories.",
+   "explanation": "Part II lists the Union territories, each with a description of its territory, mostly by reference to the area before the Constitution began or to sections of later Acts (for example, the Goa, Daman and Diu Reorganisation Act, 1987, the Punjab Reorganisation Act, 1966, and the Jammu and Kashmir Reorganisation Act, 2019). The printed list includes Delhi, the Andaman and Nicobar Islands, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Chandigarh, Jammu and Kashmir, and Ladakh. Some entries are printed as omitted, and the notes record the changes.",
+   "who": [
+    "Each Union territory",
+    "Parliament"
+   ],
+   "conditions": [
+    "A description is read with the law it refers to.",
+    "Union territories are administered under Part VIII."
+   ],
+   "example": "Suppose a reader wants the territory of Ladakh. Its entry refers to section 3 of the Jammu and Kashmir Reorganisation Act, 2019.",
+   "connections": [
+    {
+     "ref": "schedule:first",
+     "why": "The Schedule this Part belongs to."
+    },
+    {
+     "ref": "article:239",
+     "why": "Administration of Union territories."
+    },
+    {
+     "ref": "article:239AA",
+     "why": "Special provisions for Delhi."
+    }
+   ],
+   "recap": "Part II lists the Union territories and describes each one's territory, mostly by reference to Acts."
+  },
+  "text_sha256": "786c9b1fdfbc7935b153ef381cf568b1bb3f825138e5aff7673f1484e2c56597"
+ },
+ {
+  "key": "schedule:second",
+  "body": {
+   "goal": "Know what the Second Schedule covers.",
+   "explanation": "The Second Schedule, referred to in the Articles on salaries and allowances (including Articles 59, 65, 75, 97, 125, 148, 158, 164, 186 and 221), sets out the emoluments, allowances and privileges of the President and Governors (Part A), the presiding officers of the Houses (Part C), the Judges of the Supreme Court and High Courts (Part D), and the Comptroller and Auditor-General (Part E). Part B is printed as omitted. The amounts printed are the original figures; the edition's notes record later figures fixed by other laws, as at the dates the notes give.",
+   "who": [
+    "The President and Governors",
+    "Speakers, Chairmen and their deputies",
+    "Judges",
+    "The Comptroller and Auditor-General"
+   ],
+   "conditions": [
+    "The printed amounts are historical; read the notes for the later figures they record.",
+    "The notes are the edition's own record; this explanation does not independently confirm current figures."
+   ],
+   "example": "Suppose a reader sees \"10,000 rupees\" for the President. The note beside it records a later figure set by the Finance Act, 2018, so the printed figure is not the amount the note describes as current at that date.",
+   "connections": [
+    {
+     "ref": "article:59",
+     "why": "The President's emoluments."
+    },
+    {
+     "ref": "article:125",
+     "why": "Salaries of Supreme Court Judges."
+    },
+    {
+     "ref": "article:221",
+     "why": "Salaries of High Court Judges."
+    },
+    {
+     "ref": "schedule_part:second/PART_A",
+     "why": "President and Governors."
+    }
+   ],
+   "recap": "The Second Schedule sets the original emoluments and privileges of key offices; its notes record later figures."
+  },
+  "text_sha256": "4aab33e8c204e7c70113b84a78233fc84c1906ad42f24e552ab5bd4339e2af09"
+ },
+ {
+  "key": "schedule_part:second/PART_A",
+  "body": {
+   "goal": "Understand the provisions on the President's and Governors' emoluments.",
+   "explanation": "Part A provides for monthly emoluments of the President and Governors (printed as 10,000 rupees and 5,500 rupees), allowances like those paid to the Governor-General and provincial Governors before the Constitution, and the same privileges as they had. Whoever discharges the functions of the President or a Governor gets the same emoluments, allowances and privileges. The notes record later figures (five lakh and three lakh fifty thousand rupees, under the Finance Act, 2018, with effect from 1 January 2016).",
+   "who": [
+    "The President",
+    "Governors",
+    "A person discharging their functions"
+   ],
+   "conditions": [
+    "The printed amounts are original; the notes record later amounts as at their stated dates."
+   ],
+   "example": "Suppose the Vice-President acts as President for a period. Paragraph 4 entitles the Vice-President to the President's emoluments, allowances and privileges for that period.",
+   "connections": [
+    {
+     "ref": "article:59",
+     "why": "Conditions of the President's office."
+    },
+    {
+     "ref": "article:158",
+     "why": "Conditions of the Governor's office."
+    },
+    {
+     "ref": "article:65",
+     "why": "The Vice-President acting as President."
+    }
+   ],
+   "recap": "Part A sets the President's and Governors' emoluments and privileges; the notes record later figures."
+  },
+  "text_sha256": "79637d78cffd4033519502276903e3b7749b03f4c0e46a293aa76b72b8b3cf50"
+ },
+ {
+  "key": "schedule_part:second/PART_C",
+  "body": {
+   "goal": "Know the provisions on salaries of presiding officers.",
+   "explanation": "Part C provides that the Speaker of the House of the People and the Chairman of the Council of States get the salaries and allowances that were payable to the Speaker of the Constituent Assembly of the Dominion just before the commencement, and their deputies those of the Deputy Speaker of that Assembly. State presiding officers get those payable to the corresponding provincial officers; where a State had no Legislative Council before, the Governor determines what its Chairman and Deputy Chairman are paid.",
+   "who": [
+    "Speaker and Deputy Speaker of the House of the People",
+    "Chairman and Deputy Chairman of the Council of States",
+    "State presiding officers",
+    "Governors"
+   ],
+   "conditions": [
+    "These are transitional rules tied to pre-1950 amounts; Articles 97 and 186 let Parliament and State Legislatures fix salaries by law."
+   ],
+   "example": "Suppose a State created a new Legislative Council where its Province had none. The Governor would determine its Chairman's salary under paragraph 8 until a law provides otherwise.",
+   "connections": [
+    {
+     "ref": "article:97",
+     "why": "Salaries of Parliament's presiding officers."
+    },
+    {
+     "ref": "article:186",
+     "why": "Salaries of State presiding officers."
+    }
+   ],
+   "recap": "Part C sets presiding officers' salaries by reference to pre-1950 amounts until law provides otherwise."
+  },
+  "text_sha256": "d126ab9029e9cd5e662a2c20fa93b6586e4855073eb10ac9448bf172506de465"
+ },
+ {
+  "key": "schedule_part:second/PART_D",
+  "body": {
+   "goal": "Understand the provisions on Judges' salaries and conditions.",
+   "explanation": "Part D sets the printed monthly salaries of the Chief Justice and other Judges of the Supreme Court and of High Courts, and reduces salary by any pension a Judge already receives for previous government service (including commuted pension and retirement gratuity). Supreme Court Judges get an official residence rent-free, travel allowances, and leave and pension rights carried over from the Federal Court rules; Judges who came from the Federal Court or provincial High Courts received special pay making up any difference. Paragraph 11 defines \"Chief Justice\" (including acting) and \"actual service\". The notes record later salary figures fixed by the High Court and Supreme Court Judges (Salaries and Conditions of Service) Amendment Act, 2018. The page prints \"Any\" at the end of the Chief Justice row; the reader places it with \"other Judge\", where it belongs.",
+   "who": [
+    "Judges of the Supreme Court and High Courts",
+    "Chief Justices",
+    "Judges receiving a pension for earlier service"
+   ],
+   "conditions": [
+    "Salary is reduced by the amount of any pension (or its commuted part or gratuity equivalent) for earlier service.",
+    "Printed figures are original; the notes record later figures as at their dates."
+   ],
+   "example": "Suppose a person appointed to a High Court already receives a pension for earlier State service. The proviso reduces the Judge's salary by that pension.",
+   "connections": [
+    {
+     "ref": "article:125",
+     "why": "Salaries of Supreme Court Judges."
+    },
+    {
+     "ref": "article:221",
+     "why": "Salaries of High Court Judges."
+    },
+    {
+     "ref": "article:374",
+     "why": "Federal Court Judges becoming Supreme Court Judges."
+    }
+   ],
+   "recap": "Part D sets Judges' salaries and conditions, reduces salary by earlier pensions, and records later figures in the notes."
+  },
+  "text_sha256": "3c903033bfa3b8768384d8ea3248b16a7510aaf8185496918ed13ba62617ff03"
+ },
+ {
+  "key": "schedule_part:second/PART_E",
+  "body": {
+   "goal": "Know the provisions on the Comptroller and Auditor-General's salary and service.",
+   "explanation": "Part E provides a monthly salary for the Comptroller and Auditor-General (printed as four thousand rupees), special pay for the Auditor-General who became CAG in 1950 to make up the difference from his earlier salary, and that leave, pension and other conditions follow the rules that applied to the Auditor-General before the commencement, with references to the Governor-General read as the President.",
+   "who": [
+    "The Comptroller and Auditor-General of India"
+   ],
+   "conditions": [
+    "The printed salary is the original figure."
+   ],
+   "example": "Suppose a reader wonders whose rules govern the CAG's leave. Paragraph 12(3) applies the rules that governed the Auditor-General before 1950, with the President in place of the Governor-General.",
+   "connections": [
+    {
+     "ref": "article:148",
+     "why": "The Comptroller and Auditor-General."
+    },
+    {
+     "ref": "article:377",
+     "why": "The Auditor-General becoming CAG."
+    }
+   ],
+   "recap": "Part E sets the CAG's original salary and carries over the pre-1950 service rules."
+  },
+  "text_sha256": "599956e8d529a9edadada487e170db9db2a4e26e79b7aac034afd3e8d7835f59"
+ },
+ {
+  "key": "schedule:third",
+  "body": {
+   "goal": "Understand the forms of oaths and affirmations.",
+   "explanation": "The Third Schedule, referred to in Articles 75(4), 99, 124(6), 148(2), 164(3), 188 and 219, gives the exact words of the oaths or affirmations for Union Ministers (office and secrecy), candidates for and members of Parliament, Judges of the Supreme Court and the Comptroller and Auditor-General, State Ministers, candidates for and members of State Legislatures, and Judges of High Courts. Each form lets the person either \"swear in the name of God\" or \"solemnly affirm\"; the page prints the two choices one above the other, and the reader shows them as a choice within the sentence. Each form commits the person to bear true faith and allegiance to the Constitution and uphold India's sovereignty and integrity, with duties specific to the office.",
+   "who": [
+    "Ministers",
+    "Members and candidates of Parliament and State Legislatures",
+    "Judges",
+    "The Comptroller and Auditor-General"
+   ],
+   "conditions": [
+    "The person chooses to swear in the name of God or to solemnly affirm.",
+    "The President's, Vice-President's and Governor's oaths are in Articles 60, 69 and 159, not here."
+   ],
+   "example": "Suppose a newly elected member does not wish to take a religious oath. The form allows the member to solemnly affirm instead, with the same commitments.",
+   "connections": [
+    {
+     "ref": "article:75",
+     "why": "Oath of Union Ministers."
+    },
+    {
+     "ref": "article:99",
+     "why": "Oath of members of Parliament."
+    },
+    {
+     "ref": "article:124",
+     "why": "Oath of Supreme Court Judges."
+    },
+    {
+     "ref": "article:188",
+     "why": "Oath of members of State Legislatures."
+    },
+    {
+     "ref": "article:60",
+     "why": "The President's oath is in Article 60, not here."
+    }
+   ],
+   "recap": "The Third Schedule gives the oath forms for Ministers, legislators, Judges and the CAG, each allowing an oath or an affirmation."
+  },
+  "text_sha256": "f88203aff63d24a8017aecbe2870120c61c1790eeda5a184e8237245f5512d73"
+ },
+ {
+  "key": "schedule:fourth",
+  "body": {
+   "goal": "Know how seats in the Council of States are allotted.",
+   "explanation": "The Fourth Schedule, referred to in Articles 4(1) and 80(2), allots to each State and Union territory listed the number of seats it has in the Council of States. The table lists 31 entries in this edition, from Andhra Pradesh (11) to Jammu and Kashmir (4), and prints a total of 233. One entry is printed as omitted, and the notes record how entries were renumbered and changed as States were reorganised.",
+   "who": [
+    "States and Union territories",
+    "Members of the Council of States",
+    "Parliament"
+   ],
+   "conditions": [
+    "Article 80(2) says seats are allotted in accordance with this Schedule.",
+    "Laws reorganising States may change it under Article 4."
+   ],
+   "example": "Suppose a reader asks how many members Uttar Pradesh sends to the Council of States. The table allots 31 seats to Uttar Pradesh.",
+   "connections": [
+    {
+     "ref": "article:80",
+     "why": "Composition of the Council of States."
+    },
+    {
+     "ref": "article:4",
+     "why": "Laws reorganising States may amend this Schedule."
+    }
+   ],
+   "recap": "The Fourth Schedule allots Council of States seats to each State and Union territory, 233 in all as printed."
+  },
+  "text_sha256": "d3b0b5e695026b7f3511339979e1b2feb429989d5590902cd742575eb3e0098f"
+ },
+ {
+  "key": "schedule:fifth",
+  "body": {
+   "goal": "Understand the Fifth Schedule on Scheduled Areas and Scheduled Tribes.",
+   "explanation": "The Fifth Schedule, under Article 244(1), provides for the administration and control of Scheduled Areas and Scheduled Tribes in States other than Assam, Meghalaya, Tripura and Mizoram (which the Sixth Schedule covers). Part A sets the general rules and the Governor's annual report; Part B provides for Tribes Advisory Councils and the Governor's special law and regulation powers; Part C lets the President declare and change Scheduled Areas; and Part D lets Parliament amend the Schedule by ordinary law.",
+   "who": [
+    "States with Scheduled Areas",
+    "Governors and the President",
+    "Scheduled Tribes"
+   ],
+   "conditions": [
+    "It does not apply to Assam, Meghalaya, Tripura and Mizoram.",
+    "Amendments by Parliament under Part D are not Article 368 amendments."
+   ],
+   "example": "Suppose a State has tribal areas declared as Scheduled Areas. The Governor reports on them each year, and a Tribes Advisory Council advises on tribal welfare.",
+   "connections": [
+    {
+     "ref": "article:244",
+     "why": "Administration of Scheduled and tribal areas."
+    },
+    {
+     "ref": "schedule:sixth",
+     "why": "Tribal areas in the four north-eastern States."
+    },
+    {
+     "ref": "article:339",
+     "why": "Union control over Scheduled Areas."
+    },
+    {
+     "ref": "article:368",
+     "why": "Amendments under paragraph 7 are not amendments for this Article."
+    }
+   ],
+   "recap": "The Fifth Schedule governs Scheduled Areas and Tribes outside the four north-eastern States, through the Governor, the President and Tribes Advisory Councils."
+  },
+  "text_sha256": "fd83dbfea89dcdbb20a24b464a24ea118542e352f74a70b5bfbe29b00826e286"
+ },
+ {
+  "key": "schedule_part:fifth/PART_A",
+  "body": {
+   "goal": "Know the general rules of the Fifth Schedule.",
+   "explanation": "Part A says that \"State\" in the Fifth Schedule does not include Assam, Meghalaya, Tripura and Mizoram; that a State's executive power extends to its Scheduled Areas, subject to the Schedule; and that the Governor of each State with Scheduled Areas reports to the President on their administration every year or when required, while the Union's executive power extends to directing the State on that administration.",
+   "who": [
+    "Governors",
+    "The President",
+    "State Governments"
+   ],
+   "conditions": [
+    "The Governor reports annually or when the President requires.",
+    "The Union may give directions on the administration of Scheduled Areas."
+   ],
+   "example": "Suppose the President is concerned about land alienation in a Scheduled Area. The Governor's report informs the Union, which may then give the State directions.",
+   "connections": [
+    {
+     "ref": "schedule:fifth",
+     "why": "The Schedule this Part belongs to."
+    },
+    {
+     "ref": "article:339",
+     "why": "Union control over Scheduled Areas."
+    }
+   ],
+   "recap": "Part A excludes four north-eastern States, extends State executive power to Scheduled Areas, and requires the Governor's report to the President."
+  },
+  "text_sha256": "4669903658ebf64c5f8e533db2a850e7b2b531d654c25693ea6b8116abde3c00"
+ },
+ {
+  "key": "schedule_part:fifth/PART_B",
+  "body": {
+   "goal": "Understand Tribes Advisory Councils and the Governor's powers over Scheduled Areas.",
+   "explanation": "Paragraph 4 sets up a Tribes Advisory Council in each State with Scheduled Areas (and, if the President directs, in a State with Scheduled Tribes but no Scheduled Areas), of up to twenty members, about three-fourths of them Scheduled Tribe members of the State Assembly. It advises on matters of tribal welfare the Governor refers. Paragraph 5 lets the Governor direct by notification that an Act of Parliament or the State Legislature does not apply, or applies with changes, to a Scheduled Area, even retrospectively; and make regulations for peace and good government, for example restricting land transfer among Scheduled Tribes, regulating land allotment, and regulating money-lending to them. Regulations may amend applicable laws, need the President's assent, and need prior consultation with the Tribes Advisory Council where one exists.",
+   "who": [
+    "Governors",
+    "Tribes Advisory Councils",
+    "Scheduled Tribes",
+    "The President"
+   ],
+   "conditions": [
+    "Regulations have no effect until the President assents.",
+    "The Tribes Advisory Council must be consulted before a regulation, where it exists."
+   ],
+   "example": "Suppose moneylenders charge tribal farmers unfair rates in a Scheduled Area. The Governor could make a regulation controlling money-lending there, after consulting the Council and with the President's assent.",
+   "connections": [
+    {
+     "ref": "schedule:fifth",
+     "why": "The Schedule this Part belongs to."
+    },
+    {
+     "ref": "article:342",
+     "why": "Who are Scheduled Tribes."
+    }
+   ],
+   "recap": "Part B creates Tribes Advisory Councils and lets the Governor adapt laws and make protective regulations, subject to the President's assent."
+  },
+  "text_sha256": "79803faf6d6b06cb38e5723e279f36394af66e38ba4ed96b5a39db9aa3f6f1de"
+ },
+ {
+  "key": "schedule_part:fifth/PART_C",
+  "body": {
+   "goal": "Know how Scheduled Areas are declared and changed.",
+   "explanation": "Paragraph 6 says \"Scheduled Areas\" are the areas the President declares by order. The President may later remove an area, increase an area after consulting the Governor, rectify boundaries, declare new territory a Scheduled Area when States change, or rescind orders and make fresh ones after consulting the Governor. Otherwise an order cannot be varied by a later order.",
+   "who": [
+    "The President",
+    "Governors"
+   ],
+   "conditions": [
+    "Increasing an area or making fresh orders requires consulting the Governor.",
+    "Boundary changes are only by way of rectification."
+   ],
+   "example": "Suppose a State's tribal population lives in villages just outside an existing Scheduled Area. The President could increase the area after consulting the Governor.",
+   "connections": [
+    {
+     "ref": "schedule:fifth",
+     "why": "The Schedule this Part belongs to."
+    },
+    {
+     "ref": "article:244",
+     "why": "Administration of Scheduled Areas."
+    }
+   ],
+   "recap": "The President declares, extends, rectifies and redefines Scheduled Areas by order, consulting the Governor for increases and fresh orders."
+  },
+  "text_sha256": "512adb727db8675cf49fa5cdc9333cd6f92fe10a6c84cb7233cb34c791982b16"
+ },
+ {
+  "key": "schedule_part:fifth/PART_D",
+  "body": {
+   "goal": "Know how the Fifth Schedule is amended.",
+   "explanation": "Paragraph 7 lets Parliament, by law, add to, vary or repeal any provision of the Fifth Schedule. References to the Schedule are then read as references to it as amended, and such a law is not an amendment of the Constitution for Article 368.",
+   "who": [
+    "Parliament"
+   ],
+   "conditions": [
+    "The special procedure of Article 368 does not apply to these laws."
+   ],
+   "example": "Suppose Parliament wants to change the maximum size of Tribes Advisory Councils. It could do so by an ordinary law under paragraph 7.",
+   "connections": [
+    {
+     "ref": "article:368",
+     "why": "Not an amendment for this Article."
+    },
+    {
+     "ref": "schedule:fifth",
+     "why": "The Schedule this Part belongs to."
+    }
+   ],
+   "recap": "Parliament may amend the Fifth Schedule by ordinary law, outside Article 368."
+  },
+  "text_sha256": "7f6d7239a7fc616eb1fff2f5e428bd8910678403a8c3a484d033d68d7dd17c15"
+ },
+ {
+  "key": "schedule:sixth",
+  "body": {
+   "goal": "Understand the Sixth Schedule on tribal areas in Assam, Meghalaya, Tripura and Mizoram.",
+   "explanation": "The Sixth Schedule, under Articles 244(2) and 275(1), sets up self-governing autonomous districts and autonomous regions in the tribal areas of Assam, Meghalaya, Tripura and Mizoram, each with an elected council that makes laws on listed subjects, runs village courts, manages funds, collects land revenue and certain taxes, and shares mineral royalties. The Governor keeps supervisory powers, including appointing Commissions, annulling council acts and dissolving councils. Its major sections are explained below.",
+   "who": [
+    "District Councils and Regional Councils",
+    "Tribal people of the autonomous districts",
+    "Governors of the four States",
+    "Parliament and the State Legislatures"
+   ],
+   "conditions": [
+    "It applies only to the tribal areas listed in paragraph 20.",
+    "Parliament may amend it by law outside Article 368 (paragraph 21)."
+   ],
+   "example": "Suppose a District Council wants to regulate shifting cultivation in its district. Paragraph 3 lets it make laws on that subject, subject to the Governor's assent.",
+   "connections": [
+    {
+     "ref": "article:244",
+     "why": "Administration of tribal areas."
+    },
+    {
+     "ref": "article:275",
+     "why": "Grants for the development of these areas."
+    },
+    {
+     "ref": "schedule:fifth",
+     "why": "Scheduled Areas elsewhere."
+    }
+   ],
+   "recap": "The Sixth Schedule gives tribal areas in four north-eastern States autonomous councils with law-making, judicial and financial powers, under the Governor's supervision.",
+   "sections": [
+    {
+     "heading": "Paragraphs 1–2: autonomous districts, regions and councils",
+     "explanation": "The tribal areas listed in paragraph 20 are autonomous districts; the Governor may divide a district into autonomous regions and change their areas or names. Each district has a District Council of not more than thirty members, at most four nominated by the Governor and the rest elected by adult suffrage; each region has a Regional Council. Councils are bodies corporate."
+    },
+    {
+     "heading": "Paragraphs 3–6: law-making, justice and schools",
+     "explanation": "Councils may make laws on land, forests (other than reserved forests), canals, shifting cultivation, village administration, inheritance, marriage, social customs and similar subjects, which take effect with the Governor's assent. They may set up village councils and courts for suits and cases between tribal parties, with appeals as provided, and the Governor may confer powers under the civil and criminal procedure codes. District Councils may establish primary schools, dispensaries, markets, roads and similar facilities."
+    },
+    {
+     "heading": "Paragraphs 7–10: funds, taxes, minerals and money-lending",
+     "explanation": "Each district and region has a Fund. Councils may assess and collect land revenue and levy taxes on professions, animals, vehicles, entry of goods into markets, and similar items. A share of royalties from mineral licences and leases in a district goes to its District Council, as agreed with the State. District Councils may regulate money-lending and trading by non-tribal people."
+    },
+    {
+     "heading": "Paragraphs 11–13: publication and application of laws, finances",
+     "explanation": "Council laws, rules and regulations are published in the Official Gazette. Paragraphs 12, 12A, 12AA and 12B govern how Acts of Parliament and of the State Legislatures apply to autonomous districts in Assam, Meghalaya, Tripura and Mizoram. Estimated receipts and expenditure for autonomous districts are shown separately in the State's annual financial statement."
+    },
+    {
+     "heading": "Paragraphs 14–17 and 19: supervision, elections and transition",
+     "explanation": "The Governor may appoint a Commission to report on the administration of autonomous districts and regions, annul or suspend a council act or resolution likely to endanger India's safety or public order, and dissolve a council on a Commission's recommendation. Paragraph 17 governs how constituencies are formed in these districts, and paragraph 19 made transitional arrangements after 1950."
+    },
+    {
+     "heading": "Paragraphs 20–21: the tribal areas and amendment",
+     "explanation": "Paragraph 20's table lists the tribal areas in Assam, Meghalaya, Tripura and Mizoram (Parts I, II, IIA and III). Paragraphs 20A to 20C make special provision for Mizoram and the Governor's discretion in certain functions. Paragraph 21 lets Parliament amend the Schedule by ordinary law, not counted as an Article 368 amendment."
+    }
+   ]
+  },
+  "text_sha256": "f99f8ce2b6c32865c26614146096586f37b3a89e203077994954ff8c622e5432"
+ },
+ {
+  "key": "schedule:seventh",
+  "body": {
+   "goal": "Understand how the Seventh Schedule divides law-making subjects.",
+   "explanation": "The Seventh Schedule, under Article 246, contains three lists of subjects. List I (Union List) covers subjects on which only Parliament may make laws; List II (State List) covers subjects on which only State Legislatures may make laws, subject to the exceptions the Constitution provides; and List III (Concurrent List) covers subjects on which both may make laws, with Parliament's law prevailing in a conflict under Article 254. Subjects not in any list fall to Parliament under Article 248.",
+   "who": [
+    "Parliament",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Article 246 gives the Lists their effect.",
+    "Parliament may legislate on State List subjects in the situations Articles 249 to 253 allow."
+   ],
+   "example": "Suppose a State wants to make a law on police. Police is a State List subject, so the State Legislature may make that law.",
+   "connections": [
+    {
+     "ref": "article:246",
+     "why": "Gives the three Lists their effect."
+    },
+    {
+     "ref": "article:248",
+     "why": "Residuary powers of Parliament."
+    },
+    {
+     "ref": "article:254",
+     "why": "Conflicts on Concurrent List subjects."
+    },
+    {
+     "ref": "schedule_part:seventh/List_I",
+     "why": "The Union List."
+    },
+    {
+     "ref": "article:249",
+     "why": "Parliament legislating on State List matters in the national interest."
+    }
+   ],
+   "recap": "The Seventh Schedule's three Lists divide law-making subjects between Parliament, the States, and both."
+  },
+  "text_sha256": "20655d27da03700955de0f70736037b7f715a47fd7c72e7764af437d4fcd7afe"
+ },
+ {
+  "key": "schedule_part:seventh/List_I",
+  "body": {
+   "goal": "Know what the Union List covers.",
+   "explanation": "List I, the Union List, has entries numbered from 1 to 97 (with some added entries such as 2A, and some printed as omitted). They include defence and the armed forces, foreign affairs and treaties, citizenship, railways, national highways and waterways, shipping, airways, posts and telecommunications, currency and the Reserve Bank, banking, insurance, foreign trade, inter-State trade, major industries and mines declared by Parliament, the census, the Union's services, elections to Parliament and the offices of President and Vice-President, and taxes such as income tax (other than on agricultural income), customs and corporation tax.",
+   "who": [
+    "Parliament",
+    "The Union Government"
+   ],
+   "conditions": [
+    "Only Parliament may make laws on these subjects (Article 246(1)).",
+    "Some entries apply only where Parliament declares a matter to be of national importance or in the public interest."
+   ],
+   "example": "Suppose a State wanted to issue its own currency. Currency is a Union List subject, so only Parliament may make law on it.",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "The Schedule this List belongs to."
+    },
+    {
+     "ref": "article:246",
+     "why": "Parliament's exclusive power."
+    }
+   ],
+   "recap": "The Union List covers subjects such as defence, foreign affairs, currency and national transport, for Parliament alone."
+  },
+  "text_sha256": "052a664130cc612424688b0eb35591ee3df42a911463d1f365c4629688ca1f30"
+ },
+ {
+  "key": "schedule_part:seventh/List_II",
+  "body": {
+   "goal": "Know what the State List covers.",
+   "explanation": "List II, the State List, has entries numbered from 1 to 66, some printed as omitted. They include public order and police, local government, public health and sanitation, agriculture, water, land and land revenue, fisheries, State public services, markets and fairs, State elections, and State taxes such as those on agricultural income, lands and buildings, and alcoholic liquor. Entries here are subject to the Union List and the Concurrent List where they say so.",
+   "who": [
+    "State Legislatures",
+    "State Governments"
+   ],
+   "conditions": [
+    "State power is exclusive, but Parliament may legislate on these subjects in the cases Articles 249 to 253 allow.",
+    "Some entries are expressly subject to entries in List I or List III."
+   ],
+   "example": "Suppose a State wants to change how its land revenue is assessed. Land revenue is in the State List, so the State Legislature may do so.",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "The Schedule this List belongs to."
+    },
+    {
+     "ref": "article:249",
+     "why": "Parliament legislating on State subjects in the national interest."
+    },
+    {
+     "ref": "article:250",
+     "why": "Parliament legislating on State subjects during an emergency."
+    }
+   ],
+   "recap": "The State List covers subjects such as police, public health, agriculture and land, for State Legislatures."
+  },
+  "text_sha256": "cbdca77d25cb79a5ab8736af0941f14975c6bcb72bc9d375293ae50aa62c1219"
+ },
+ {
+  "key": "schedule_part:seventh/List_III",
+  "body": {
+   "goal": "Know what the Concurrent List covers.",
+   "explanation": "List III, the Concurrent List, has entries numbered from 1 to 47 (with added entries such as 11A and 17A). They include criminal law and procedure, preventive detention for certain purposes, marriage and divorce, contracts, bankruptcy, trusts, forests, protection of wild animals, population control and family planning, education (including technical and medical education and universities, subject to certain Union List entries), economic and social planning, trade unions, labour welfare, and price control. Both Parliament and State Legislatures may make laws on these subjects.",
+   "who": [
+    "Parliament",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Where a State law is repugnant to a Parliamentary law on a Concurrent subject, Article 254 decides which prevails."
+   ],
+   "example": "Suppose Parliament and a State both pass laws on the same aspect of marriage. Article 254 generally makes the Parliamentary law prevail, unless the State law has the President's assent as that Article provides.",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "The Schedule this List belongs to."
+    },
+    {
+     "ref": "article:254",
+     "why": "Inconsistency between Union and State laws."
+    }
+   ],
+   "recap": "The Concurrent List covers subjects such as criminal law, marriage, forests and education, open to both Parliament and the States."
+  },
+  "text_sha256": "81feb7a97163ac3517448868d8bf40073c668585012a4aa307f733dbd8d6eaee"
+ },
+ {
+  "key": "schedule:eighth",
+  "body": {
+   "goal": "Know the languages listed in the Eighth Schedule.",
+   "explanation": "The Eighth Schedule, referred to in Articles 344(1) and 351, lists 22 languages: Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santhali, Sindhi, Tamil, Telugu and Urdu. The Official Language Commission includes members representing these languages, and Hindi's development draws on them. The notes record when languages were added and entries renumbered.",
+   "who": [
+    "Speakers of the listed languages",
+    "The Official Language Commission",
+    "The Union"
+   ],
+   "conditions": [
+    "Inclusion here is for the purposes the referring Articles give; it is not the same as being an official language."
+   ],
+   "example": "Suppose a reader asks whether Santhali is listed. It is entry 18, added by a later amendment as the notes record.",
+   "connections": [
+    {
+     "ref": "article:344",
+     "why": "The Official Language Commission."
+    },
+    {
+     "ref": "article:351",
+     "why": "Development of Hindi drawing on these languages."
+    }
+   ],
+   "recap": "The Eighth Schedule lists 22 languages used for the language Commission and the development of Hindi."
+  },
+  "text_sha256": "25b365ac119154a89ba0eb75548c618e4439e827c800d701c3d9638a6b9d7d2c"
+ },
+ {
+  "key": "schedule:ninth",
+  "body": {
+   "goal": "Understand what the Ninth Schedule is and how it works with Article 31B.",
+   "explanation": "The Ninth Schedule is a list of Acts and Regulations, numbered up to 284 in this edition (a few printed as omitted). Most concern land reform, tenancy, ceilings on land holdings and abolition of intermediaries, with others on subjects such as essential commodities and industries. Under Article 31B, as printed, none of these Acts or their provisions is to be treated as void on the ground that it is inconsistent with, or takes away or abridges, any of the rights in Part III. The notes record which amendment added each group of entries. Its major parts are explained below.",
+   "who": [
+    "Parliament and State Legislatures whose Acts are listed",
+    "People affected by those Acts"
+   ],
+   "conditions": [
+    "The protection is the one Article 31B states; read it with that Article.",
+    "A law is protected only if it is listed here, by amendment of the Constitution."
+   ],
+   "example": "Suppose a listed land ceiling Act is challenged as taking away a Part III right. Article 31B says the Act is not void on that ground because it is in the Ninth Schedule.",
+   "connections": [
+    {
+     "ref": "article:31B",
+     "why": "Gives the listed Acts their protection."
+    },
+    {
+     "ref": "article:31A",
+     "why": "Saving of laws on acquisition of estates."
+    },
+    {
+     "ref": "article:13",
+     "why": "Laws inconsistent with fundamental rights."
+    }
+   ],
+   "recap": "The Ninth Schedule lists Acts, mostly on land reform, that Article 31B protects from challenge for inconsistency with Part III.",
+   "sections": [
+    {
+     "heading": "Entries 1–20: the first lists (1951 and 1955)",
+     "explanation": "The First Amendment Act, 1951, added entries 1 to 13, mainly State laws abolishing zamindari and similar tenures. The Fourth Amendment Act, 1955, added entries 14 to 20, including rehabilitation and insurance provisions."
+    },
+    {
+     "heading": "Entries 21 onwards: later additions",
+     "explanation": "Later amendments, as the notes record entry by entry, added State land reform and ceiling laws, tenancy laws and some Central Acts. A few entries are printed as omitted, and their notes record which amendment removed them."
+    }
+   ]
+  },
+  "text_sha256": "39d1384858cc1ea129ff78ecb0bc5aeb425731b6cd0d71956f40fa796aea2e80"
+ },
+ {
+  "key": "schedule:tenth",
+  "body": {
+   "goal": "Understand disqualification for defection.",
+   "explanation": "The Tenth Schedule, referred to in Articles 102(2) and 191(2), disqualifies a member of a House who belongs to a political party if the member voluntarily gives up its membership, or votes or abstains contrary to the party's direction without prior permission, unless the party condones it within fifteen days. An independent elected member who joins a party, and a nominated member who joins a party after six months, are also disqualified. There is no disqualification where the original party merges with another and at least two-thirds of the legislature party agree, and presiding officers who leave their party on election are protected. The Speaker or Chairman decides questions of disqualification, and those proceedings are treated as proceedings in the House. Paragraph 3 is printed as omitted, and the edition's note on paragraph 7 (bar on courts) says it has been declared invalid; read paragraph 7 with that note.",
+   "who": [
+    "Members of Parliament and State Legislatures",
+    "Political parties",
+    "Speakers and Chairmen"
+   ],
+   "conditions": [
+    "Voting against a direction disqualifies only if prior permission was not obtained and the party does not condone it within fifteen days.",
+    "The merger exception needs at least two-thirds of the legislature party.",
+    "Read paragraph 7 with the edition's note on it."
+   ],
+   "example": "Suppose a member votes against the party's direction on a Bill without permission, and the party does not condone it within fifteen days. The Speaker may decide that the member is disqualified.",
+   "connections": [
+    {
+     "ref": "article:102",
+     "why": "Disqualifications of members of Parliament."
+    },
+    {
+     "ref": "article:191",
+     "why": "Disqualifications of members of State Legislatures."
+    },
+    {
+     "ref": "article:361B",
+     "why": "Bar on remunerative political posts after disqualification."
+    }
+   ],
+   "recap": "The Tenth Schedule disqualifies legislators who defect, with a merger exception, decided by the presiding officer."
+  },
+  "text_sha256": "baf959174aec6117602304341fb5e1f0fe2f3b837c05107b5109f41ea48ce2f3"
+ },
+ {
+  "key": "schedule:eleventh",
+  "body": {
+   "goal": "Know the matters Panchayats may be given responsibility for.",
+   "explanation": "The Eleventh Schedule, referred to in Article 243G, lists 29 matters that a State may, by law, entrust to Panchayats for preparing and implementing plans for economic development and social justice. They include agriculture, land improvement, minor irrigation, animal husbandry, fisheries, social and farm forestry, small industries, rural housing, drinking water, roads, rural electrification, poverty alleviation, education, health and sanitation, family welfare, women and child development, welfare of weaker sections, the public distribution system, and maintenance of community assets.",
+   "who": [
+    "Panchayats",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "The State decides by law which powers and responsibilities to give (Article 243G)."
+   ],
+   "example": "Suppose a State passes a law handing village drinking water schemes to Panchayats. Drinking water is entry 11 of this Schedule, so it fits Article 243G.",
+   "connections": [
+    {
+     "ref": "article:243G",
+     "why": "Powers and responsibilities of Panchayats."
+    },
+    {
+     "ref": "schedule:twelfth",
+     "why": "The matching list for Municipalities."
+    }
+   ],
+   "recap": "The Eleventh Schedule lists 29 matters a State may entrust to Panchayats."
+  },
+  "text_sha256": "59a5dc4d1fa03a1094f87bf598b96e16a131eab670ccb6a3855b6e517b0af629"
+ },
+ {
+  "key": "schedule:twelfth",
+  "body": {
+   "goal": "Know the matters Municipalities may be given responsibility for.",
+   "explanation": "The Twelfth Schedule, referred to in Article 243W, lists 18 matters that a State may, by law, entrust to Municipalities. They include urban and town planning, regulation of land use and building, planning for economic and social development, roads and bridges, water supply, public health and solid waste management, fire services, urban forestry, slum improvement, urban poverty alleviation, parks and playgrounds, burial and cremation grounds, vital statistics, public amenities, and regulation of slaughter houses and tanneries.",
+   "who": [
+    "Municipalities",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "The State decides by law which powers and responsibilities to give (Article 243W)."
+   ],
+   "example": "Suppose a State gives Municipalities the power to register births and deaths. That is entry 16, so it fits Article 243W.",
+   "connections": [
+    {
+     "ref": "article:243W",
+     "why": "Powers and responsibilities of Municipalities."
+    },
+    {
+     "ref": "schedule:eleventh",
+     "why": "The matching list for Panchayats."
+    }
+   ],
+   "recap": "The Twelfth Schedule lists 18 matters a State may entrust to Municipalities."
+  },
+  "text_sha256": "ce6d59f9f1fc78f922967f327d909f5e14b706bb9d576bc77d511b48b41487c2"
+ }
+]

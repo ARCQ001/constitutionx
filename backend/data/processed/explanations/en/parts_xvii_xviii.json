@@ -1,0 +1,635 @@
+[
+ {
+  "key": "article:343",
+  "body": {
+   "goal": "Know the official language of the Union and the role of English.",
+   "explanation": "Clause (1) makes Hindi in Devanagari script the official language of the Union, and the international form of Indian numerals the form for official purposes. Clause (2) let English continue for all official purposes for which it was used before the commencement, for fifteen years; during that period the President could authorise Hindi and Devanagari numerals in addition. Clause (3) lets Parliament, by law, provide for English or Devanagari numerals to be used after those fifteen years, for purposes the law specifies.",
+   "who": [
+    "The Union Government",
+    "The President",
+    "Parliament"
+   ],
+   "conditions": [
+    "English continued for fifteen years from the commencement.",
+    "After that, English or Devanagari numerals may be used for purposes specified by a law of Parliament."
+   ],
+   "example": "Suppose Parliament passes a law continuing English for official Union business. Clause (3) is the provision that allows that law.",
+   "connections": [
+    {
+     "ref": "article:344",
+     "why": "Commission and Committee on the official language."
+    },
+    {
+     "ref": "article:348",
+     "why": "Language of courts and of laws."
+    },
+    {
+     "ref": "article:351",
+     "why": "Duty to develop Hindi."
+    }
+   ],
+   "recap": "Hindi in Devanagari is the Union's official language, with international numerals, and Parliament may continue English by law."
+  },
+  "text_sha256": "9871a292729d566bdf34c00dc7fdffe277c6a729e1fc6b803a1a66b6cef31505"
+ },
+ {
+  "key": "article:344",
+  "body": {
+   "goal": "Understand the Commission and the Parliamentary Committee on official language.",
+   "explanation": "Clause (1) required the President to set up a Commission five years and again ten years after the commencement, with a Chairman and members representing the languages in the Eighth Schedule. Under clause (2), the Commission recommends on the progressive use of Hindi, restrictions on English, the language for Article 348 purposes, the form of numerals, and other referred matters. Under clause (3), it must have regard to India's industrial, cultural and scientific advancement and to the just claims of people from non-Hindi-speaking areas in public services. A Committee of thirty members of Parliament (twenty from the House of the People and ten from the Council of States, elected by proportional representation) examines the recommendations and reports to the President. The President may then issue directions based on the report, despite Article 343.",
+   "who": [
+    "The President",
+    "The Official Language Commission",
+    "A Committee of thirty members of Parliament",
+    "People from non-Hindi-speaking areas"
+   ],
+   "conditions": [
+    "The Commission must have due regard to the interests of non-Hindi-speaking areas in the public services.",
+    "The Committee is elected by proportional representation by single transferable vote.",
+    "The President's directions follow consideration of the Committee's report."
+   ],
+   "example": "Suppose the Commission recommends more use of Hindi in Union correspondence. The Committee would examine this and report, and the President could then issue directions based on that report.",
+   "connections": [
+    {
+     "ref": "article:343",
+     "why": "The official language provisions the directions may override."
+    },
+    {
+     "ref": "article:349",
+     "why": "Bills on court and legislative language needed these recommendations."
+    },
+    {
+     "ref": "schedule:eighth",
+     "why": "The languages represented on the Commission."
+    }
+   ],
+   "recap": "A Commission recommends on official language policy, a Parliamentary Committee examines it, and the President may issue directions."
+  },
+  "text_sha256": "d59b13f0217cacdce12a806709892b7030d6a1f56f2c98705aecde4654c48f40"
+ },
+ {
+  "key": "article:345",
+  "body": {
+   "goal": "Know how a State chooses its official language.",
+   "explanation": "Article 345 lets a State Legislature, by law, adopt one or more of the languages in use in the State, or Hindi, for all or any of the State's official purposes. This is subject to Articles 346 and 347. Until the Legislature provides otherwise, English continues for the official purposes for which it was used before the commencement.",
+   "who": [
+    "State Legislatures",
+    "State Governments"
+   ],
+   "conditions": [
+    "The choice is subject to Articles 346 and 347.",
+    "English continues until the Legislature provides otherwise by law."
+   ],
+   "example": "Suppose a State Legislature passes a law making two languages spoken in the State its official languages. Article 345 allows this.",
+   "connections": [
+    {
+     "ref": "article:346",
+     "why": "Language for communication between States and with the Union."
+    },
+    {
+     "ref": "article:347",
+     "why": "Recognition of a language spoken by a section of the population."
+    }
+   ],
+   "recap": "Each State may adopt its own official language or languages by law, with English continuing until then."
+  },
+  "text_sha256": "93cf33700e8f3d52823e273ec2b6d958675ad55708a117042428f40d518ebae6"
+ },
+ {
+  "key": "article:346",
+  "body": {
+   "goal": "Know the language used between States and between a State and the Union.",
+   "explanation": "Article 346 makes the language currently authorised for the Union's official purposes the official language for communication between States, and between a State and the Union. The proviso lets two or more States agree to use Hindi for communication among themselves.",
+   "who": [
+    "State Governments",
+    "The Union Government"
+   ],
+   "conditions": [
+    "The default is the language authorised for Union official purposes.",
+    "States may agree to use Hindi between themselves."
+   ],
+   "example": "Suppose two neighbouring States agree to write to each other in Hindi. The proviso allows that arrangement.",
+   "connections": [
+    {
+     "ref": "article:343",
+     "why": "The Union's official language."
+    },
+    {
+     "ref": "article:345",
+     "why": "Each State's own official language."
+    }
+   ],
+   "recap": "Communication between States, and with the Union, uses the Union's official language, unless States agree on Hindi."
+  },
+  "text_sha256": "177d21af4d3803d6ea307046ab2d6e32334112bb080e7fd66fb7a893e89c3838"
+ },
+ {
+  "key": "article:347",
+  "body": {
+   "goal": "Understand recognition of a language spoken by part of a State's population.",
+   "explanation": "Article 347 allows the President, on a demand being made, to direct that a language spoken by a substantial proportion of a State's population is also officially recognised throughout that State or in part of it, for purposes the President specifies. The President must be satisfied that a substantial proportion of the population wants their language recognised.",
+   "who": [
+    "The President",
+    "Linguistic groups within a State",
+    "State Governments"
+   ],
+   "conditions": [
+    "A demand must be made.",
+    "The President must be satisfied that a substantial proportion of the population desires it.",
+    "Recognition is for purposes the President specifies."
+   ],
+   "example": "Suppose a large group in one region of a State speaks a language the State has not adopted. On their demand, the President could direct its official recognition in that region for specified purposes.",
+   "connections": [
+    {
+     "ref": "article:345",
+     "why": "The State's own choice of official language."
+    },
+    {
+     "ref": "article:350A",
+     "why": "Mother-tongue instruction for linguistic minorities."
+    }
+   ],
+   "recap": "The President may direct official recognition of a language spoken by a substantial section of a State's population."
+  },
+  "text_sha256": "56e5c948ec76f077cbbbd360e69b821e3ef49f76c0eb7ed36ec2fa674a477b9f"
+ },
+ {
+  "key": "article:348",
+  "body": {
+   "goal": "Know the language of the Supreme Court, the High Courts and laws.",
+   "explanation": "Until Parliament provides otherwise by law, clause (1) requires English for all proceedings in the Supreme Court and every High Court. It also requires English for the authoritative texts of Bills and amendments, Acts, Ordinances, and orders, rules, regulations and bye-laws. Clause (2) lets a Governor, with the President's previous consent, authorise Hindi or another official language of the State for proceedings in the High Court seated in that State; judgments, decrees and orders are not covered. Clause (3) says that where a State uses another language for its laws, an English translation published under the Governor's authority in the Official Gazette is the authoritative English text.",
+   "who": [
+    "The Supreme Court and High Courts",
+    "Parliament and State Legislatures",
+    "Governors and the President"
+   ],
+   "conditions": [
+    "The English rule applies until Parliament provides otherwise.",
+    "A Governor needs the President's previous consent for another language in the High Court.",
+    "Judgments, decrees and orders remain outside clause (2)."
+   ],
+   "example": "Suppose a State passes its Acts in its own language. An English translation published in the State's Official Gazette under the Governor's authority is treated as the authoritative English text.",
+   "connections": [
+    {
+     "ref": "article:343",
+     "why": "The official language of the Union."
+    },
+    {
+     "ref": "article:349",
+     "why": "Special procedure for laws on these languages."
+    },
+    {
+     "ref": "article:344",
+     "why": "The Commission recommends on Article 348 purposes."
+    }
+   ],
+   "recap": "English is used in the higher courts and for authoritative legal texts unless Parliament provides otherwise, with limited exceptions for High Courts and State laws."
+  },
+  "text_sha256": "08920bda51eb2be16811191f9784505667c7e821c6f62ae005b420f7e7e0b54c"
+ },
+ {
+  "key": "article:349",
+  "body": {
+   "goal": "Understand the special procedure for language laws in the first fifteen years.",
+   "explanation": "During the fifteen years after the commencement, no Bill or amendment on the language to be used for the purposes in Article 348(1) could be introduced or moved in Parliament without the President's previous sanction. The President could give sanction only after considering the recommendations of the Commission under Article 344(1) and the report of the Committee under Article 344(4).",
+   "who": [
+    "The President",
+    "Parliament",
+    "The Official Language Commission and Committee"
+   ],
+   "conditions": [
+    "The rule applied during the fifteen years after the commencement.",
+    "Sanction required considering the Commission's recommendations and the Committee's report."
+   ],
+   "example": "Suppose, in that period, a member had wanted to introduce a Bill changing the language of High Court proceedings. The President's prior sanction would have been needed.",
+   "connections": [
+    {
+     "ref": "article:348",
+     "why": "The purposes covered by this procedure."
+    },
+    {
+     "ref": "article:344",
+     "why": "The Commission and Committee whose views had to be considered."
+    }
+   ],
+   "recap": "For fifteen years, language Bills on Article 348 matters needed the President's prior sanction after considering the Commission and Committee."
+  },
+  "text_sha256": "2ccc542ac0d783990b1252b4ae0d74bf31d5411bb6d35faa2ce8ff60cee9336c"
+ },
+ {
+  "key": "article:350",
+  "body": {
+   "goal": "Know the right to seek redress of grievances in one's language.",
+   "explanation": "Article 350 entitles every person to submit a representation for redress of a grievance to any officer or authority of the Union or a State in any of the languages used in the Union or in the State, as the case may be.",
+   "who": [
+    "Every person",
+    "Officers and authorities of the Union and the States"
+   ],
+   "conditions": [
+    "The representation must be in a language used in the Union or the State concerned."
+   ],
+   "example": "Suppose a resident writes to a district office in a language used in that State. Article 350 entitles the resident to submit the grievance in that language.",
+   "connections": [
+    {
+     "ref": "article:350A",
+     "why": "Mother-tongue instruction at the primary stage."
+    },
+    {
+     "ref": "article:350B",
+     "why": "Special Officer for linguistic minorities."
+    }
+   ],
+   "recap": "Anyone may submit a grievance to a Union or State authority in a language used in the Union or that State."
+  },
+  "text_sha256": "e89dbcbe9cb167cff3de32c96ee155c9bc7ccf6135aae9bd90a907081864a092"
+ },
+ {
+  "key": "article:350A",
+  "body": {
+   "goal": "Understand the duty to provide mother-tongue instruction at the primary stage.",
+   "explanation": "Article 350A says every State, and every local authority within it, shall endeavour to provide adequate facilities for instruction in the mother-tongue at the primary stage of education to children of linguistic minority groups. The President may issue directions to any State considered necessary or proper to secure such facilities.",
+   "who": [
+    "States and local authorities",
+    "Children of linguistic minority groups",
+    "The President"
+   ],
+   "conditions": [
+    "The duty is an endeavour to provide adequate facilities.",
+    "It concerns the primary stage of education."
+   ],
+   "example": "Suppose a district has many children whose mother-tongue is a minority language. The State and local authority should try to provide primary teaching in that language, and the President may issue directions to secure it.",
+   "connections": [
+    {
+     "ref": "article:350B",
+     "why": "The Special Officer who investigates linguistic minority safeguards."
+    },
+    {
+     "ref": "article:29",
+     "why": "Protection of the interests of minorities."
+    }
+   ],
+   "recap": "States should provide primary education in the mother-tongue for linguistic minority children, and the President may direct them."
+  },
+  "text_sha256": "d1f9840f064734ddba7bb11de352af3bc24903e96b66b162710da2977a123e4a"
+ },
+ {
+  "key": "article:350B",
+  "body": {
+   "goal": "Know the role of the Special Officer for linguistic minorities.",
+   "explanation": "Article 350B provides for a Special Officer for linguistic minorities, appointed by the President. The Officer investigates all matters relating to the constitutional safeguards for linguistic minorities and reports to the President at the intervals the President directs. The President lays the reports before each House of Parliament and sends them to the State Governments concerned.",
+   "who": [
+    "The Special Officer for linguistic minorities",
+    "The President",
+    "Parliament and State Governments",
+    "Linguistic minorities"
+   ],
+   "conditions": [
+    "The Officer reports at intervals the President directs.",
+    "Reports must be laid before Parliament and sent to the States concerned."
+   ],
+   "example": "Suppose a linguistic minority says the State is not providing mother-tongue schooling. The Special Officer could investigate and include this in a report to the President.",
+   "connections": [
+    {
+     "ref": "article:350A",
+     "why": "One of the safeguards the Officer investigates."
+    },
+    {
+     "ref": "article:350",
+     "why": "Representations in one's language."
+    }
+   ],
+   "recap": "A Special Officer appointed by the President investigates linguistic minority safeguards and reports, with reports laid before Parliament."
+  },
+  "text_sha256": "86e5820d1ec022b8229c3cc750bf9f234394b6a6be776c7bcb66cdf1b7c4d111"
+ },
+ {
+  "key": "article:351",
+  "body": {
+   "goal": "Understand the Union's duty to develop Hindi.",
+   "explanation": "Article 351 makes it the Union's duty to promote the spread of Hindi and develop it so that it can serve as a medium of expression for all elements of India's composite culture. It should be enriched by assimilating, without interfering with its genius, the forms, style and expressions of Hindustani and the other Eighth Schedule languages, drawing its vocabulary primarily from Sanskrit and secondarily from other languages, wherever necessary or desirable.",
+   "who": [
+    "The Union Government"
+   ],
+   "conditions": [
+    "Enrichment must not interfere with the genius of Hindi.",
+    "Vocabulary is drawn primarily from Sanskrit and secondarily from other languages."
+   ],
+   "example": "Suppose the Union funds a dictionary project that adds terms from several Indian languages to Hindi. That is the kind of work Article 351 directs.",
+   "connections": [
+    {
+     "ref": "article:343",
+     "why": "Hindi as the official language of the Union."
+    },
+    {
+     "ref": "schedule:eighth",
+     "why": "The languages from which Hindi draws."
+    }
+   ],
+   "recap": "The Union must promote and develop Hindi as a medium for India's composite culture, drawing on Hindustani, Sanskrit and other Indian languages."
+  },
+  "text_sha256": "6e0912e82fb1b283df1656e31278ff28583719478d3159d927bdb8d5061c4cc3"
+ },
+ {
+  "key": "article:352",
+  "body": {
+   "goal": "Understand how a national emergency is proclaimed and controlled.",
+   "explanation": "Clause (1) lets the President proclaim an emergency if satisfied that the security of India, or of a part of it, is threatened by war, external aggression or armed rebellion; the Explanation allows this before the event if danger is imminent. Clause (3) requires that the Union Cabinet's decision be communicated to the President in writing first. Under clause (4), the Proclamation must be approved by both Houses of Parliament within one month, or it ceases to operate. Clause (5) lets an approved Proclamation run for six months, extendable by six months at a time by fresh resolutions. Clause (6) requires each resolution to be passed by a majority of the House's total membership and two-thirds of members present and voting. Clauses (7) and (8) require the President to revoke the Proclamation if the House of the People disapproves it, and a special sitting must be held within fourteen days on notice by one-tenth of its members. Clause (9) allows different Proclamations on different grounds. The printed text ends with a row of asterisks marking omitted matter; see the source notes.",
+   "who": [
+    "The President",
+    "The Union Cabinet",
+    "Parliament, especially the House of the People"
+   ],
+   "conditions": [
+    "The Cabinet's decision must be communicated in writing.",
+    "Approval by both Houses is needed within one month, with special rules when the House of the People is dissolved.",
+    "Approval and continuation need a special majority.",
+    "The House of the People can force revocation by a disapproval resolution."
+   ],
+   "example": "Suppose a neighbouring country masses troops on the border and attack is imminent. On the Cabinet's written decision, the President could proclaim an emergency before any attack, and Parliament would have one month to approve it.",
+   "connections": [
+    {
+     "ref": "article:353",
+     "why": "Effects of a Proclamation of Emergency."
+    },
+    {
+     "ref": "article:358",
+     "why": "Suspension of Article 19 protections."
+    },
+    {
+     "ref": "article:359",
+     "why": "Suspension of enforcement of fundamental rights."
+    },
+    {
+     "ref": "article:75",
+     "why": "The Council of Ministers and Cabinet rank."
+    }
+   ],
+   "recap": "The President may proclaim an emergency on the Cabinet's written advice, subject to approval by special majorities in Parliament and revocation by the House of the People."
+  },
+  "text_sha256": "e776be0e130c2bf1c403ec304594a797c5237093f86bcc4644c30eadbc0355bd"
+ },
+ {
+  "key": "article:353",
+  "body": {
+   "goal": "Understand the effects of a Proclamation of Emergency on Union and State powers.",
+   "explanation": "While a Proclamation of Emergency is in operation, clause (a) extends the Union's executive power to giving directions to any State on how to exercise its executive power. Clause (b) lets Parliament, when making laws on any matter, confer powers and impose duties on the Union, its officers and authorities, even if the matter is not in the Union List. The proviso extends these powers to States outside the area under emergency if the security of India is threatened by activities in or relating to that area.",
+   "who": [
+    "The Union Government",
+    "Parliament",
+    "State Governments"
+   ],
+   "conditions": [
+    "These powers exist only while the Proclamation is in operation.",
+    "They extend to other States only if security is threatened by activities connected with the area under emergency."
+   ],
+   "example": "Suppose an emergency is proclaimed in one border region. If activities there threaten security in a neighbouring State, the Union could also give directions to that neighbouring State.",
+   "connections": [
+    {
+     "ref": "article:352",
+     "why": "The Proclamation of Emergency."
+    },
+    {
+     "ref": "article:250",
+     "why": "Parliament's power to legislate on State List matters during an emergency."
+    }
+   ],
+   "recap": "During an emergency, the Union can direct States and Parliament can give the Union powers on any matter."
+  },
+  "text_sha256": "ac6b7373e8f7fdaef4df941712980bade625db363c5a780ee929dade875ec6bd"
+ },
+ {
+  "key": "article:354",
+  "body": {
+   "goal": "Know how revenue distribution can change during an emergency.",
+   "explanation": "Article 354 lets the President, while a Proclamation of Emergency is in operation, order that Articles 268 to 279 (on distribution of revenues between the Union and the States) shall have effect with exceptions or modifications the President thinks fit. The order may last no longer than the end of the financial year in which the Proclamation ceases to operate, and each order must be laid before both Houses of Parliament as soon as may be.",
+   "who": [
+    "The President",
+    "The Union and the States",
+    "Parliament"
+   ],
+   "conditions": [
+    "The order can last at most until the end of the financial year in which the Proclamation ends.",
+    "Each order must be laid before both Houses."
+   ],
+   "example": "Suppose an emergency strains Union finances. The President could order changes to how certain tax proceeds are shared with States, for a limited period.",
+   "connections": [
+    {
+     "ref": "article:268",
+     "why": "The first of the revenue Articles that may be modified."
+    },
+    {
+     "ref": "article:279",
+     "why": "The last of the revenue Articles that may be modified."
+    },
+    {
+     "ref": "article:352",
+     "why": "The Proclamation of Emergency."
+    }
+   ],
+   "recap": "During an emergency, the President may modify Union-State revenue sharing for a limited period, with orders laid before Parliament."
+  },
+  "text_sha256": "5284c7da397bb4025de20ecb0b563419b3bc1456b00fa4cd0e114573e4104f3b"
+ },
+ {
+  "key": "article:355",
+  "body": {
+   "goal": "Understand the Union's duty to protect States.",
+   "explanation": "Article 355 makes it the Union's duty to protect every State against external aggression and internal disturbance, and to ensure that the Government of every State is carried on in accordance with the Constitution.",
+   "who": [
+    "The Union Government",
+    "Every State"
+   ],
+   "conditions": [
+    "The duty covers both external aggression and internal disturbance.",
+    "It includes ensuring constitutional government in each State."
+   ],
+   "example": "Suppose a State faces serious internal disturbance beyond its police capacity. Article 355 places a duty on the Union to protect that State.",
+   "connections": [
+    {
+     "ref": "article:356",
+     "why": "Action when a State's government cannot be carried on constitutionally."
+    },
+    {
+     "ref": "article:352",
+     "why": "Proclamation of Emergency for threats to security."
+    }
+   ],
+   "recap": "The Union must protect every State and ensure that each is governed according to the Constitution."
+  },
+  "text_sha256": "1db250f48ebb1552d6db96367a112d85a8e36bbfe442f283de181cdf8c04ab81"
+ },
+ {
+  "key": "article:356",
+  "body": {
+   "goal": "Understand President's Rule when constitutional machinery fails in a State.",
+   "explanation": "Clause (1) lets the President, on a report from the Governor or otherwise, act if satisfied that a State's government cannot be carried on in accordance with the Constitution. By Proclamation, the President may assume the State Government's functions and the powers of the Governor and other State authorities (except the Legislature), declare that the Legislature's powers are exercisable by or under the authority of Parliament, and make incidental provisions. The President cannot take over a High Court's powers or suspend provisions on High Courts. The Proclamation must be approved by both Houses within two months. It then lasts six months from issue, extendable by six months at a time, but never beyond three years (five years for the 1987 Punjab Proclamation). Beyond one year, clause (5) requires both a Proclamation of Emergency in operation and an Election Commission certificate that elections are difficult to hold.",
+   "who": [
+    "The President",
+    "The Governor",
+    "Parliament",
+    "The Election Commission",
+    "The State Government and Legislature"
+   ],
+   "conditions": [
+    "High Court powers and provisions cannot be touched.",
+    "Approval by both Houses within two months is required.",
+    "The maximum is three years (five for the 1987 Punjab Proclamation).",
+    "Continuation beyond one year needs an emergency in operation and an Election Commission certificate."
+   ],
+   "example": "Suppose no party can form a stable government in a State and the Governor reports that the Constitution cannot be followed. The President could proclaim President's Rule, subject to Parliament approving it within two months.",
+   "connections": [
+    {
+     "ref": "article:355",
+     "why": "The Union's duty to ensure constitutional government in States."
+    },
+    {
+     "ref": "article:357",
+     "why": "How legislative powers are exercised under the Proclamation."
+    },
+    {
+     "ref": "article:352",
+     "why": "Emergency needed for continuation beyond one year."
+    }
+   ],
+   "recap": "When a State cannot be governed constitutionally, the President may take over its executive functions, with Parliament's approval and strict time limits."
+  },
+  "text_sha256": "9fec78f6818a3d1448027a3570ec9b04f268f8860286303230be958ff54d9b34"
+ },
+ {
+  "key": "article:357",
+  "body": {
+   "goal": "Understand how State laws are made during President's Rule.",
+   "explanation": "Where a Proclamation under Article 356 makes the State Legislature's powers exercisable by Parliament, clause (1) allows three things. Parliament may confer the State Legislature's law-making power on the President, who may delegate it on conditions. Parliament, the President or the delegated authority may make laws conferring powers and duties on the Union and its officers. The President may authorise expenditure from the State's Consolidated Fund, pending Parliament's sanction, when the House of the People is not in session. Clause (2) keeps such laws in force after the Proclamation ends until a competent Legislature or authority alters, repeals or amends them.",
+   "who": [
+    "Parliament",
+    "The President and any delegated authority",
+    "The State concerned"
+   ],
+   "conditions": [
+    "It applies only where the Proclamation transfers legislative powers to Parliament.",
+    "Expenditure authorised by the President needs Parliament's later sanction.",
+    "Laws made continue until changed by a competent authority."
+   ],
+   "example": "Suppose a State is under President's Rule and its budget must be passed. Parliament could pass it, or the President could authorise expenditure pending Parliament's sanction if the House of the People is not sitting.",
+   "connections": [
+    {
+     "ref": "article:356",
+     "why": "The Proclamation that transfers the powers."
+    },
+    {
+     "ref": "article:250",
+     "why": "Parliament's emergency legislative power."
+    }
+   ],
+   "recap": "During President's Rule, Parliament or the President makes State laws, and those laws continue until a competent Legislature changes them."
+  },
+  "text_sha256": "04e04c9b3a833ca6df71ffe1cc6b58014ac8b19a7e7b39fb9d1cbbc9702831a5"
+ },
+ {
+  "key": "article:358",
+  "body": {
+   "goal": "Understand how Article 19 freedoms are affected during a war or external aggression emergency.",
+   "explanation": "Clause (1) applies while a Proclamation of Emergency based on war or external aggression is in operation. During that time, Article 19 does not restrict the State's power to make laws or take executive action that Part III would otherwise prevent. Such laws cease to have effect, to the extent of the incompetency, when the Proclamation ends, except for things already done. The proviso extends this to areas outside the emergency zone if security is threatened by activities connected with it. Clause (2) limits the effect to laws containing a recital that they relate to the emergency, and to executive action taken under such laws.",
+   "who": [
+    "The State as defined in Part III",
+    "Citizens whose Article 19 freedoms are affected"
+   ],
+   "conditions": [
+    "The emergency must be based on war or external aggression, not armed rebellion.",
+    "Laws must recite that they relate to the emergency.",
+    "Laws cease to have effect when the Proclamation ends, except for past acts."
+   ],
+   "example": "Suppose an emergency is proclaimed because of war, and a law restricting movement near the border recites that it relates to the emergency. Article 19 would not restrict that law while the emergency lasts.",
+   "connections": [
+    {
+     "ref": "article:19",
+     "why": "The freedoms whose restricting effect is lifted."
+    },
+    {
+     "ref": "article:352",
+     "why": "The Proclamation of Emergency."
+    },
+    {
+     "ref": "article:359",
+     "why": "Suspension of enforcement of other rights."
+    }
+   ],
+   "recap": "In a war or external aggression emergency, Article 19 does not restrict laws that recite their link to the emergency, until it ends."
+  },
+  "text_sha256": "5273cd88de9c41b0ff2223612fbdea4d3ca22833aad50b54c2756b5a9aeb6d63"
+ },
+ {
+  "key": "article:359",
+  "body": {
+   "goal": "Understand suspension of the enforcement of fundamental rights during an emergency.",
+   "explanation": "Clause (1) lets the President, while a Proclamation of Emergency is in operation, order that the right to move any court to enforce the Part III rights named in the order, and pending proceedings, remain suspended for the Proclamation's duration or a shorter period. Articles 20 and 21 cannot be included. Clause (1A) says that, while such an order operates, the named rights do not restrict State laws or executive action; such laws cease to have effect when the order ends, except for past acts. Clause (1B) limits this to laws reciting their link to the emergency. The order may cover all or part of India, with conditions where the emergency covers only a part. Each order must be laid before both Houses.",
+   "who": [
+    "The President",
+    "The State as defined in Part III",
+    "People seeking to enforce fundamental rights",
+    "Parliament"
+   ],
+   "conditions": [
+    "Articles 20 and 21 cannot be suspended.",
+    "Only rights named in the order are affected.",
+    "Laws must recite their link to the emergency.",
+    "Orders must be laid before both Houses of Parliament."
+   ],
+   "example": "Suppose an order names a particular Part III right during an emergency. Court cases to enforce that right would remain suspended for the period, but a person could still go to court to protect life and personal liberty under Article 21.",
+   "connections": [
+    {
+     "ref": "article:20",
+     "why": "Protection in respect of conviction, which cannot be suspended."
+    },
+    {
+     "ref": "article:21",
+     "why": "Life and personal liberty, which cannot be suspended."
+    },
+    {
+     "ref": "article:32",
+     "why": "The right to move the Supreme Court for enforcement."
+    },
+    {
+     "ref": "article:352",
+     "why": "The Proclamation of Emergency."
+    }
+   ],
+   "recap": "During an emergency, the President may suspend court enforcement of named fundamental rights, never Articles 20 and 21."
+  },
+  "text_sha256": "c1f54b6e06102abb022e22e5b5f02609dbc3220565809cc0e0f633644ccbdc7e"
+ },
+ {
+  "key": "article:360",
+  "body": {
+   "goal": "Understand financial emergency.",
+   "explanation": "Clause (1) lets the President proclaim a financial emergency if satisfied that the financial stability or credit of India, or of part of it, is threatened. The Proclamation may be revoked or varied, must be laid before both Houses, and ceases after two months unless both Houses approve it, with special rules if the House of the People is dissolved. During the Proclamation, clause (3) extends the Union's executive power to directing States to observe canons of financial propriety and giving other necessary directions. Under clause (4), these directions may require reducing salaries and allowances of State employees and reserving Money Bills and certain financial Bills for the President. The President may also direct reductions in salaries and allowances of Union employees, including Supreme Court and High Court Judges.",
+   "who": [
+    "The President",
+    "Parliament",
+    "State Governments and Legislatures",
+    "Union and State employees, including Judges"
+   ],
+   "conditions": [
+    "Approval by both Houses is required within two months.",
+    "Directions may include salary reductions and reserving financial Bills for the President."
+   ],
+   "example": "Suppose a severe financial crisis threatens India's credit. The President could proclaim a financial emergency and, if Parliament approves, direct States to cut certain expenditure and reserve Money Bills for the President.",
+   "connections": [
+    {
+     "ref": "article:207",
+     "why": "Financial Bills that may be reserved for the President."
+    },
+    {
+     "ref": "article:352",
+     "why": "Proclamation of national emergency."
+    },
+    {
+     "ref": "article:125",
+     "why": "Salaries of Supreme Court Judges."
+    }
+   ],
+   "recap": "In a financial emergency approved by Parliament, the Union can direct States on financial propriety and order salary cuts, including for Judges."
+  },
+  "text_sha256": "6a5b48950ceca1cdcc8b8708800297327708df30f2f273e40e69e8ba7834b56c"
+ }
+]

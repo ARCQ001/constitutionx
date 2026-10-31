@@ -26,9 +26,13 @@ DAY = date(2026, 10, 12)
 
 
 def test_every_activity_has_a_positive_first_and_a_smaller_positive_repeat_award() -> None:
-    """REQ-XP-006: a repeat never earns the full award again. ``xp_amount > 0`` (§10.1)."""
+    """REQ-XP-006: a repeat never earns the full award again. ``xp_amount > 0`` (§10.1).
+    Role Play has no repeat award at all (owner decision D2, ADR 0015)."""
     for activity in Activity:
         assert FIRST_AWARD[activity] > 0
+        if activity is Activity.ROLE_PLAY:
+            assert activity not in REPEAT_AWARD
+            continue
         assert 0 < REPEAT_AWARD[activity] < FIRST_AWARD[activity]
     assert max(REPEAT_AWARD.values()) <= REPEAT_DAILY_CAP
 

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-18",
+  "embedding_model": "gemini-embedding-2",
+  "embedding_dim": 768,
+  "metric": "cosine similarity (1 - Chroma cosine distance)",
+  "corpus": "Part III, 33 committed chunks (all indexed)",
+  "evaluation": "tests/eval/questions.jsonl — 54 answerable (en 40, hi 6, hinglish 8) + 12 unanswerable; live run tests/eval/live-expand-gemini-embedding-2.json",
+  "results": {
+    "expected_article_in_top_8": "54/54",
+    "expected_article_ranked_first": "53/54 (p53: Article 26 at 0.7455 above Article 25 at 0.7437)",
+    "answerable_expected_best_similarity": {"min": 0.706, "median": 0.789},
+    "unanswerable_top_similarity": [0.507, 0.52, 0.548, 0.55, 0.555, 0.607, 0.62, 0.664, 0.665, 0.673, 0.691, 0.713],
+    "highest_unanswerable": "constitutional questions outside Part III (Art. 368 0.713, Art. 370 0.691, Governor 0.673, Art. 44 0.665, Kesavananda 0.664)"
+  },
+  "chosen_threshold": 0.70,
+  "at_chosen_threshold": {"answerable_kept": "54/54", "unanswerable_blocked_at_retrieval": "11/12"},
+  "why_not_the_max_balanced_accuracy_cut": "0.7193 blocks 12/12 unanswerable but drops 4/54 answerable; near-topic constitutional questions overlap the answerable range, so recall is preferred at retrieval and the second gate (model insufficient-evidence + citation validation, which refuses Articles not in context) handles the rest",
+  "status": "provisional — one corpus (Part III), 66 questions, one run; re-calibrate when the corpus or model changes",
+  "limitations": [
+    "small evaluation set; 6 Hindi and 8 Hinglish questions only",
+    "out-of-corpus refusal for near-topic questions depends on the generation step (verified live only for the off-topic n01 so far)",
+    "the free-tier embedding quota was exhausted (429) at the end of this run"
+  ]
+}

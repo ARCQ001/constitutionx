@@ -44,6 +44,8 @@ class ExtractedArticle:
     title: str
     official_text: str
     omitted: bool
+    # Derived as PDF page − 31 (ADR 0012), never read from the page; owner decision of 20 Oct
+    # 2026: shown only as a labelled derived reference. Part V stores it as "derived_printed".
     printed_pages: tuple[int, int]
     pdf_pages: tuple[int, int]
     text_sha256: str
@@ -68,7 +70,8 @@ def _article(item: dict[str, Any]) -> ExtractedArticle:
         title=item["title"],
         official_text=item["official_text"],
         omitted=item["omitted"],
-        printed_pages=(pages["printed"][0], pages["printed"][1]),
+        # Part III records keep "printed"; Part V labels the same derived values honestly
+        printed_pages=tuple(pages.get("printed") or pages["derived_printed"]),
         pdf_pages=(pages["pdf"][0], pages["pdf"][1]),
         text_sha256=item["text_sha256"],
     )

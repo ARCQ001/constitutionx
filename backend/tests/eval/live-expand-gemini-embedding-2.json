@@ -1,0 +1,523 @@
+{
+  "plan": {
+    "stage": "expand",
+    "document_embedding_texts": 33,
+    "document_embedding_tokens_est": 8531,
+    "query_embedding_texts": 67,
+    "generation_calls_max": 12,
+    "scenario_runs": 1,
+    "store": "data\\chroma-live-eval"
+  },
+  "usage": [
+    {
+      "kind": "document_embedding",
+      "model": "gemini-embedding-2",
+      "tokens_in": 9199,
+      "tokens_out": 0,
+      "thought_tokens": 0,
+      "latency_ms": 2387
+    },
+    {
+      "kind": "query_embedding",
+      "model": "gemini-embedding-2",
+      "tokens_in": 1453,
+      "tokens_out": 0,
+      "thought_tokens": 0,
+      "latency_ms": 3764
+    },
+    {
+      "kind": "answer:p17",
+      "model": "gemini-3.8-flash",
+      "tokens_in": 1221,
+      "tokens_out": 239,
+      "thought_tokens": 0,
+      "latency_ms": 4130
+    }
+  ],
+  "errors": [
+    "stopped: the embedding call failed (429) (no retry; free-tier quota may be exhausted)"
+  ],
+  "indexing_ms": 2415,
+  "retrieval": [
+    {
+      "id": "p01",
+      "kind": "answerable",
+      "top_similarity": 0.7895,
+      "expected_best": 0.7895,
+      "top_article": "12"
+    },
+    {
+      "id": "p02",
+      "kind": "answerable",
+      "top_similarity": 0.7517,
+      "expected_best": 0.7517,
+      "top_article": "13"
+    },
+    {
+      "id": "p03",
+      "kind": "answerable",
+      "top_similarity": 0.7539,
+      "expected_best": 0.7539,
+      "top_article": "14"
+    },
+    {
+      "id": "p04",
+      "kind": "answerable",
+      "top_similarity": 0.7935,
+      "expected_best": 0.7935,
+      "top_article": "15"
+    },
+    {
+      "id": "p05",
+      "kind": "answerable",
+      "top_similarity": 0.7058,
+      "expected_best": 0.7058,
+      "top_article": "15"
+    },
+    {
+      "id": "p06",
+      "kind": "answerable",
+      "top_similarity": 0.7639,
+      "expected_best": 0.7639,
+      "top_article": "16"
+    },
+    {
+      "id": "p07",
+      "kind": "answerable",
+      "top_similarity": 0.7734,
+      "expected_best": 0.7734,
+      "top_article": "16"
+    },
+    {
+      "id": "p08",
+      "kind": "answerable",
+      "top_similarity": 0.8126,
+      "expected_best": 0.8126,
+      "top_article": "17"
+    },
+    {
+      "id": "p09",
+      "kind": "answerable",
+      "top_similarity": 0.802,
+      "expected_best": 0.802,
+      "top_article": "18"
+    },
+    {
+      "id": "p10",
+      "kind": "answerable",
+      "top_similarity": 0.8405,
+      "expected_best": 0.8405,
+      "top_article": "18"
+    },
+    {
+      "id": "p11",
+      "kind": "answerable",
+      "top_similarity": 0.7127,
+      "expected_best": 0.7127,
+      "top_article": "19"
+    },
+    {
+      "id": "p12",
+      "kind": "answerable",
+      "top_similarity": 0.7409,
+      "expected_best": 0.7409,
+      "top_article": "19"
+    },
+    {
+      "id": "p13",
+      "kind": "answerable",
+      "top_similarity": 0.7382,
+      "expected_best": 0.7382,
+      "top_article": "19"
+    },
+    {
+      "id": "p14",
+      "kind": "answerable",
+      "top_similarity": 0.7782,
+      "expected_best": 0.7782,
+      "top_article": "20"
+    },
+    {
+      "id": "p15",
+      "kind": "answerable",
+      "top_similarity": 0.7439,
+      "expected_best": 0.7439,
+      "top_article": "20"
+    },
+    {
+      "id": "p16",
+      "kind": "answerable",
+      "top_similarity": 0.7252,
+      "expected_best": 0.7252,
+      "top_article": "20"
+    },
+    {
+      "id": "p17",
+      "kind": "answerable",
+      "top_similarity": 0.8124,
+      "expected_best": 0.8124,
+      "top_article": "21"
+    },
+    {
+      "id": "p18",
+      "kind": "answerable",
+      "top_similarity": 0.8104,
+      "expected_best": 0.8104,
+      "top_article": "21A"
+    },
+    {
+      "id": "p19",
+      "kind": "answerable",
+      "top_similarity": 0.7404,
+      "expected_best": 0.7404,
+      "top_article": "22"
+    },
+    {
+      "id": "p20",
+      "kind": "answerable",
+      "top_similarity": 0.7617,
+      "expected_best": 0.7617,
+      "top_article": "22"
+    },
+    {
+      "id": "p21",
+      "kind": "answerable",
+      "top_similarity": 0.7504,
+      "expected_best": 0.7504,
+      "top_article": "22"
+    },
+    {
+      "id": "p22",
+      "kind": "answerable",
+      "top_similarity": 0.8074,
+      "expected_best": 0.8074,
+      "top_article": "23"
+    },
+    {
+      "id": "p23",
+      "kind": "answerable",
+      "top_similarity": 0.8306,
+      "expected_best": 0.8306,
+      "top_article": "24"
+    },
+    {
+      "id": "p24",
+      "kind": "answerable",
+      "top_similarity": 0.7915,
+      "expected_best": 0.7915,
+      "top_article": "25"
+    },
+    {
+      "id": "p25",
+      "kind": "answerable",
+      "top_similarity": 0.8022,
+      "expected_best": 0.8022,
+      "top_article": "26"
+    },
+    {
+      "id": "p26",
+      "kind": "answerable",
+      "top_similarity": 0.8044,
+      "expected_best": 0.8044,
+      "top_article": "27"
+    },
+    {
+      "id": "p27",
+      "kind": "answerable",
+      "top_similarity": 0.7742,
+      "expected_best": 0.7742,
+      "top_article": "28"
+    },
+    {
+      "id": "p28",
+      "kind": "answerable",
+      "top_similarity": 0.7676,
+      "expected_best": 0.7676,
+      "top_article": "29"
+    },
+    {
+      "id": "p29",
+      "kind": "answerable",
+      "top_similarity": 0.8278,
+      "expected_best": 0.8278,
+      "top_article": "30"
+    },
+    {
+      "id": "p30",
+      "kind": "answerable",
+      "top_similarity": 0.8263,
+      "expected_best": 0.8263,
+      "top_article": "31"
+    },
+    {
+      "id": "p31",
+      "kind": "answerable",
+      "top_similarity": 0.7974,
+      "expected_best": 0.7974,
+      "top_article": "31A"
+    },
+    {
+      "id": "p32",
+      "kind": "answerable",
+      "top_similarity": 0.7646,
+      "expected_best": 0.7646,
+      "top_article": "31B"
+    },
+    {
+      "id": "p33",
+      "kind": "answerable",
+      "top_similarity": 0.8205,
+      "expected_best": 0.8205,
+      "top_article": "31C"
+    },
+    {
+      "id": "p34",
+      "kind": "answerable",
+      "top_similarity": 0.8085,
+      "expected_best": 0.8085,
+      "top_article": "32"
+    },
+    {
+      "id": "p35",
+      "kind": "answerable",
+      "top_similarity": 0.7884,
+      "expected_best": 0.7884,
+      "top_article": "33"
+    },
+    {
+      "id": "p36",
+      "kind": "answerable",
+      "top_similarity": 0.7491,
+      "expected_best": 0.7491,
+      "top_article": "34"
+    },
+    {
+      "id": "p37",
+      "kind": "answerable",
+      "top_similarity": 0.7956,
+      "expected_best": 0.7956,
+      "top_article": "35"
+    },
+    {
+      "id": "p38",
+      "kind": "answerable",
+      "top_similarity": 0.8496,
+      "expected_best": 0.8496,
+      "top_article": "21"
+    },
+    {
+      "id": "p39",
+      "kind": "answerable",
+      "top_similarity": 0.8208,
+      "expected_best": 0.8208,
+      "top_article": "14"
+    },
+    {
+      "id": "p40",
+      "kind": "answerable",
+      "top_similarity": 0.8016,
+      "expected_best": 0.8016,
+      "top_article": "16"
+    },
+    {
+      "id": "p41",
+      "kind": "answerable",
+      "top_similarity": 0.8142,
+      "expected_best": 0.8142,
+      "top_article": "21"
+    },
+    {
+      "id": "p42",
+      "kind": "answerable",
+      "top_similarity": 0.7982,
+      "expected_best": 0.7982,
+      "top_article": "14"
+    },
+    {
+      "id": "p43",
+      "kind": "answerable",
+      "top_similarity": 0.7089,
+      "expected_best": 0.7089,
+      "top_article": "22"
+    },
+    {
+      "id": "p44",
+      "kind": "answerable",
+      "top_similarity": 0.7856,
+      "expected_best": 0.7856,
+      "top_article": "17"
+    },
+    {
+      "id": "p45",
+      "kind": "answerable",
+      "top_similarity": 0.809,
+      "expected_best": 0.809,
+      "top_article": "21A"
+    },
+    {
+      "id": "p46",
+      "kind": "answerable",
+      "top_similarity": 0.7933,
+      "expected_best": 0.7933,
+      "top_article": "19"
+    },
+    {
+      "id": "p47",
+      "kind": "answerable",
+      "top_similarity": 0.8463,
+      "expected_best": 0.8463,
+      "top_article": "21"
+    },
+    {
+      "id": "p48",
+      "kind": "answerable",
+      "top_similarity": 0.755,
+      "expected_best": 0.755,
+      "top_article": "22"
+    },
+    {
+      "id": "p49",
+      "kind": "answerable",
+      "top_similarity": 0.8192,
+      "expected_best": 0.8192,
+      "top_article": "14"
+    },
+    {
+      "id": "p50",
+      "kind": "answerable",
+      "top_similarity": 0.7072,
+      "expected_best": 0.7072,
+      "top_article": "15"
+    },
+    {
+      "id": "p51",
+      "kind": "answerable",
+      "top_similarity": 0.7682,
+      "expected_best": 0.7682,
+      "top_article": "32"
+    },
+    {
+      "id": "p52",
+      "kind": "answerable",
+      "top_similarity": 0.7843,
+      "expected_best": 0.7843,
+      "top_article": "24"
+    },
+    {
+      "id": "p53",
+      "kind": "answerable",
+      "top_similarity": 0.7455,
+      "expected_best": 0.7437,
+      "top_article": "26"
+    },
+    {
+      "id": "p54",
+      "kind": "answerable",
+      "top_similarity": 0.7778,
+      "expected_best": 0.7778,
+      "top_article": "30"
+    },
+    {
+      "id": "n01",
+      "kind": "unanswerable",
+      "top_similarity": 0.5203,
+      "expected_best": 0.0,
+      "top_article": "33"
+    },
+    {
+      "id": "n02",
+      "kind": "unanswerable",
+      "top_similarity": 0.548,
+      "expected_best": 0.0,
+      "top_article": "12"
+    },
+    {
+      "id": "n03",
+      "kind": "unanswerable",
+      "top_similarity": 0.6072,
+      "expected_best": 0.0,
+      "top_article": "18"
+    },
+    {
+      "id": "n04",
+      "kind": "unanswerable",
+      "top_similarity": 0.6732,
+      "expected_best": 0.0,
+      "top_article": "12"
+    },
+    {
+      "id": "n05",
+      "kind": "unanswerable",
+      "top_similarity": 0.6198,
+      "expected_best": 0.0,
+      "top_article": "12"
+    },
+    {
+      "id": "n06",
+      "kind": "unanswerable",
+      "top_similarity": 0.691,
+      "expected_best": 0.0,
+      "top_article": "35"
+    },
+    {
+      "id": "n07",
+      "kind": "unanswerable",
+      "top_similarity": 0.6646,
+      "expected_best": 0.0,
+      "top_article": "31C"
+    },
+    {
+      "id": "n08",
+      "kind": "unanswerable",
+      "top_similarity": 0.5066,
+      "expected_best": 0.0,
+      "top_article": "21A"
+    },
+    {
+      "id": "n09",
+      "kind": "unanswerable",
+      "top_similarity": 0.5499,
+      "expected_best": 0.0,
+      "top_article": "15"
+    },
+    {
+      "id": "n10",
+      "kind": "unanswerable",
+      "top_similarity": 0.555,
+      "expected_best": 0.0,
+      "top_article": "14"
+    },
+    {
+      "id": "n11",
+      "kind": "unanswerable",
+      "top_similarity": 0.6636,
+      "expected_best": 0.0,
+      "top_article": "31C"
+    },
+    {
+      "id": "n12",
+      "kind": "unanswerable",
+      "top_similarity": 0.7134,
+      "expected_best": 0.0,
+      "top_article": "13"
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "top_similarity": 0.737,
+      "expected_best": 0.737,
+      "top_article": "21"
+    }
+  ],
+  "calibration": {
+    "threshold": 0.7193,
+    "answerable_hit_rate": 0.9259259259259259,
+    "unanswerable_rejection_rate": 1.0,
+    "balanced_accuracy": 0.962962962962963,
+    "margin": 0.0059
+  },
+  "calibration_size": {
+    "answerable": 54,
+    "unanswerable": 12
+  }
+}

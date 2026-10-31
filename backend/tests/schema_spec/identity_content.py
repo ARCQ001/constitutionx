@@ -74,6 +74,7 @@ TABLES: dict[str, Table] = {
             "content_type": req("content_type"),
             "content_id": req("uuid"),
             "quiz_attempt_id": ref("quiz_attempt", "CASCADE", nullable=True),
+            "role_play_step_id": ref("role_play_step", "CASCADE", nullable=True),  # 0009
             "progress_status": opt("progress_status"),
             "completed_at": opt("timestamptz"),
             "xp_awarded": req("int4"),

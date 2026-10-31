@@ -38,7 +38,16 @@ CITATION: dict[str, Any] = {
     "start_seconds": None,
     "effective_date": "2026-01-26",
 }
-ITEM = {"title": "t", "description": "d", "article_refs": ["fixture"], "citation_chunk_id": None}
+ITEM = {
+    "title": "t",
+    "description": "d",
+    "article_refs": ["fixture"],
+    "citation_chunk_id": None,
+    # ADR 0018 optional profile fields (absent in older rows: see the legacy test).
+    "kind": "power",
+    "holder": "individual_office",
+    "requires": None,
+}
 FACT = {"key": "k", "value": None, "state": "unknown", "evidence_span": None}
 
 # Every §11 model with one valid value (17 models).
@@ -65,6 +74,9 @@ VALID: dict[type[BaseModel], Any] = {
                 "preconditions": [],
                 "rule_id": None,
                 "citations": [],
+                "rule_status": None,
+                "undetermined_reason": "missing_facts",
+                "questions": ["q"],
             }
         ],
         "clarifying_questions": ["q"],
@@ -232,3 +244,19 @@ def test_models_are_immutable() -> None:
 
     with pytest.raises(ValidationError):
         position.x = 9.0
+
+
+def test_a_power_item_stored_before_the_profile_fields_still_validates() -> None:
+    """ADR 0018: the three profile fields are optional, so earlier rows stay valid."""
+    from app.schemas.jsonb.content import PowerItem
+
+    legacy: dict[str, Any] = {
+        "title": "t",
+        "description": "d",
+        "article_refs": [],
+        "citation_chunk_id": None,
+    }
+    item = PowerItem.model_validate(legacy)
+    assert (item.kind, item.holder, item.requires) == (None, None, None)
+    with pytest.raises(ValidationError):
+        PowerItem.model_validate({**legacy, "holder": "prime_minister"})

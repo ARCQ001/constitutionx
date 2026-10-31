@@ -117,7 +117,7 @@ def test_unwired_subsystems_stay_unset() -> None:
     (ADR 0011) and is now required; see the token settings tests below."""
     settings = Settings(**_base_kwargs())  # type: ignore[arg-type]
     assert settings.gemini_api_key is None
-    assert settings.pinecone_api_key is None
+    assert settings.chroma_api_key is None
     assert settings.media_secret_key is None
 
 

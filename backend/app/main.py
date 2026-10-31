@@ -21,16 +21,23 @@ from contextlib import AbstractAsyncContextManager, asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.ai.retrieval import ChromaStore
+from app.api.v1.ai_teacher.routes import router as ai_teacher_router
+from app.api.v1.amendments.routes import router as amendments_router
 from app.api.v1.articles.routes import router as articles_router
 from app.api.v1.auth.routes import router as auth_router
 from app.api.v1.cases.routes import router as cases_router
 from app.api.v1.concepts.routes import router as concepts_router
+from app.api.v1.constitution.routes import router as constitution_router
 from app.api.v1.gamification.routes import router as gamification_router
 from app.api.v1.health.routes import router as health_router
 from app.api.v1.institutions.routes import router as institutions_router
 from app.api.v1.learn.routes import router as learn_router
 from app.api.v1.progress.routes import router as progress_router
 from app.api.v1.quiz.routes import router as quiz_router
+from app.api.v1.role_play.routes import router as role_play_router
+from app.api.v1.scenarios.routes import router as scenarios_router
+from app.api.v1.videos.routes import router as videos_router
 from app.core.config import Settings, get_settings
 from app.core.denylist import AccessTokenDenylist
 from app.core.errors import ErrorBoundaryMiddleware, register_exception_handlers
@@ -46,6 +53,7 @@ from app.core.security import SecurityHeadersMiddleware, add_cors
 from app.core.tokens import TokenService
 from app.db.session import READINESS_CHECK_NAME as DATABASE_CHECK_NAME
 from app.db.session import Database
+from app.workers.queue import JobQueue
 
 API_TITLE = "ConstitutionX API"
 API_VERSION = "0.1.0"
@@ -96,6 +104,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     readiness_registry = ReadinessRegistry()
     readiness_registry.register(DATABASE_CHECK_NAME, database.ping)
     readiness_registry.register(CACHE_CHECK_NAME, redis_client.ping)
+    if resolved.ai_teacher_enabled or resolved.ai_documents_enabled or resolved.scenario_ai_enabled:
+        # ADR 0017: the vector store is a dependency only when an AI feature is on; the check
+        # also confirms each collection carries the configured embedding space.
+        readiness_registry.register("vector_store", ChromaStore(resolved).ping)
 
     app = FastAPI(
         title=API_TITLE,
@@ -117,6 +129,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.denylist = AccessTokenDenylist(redis_client)
     app.state.token_service = TokenService(resolved)
     app.state.identifier_hasher = IdentifierHasher(resolved)
+    # ADR 0016: the AI providers are built on first use by an enabled AI feature; the job
+    # queue shares this app's Redis client. Neither connects on creation.
+    app.state.settings = resolved
+    app.state.ai_runtime = None
+    app.state.job_queue = JobQueue(redis_client)
     register_exception_handlers(app)
 
     # The last middleware added runs first. Outermost to innermost, a request
@@ -131,6 +148,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router, prefix=resolved.api_base_path)
     app.include_router(auth_router, prefix=resolved.api_base_path)
     app.include_router(articles_router, prefix=resolved.api_base_path)
+    app.include_router(constitution_router, prefix=resolved.api_base_path)
+    app.include_router(amendments_router, prefix=resolved.api_base_path)
     app.include_router(cases_router, prefix=resolved.api_base_path)
     app.include_router(institutions_router, prefix=resolved.api_base_path)
     app.include_router(concepts_router, prefix=resolved.api_base_path)
@@ -138,4 +157,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(progress_router, prefix=resolved.api_base_path)
     app.include_router(gamification_router, prefix=resolved.api_base_path)
     app.include_router(quiz_router, prefix=resolved.api_base_path)
+    app.include_router(role_play_router, prefix=resolved.api_base_path)
+    app.include_router(ai_teacher_router, prefix=resolved.api_base_path)
+    app.include_router(scenarios_router, prefix=resolved.api_base_path)
+    app.include_router(videos_router, prefix=resolved.api_base_path)
     return app

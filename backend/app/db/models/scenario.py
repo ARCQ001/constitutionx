@@ -8,14 +8,14 @@ scenario (``CASCADE``); a user's session references a scenario (``RESTRICT``).
 from __future__ import annotations
 
 import uuid
-from datetime import date
+from datetime import date, datetime
 from enum import StrEnum
 
 from sqlalchemy import ForeignKey, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Record
-from app.db.models.enums import pg_enum
+from app.db.models.enums import VERIFICATION_STATUS, VerificationStatus, pg_enum
 from app.db.types import ValidatedJSONB
 from app.schemas.jsonb.citation import Citation
 from app.schemas.jsonb.scenario import FactSet, RequiredFacts, RuleCondition, ScenarioResult
@@ -51,6 +51,18 @@ class Scenario(Record, Base):
         ForeignKey("content_source.id", ondelete="RESTRICT")
     )
     version: Mapped[str | None]
+    # Review (proposed D7, migration 0011): only a verified scenario with verified rules is
+    # analysed; a correction is a new version (``supersedes_id``).
+    verification_status: Mapped[VerificationStatus] = mapped_column(
+        VERIFICATION_STATUS, server_default=text("'draft'::verification_status")
+    )
+    reviewer_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("user.id", ondelete="RESTRICT")
+    )
+    reviewed_at: Mapped[datetime | None]
+    supersedes_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey(_SCENARIO_ID, ondelete="RESTRICT")
+    )
 
 
 class ScenarioRule(Record, Base):
@@ -66,6 +78,13 @@ class ScenarioRule(Record, Base):
     priority: Mapped[int] = mapped_column(server_default=text("100"))
     version: Mapped[str | None]
     effective_date: Mapped[date | None]
+    verification_status: Mapped[VerificationStatus] = mapped_column(
+        VERIFICATION_STATUS, server_default=text("'draft'::verification_status")
+    )
+    reviewer_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("user.id", ondelete="RESTRICT")
+    )
+    reviewed_at: Mapped[datetime | None]
 
 
 class ScenarioOutcome(Record, Base):

@@ -1,0 +1,1134 @@
+{
+ "label": "automated comparison (scripts.constitution.explanation_audit); not a review",
+ "drafts_checked": 498,
+ "drafts_flagged": 119,
+ "counts": {
+  "exception_not_mentioned": 46,
+  "number_not_in_source": 86
+ },
+ "flagged": {
+  "article:14": {
+   "body_sha256": "72d72468bf3d5f35d28c83eda46b6268c7b50288e6a50d428c007b13c2c27f05",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:19": {
+   "body_sha256": "8e1625c63b01a2b2fcc7b6677feef18b32a4674449eae45a00953096586fba9b",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "six"
+    }
+   ]
+  },
+  "article:20": {
+   "body_sha256": "2df270fd6a65ef23dadb92f05b189936357e4372e579fc9277b1fd036a70959a",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:35": {
+   "body_sha256": "3a250ece751748f4fee0ac73bedc11057927ce79532b24a1a5680916e957b112",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "32"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "34"
+    }
+   ]
+  },
+  "article:56": {
+   "body_sha256": "00f4de750da3eaa594cab92cf58a58e077dcb14429741484f3ce403c8d03868c",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:59": {
+   "body_sha256": "8849e50d421378e5f20fbb3bf8c79978f1d8072938d945251d549e2e6647c6dd",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "3"
+    }
+   ]
+  },
+  "article:61": {
+   "body_sha256": "e1b4439534b3b97520aabb46d84e30d6eedf6973d5b2eb500e98ddf64517b84f",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:65": {
+   "body_sha256": "32a404d24eef1639e565c0c4e5476e2bae453d85ec64ea74ffc77ac7f3ab30df",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "3"
+    }
+   ]
+  },
+  "article:67": {
+   "body_sha256": "53fffe47635663ad0048d8bd53d0f68bf67ffe50615bfe350b8689c3806c86f4",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:68": {
+   "body_sha256": "c02ad466e4ae15b881c69e23e1a3d55822667527bf5045bcef5119d5493ce5d7",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "six"
+    }
+   ]
+  },
+  "article:72": {
+   "body_sha256": "57a822e802ca92b77cc9b374fdfec636db7b3887892e8b0a2536f947166d77d0",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:75": {
+   "body_sha256": "d63408adf801d428710746df822770ef77c7f095e0cc6ad63bd1e091951df1a5",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "6"
+    }
+   ]
+  },
+  "article:80": {
+   "body_sha256": "db513ba6423615652cf512e3237d4d2ddc931392110e09393775a7e09eefa186",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "238"
+    }
+   ]
+  },
+  "article:81": {
+   "body_sha256": "470c015285540f0800020699ea6464b64749e4addc691493fabffca8c532cf77",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "20"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "530"
+    }
+   ]
+  },
+  "article:83": {
+   "body_sha256": "1f80b6358d9f9479a6dfce454d52aeca7721521801c9aeb50b6875b7718dd8b6",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:84": {
+   "body_sha256": "0b24b662fb90b3a6989da25806cda5b4c6f958253e2e00128d5d181b96a0809d",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:90": {
+   "body_sha256": "72a85926b0f4d549ec5d6d44ff4ed72bf87c447b7a6bbab90d4930414fe307a0",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:98": {
+   "body_sha256": "9f5f0ecfc97e72138e53b56c268e8986c3beb4e6893239710b987e3b327940e9",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:114": {
+   "body_sha256": "af0bbd0cccdd67b48d1128ccac90ba41d9a15dea705172311c1cf98a6beb6bad",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "3"
+    }
+   ]
+  },
+  "article:124A": {
+   "body_sha256": "811f2bbacf62e8c9601a43d25a6721b2e974562dc4a950eecccf23c973dcfcc3",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "six"
+    }
+   ]
+  },
+  "article:125": {
+   "body_sha256": "bc8a31c9bbf39e943e6b765bf42f6d0bb7827035d2c8197a794dc784f0290990",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:134": {
+   "body_sha256": "cd3884355d7387c25a742bd2ae6e47b2117ba4165c55bfef6f004ed820b616fd",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:139A": {
+   "body_sha256": "103736b7cdc06a4c393f645b6a996061952a4b99fbf6fd7f920490d23c0cc49a",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:148": {
+   "body_sha256": "43c93bbd9250aa9ebf5bd9e1559b153fc596e4f160eb09533804d8c674d2762c",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "2"
+    }
+   ]
+  },
+  "article:153": {
+   "body_sha256": "877a4b5b327e15b239e5fe124ce4c42768b56841e8f77d2d9cd1179b5760219b",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:157": {
+   "body_sha256": "369d40914f7e811e85ffb8fefcbb23f09ef1a87c63bd9b6f28d9a7946b7825da",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:158": {
+   "body_sha256": "883c1768536e28da129e317a7a440731b794d28da3241e62734f5ec8bd2a17f4",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "3"
+    }
+   ]
+  },
+  "article:164": {
+   "body_sha256": "f0d1ae18bf68b7bd2eb964b653f1d51cfeba68295e3b4e313c2226c8bc23a916",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "5"
+    }
+   ]
+  },
+  "article:170": {
+   "body_sha256": "06ea2193fab36cc8e74a82b901fa09523099e53c7cdf72be051b7680a9eb12ef",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "500"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "60"
+    }
+   ]
+  },
+  "article:172": {
+   "body_sha256": "12212c18dde56f182bde938c87d52c000e6ccffc419413d184ef36d0f8bc2966",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:173": {
+   "body_sha256": "d8314df8dd2f9553644c00f461257da83b1448202012098c605d7ef30776048d",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:179": {
+   "body_sha256": "ae89f047d330f52df0bc1641c89d4f4f8641aa5e267519e9f9ceae7f78eccd9d",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:183": {
+   "body_sha256": "20c37deadf4393bb3bda4138392c8e4c011d1ed29fe18f0630a6d93fd735218a",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:189": {
+   "body_sha256": "9df1d8ae3a255184c81015c150ac000fe1b57581f2623f407da6b20d24cf0711",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "2"
+    }
+   ]
+  },
+  "article:201": {
+   "body_sha256": "1c37b5359b9fdb298ce67b5307592dc3ddf16c516e9456c8ada275df2daf6361",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:214": {
+   "body_sha256": "ed6ae556caad44bf3602be3674cb10828e3a67884f523cc3b84257d516ffbcd4",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:217": {
+   "body_sha256": "62123af506e54d160597a3bda9477e3f9a2b4a1d1c1e3692e1a87eb25e3aab2f",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:221": {
+   "body_sha256": "e22b2148fd50d9c02170e2e5f85622d443e3f5e36b0bef3502b88cc1b6050ac1",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1"
+    }
+   ]
+  },
+  "article:227": {
+   "body_sha256": "1d77c98e7bdad7fa8415ed82f4f07ae7c063bbf1b543cb605a1eb0f1fd3d6532",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:231": {
+   "body_sha256": "492f6ed07e996796ae73947fc6a6a6e7a7f40cf8439b5b2fb7d800cef9315b21",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:246": {
+   "body_sha256": "2faea842d926cc819353d3c7c88eb12e31598e88f51e44084caa062da4bd5de1",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "4"
+    }
+   ]
+  },
+  "article:248": {
+   "body_sha256": "66c826613cb3a9f398190187bfe3ba13c8e45866f8c085bb315c3296ea4994e0",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1"
+    }
+   ]
+  },
+  "article:249": {
+   "body_sha256": "bd3787dbff596d11019893d41567fc8a0eb75e44e6dcf7cb4d8c77687d1ff0f2",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:251": {
+   "body_sha256": "c41683ed880dfb63b976ac6b4083c808fbb2a702bb986ad91878fab6bbc181fa",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "250"
+    }
+   ]
+  },
+  "article:254": {
+   "body_sha256": "da0b69650514a3f291545bdee232f484c02cf7e7c500d57cacea46b34fd5847a",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:258": {
+   "body_sha256": "60974df7e759446f0181418bc8f33d25580b6fae2e9816bc4391c27da3d47a7b",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:261": {
+   "body_sha256": "03f39ffbb02d6602fae5a5e176101ce1aaa3ac35c0aee14187f107aff1f5de90",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:262": {
+   "body_sha256": "15134303886284bc77dab7ec47d180c7a7dacf1254dda7ab7da2c5959307061d",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:269": {
+   "body_sha256": "176b9dbd4b67d22a0477fff8c55916cde2fa8cb1778d08959993cd06c227e21f",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1"
+    }
+   ]
+  },
+  "article:273": {
+   "body_sha256": "7788ded42b52844e6695ffcf1fec6318ff4be2c0b058ce0bae610048dc457985",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "four"
+    }
+   ]
+  },
+  "article:276": {
+   "body_sha256": "89e8641a0e96e9cd491ceec2a3077f1877e934db466a504694254d93bdcdadb4",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two thousand five hundred"
+    }
+   ]
+  },
+  "article:277": {
+   "body_sha256": "efa42a07a0e351343bdcaca20f381a84450ba7a14db906b4d8bf1cd389c87142",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    },
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:280": {
+   "body_sha256": "7859061a5459adc066da835ab1cfd9487e1fea970237e14d2dcd3e29cfcaf133",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "five"
+    }
+   ]
+  },
+  "article:290A": {
+   "body_sha256": "e965cacb3a015971b7a6ce5eca4a445bc7a8f0177af153bbfdacddebbaf2c7ff",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "forty-six lakh"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "thirteen lakh"
+    }
+   ]
+  },
+  "article:294": {
+   "body_sha256": "d44deff7cf0f66ada4cd9404b5eee74061ec39abe752d66b1f7f6da2855dab9a",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "article:330": {
+   "body_sha256": "d5851d651154b00cf5b79c9d418fb3acbea8d89b30f4004ab3fee7650d40aad5",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:331": {
+   "body_sha256": "6587f549acfe5ccb305783fe082926e565332a23fad432c2b1d554cdc83a7f7e",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "seventy"
+    }
+   ]
+  },
+  "article:333": {
+   "body_sha256": "017f60be343e7453a43614c215180d0eff4e75497cc706138df30d7abc51f87d",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "seventy"
+    }
+   ]
+  },
+  "article:334": {
+   "body_sha256": "322f43ce8d8b30a25d0aee42fce132e1956628196d3370b4e79d67d40266a7c8",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "26"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:336": {
+   "body_sha256": "95f9f5c5a4335db4ba1df1a8621a0f9ebd7f8fcb2bf8399d63a19bab7eba816d",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "15"
+    }
+   ]
+  },
+  "article:337": {
+   "body_sha256": "39e52a931115301c022ebd6168e69510d1dc299bf1907c256be97b376fb44683",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "31"
+    }
+   ]
+  },
+  "article:342A": {
+   "body_sha256": "deee7687ffdbdde8f06af43862bb7f39e2a4ccef9e871af6d8396d5c1192ff6f",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:6": {
+   "body_sha256": "8d3520ff56fdbeedd3d25d0d841c1690ad27648b68bf4b3d52ba5d18a2b6e045",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "19"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:7": {
+   "body_sha256": "851aad19a020ad0708dc0dd7300de06ec9ea21bbda8673453212b8d54c646843",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "19"
+    }
+   ]
+  },
+  "article:51A": {
+   "body_sha256": "18e529f2a502e4ca2ac2c6609b8149fde934f2947b9fce046dc972d6b7f0b4ea",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "eleven"
+    }
+   ]
+  },
+  "article:243P": {
+   "body_sha256": "9e8dc5523f02c027441a53cb90a7d1fd0543aeb89daf060f31b4b05e1a679224",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "ten lakh"
+    }
+   ]
+  },
+  "article:243Q": {
+   "body_sha256": "d0186e017aaa585dbc520bf7be7a6619393b79cebb42fffb4d93278998ab65de",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:243S": {
+   "body_sha256": "ce11c5ba156d7b00534af98652727b0919216d6096923296299198eafc2d2a7e",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three lakh"
+    }
+   ]
+  },
+  "article:243ZD": {
+   "body_sha256": "295cd1456e3f3a77fbe6cccb294e9090a727fae9a7ce2f405c0ffe7be5b486f5",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243ZE": {
+   "body_sha256": "8cc34b3880f0f1d2062a1a77fea316fb1005b41e3b4cf5aa8b56c703f7b76481",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243ZI": {
+   "body_sha256": "09884b846765824da2bb80d14eb8ef032a483d463086bd2eeaebb42878800d59",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "four"
+    }
+   ]
+  },
+  "article:243ZL": {
+   "body_sha256": "24eac74e0a44e5bc674608e1a43c5c091904f34663fbd028f9058aeeef6a2f69",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243ZM": {
+   "body_sha256": "7c3fa54cb77258fdd24a6b539a22a2ad29e8bb72d93769fac2cfc1f406df6386",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243ZN": {
+   "body_sha256": "3a39ad923d245f0e161873e947093dc3c03a91d51489536e8f7ca81ecc52811a",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243ZO": {
+   "body_sha256": "c8b4793bc293cd55971d8089a8a16756acbeea83155162625a550226549c0af1",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243ZS": {
+   "body_sha256": "73248c19f85e35321aca60061e63287124b4a6e19271040e4529408ac001ef9a",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243ZT": {
+   "body_sha256": "c26e75f5fa8e71cf5e14a4c5c0510f98a610815541b436f3f96cc5eae6a20946",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:244": {
+   "body_sha256": "7b90b939bf8e676b17367d16d7609f9c907eff4b42e308365a95fe9e17258982",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "four"
+    }
+   ]
+  },
+  "article:239AB": {
+   "body_sha256": "08a2c35fbe9a923bb333c283b710840a62dfca6d3a8c6c81b0d87ce94e5e120c",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:243B": {
+   "body_sha256": "278fddcaf694e72cdca6596dbee876d93d746df92e8bfd2f9ae51103c50d19cd",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:243C": {
+   "body_sha256": "0e9891ef540f71ddd36dbeb46c552b26b20ca4dbfcc42013813420a64cc68bf3",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243D": {
+   "body_sha256": "9e841ad47ee96f8286327fed814a40f40035fe40902455372abdc4f928a189d0",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:243I": {
+   "body_sha256": "ea12b2ef822050cd622fcb50014d0f1c809d6d0f5608dce66388768e0a04346e",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "five"
+    }
+   ]
+  },
+  "article:304": {
+   "body_sha256": "642b01abd2b74821b39cfef2eb522fdc0a13101ce5fddb3d061e4bff644b4f45",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:305": {
+   "body_sha256": "3818b3ff953a10e07e9939f828fd58524f0bbf16333c286ef3eb43cdefacdb09",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "article:311": {
+   "body_sha256": "13794ed62f10d19c80a18725ccee66cfd1955c53a22224b5234b1f323c522e9e",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:315": {
+   "body_sha256": "a85a02fb10abfd6c47c41991983d3abd5f901b519108c802264011a866812796",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:316": {
+   "body_sha256": "3cafd42a7fb3918a727d729f74f36c12f4bb151a6d17563e7bf304cec335459a",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "62"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "65"
+    }
+   ]
+  },
+  "article:320": {
+   "body_sha256": "ababe3aea882429596ae97f254a3197acd98079a55addb26d7386c6688aba5b8",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "211"
+    }
+   ]
+  },
+  "article:366": {
+   "body_sha256": "670bf46f47890021779957e1edda5b38fca9774289d626115f7d7d7ce26eedce",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "21"
+    }
+   ]
+  },
+  "article:343": {
+   "body_sha256": "38fd378c8f80777028d94667c1ae108edf08c4b5e02eae58845a3fafd01f0a46",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:349": {
+   "body_sha256": "cc0324b9afbf48316aae5d44a193a6da02da1b7f2c8c32318b9cacedf7154065",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:350B": {
+   "body_sha256": "babb1d879e77ae32bddceb5b283af5f61745f9cfec55b6270b4fb9e29eb74685",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:352": {
+   "body_sha256": "9d09eaae0b8d9475ef558d98702692f26ff1726fcf1fcd58be4296b2b10bf78e",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:357": {
+   "body_sha256": "bbd79ac6c37d0f2ea61ba1a3c2d48efaf5c995f2cec15a2df3ad85e37918f201",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:369": {
+   "body_sha256": "0a42a64676509af45a82eacfe822a32da179f2d08882c6754dfc633703cf1ea1",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "article:370": {
+   "body_sha256": "07889073bf394177e21b3afe453cf698eaa0f9d5eae6c58cddf8a435ace09863",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "6"
+    }
+   ]
+  },
+  "article:371": {
+   "body_sha256": "b270732051c57ab451c48062eedfa89ce01888d2b0db0724ea2affe404ff7608",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:371B": {
+   "body_sha256": "5312b8b8a57f03f22f01f568ee7b89a955db8ab0e2fd084d3dc0e2c7546675b4",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:371C": {
+   "body_sha256": "864e51e839c670f4cd13c8130bf602df0740ac0a26845f76f3139cdf11aca330",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:371I": {
+   "body_sha256": "d28de5e7c0b30da3da64d017f4ed7598b2cb7903e87fa1526ee0c9552c945a04",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "sixty"
+    }
+   ]
+  },
+  "article:371J": {
+   "body_sha256": "05b8e02874c1d0146240cb7b46b423534d13eb438ee1ef4681aa5ec8d0b0663f",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "article:375": {
+   "body_sha256": "c467e353bb249c7718a6793219761e891b547330c7c0f1c7a07331a2aa181bd6",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "article:376": {
+   "body_sha256": "073e4ade0ac77b267717f89f1ddcdb93d1947aa7a371d356b3aac8b0d4f9fefb",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "article:377": {
+   "body_sha256": "4fcbf98798fa9e1a0d8df17b87f9d1d46900ee91eb8e4cf9d87b2e079ab3ea8f",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "article:378": {
+   "body_sha256": "0068fa8a004635fccb25e392faec52fc028af632290c698f3adbe244ff94f384",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "article:392": {
+   "body_sha256": "4b1e61259cf69514be5bd68b658b360cb3e977237bf1a3d8bf067244d6cce43d",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "367"
+    },
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "article:394": {
+   "body_sha256": "71088459ac95270f76e414bdaf52fec38a03538c5541ff0d0f7b8e06f1e924ba",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "26"
+    }
+   ]
+  },
+  "preamble": {
+   "body_sha256": "406e6fbb4afa980a4a35eb7786a8405a132b3589fb997d898866674e7f12a56e",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "26"
+    },
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "schedule_part:first/I": {
+   "body_sha256": "4d5036e87308e280698da879a977ae1d1364655c58fc230ffc6dd21bba595952",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "schedule_part:second/PART_C": {
+   "body_sha256": "f101d650ea07c31f3b87d7843faf0fe414ff9d2b98cef663d4fb33cee73cc495",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "schedule_part:second/PART_D": {
+   "body_sha256": "3689cb65e6bb5d268213c217b3522631530ed56e0d24433c643a0aff97a1a232",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "schedule_part:second/PART_E": {
+   "body_sha256": "331f29e3599a0e50540d6c794a1693bda3fce967e1d51b7accfe98afbe6a8bb4",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    }
+   ]
+  },
+  "schedule:third": {
+   "body_sha256": "897ea81e72cd0c2e46afb5d36e6c6fa293a2d5c46612f6da96fa634e592f4e8a",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "two"
+    }
+   ]
+  },
+  "schedule:fifth": {
+   "body_sha256": "0dc118bb90b54eaba080f4043acaa747ae92d71d9d6008b838ee81b5f3033174",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "four"
+    }
+   ]
+  },
+  "schedule_part:fifth/PART_A": {
+   "body_sha256": "740ec36c4fc6e86708b347e5843c93025012c0da078bb08d68c8bf651fd244af",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "four"
+    }
+   ]
+  },
+  "schedule:sixth": {
+   "body_sha256": "5a9b4ffd804854f880c1076593637ce5b614a48aabd19736be2a07b537b684c2",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "1950"
+    },
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  },
+  "schedule:seventh": {
+   "body_sha256": "44c11b04e97b8fcb0fec0b6fd6b428cf11d08e5201e4a1e074c8b3897bc90b8d",
+   "findings": [
+    {
+     "kind": "number_not_in_source",
+     "detail": "three"
+    }
+   ]
+  },
+  "schedule_part:seventh/List_I": {
+   "body_sha256": "2512ed49300e87e618c263ed4044432eeee3a07dafb7693181fa7141f519078d",
+   "findings": [
+    {
+     "kind": "exception_not_mentioned",
+     "detail": "the text has a proviso, exception or override the draft does not mention"
+    }
+   ]
+  }
+ }
+}

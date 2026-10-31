@@ -1,0 +1,792 @@
+[
+ {
+  "key": "article:243P",
+  "body": {
+   "goal": "Know the key terms used in Part IXA on Municipalities.",
+   "explanation": "Article 243P defines terms for Part IXA, including \"Committee\" (a Wards Committee under Article 243S), \"Metropolitan area\" (an area of ten lakh or more people across municipalities or panchayats, notified by the Governor), \"Municipal area\" (as notified by the Governor), \"Municipality\" (an institution of self-government under Article 243Q), \"Panchayat\" and \"population\".",
+   "who": [
+    "Municipalities",
+    "Governors, who notify areas"
+   ],
+   "conditions": [
+    "Applies \"unless the context otherwise requires\"."
+   ],
+   "example": "Suppose a group of towns with more than ten lakh people is notified by the Governor. It is then a Metropolitan area for Part IXA.",
+   "connections": [
+    {
+     "ref": "article:243Q",
+     "why": "Constitution of Municipalities."
+    },
+    {
+     "ref": "article:243ZE",
+     "why": "Metropolitan planning."
+    }
+   ],
+   "recap": "Article 243P defines Municipality, Metropolitan area, Committee and other terms for Part IXA."
+  },
+  "text_sha256": "d775b0b4b9e0ffcbe9abcaee56286ef585b3835d2d9dd3b43a75df3d13185bd6"
+ },
+ {
+  "key": "article:243Q",
+  "body": {
+   "goal": "Know the three kinds of Municipality.",
+   "explanation": "Every State must constitute a Nagar Panchayat for an area in transition from rural to urban, a Municipal Council for a smaller urban area, and a Municipal Corporation for a larger urban area (clause 1). The Governor may notify an urban area served by an industrial establishment as an industrial township, where a Municipality need not be constituted. The Governor specifies transitional, smaller and larger urban areas having regard to population, density, revenue and other factors (clause 2).",
+   "who": [
+    "Nagar Panchayats, Municipal Councils and Municipal Corporations",
+    "The Governor"
+   ],
+   "conditions": [
+    "Industrial townships may be excluded by notification."
+   ],
+   "example": "Imagine a large village rapidly becoming a town. It may be given a Nagar Panchayat as a transitional area.",
+   "connections": [
+    {
+     "ref": "article:243R",
+     "why": "Composition."
+    }
+   ],
+   "recap": "States have Nagar Panchayats, Municipal Councils and Municipal Corporations according to the size and character of urban areas."
+  },
+  "text_sha256": "51041e5d0dcd9a4b83cadc627a79b8abb886293a6a5edc6c1dc1aca51162b38f"
+ },
+ {
+  "key": "article:243R",
+  "body": {
+   "goal": "Understand how Municipalities are composed.",
+   "explanation": "All Municipal seats are filled by direct election from territorial constituencies called wards (clause 1). The State Legislature may provide for representation of persons with special knowledge of municipal administration (without voting rights), local MPs and MLAs, and chairpersons of Wards Committees, and for electing the Municipality's chairperson (clause 2).",
+   "who": [
+    "Ward members",
+    "Experts, MPs, MLAs and Committee chairpersons as State law provides",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Experts so represented do not vote in meetings."
+   ],
+   "example": "Suppose a State law adds an urban planner to a Municipal Council. Under the proviso they cannot vote in its meetings.",
+   "connections": [
+    {
+     "ref": "article:243S",
+     "why": "Wards Committees."
+    }
+   ],
+   "recap": "Municipalities are elected ward by ward, with other members as State law provides."
+  },
+  "text_sha256": "b7b8096af7ebb833d911ef07b3541dc5a1d0bd01e6b215487156784162ca46f6"
+ },
+ {
+  "key": "article:243S",
+  "body": {
+   "goal": "Know about Wards Committees in larger municipalities.",
+   "explanation": "Wards Committees of one or more wards must be constituted in a Municipality of three lakh or more people (clause 1). State law provides their composition and how seats are filled (clause 2). Ward members of the Municipality are members of the relevant Committee (clause 3), and its chairperson is the ward member or one elected among them (clause 4). States may also constitute other committees (clause 5).",
+   "who": [
+    "Wards Committees",
+    "Ward members",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Mandatory where the population is three lakh or more."
+   ],
+   "example": "Imagine a city of five lakh people. It must have Wards Committees.",
+   "connections": [
+    {
+     "ref": "article:243R",
+     "why": "Composition of Municipalities."
+    }
+   ],
+   "recap": "Municipalities of three lakh or more must have Wards Committees."
+  },
+  "text_sha256": "f0739cb0c53649e015928a7f2e7e06330974ff7f286e8681e72d5039387a6b24"
+ },
+ {
+  "key": "article:243T",
+  "body": {
+   "goal": "Know the reservation of seats and offices in Municipalities.",
+   "explanation": "Seats are reserved for the Scheduled Castes and Scheduled Tribes in every Municipality in proportion to their population, by rotation (clause 1); at least one-third of those for women of those communities (clause 2); and at least one-third of all directly elected seats for women, by rotation (clause 3). Chairpersons' offices are reserved as State law provides (clause 4). SC/ST reservation lasts as Article 334 provides (clause 5), and States may reserve for backward classes (clause 6).",
+   "who": [
+    "Scheduled Castes",
+    "Scheduled Tribes",
+    "Women",
+    "Backward classes"
+   ],
+   "conditions": [
+    "At least one-third for women.",
+    "Proportional to population for SCs and STs."
+   ],
+   "example": "Suppose a Municipal Council has 45 wards. At least 15 must be reserved for women.",
+   "connections": [
+    {
+     "ref": "article:243D",
+     "why": "The Panchayat equivalent."
+    }
+   ],
+   "recap": "Municipal seats are reserved for SCs and STs by population and at least one-third for women."
+  },
+  "text_sha256": "d0150c50978a9d88b42f4d9f05063e72ded4a9f3fb03dfc219ea38130fd0c751"
+ },
+ {
+  "key": "article:243U",
+  "body": {
+   "goal": "Know how long Municipalities last and when elections are due.",
+   "explanation": "Every Municipality continues for five years unless dissolved earlier under law, and must be given a reasonable opportunity to be heard before dissolution (clause 1). An amendment of law cannot dissolve a functioning Municipality early (clause 2). Elections must be completed before the term ends or within six months of dissolution (with the same short-remainder exception as Panchayats) (clause 3), and a Municipality formed after dissolution serves only the remainder (clause 4).",
+   "who": [
+    "Municipalities",
+    "State Election Commissions"
+   ],
+   "conditions": [
+    "A hearing before dissolution."
+   ],
+   "example": "Imagine a State proposes to dissolve a Municipal Corporation. The Corporation must first get a reasonable opportunity to be heard.",
+   "connections": [
+    {
+     "ref": "article:243E",
+     "why": "The Panchayat equivalent."
+    }
+   ],
+   "recap": "Municipalities last five years, must be heard before dissolution, and elections fall due before expiry or within six months."
+  },
+  "text_sha256": "910e2cb71edf57e85a7e7ae7d9e703d33f98544ddcfeeb8b11d28a172b2bcc4b"
+ },
+ {
+  "key": "article:243V",
+  "body": {
+   "goal": "Know the disqualifications for Municipal membership.",
+   "explanation": "A person is disqualified from Municipal membership if disqualified for State Legislature elections — except that being under twenty-five is no bar from twenty-one — or by State law (clause 1); questions go to the authority State law provides (clause 2).",
+   "who": [
+    "Municipal candidates and members"
+   ],
+   "conditions": [
+    "Minimum age effectively twenty-one."
+   ],
+   "example": "Suppose a twenty-three-year-old contests a ward election. Age is no bar.",
+   "connections": [
+    {
+     "ref": "article:243F",
+     "why": "The Panchayat equivalent."
+    }
+   ],
+   "recap": "Municipal disqualifications follow State legislative ones (with age twenty-one) plus State law."
+  },
+  "text_sha256": "f9abda9de7c7c62f71361dd5b7de9460bbae0155c37aaceb9a18be38ba5e200d"
+ },
+ {
+  "key": "article:243W",
+  "body": {
+   "goal": "Understand the powers that may be given to Municipalities.",
+   "explanation": "Subject to the Constitution, the State Legislature may by law endow Municipalities with powers and authority needed to function as institutions of self-government, including devolution for preparing plans for economic development and social justice and performing functions and schemes entrusted to them, including Twelfth Schedule matters; and give Committees powers to carry out their responsibilities.",
+   "who": [
+    "Municipalities",
+    "Wards and other Committees",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Powers come from State law."
+   ],
+   "example": "Imagine a State law entrusts urban planning and fire services to Municipal Corporations. That uses Article 243W.",
+   "connections": [
+    {
+     "ref": "schedule:twelfth",
+     "why": "Matters that may be devolved."
+    }
+   ],
+   "recap": "States may empower Municipalities as self-government institutions, including Twelfth Schedule functions."
+  },
+  "text_sha256": "35a4b3479da7b9ca5bc5a1cc4624d4f2fa8bd2ec4a9d3e7936b79ff001a7750c"
+ },
+ {
+  "key": "article:243X",
+  "body": {
+   "goal": "Know how Municipalities can be funded.",
+   "explanation": "The State Legislature may by law authorise Municipalities to levy, collect and appropriate taxes, duties, tolls and fees; assign State-collected taxes to them; provide grants-in-aid from the State's Consolidated Fund; and constitute funds for their money.",
+   "who": [
+    "Municipalities",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Within procedures and limits State law specifies."
+   ],
+   "example": "Suppose a State law allows a Municipality to levy property tax. That is authorised under Article 243X.",
+   "connections": [
+    {
+     "ref": "article:243Y",
+     "why": "Finance Commission review."
+    }
+   ],
+   "recap": "States may give Municipalities taxing powers, assigned revenues, grants and funds by law."
+  },
+  "text_sha256": "574355a47974a3f747169ad95abe3388ec096febfd10cfb641729ed8a676930f"
+ },
+ {
+  "key": "article:243Y",
+  "body": {
+   "goal": "Know that the State Finance Commission also reviews municipal finances.",
+   "explanation": "The Finance Commission under Article 243I also reviews Municipalities' finances and recommends principles for sharing State taxes with them and among levels, taxes they may levy or receive, grants-in-aid, and measures to improve their finances (clause 1); the Governor lays its recommendations and the action taken before the Legislature (clause 2).",
+   "who": [
+    "The State Finance Commission",
+    "Municipalities",
+    "The Governor"
+   ],
+   "conditions": [
+    "The same Commission as for Panchayats."
+   ],
+   "example": "Imagine the Commission recommends a share of stamp duty for cities. The Governor places it before the Legislature with the action taken.",
+   "connections": [
+    {
+     "ref": "article:243I",
+     "why": "Constitution of the Commission."
+    }
+   ],
+   "recap": "The State Finance Commission reviews municipal finances too and recommends revenue sharing and grants."
+  },
+  "text_sha256": "a43227858820707858d0db79d05b431e4aa796ebfebc7729ff51d0a2a965f6b6"
+ },
+ {
+  "key": "article:243Z",
+  "body": {
+   "goal": "Know how municipal accounts are kept and audited.",
+   "explanation": "The State Legislature may by law provide for the maintenance of accounts by Municipalities and the auditing of those accounts.",
+   "who": [
+    "Municipalities",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Provided by State law."
+   ],
+   "example": "Suppose a State requires every Municipality's accounts to be audited yearly. It does so under Article 243Z.",
+   "connections": [
+    {
+     "ref": "article:243J",
+     "why": "The Panchayat equivalent."
+    }
+   ],
+   "recap": "State law governs municipal accounts and their audit."
+  },
+  "text_sha256": "ac5e67cdd61077527316603ff0406c4446c37cd15f1fff263e624a5d44165dad"
+ },
+ {
+  "key": "article:243ZA",
+  "body": {
+   "goal": "Know who conducts municipal elections.",
+   "explanation": "Superintendence, direction and control of electoral rolls and all municipal elections vest in the State Election Commission under Article 243K (clause 1); the State Legislature may legislate on municipal elections, subject to the Constitution (clause 2).",
+   "who": [
+    "The State Election Commission",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "The same independent Commission as for Panchayats."
+   ],
+   "example": "Imagine a city's ward elections are due. The State Election Commission conducts them.",
+   "connections": [
+    {
+     "ref": "article:243K",
+     "why": "The State Election Commission."
+    }
+   ],
+   "recap": "The State Election Commission conducts municipal elections."
+  },
+  "text_sha256": "b910c7e367e9d18689d776a1f549759c9827ca53f8127afdab346063202d4f28"
+ },
+ {
+  "key": "article:243ZB",
+  "body": {
+   "goal": "Know how Part IXA applies to Union territories.",
+   "explanation": "Part IXA applies to Union territories, reading \"Governor\" as the administrator and \"Legislature\" as the territory's Assembly where it has one; the President may by notification apply it with exceptions and modifications.",
+   "who": [
+    "Union territories",
+    "Administrators",
+    "The President"
+   ],
+   "conditions": [
+    "Subject to the President's notified modifications."
+   ],
+   "example": "Suppose a Union territory without an Assembly sets up a Municipal Council. Part IXA applies with the administrator in the Governor's role.",
+   "connections": [
+    {
+     "ref": "article:243L",
+     "why": "The Panchayat equivalent."
+    }
+   ],
+   "recap": "Part IXA applies to Union territories, subject to the President's modifications."
+  },
+  "text_sha256": "9244ca1e1d5a5dbd8d3aed59e5c86dade85c48ffa1d3e5f246682248ebb2e5f1"
+ },
+ {
+  "key": "article:243ZC",
+  "body": {
+   "goal": "Know which areas Part IXA does not apply to.",
+   "explanation": "Part IXA does not apply to Scheduled Areas and tribal areas under Article 244 (clause 1), does not affect the Darjeeling Gorkha Hill Council's functions (clause 2), and Parliament may by law extend it to Scheduled and tribal areas with modifications, without it being an Article 368 amendment (clause 3).",
+   "who": [
+    "Scheduled and tribal areas",
+    "Parliament"
+   ],
+   "conditions": [
+    "Extension needs Parliament's law."
+   ],
+   "example": "Imagine a town in a Fifth Schedule area. Part IXA does not apply there unless Parliament extends it by law.",
+   "connections": [
+    {
+     "ref": "article:244",
+     "why": "Scheduled and tribal areas."
+    }
+   ],
+   "recap": "Part IXA excludes Scheduled and tribal areas unless Parliament extends it."
+  },
+  "text_sha256": "1f2da5fb5b1886daba20c36dcafd2177eb087c282fcc2121d2e54d07464584e6"
+ },
+ {
+  "key": "article:243ZD",
+  "body": {
+   "goal": "Understand District Planning Committees.",
+   "explanation": "Every State must constitute a District Planning Committee to consolidate the plans of the Panchayats and Municipalities in a district and prepare a draft development plan for the whole district (clause 1). State law provides its composition and membership; at least four-fifths must be elected by and from the elected members of the district Panchayat and the Municipalities, in proportion to rural and urban population (clause 2). In preparing the plan it considers common interests such as spatial planning, sharing of water and natural resources, infrastructure and environmental conservation, and available resources, and consults institutions the Governor specifies (clause 3). Its chairperson forwards the plan to the State Government (clause 4).",
+   "who": [
+    "District Planning Committees",
+    "Panchayats and Municipalities",
+    "The State Government"
+   ],
+   "conditions": [
+    "At least four-fifths elected from local bodies in proportion to rural and urban population."
+   ],
+   "example": "Suppose rural and urban bodies in a district both plan water projects. The District Planning Committee consolidates them into one district plan.",
+   "connections": [
+    {
+     "ref": "article:243ZE",
+     "why": "Metropolitan planning."
+    }
+   ],
+   "recap": "A District Planning Committee, mostly elected from local bodies, prepares the district's draft development plan."
+  },
+  "text_sha256": "093ea5afcef93f3285d7bbf5e3e6f6562427a958715d3fb515310d19f714c3d1"
+ },
+ {
+  "key": "article:243ZE",
+  "body": {
+   "goal": "Understand Metropolitan Planning Committees.",
+   "explanation": "Every Metropolitan area must have a Metropolitan Planning Committee to prepare a draft development plan for the whole area (clause 1). State law provides its composition, with at least two-thirds elected by and from elected members of the Municipalities and chairpersons of Panchayats in the area, in proportion to their populations, and representation of the Government of India, the State Government and other bodies (clause 2). The plan considers local plans, common interests and objectives, and resources (clause 3), and is forwarded to the State Government (clause 4).",
+   "who": [
+    "Metropolitan Planning Committees",
+    "Municipalities and Panchayats in the area",
+    "Union and State Governments"
+   ],
+   "conditions": [
+    "At least two-thirds elected from local bodies."
+   ],
+   "example": "Imagine a metropolitan region spanning several municipalities. Its Metropolitan Planning Committee prepares one development plan for the whole region.",
+   "connections": [
+    {
+     "ref": "article:243P",
+     "why": "Definition of Metropolitan area."
+    }
+   ],
+   "recap": "A Metropolitan Planning Committee, mostly elected from local bodies, plans development across a metropolitan area."
+  },
+  "text_sha256": "4a265637adaa4114f39dd503f0450e4fcd8184029f192f316a1c79b93fd32301"
+ },
+ {
+  "key": "article:243ZF",
+  "body": {
+   "goal": "Understand the transition for earlier municipal laws.",
+   "explanation": "Pre-1992 municipal laws inconsistent with Part IXA continued until amended or repealed, or for one year from the Seventy-fourth Amendment, whichever was earlier; existing Municipalities continued until their terms ended unless dissolved by the State Legislature's resolution.",
+   "who": [
+    "State Legislatures",
+    "Municipalities existing in 1992"
+   ],
+   "conditions": [
+    "A one-year outer limit for inconsistent laws."
+   ],
+   "example": "Suppose an old municipal law conflicted with Part IXA. It could last at most a year after the amendment.",
+   "connections": [
+    {
+     "ref": "article:243N",
+     "why": "The Panchayat equivalent."
+    }
+   ],
+   "recap": "Old inconsistent municipal laws lapsed within a year; existing Municipalities ran their terms."
+  },
+  "text_sha256": "2dfa0418d1ed8100800c610f20c8d7490d91366126778246eea79f9ec3c52250"
+ },
+ {
+  "key": "article:243ZG",
+  "body": {
+   "goal": "Know the limits on court interference in municipal elections.",
+   "explanation": "Despite anything in the Constitution, laws on delimitation of constituencies or allotment of seats under Article 243ZA cannot be questioned in court, and a municipal election can be questioned only by an election petition before the authority and in the manner State law provides.",
+   "who": [
+    "Courts",
+    "Candidates and voters"
+   ],
+   "conditions": [
+    "Only by election petition."
+   ],
+   "example": "Imagine a defeated ward candidate disputes the result. They must file an election petition under State law.",
+   "connections": [
+    {
+     "ref": "article:243O",
+     "why": "The Panchayat equivalent."
+    }
+   ],
+   "recap": "Delimitation laws are beyond court challenge; municipal elections are challenged only by election petition."
+  },
+  "text_sha256": "45d63e1036990624a02eadeb2f0852087bd027bf0b46400c42fc4d698eca840d"
+ },
+ {
+  "key": "article:243ZH",
+  "body": {
+   "goal": "Know the key terms used in Part IXB on co-operative societies.",
+   "explanation": "Article 243ZH defines terms for Part IXB, including \"authorised person\", \"board\" (the board of directors or governing body of a co-operative society), \"co-operative society\" (registered or deemed registered under State co-operative law), \"multi-State co-operative society\", \"office bearer\", \"Registrar\", \"State Act\" and \"State level co-operative society\".",
+   "who": [
+    "Co-operative societies",
+    "Their boards and office bearers"
+   ],
+   "conditions": [
+    "Applies \"unless the context otherwise requires\"."
+   ],
+   "example": "Suppose a society's objects extend over several States. Article 243ZH calls it a multi-State co-operative society.",
+   "connections": [
+    {
+     "ref": "article:243ZI",
+     "why": "Incorporation of societies."
+    },
+    {
+     "ref": "article:43B",
+     "why": "The directive to promote co-operatives."
+    }
+   ],
+   "recap": "Article 243ZH defines board, co-operative society, multi-State society and other terms for Part IXB."
+  },
+  "text_sha256": "7c872e1dbb8bdb6227cb3b8935edb6ce50c8cdbcda2878dd8356af1c80395dc3"
+ },
+ {
+  "key": "article:243ZI",
+  "body": {
+   "goal": "Understand the principles for incorporating co-operative societies.",
+   "explanation": "Subject to Part IXB, the State Legislature may by law provide for incorporation, regulation and winding up of co-operative societies based on voluntary formation, democratic member-control, member-economic participation and autonomous functioning.",
+   "who": [
+    "State Legislatures",
+    "Co-operative societies"
+   ],
+   "conditions": [
+    "The four principles guide State law."
+   ],
+   "example": "Imagine a State law requiring government approval for every decision of a co-operative. That would sit uneasily with the principle of autonomous functioning in Article 243ZI.",
+   "connections": [
+    {
+     "ref": "article:43B",
+     "why": "The directive principle on co-operatives."
+    }
+   ],
+   "recap": "State co-operative law is to rest on voluntary formation, democratic control, member participation and autonomy."
+  },
+  "text_sha256": "e98b8586ba40654c6226c5dc873d385cfd8d9db143a0c4a67eb6c33d8e3ab29d"
+ },
+ {
+  "key": "article:243ZJ",
+  "body": {
+   "goal": "Know the rules on a co-operative's board size, reservations and terms.",
+   "explanation": "The board has the number of directors State law provides, at most twenty-one, and State law must reserve one seat for the Scheduled Castes or Scheduled Tribes and two for women on boards of societies of individuals having such members (clause 1). Elected board members and office bearers serve five years, office bearers' terms matching the board's (clause 2). The State may provide for co-opting members with expertise, who do not vote in elections (clause 3), and for functional directors.",
+   "who": [
+    "Boards of co-operative societies",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Maximum twenty-one directors.",
+    "Five-year terms."
+   ],
+   "example": "Suppose a co-operative board wants twenty-five directors. Article 243ZJ caps it at twenty-one.",
+   "connections": [
+    {
+     "ref": "article:243ZK",
+     "why": "Board elections."
+    }
+   ],
+   "recap": "Co-operative boards have at most twenty-one directors, with seats for SC/ST and women, and five-year terms."
+  },
+  "text_sha256": "58c7bade3e7bafd5380fce0e43e53f10f1c1ab46459e2b08c9cfc5cfe881da8c"
+ },
+ {
+  "key": "article:243ZK",
+  "body": {
+   "goal": "Understand how co-operative board elections are held.",
+   "explanation": "Despite State law, a board's election must be conducted before its term expires so new members take office immediately (clause 1). Electoral rolls and elections are superintended by an authority or body State law provides, which may also set procedures (clause 2).",
+   "who": [
+    "Co-operative boards",
+    "The election authority under State law"
+   ],
+   "conditions": [
+    "Elections before the term expires."
+   ],
+   "example": "Imagine a board's term ends in March. Its election must be completed before then.",
+   "connections": [
+    {
+     "ref": "article:243ZL",
+     "why": "Supersession if elections are not held."
+    }
+   ],
+   "recap": "Co-operative board elections must be held on time under an authority State law provides."
+  },
+  "text_sha256": "be214a38e923c7a435436fb7e401e964f7b47879b6b8ba2fe586aab3bfede543"
+ },
+ {
+  "key": "article:243ZL",
+  "body": {
+   "goal": "Know when a co-operative board can be superseded or suspended.",
+   "explanation": "No board may be superseded or suspended for more than six months (clause 1). It may be superseded or suspended for persistent default, negligence, acts prejudicial to the society or members, stalemate in its functioning, or failure of the election authority to conduct elections; some kinds of society (such as those with no government shareholding) are protected further. An administrator appointed meanwhile must arrange elections within six months (clauses 2 and 3), and banking societies are subject also to banking law (clause 4).",
+   "who": [
+    "Co-operative boards",
+    "State authorities",
+    "Administrators"
+   ],
+   "conditions": [
+    "Six months' maximum.",
+    "Only on the listed grounds."
+   ],
+   "example": "Suppose a board is superseded for persistent default. An administrator must arrange fresh elections within six months.",
+   "connections": [
+    {
+     "ref": "article:243ZK",
+     "why": "Board elections."
+    }
+   ],
+   "recap": "Boards can be superseded only on listed grounds and for at most six months, with elections to follow."
+  },
+  "text_sha256": "26f9f6361506f93d7011e34d64b504b0a6e796479d2bad6a0bb1d50ed4b5a372"
+ },
+ {
+  "key": "article:243ZM",
+  "body": {
+   "goal": "Understand audit of co-operative societies.",
+   "explanation": "State law may provide for co-operatives' accounts and their audit at least once each financial year (clause 1), must lay down auditors' minimum qualifications (clause 2), and every society's accounts are audited by an auditor its general body appoints from a panel approved by the State Government (clause 3), within six months of the year's close (clause 4). Audit reports of apex societies are laid before the State Legislature (clause 5).",
+   "who": [
+    "Co-operative societies",
+    "Auditors",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Annual audit, within six months of the year's end."
+   ],
+   "example": "Imagine a district co-operative bank. Its general body appoints an approved auditor to audit each year's accounts.",
+   "connections": [
+    {
+     "ref": "article:243ZP",
+     "why": "Returns including audited accounts."
+    }
+   ],
+   "recap": "Co-operatives are audited annually by qualified auditors appointed by their general body."
+  },
+  "text_sha256": "d795d027e83c5d094de60e6144d27793b3c50afddc303b1d3dd8c989ade814a9"
+ },
+ {
+  "key": "article:243ZN",
+  "body": {
+   "goal": "Know when co-operatives hold general body meetings.",
+   "explanation": "State law may require every co-operative's annual general body meeting to be held within six months of the close of the financial year to transact the business the law provides.",
+   "who": [
+    "Co-operative societies and members",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Within six months of the year's close, as State law provides."
+   ],
+   "example": "Suppose a society's year ends on 31 March. State law may require its annual meeting by 30 September.",
+   "connections": [
+    {
+     "ref": "article:243ZP",
+     "why": "Declaration of the meeting date in returns."
+    }
+   ],
+   "recap": "State law may require annual general meetings within six months of the year's end."
+  },
+  "text_sha256": "f4b0cbf90ccb19f2cc884d21283fab6fbc44c21a94f7c2f1effba184e91ca36b"
+ },
+ {
+  "key": "article:243ZO",
+  "body": {
+   "goal": "Understand members' rights to information and participation.",
+   "explanation": "State law may give every member access to the society's books, information and accounts kept in its business with that member (clause 1), ensure members' participation with minimum attendance and use of services (clause 2), and provide co-operative education and training (clause 3).",
+   "who": [
+    "Co-operative members",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "As State law provides."
+   ],
+   "example": "Imagine a member wants to see the record of their own transactions with the society. State law under Article 243ZO may give that access.",
+   "connections": [
+    {
+     "ref": "article:243ZI",
+     "why": "Democratic member control."
+    }
+   ],
+   "recap": "State law may give members information, participation and training."
+  },
+  "text_sha256": "d1cf3f9d05c46d30b2085c9c21f9405b592e2c84b2442d703e88d188b604cdcc"
+ },
+ {
+  "key": "article:243ZP",
+  "body": {
+   "goal": "Know the yearly returns co-operatives must file.",
+   "explanation": "Every co-operative must, within six months of each financial year's close, file returns with the authority the State Government designates, including its annual report, audited accounts, surplus disposal plan, bye-law amendments, a declaration on its general meeting and elections, and other information the Registrar requires.",
+   "who": [
+    "Co-operative societies",
+    "The designated authority and Registrar"
+   ],
+   "conditions": [
+    "Within six months of the year's close."
+   ],
+   "example": "Suppose a society amended its bye-laws during the year. The list of amendments goes into its return.",
+   "connections": [
+    {
+     "ref": "article:243ZM",
+     "why": "Audit."
+    }
+   ],
+   "recap": "Co-operatives file yearly returns with their report, audited accounts and other listed matters."
+  },
+  "text_sha256": "d29e1f443f87b909ee2aabd96b04f64f9a7f5889068f4ede1d7cba4b5ed75622"
+ },
+ {
+  "key": "article:243ZQ",
+  "body": {
+   "goal": "Know the offences relating to co-operatives that State law must cover.",
+   "explanation": "State law may provide offences and penalties relating to co-operatives (clause 1), and must include, among others: wilfully making false returns or withholding information; disobeying lawful summons or orders; employers failing to pay deducted amounts to the society; officers failing to hand over custody of books and property; and corrupt practices in board elections (clause 2).",
+   "who": [
+    "Co-operative societies, officers and members",
+    "Employers",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "The listed acts must be made offences."
+   ],
+   "example": "Imagine an employer deducts members' dues from wages but does not pay them to the co-operative. State law must make that an offence.",
+   "connections": [
+    {
+     "ref": "article:243ZK",
+     "why": "Election offences."
+    }
+   ],
+   "recap": "State law must punish false returns, disobedience, non-payment of deductions, withholding records and election malpractice."
+  },
+  "text_sha256": "d340473fe3c550af1bca6df32335848c2e6244c53df90db450875c1413f1c6d4"
+ },
+ {
+  "key": "article:243ZR",
+  "body": {
+   "goal": "Know how Part IXB applies to multi-State co-operatives.",
+   "explanation": "Part IXB applies to multi-State co-operative societies, reading \"Legislature of a State\", \"State Act\" and \"State Government\" as \"Parliament\", \"Central Act\" and \"the Central Government\".",
+   "who": [
+    "Multi-State co-operative societies",
+    "Parliament",
+    "The Central Government"
+   ],
+   "conditions": [
+    "The Union takes the State's role."
+   ],
+   "example": "Suppose a dairy co-operative operates in three States. For it, Parliament and the Central Government play the roles Part IXB gives the State.",
+   "connections": [
+    {
+     "ref": "article:243ZH",
+     "why": "Definition of multi-State society."
+    }
+   ],
+   "recap": "For multi-State co-operatives, Parliament and the Central Government replace the State in Part IXB."
+  },
+  "text_sha256": "98ff2aa9496bb5c79b226ce7704f2f1374306371160a1c283fc17e403aa4f78f"
+ },
+ {
+  "key": "article:243ZS",
+  "body": {
+   "goal": "Know how Part IXB applies to Union territories.",
+   "explanation": "Part IXB applies to Union territories, reading \"Legislature of a State\" as the administrator (where there is no Assembly) or the territory's Assembly; the President may by notification exclude any Union territory or part.",
+   "who": [
+    "Union territories",
+    "Administrators",
+    "The President"
+   ],
+   "conditions": [
+    "The President may exclude by notification."
+   ],
+   "example": "Imagine a Union territory without an Assembly. Its administrator takes the State Legislature's place under Part IXB.",
+   "connections": [
+    {
+     "ref": "article:243ZB",
+     "why": "The Municipal equivalent."
+    }
+   ],
+   "recap": "Part IXB applies to Union territories unless the President excludes them."
+  },
+  "text_sha256": "116011be7e7ab9746d3f49afb743d3d541b3f642a9958b6fc224fea13d69bc8f"
+ },
+ {
+  "key": "article:243ZT",
+  "body": {
+   "goal": "Understand the transition for earlier co-operative laws.",
+   "explanation": "Co-operative laws in force before the Ninety-seventh Amendment that are inconsistent with Part IXB continued until amended or repealed, or for one year from that amendment, whichever was less.",
+   "who": [
+    "State Legislatures"
+   ],
+   "conditions": [
+    "A one-year outer limit."
+   ],
+   "example": "Suppose a State's co-operative law allowed boards of thirty directors. It could continue at most a year after the amendment.",
+   "connections": [
+    {
+     "ref": "article:243ZJ",
+     "why": "Board size limits."
+    }
+   ],
+   "recap": "Old inconsistent co-operative laws lapsed within a year of Part IXB."
+  },
+  "text_sha256": "8038992b016ca79744b223f9ba5913379e4262545c800f119b300302ca96bfc9"
+ },
+ {
+  "key": "article:244",
+  "body": {
+   "goal": "Know which Schedules govern Scheduled Areas and tribal areas.",
+   "explanation": "The Fifth Schedule applies to the administration and control of Scheduled Areas and Scheduled Tribes in States other than Assam, Meghalaya, Tripura and Mizoram (clause 1). The Sixth Schedule applies to the administration of tribal areas in Assam, Meghalaya, Tripura and Mizoram (clause 2).",
+   "who": [
+    "Scheduled Areas and Scheduled Tribes",
+    "Tribal areas in the four listed States"
+   ],
+   "conditions": [
+    "Which Schedule applies depends on the State."
+   ],
+   "example": "Imagine a tribal district in Meghalaya. Its administration falls under the Sixth Schedule.",
+   "connections": [
+    {
+     "ref": "schedule:fifth",
+     "why": "Scheduled Areas."
+    },
+    {
+     "ref": "schedule:sixth",
+     "why": "Tribal areas in the four States."
+    }
+   ],
+   "recap": "The Fifth Schedule governs Scheduled Areas generally; the Sixth governs tribal areas of Assam, Meghalaya, Tripura and Mizoram."
+  },
+  "text_sha256": "891986e30e0249b9a1d43ea4e91b749d095950c2fe295abb31bbb11ab1f0230c"
+ },
+ {
+  "key": "article:244A",
+  "body": {
+   "goal": "Understand Parliament's power to form an autonomous State within Assam.",
+   "explanation": "Despite anything in the Constitution, Parliament may by law form within Assam an autonomous State of all or any of the tribal areas in Part I of the table to paragraph 20 of the Sixth Schedule, with a legislature, a council of ministers or both (clause 1). The law may specify its legislative and executive matters, taxes, and related provisions (clause 2). An amendment of such a law affecting legislative powers needs a two-thirds majority of members present and voting in each House (clause 3). Such a law is not an Article 368 amendment (clause 4).",
+   "who": [
+    "Parliament",
+    "Tribal areas of Assam"
+   ],
+   "conditions": [
+    "Some amendments to such a law need two-thirds of those present and voting."
+   ],
+   "example": "Suppose Parliament decides tribal areas in Assam should have their own legislature. Article 244A lets it form an autonomous State by law.",
+   "connections": [
+    {
+     "ref": "schedule:sixth",
+     "why": "The tribal areas concerned."
+    },
+    {
+     "ref": "article:368",
+     "why": "Not applicable to such laws."
+    }
+   ],
+   "recap": "Parliament may by law create an autonomous State within Assam for listed tribal areas."
+  },
+  "text_sha256": "7cbb21e379e4d7cf0c5ba49a8850e7330fc5f2b1620830fead55402c92504a9e"
+ }
+]

@@ -22,11 +22,11 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import ForeignKey, Index, false, text
+from sqlalchemy import ForeignKey, Index, UniqueConstraint, false, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Record
-from app.db.models.enums import pg_enum
+from app.db.models.enums import VERIFICATION_STATUS, VerificationStatus, pg_enum
 from app.db.types import ValidatedJSONB
 from app.schemas.jsonb.citation import CitationList
 from app.schemas.jsonb.content import LimitationList, PowerList
@@ -60,6 +60,14 @@ class Role(Record, Base):
     constitutional_basis: Mapped[str | None]
     powers: Mapped[PowerList | None] = mapped_column(ValidatedJSONB(PowerList))
     limitations: Mapped[LimitationList | None] = mapped_column(ValidatedJSONB(LimitationList))
+    # Review (migration 0009, ADR 0015): only a verified role's scenarios are served.
+    verification_status: Mapped[VerificationStatus] = mapped_column(
+        VERIFICATION_STATUS, server_default=text("'draft'::verification_status")
+    )
+    reviewer_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("user.id", ondelete="RESTRICT")
+    )
+    reviewed_at: Mapped[datetime | None]
     source_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("content_source.id", ondelete="RESTRICT")
     )
@@ -72,6 +80,21 @@ class RolePlayScenario(Record, Base):
     title: Mapped[str | None]
     description: Mapped[str | None]
     initial_state: Mapped[RoleplayState | None] = mapped_column(ValidatedJSONB(RoleplayState))
+    # Review and versioning (migration 0009, ADR 0015): only verified scenarios are served;
+    # a correction is a new version (``supersedes_id``), never an edit of reviewed rows.
+    verification_status: Mapped[VerificationStatus] = mapped_column(
+        VERIFICATION_STATUS, server_default=text("'draft'::verification_status")
+    )
+    reviewer_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("user.id", ondelete="RESTRICT")
+    )
+    reviewed_at: Mapped[datetime | None]
+    version: Mapped[str] = mapped_column(server_default=text("'1'"))
+    supersedes_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey(_SCENARIO_ID, ondelete="RESTRICT")
+    )
+
+    __table_args__ = (UniqueConstraint("role_id", "title", "version"),)
 
 
 class DecisionNode(Record, Base):
@@ -136,5 +159,11 @@ class RolePlayStep(Record, Base):
     )
     status: Mapped[str | None]  # TEXT NULL — ADR 0010, A2 / C5
     score_delta: Mapped[int | None]
+    # What the step showed, kept with it (migration 0009, ADR 0015): history stays
+    # readable whatever later happens to the content.
+    explanation_snapshot: Mapped[str | None]
+    consequence_snapshot: Mapped[str | None]
+    citations_snapshot: Mapped[CitationList | None] = mapped_column(ValidatedJSONB(CitationList))
+    rubric_version: Mapped[str | None]
 
     __table_args__ = (Index("ix_role_play_step_session_id_created_at", "session_id", "created_at"),)

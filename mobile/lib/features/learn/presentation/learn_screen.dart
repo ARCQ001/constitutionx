@@ -25,6 +25,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/components/app_badge.dart';
 import '../../../shared/components/app_button.dart';
 import '../../../shared/components/app_card.dart';
+import '../../../shared/components/app_section_header.dart';
 import '../../../shared/components/app_empty_state.dart';
 import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_list_tile.dart';
@@ -66,33 +67,102 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Learn')),
       body: SafeArea(
-        child: switch (state) {
-          ViewInitial<LearnModuleList>() => const SizedBox.shrink(),
-          ViewLoading<LearnModuleList>() => const _LearnSkeleton(),
-          ViewSuccess<LearnModuleList>(:final data) => _ModulesList(
-            list: data,
-            onLoadMore: () =>
-                ref.read(learnControllerProvider.notifier).loadNextPage(),
-            onSignIn: _signIn,
-          ),
-          ViewEmpty<LearnModuleList>() => AppEmptyState(
-            icon: Icons.school_outlined,
-            title: 'No modules yet',
-            message:
-                'Learn modules will appear here once they have been reviewed '
-                'and verified against the source.',
-            actionLabel: 'Check again',
-            onAction: _load,
-          ),
-          ViewError<LearnModuleList>(:final message, retryable: true) =>
-            AppErrorState(message: message, onRetry: _load),
-          ViewError<LearnModuleList>(:final message) => AppErrorState(
-            message: message,
-            onRetry: _signIn,
-            retryLabel: 'Sign in',
-            retryIcon: Icons.login,
-          ),
-        },
+        // The entry and the section header scroll away with the list, so large
+        // text never squeezes the modules out of view (REQ-A11Y-005).
+        child: NestedScrollView(
+          headerSliverBuilder: (context, _) => const [
+            SliverToBoxAdapter(child: _ConstitutionEntry()),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.xs,
+                ),
+                child: AppSectionHeader(
+                  title: 'Guided lessons',
+                  subtitle:
+                      'Articles grouped for learning; not the official structure',
+                ),
+              ),
+            ),
+          ],
+          body: _modules(state),
+        ),
+      ),
+    );
+  }
+
+  Widget _modules(ViewState<LearnModuleList> state) {
+    return switch (state) {
+      ViewInitial<LearnModuleList>() => const SizedBox.shrink(),
+      ViewLoading<LearnModuleList>() => const _LearnSkeleton(),
+      ViewSuccess<LearnModuleList>(:final data) => _ModulesList(
+        list: data,
+        onLoadMore: () =>
+            ref.read(learnControllerProvider.notifier).loadNextPage(),
+        onSignIn: _signIn,
+      ),
+      ViewEmpty<LearnModuleList>() => AppEmptyState(
+        icon: Icons.school_outlined,
+        title: 'No modules yet',
+        message:
+            'Learn modules will appear here once they have been reviewed '
+            'and verified against the source.',
+        actionLabel: 'Check again',
+        onAction: _load,
+      ),
+      ViewError<LearnModuleList>(:final message, retryable: true) =>
+        AppErrorState(message: message, onRetry: _load),
+      ViewError<LearnModuleList>(:final message) => AppErrorState(
+        message: message,
+        onRetry: _signIn,
+        retryLabel: 'Sign in',
+        retryIcon: Icons.login,
+      ),
+    };
+  }
+}
+
+/// The way into the whole Constitution in its official structure (ADR 0019),
+/// shown whatever state the guided lessons are in.
+class _ConstitutionEntry extends StatelessWidget {
+  const _ConstitutionEntry();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        0,
+      ),
+      child: AppCard(
+        semanticLabel: 'Read the Constitution',
+        onTap: () => context.push(AppRoutes.constitution),
+        child: Row(
+          children: [
+            const Icon(Icons.menu_book_outlined),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Read the Constitution', style: theme.titleMedium),
+                  Text(
+                    'The Preamble, every Part and Article, the Schedules and '
+                    'Appendices, in printed order.',
+                    style: theme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
       ),
     );
   }

@@ -71,7 +71,8 @@ def _section(module: ExtractedModule, count: int, source_sha256: str) -> str:
         "",
         f"- Order: {module.order_index} of {count}, in printed order",
         f"- Printed sub-heading: `{module.title}`",
-        f"- Printed page: {module.heading_printed_page} (PDF {module.heading_pdf_page})",
+        f"- PDF page {module.heading_pdf_page} (derived reference page "
+        f"{module.heading_printed_page}; the PDF prints no page numbers)",
         f"- Articles printed under it: {_numbers(module.printed_articles)}",
         f"- Articles linked (explains): {_numbers(module.article_numbers)}",
         f"- Printed but not linked (omitted, A8): {_numbers(not_linked)}",

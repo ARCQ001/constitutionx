@@ -1,0 +1,919 @@
+[
+ {
+  "key": "article:123",
+  "body": {
+   "goal": "Understand the President's power to make Ordinances when Parliament is not in session, and its limits.",
+   "explanation": "When both Houses are not in session and the President is satisfied that circumstances make immediate action necessary, the President may promulgate Ordinances (clause 1). An Ordinance has the same force as an Act of Parliament, but must be laid before both Houses and ceases to operate six weeks after Parliament reassembles, or earlier if both Houses pass resolutions disapproving it; the President may withdraw it at any time (clause 2). If the Houses reassemble on different dates, the six weeks run from the later date. An Ordinance is void to the extent it provides for something Parliament could not enact (clause 3).",
+   "who": [
+    "The President, acting on ministerial advice",
+    "Both Houses of Parliament"
+   ],
+   "conditions": [
+    "Only when both Houses are not in session.",
+    "Lapses six weeks after reassembly unless replaced by law.",
+    "Cannot do what Parliament itself could not enact."
+   ],
+   "example": "Suppose an urgent change in law is needed while Parliament is in recess. The President may issue an Ordinance; when Parliament reassembles, it lapses after six weeks unless Parliament passes a law in its place.",
+   "connections": [
+    {
+     "ref": "article:74",
+     "why": "The President acts on the Council of Ministers' advice."
+    },
+    {
+     "ref": "article:213",
+     "why": "The Governor's power to make Ordinances."
+    }
+   ],
+   "recap": "During a recess the President may make Ordinances with the force of law, which lapse six weeks after Parliament reassembles and cannot exceed Parliament's own power."
+  },
+  "text_sha256": "7847398f59b4987c1e2beecb272cc1321b601cd311cace816ba014c07831c423"
+ },
+ {
+  "key": "article:124",
+  "body": {
+   "goal": "Learn how the Supreme Court is constituted and how its Judges are appointed, qualify and leave office, as printed in this edition.",
+   "explanation": "There is a Supreme Court of India of a Chief Justice and other Judges, their number as Parliament prescribes by law (clause 1). As printed in this edition, Judges are appointed by the President by warrant on the recommendation of the National Judicial Appointments Commission (Article 124A), and hold office until sixty-five; a Judge may resign in writing to the President or be removed under clause (4) (clause 2). Parliament provides by law how a Judge's age is determined (clause 2A). To qualify, a citizen must have been a High Court Judge for five years, or a High Court advocate for ten years, or be a distinguished jurist in the President's opinion (clause 3). A Judge is removed only by the President's order after an address by each House, supported by a majority of its total membership and two-thirds of those present and voting, on proved misbehaviour or incapacity (clause 4), under a procedure Parliament regulates by law (clause 5). A retired Judge may not plead or act in any court in India (clause 7). The printed text carries notes about the amendments; read them for the status of the NJAC wording.",
+   "who": [
+    "The Chief Justice of India and other Judges",
+    "The President",
+    "Parliament",
+    "Persons eligible for appointment"
+   ],
+   "conditions": [
+    "Retirement at sixty-five.",
+    "Removal only for proved misbehaviour or incapacity, by the special majority of each House.",
+    "The NJAC wording is printed with a note about its status."
+   ],
+   "example": "Imagine an advocate who has practised in a High Court for twelve years. They meet clause (3)(b)'s qualification for appointment as a Supreme Court Judge.",
+   "connections": [
+    {
+     "ref": "article:124A",
+     "why": "The Commission named in clause (2) as printed."
+    },
+    {
+     "ref": "article:125",
+     "why": "Judges' salaries."
+    },
+    {
+     "ref": "article:217",
+     "why": "Appointment of High Court Judges."
+    }
+   ],
+   "recap": "The Supreme Court has a Chief Justice and other Judges, who serve till sixty-five and can be removed only for proved misbehaviour or incapacity by a special majority in both Houses."
+  },
+  "text_sha256": "39c32df8e4427d77adcf67b511097cfd9fc4385e44d2dbb4c2880d5dc545824a"
+ },
+ {
+  "key": "article:124A",
+  "body": {
+   "goal": "Know what Article 124A, as printed in this edition, says about the National Judicial Appointments Commission.",
+   "explanation": "As printed, Article 124A establishes a National Judicial Appointments Commission: the Chief Justice of India (Chairperson), the two next senior Supreme Court Judges, the Union Law Minister, and two eminent persons nominated by a committee of the Prime Minister, the Chief Justice and the Leader of the Opposition (or of the largest opposition party) in the House of the People; one eminent person is to be from the Scheduled Castes, Scheduled Tribes, Other Backward Classes, Minorities or Women, and each serves three years without renomination (clause 1). A vacancy or defect in its constitution does not invalidate its acts (clause 2). The note printed with this text records the status of the amendment that inserted it; read that note rather than relying on the wording alone.",
+   "who": [
+    "The Chief Justice and senior Supreme Court Judges",
+    "The Union Law Minister",
+    "Eminent persons and the nominating committee"
+   ],
+   "conditions": [
+    "The printed note states the status of the amendment; this explanation draws no conclusion beyond it."
+   ],
+   "example": "Suppose a student reads Article 124A and wonders how Judges are appointed today. The text and its printed note together must be read, not the text alone.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "Appointment of Supreme Court Judges."
+    },
+    {
+     "ref": "article:124B",
+     "why": "The Commission's functions."
+    }
+   ],
+   "recap": "Article 124A, as printed, sets up a six-member appointments Commission; its printed note records the status of this amendment."
+  },
+  "text_sha256": "16f308f870f25d15e61c5aea68b0258f583ce0a3bc0b77e87339c110fa77d2c5"
+ },
+ {
+  "key": "article:124B",
+  "body": {
+   "goal": "Know the functions the printed text gives the National Judicial Appointments Commission.",
+   "explanation": "As printed, the Commission is to recommend persons for appointment as Chief Justice of India, Supreme Court Judges, High Court Chief Justices and other High Court Judges; recommend transfers of High Court Chief Justices and Judges between High Courts; and ensure that persons recommended are of ability and integrity. This Article belongs to the same amendment as Article 124A; its status is recorded in the notes printed with those provisions.",
+   "who": [
+    "The National Judicial Appointments Commission, as printed"
+   ],
+   "conditions": [
+    "Read with the notes printed with Articles 124A to 124C."
+   ],
+   "example": "Imagine a reader comparing the printed Articles 124B and 217 on High Court appointments. Both refer to the Commission, and the printed notes say what became of that scheme.",
+   "connections": [
+    {
+     "ref": "article:124A",
+     "why": "Composition of the Commission."
+    },
+    {
+     "ref": "article:222",
+     "why": "Transfer of High Court Judges."
+    }
+   ],
+   "recap": "As printed, the Commission recommends appointments and transfers of senior Judges and ensures ability and integrity."
+  },
+  "text_sha256": "70db0e5647e886dc9d92e2b2df9a55a52b86c82cfe15f0464ff380287166dbea"
+ },
+ {
+  "key": "article:124C",
+  "body": {
+   "goal": "Know the law-making power stated in the printed Article 124C.",
+   "explanation": "As printed, Parliament may by law regulate the procedure for appointing the Chief Justice of India, Supreme Court Judges, and High Court Chief Justices and Judges, and empower the Commission to lay down by regulations its procedure, manner of selection and other necessary matters. It is part of the amendment whose status is recorded in the printed notes.",
+   "who": [
+    "Parliament",
+    "The Commission, as printed"
+   ],
+   "conditions": [
+    "Read with the printed notes on the amendment."
+   ],
+   "example": "Suppose a reader wants the procedure for appointments. Article 124C, as printed, leaves it to Parliament's law and the Commission's regulations, subject to the note on its status.",
+   "connections": [
+    {
+     "ref": "article:124A",
+     "why": "The Commission."
+    }
+   ],
+   "recap": "As printed, Parliament regulates the appointment procedure and may let the Commission make regulations."
+  },
+  "text_sha256": "bb72c8d693b824d2c4aac5556747313864c94ad644302c53e1e010d502425f20"
+ },
+ {
+  "key": "article:125",
+  "body": {
+   "goal": "Understand how Supreme Court Judges' salaries and service rights are fixed and protected.",
+   "explanation": "Judges are paid salaries determined by Parliament's law, and until then those in the Second Schedule (clause 1). Their privileges, allowances, leave and pension are as determined by or under Parliament's law, or until then the Second Schedule, but none may be varied to a Judge's disadvantage after appointment (clause 2).",
+   "who": [
+    "Supreme Court Judges",
+    "Parliament"
+   ],
+   "conditions": [
+    "No change to a Judge's disadvantage after appointment."
+   ],
+   "example": "Imagine a law proposes cutting the pension rights of sitting Judges. Clause (2)'s proviso forbids varying them to a Judge's disadvantage after appointment.",
+   "connections": [
+    {
+     "ref": "schedule:second",
+     "why": "Salaries until Parliament legislates."
+    },
+    {
+     "ref": "article:112",
+     "why": "Judges' salaries are charged on the Consolidated Fund."
+    }
+   ],
+   "recap": "Judges' pay is set by Parliament, and their allowances, leave and pension cannot be worsened after appointment."
+  },
+  "text_sha256": "af9f8ba2a5b5a2f530099d7797113091349b58f8fb24570d611ba8e13b77a719"
+ },
+ {
+  "key": "article:126",
+  "body": {
+   "goal": "Know who acts as Chief Justice of India when needed.",
+   "explanation": "When the office of Chief Justice of India is vacant, or the Chief Justice cannot perform the duties because of absence or otherwise, the duties are performed by one of the other Judges appointed by the President for the purpose.",
+   "who": [
+    "The President",
+    "Supreme Court Judges"
+   ],
+   "conditions": [
+    "Applies to a vacancy or inability of the Chief Justice."
+   ],
+   "example": "Suppose the Chief Justice is abroad for an official conference. The President may appoint another Judge to perform the Chief Justice's duties meanwhile.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "The Chief Justice's office."
+    }
+   ],
+   "recap": "The President appoints another Judge to act as Chief Justice during a vacancy or the Chief Justice's inability."
+  },
+  "text_sha256": "683cea1aae4c9656a96d42469f6edacefe443c948551ff4312c1177e246bac9a"
+ },
+ {
+  "key": "article:127",
+  "body": {
+   "goal": "Understand the appointment of ad hoc Judges when the Supreme Court lacks a quorum, as printed.",
+   "explanation": "If a quorum of Judges is not available to hold or continue a session, then, as printed, the National Judicial Appointments Commission, on reference by the Chief Justice and with the President's previous consent and after consulting the Chief Justice of the High Court concerned, may request a qualified High Court Judge designated by the Chief Justice of India to attend as an ad hoc Judge (clause 1). That Judge must attend in priority to other duties and has all the powers of a Supreme Court Judge while attending (clause 2). The reference to the Commission is part of the amendment noted with Article 124A.",
+   "who": [
+    "The Chief Justice of India",
+    "The President",
+    "High Court Judges qualified for the Supreme Court"
+   ],
+   "conditions": [
+    "Only when a quorum is lacking.",
+    "The designated Judge must be qualified for appointment to the Supreme Court."
+   ],
+   "example": "Imagine several Judges are unavailable and a bench cannot be formed. A qualified High Court Judge may be asked to sit as an ad hoc Judge.",
+   "connections": [
+    {
+     "ref": "article:124A",
+     "why": "The printed reference to the Commission and its note."
+    },
+    {
+     "ref": "article:128",
+     "why": "Retired Judges sitting."
+    }
+   ],
+   "recap": "When the Supreme Court lacks a quorum, a qualified High Court Judge can be called to sit as an ad hoc Judge with full powers."
+  },
+  "text_sha256": "03ef788657685c7d5d1fff332e2ebb945fcb44ca89bea087d567ec38a60eaab4"
+ },
+ {
+  "key": "article:128",
+  "body": {
+   "goal": "Know when retired Judges may sit in the Supreme Court, as printed.",
+   "explanation": "As printed, the National Judicial Appointments Commission, with the President's previous consent, may request a former Judge of the Supreme Court or the Federal Court, or a former High Court Judge qualified for the Supreme Court, to sit and act as a Supreme Court Judge. While sitting, the person gets allowances the President determines and has the Court's jurisdiction, powers and privileges, but is not otherwise a Judge of it; no one is required to sit without consenting. The reference to the Commission is part of the amendment noted with Article 124A.",
+   "who": [
+    "Retired Judges",
+    "The President"
+   ],
+   "conditions": [
+    "The retired Judge must consent.",
+    "They are not otherwise deemed Judges of the Court."
+   ],
+   "example": "Suppose the Court has a heavy backlog. A retired Supreme Court Judge may be requested, with consent, to sit for a time.",
+   "connections": [
+    {
+     "ref": "article:127",
+     "why": "Ad hoc Judges."
+    },
+    {
+     "ref": "article:224A",
+     "why": "Retired Judges in High Courts."
+    },
+    {
+     "ref": "article:124A",
+     "why": "The Commission named in the printed text; read with its notes."
+    }
+   ],
+   "recap": "Retired Judges may, with consent, be asked to sit in the Supreme Court with its powers, without becoming its Judges."
+  },
+  "text_sha256": "ef948d57b83b48fa6f8635e86fb3d922639f2d5611aa609549187f82f61c7ffe"
+ },
+ {
+  "key": "article:129",
+  "body": {
+   "goal": "Understand that the Supreme Court is a court of record with power to punish for contempt.",
+   "explanation": "The Supreme Court is a court of record, meaning its records are authoritative evidence, and has all the powers of such a court, including the power to punish for contempt of itself.",
+   "who": [
+    "The Supreme Court",
+    "Persons who may be in contempt of the Court"
+   ],
+   "conditions": [
+    "The contempt power relates to contempt of the Supreme Court itself."
+   ],
+   "example": "Imagine a party deliberately disobeys an order of the Supreme Court. The Court may punish that contempt under Article 129.",
+   "connections": [
+    {
+     "ref": "article:215",
+     "why": "High Courts as courts of record."
+    },
+    {
+     "ref": "article:142",
+     "why": "Orders for punishment of contempt."
+    }
+   ],
+   "recap": "The Supreme Court is a court of record and can punish contempt of itself."
+  },
+  "text_sha256": "5384878bc4b8a702db8d19a591e88e4d950ce1125ef35211d8b93134f6dab980"
+ },
+ {
+  "key": "article:130",
+  "body": {
+   "goal": "Know where the Supreme Court sits.",
+   "explanation": "The Supreme Court sits in Delhi, or in any other place or places the Chief Justice of India appoints from time to time with the President's approval.",
+   "who": [
+    "The Chief Justice of India",
+    "The President"
+   ],
+   "conditions": [
+    "Other places need the President's approval."
+   ],
+   "example": "Suppose a bench of the Court is to sit outside Delhi. The Chief Justice may appoint that place with the President's approval.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "The Supreme Court."
+    }
+   ],
+   "recap": "The Supreme Court sits in Delhi or elsewhere as the Chief Justice appoints with the President's approval."
+  },
+  "text_sha256": "33d7a5fe0ceecbadd7c27f5a6ef91e549916f2d9374b90ba78e455f33476bc5d"
+ },
+ {
+  "key": "article:131",
+  "body": {
+   "goal": "Understand the Supreme Court's exclusive original jurisdiction over disputes between the Union and States.",
+   "explanation": "Subject to the Constitution, only the Supreme Court has original jurisdiction in disputes between the Government of India and one or more States; between the Government of India and States on one side and other States on the other; or between two or more States — so far as the dispute involves a question of law or fact on which a legal right depends. The jurisdiction does not extend to disputes arising from pre-Constitution treaties, agreements, covenants, sanads or similar instruments that continue in operation or exclude it.",
+   "who": [
+    "The Government of India",
+    "State Governments",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "The dispute must involve the existence or extent of a legal right.",
+    "Excludes the pre-Constitution instruments described in the proviso."
+   ],
+   "example": "Imagine two States disagree over which of them has a legal right to collect a certain revenue. That dispute can be brought directly to the Supreme Court under Article 131.",
+   "connections": [
+    {
+     "ref": "article:262",
+     "why": "Inter-State river water disputes may be excluded by law."
+    },
+    {
+     "ref": "article:143",
+     "why": "Advisory opinions on proviso disputes."
+    }
+   ],
+   "recap": "Only the Supreme Court hears, at first instance, legal-right disputes between the Union and States or between States."
+  },
+  "text_sha256": "5f3e100f8a8ceda4fec6c9cc12d941dbdf8c5ad2b8bc051a39b000231560104a"
+ },
+ {
+  "key": "article:132",
+  "body": {
+   "goal": "Know when an appeal lies to the Supreme Court on constitutional questions.",
+   "explanation": "An appeal lies to the Supreme Court from any judgment, decree or final order of a High Court, in civil, criminal or other proceedings, if the High Court certifies under Article 134A that the case involves a substantial question of law as to the interpretation of the Constitution (clause 1). Where such a certificate is given, any party may appeal on the ground that the question was wrongly decided (clause 3). \"Final order\" includes an order deciding an issue that, decided for the appellant, would finally dispose of the case.",
+   "who": [
+    "Parties in High Court cases",
+    "High Courts, which certify",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "A High Court certificate under Article 134A is required.",
+    "The question must be a substantial question of constitutional interpretation."
+   ],
+   "example": "Suppose a High Court decides a case turning on the meaning of a constitutional provision and certifies it. Either party may then appeal to the Supreme Court.",
+   "connections": [
+    {
+     "ref": "article:134A",
+     "why": "How the certificate is given."
+    },
+    {
+     "ref": "article:147",
+     "why": "Constitutional interpretation includes certain earlier enactments."
+    }
+   ],
+   "recap": "With a High Court certificate that a substantial constitutional question is involved, any party may appeal to the Supreme Court."
+  },
+  "text_sha256": "b42db95c9fc7ed283ba585758627de530bf242684311f712e71650e048dbf44b"
+ },
+ {
+  "key": "article:133",
+  "body": {
+   "goal": "Know when civil appeals lie to the Supreme Court.",
+   "explanation": "An appeal lies from a judgment, decree or final order in a civil proceeding of a High Court if the High Court certifies under Article 134A that the case involves a substantial question of law of general importance that, in its opinion, needs to be decided by the Supreme Court (clause 1). The appellant may also argue that a substantial constitutional question was wrongly decided (clause 2). Unless Parliament provides otherwise, no appeal lies from the decision of a single High Court Judge (clause 3).",
+   "who": [
+    "Parties in civil cases",
+    "High Courts",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "Certificate required: substantial question of general importance needing Supreme Court decision.",
+    "No appeal from a single Judge unless Parliament provides."
+   ],
+   "example": "Imagine a civil case raising a legal question that affects many similar contracts across the country. The High Court may certify it as fit for the Supreme Court.",
+   "connections": [
+    {
+     "ref": "article:134A",
+     "why": "The certificate."
+    },
+    {
+     "ref": "article:136",
+     "why": "Special leave to appeal."
+    }
+   ],
+   "recap": "Civil appeals lie with a High Court certificate of a substantial question of general importance; not from a single Judge unless Parliament provides."
+  },
+  "text_sha256": "7565147d8af54d59d8c9f84c866860546869e4a9bc700eb09558d47d8fd114ab"
+ },
+ {
+  "key": "article:134",
+  "body": {
+   "goal": "Know when criminal appeals lie to the Supreme Court.",
+   "explanation": "An appeal lies from a High Court judgment, final order or sentence in a criminal proceeding if the High Court on appeal reversed an acquittal and sentenced the accused to death; or withdrew a case from a subordinate court, tried it, convicted and sentenced the accused to death; or certifies under Article 134A that the case is fit for appeal, subject to the Supreme Court's rules and conditions the High Court sets (clause 1). Parliament may by law give the Supreme Court further powers to hear criminal appeals (clause 2).",
+   "who": [
+    "Accused persons",
+    "High Courts",
+    "The Supreme Court",
+    "Parliament"
+   ],
+   "conditions": [
+    "Two death-sentence situations give an appeal without a certificate.",
+    "Otherwise a certificate is needed."
+   ],
+   "example": "Suppose a trial court acquits a person and the High Court, on appeal, convicts and sentences them to death. An appeal lies to the Supreme Court as of right under clause (1)(a).",
+   "connections": [
+    {
+     "ref": "article:134A",
+     "why": "The certificate."
+    },
+    {
+     "ref": "article:72",
+     "why": "The President's power over death sentences."
+    }
+   ],
+   "recap": "Criminal appeals lie as of right in two death-sentence cases, otherwise on a High Court certificate; Parliament may widen them."
+  },
+  "text_sha256": "703e57f51fb0dde30a01afed049940a2a6108bb6fa8c77bbd81344f6eabe0911"
+ },
+ {
+  "key": "article:134A",
+  "body": {
+   "goal": "Understand how a High Court decides whether to certify a case for appeal to the Supreme Court.",
+   "explanation": "A High Court passing a judgment, decree, final order or sentence of the kinds in Articles 132(1), 133(1) or 134(1) may on its own motion, and must if the aggrieved party orally applies immediately after the decision, determine as soon as may be whether to give the certificate those Articles require.",
+   "who": [
+    "High Courts",
+    "Aggrieved parties"
+   ],
+   "conditions": [
+    "The oral application must be made immediately after the decision.",
+    "The High Court decides as soon as may be."
+   ],
+   "example": "Imagine a party loses in the High Court and its lawyer at once asks orally for a certificate. The High Court must then decide whether to grant one.",
+   "connections": [
+    {
+     "ref": "article:132",
+     "why": "Constitutional appeals."
+    },
+    {
+     "ref": "article:133",
+     "why": "Civil appeals."
+    },
+    {
+     "ref": "article:134",
+     "why": "Criminal appeals."
+    }
+   ],
+   "recap": "A High Court must, on an immediate oral request (or may on its own), decide whether to certify a case for appeal."
+  },
+  "text_sha256": "0bf0e58cdefdf34e19570472e418d1405f09d5ba5ee5c7efc09e3058a7536389"
+ },
+ {
+  "key": "article:135",
+  "body": {
+   "goal": "Know that the Supreme Court took over certain Federal Court jurisdiction.",
+   "explanation": "Until Parliament provides otherwise, the Supreme Court also has jurisdiction and powers in matters not covered by Articles 133 or 134 if the Federal Court could exercise them immediately before the Constitution under existing law.",
+   "who": [
+    "The Supreme Court",
+    "Parliament"
+   ],
+   "conditions": [
+    "Only for matters outside Articles 133 and 134.",
+    "Until Parliament provides otherwise."
+   ],
+   "example": "Suppose an old law gave the Federal Court a jurisdiction not covered by Articles 133 or 134. The Supreme Court exercises it unless Parliament changes this.",
+   "connections": [
+    {
+     "ref": "article:133",
+     "why": "Civil appeals."
+    }
+   ],
+   "recap": "The Supreme Court inherits Federal Court jurisdiction not otherwise covered, until Parliament provides otherwise."
+  },
+  "text_sha256": "2eca1d308951a357065b49491a9fa578873d922df152bbef70b6d7b53c8613e0"
+ },
+ {
+  "key": "article:136",
+  "body": {
+   "goal": "Understand the Supreme Court's discretionary power of special leave to appeal.",
+   "explanation": "Despite anything in the Chapter, the Supreme Court may in its discretion grant special leave to appeal from any judgment, decree, determination, sentence or order passed by any court or tribunal in India (clause 1), except a court or tribunal constituted under laws relating to the Armed Forces (clause 2).",
+   "who": [
+    "The Supreme Court",
+    "Parties before any court or tribunal"
+   ],
+   "conditions": [
+    "Entirely discretionary.",
+    "Excludes Armed Forces courts and tribunals."
+   ],
+   "example": "Imagine a party loses before a tribunal and has no appeal as of right. They may ask the Supreme Court to grant special leave to appeal.",
+   "connections": [
+    {
+     "ref": "article:132",
+     "why": "Appeals as of right on certificate."
+    }
+   ],
+   "recap": "The Supreme Court may, at its discretion, allow an appeal from any court or tribunal except Armed Forces bodies."
+  },
+  "text_sha256": "03290d0ae1a1357227b59e6d9fa658e1fe43bd6d5486b0471a1f39724a8c41d9"
+ },
+ {
+  "key": "article:137",
+  "body": {
+   "goal": "Know that the Supreme Court can review its own decisions.",
+   "explanation": "Subject to Parliament's law and rules under Article 145, the Supreme Court has power to review any judgment pronounced or order made by it.",
+   "who": [
+    "The Supreme Court",
+    "Parties seeking review"
+   ],
+   "conditions": [
+    "Subject to Parliament's law and the Court's rules."
+   ],
+   "example": "Suppose a party believes the Court overlooked an important point in its decision. They may seek review under Article 137, following the Court's rules.",
+   "connections": [
+    {
+     "ref": "article:145",
+     "why": "Rules on review."
+    }
+   ],
+   "recap": "The Supreme Court may review its own decisions, subject to law and its rules."
+  },
+  "text_sha256": "eac3eafdfed4627fe9e89178feaa9a103a7d3c975b79d2f21185261761988e64"
+ },
+ {
+  "key": "article:138",
+  "body": {
+   "goal": "Understand how the Supreme Court's jurisdiction can be enlarged.",
+   "explanation": "The Supreme Court has further jurisdiction on Union List matters as Parliament confers by law (clause 1), and further jurisdiction on any matter that the Government of India and a State Government confer by special agreement, if Parliament by law provides for its exercise (clause 2).",
+   "who": [
+    "Parliament",
+    "The Government of India and State Governments",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "Clause (1) is limited to Union List matters.",
+    "Clause (2) needs both a special agreement and a law of Parliament."
+   ],
+   "example": "Imagine Parliament passes a law giving the Supreme Court direct appeals in a specialised Union List subject. That enlarges its jurisdiction under clause (1).",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "The Union List."
+    }
+   ],
+   "recap": "Parliament can add jurisdiction on Union List matters, and governments can add more by agreement if Parliament provides."
+  },
+  "text_sha256": "7bf549036a5b7ea0058cbfb1befdaa2f8b2d953714b5da3625d6d806a6cf50e4"
+ },
+ {
+  "key": "article:139",
+  "body": {
+   "goal": "Know that Parliament may give the Supreme Court writ powers for purposes beyond Fundamental Rights.",
+   "explanation": "Parliament may by law confer on the Supreme Court power to issue directions, orders or writs, including habeas corpus, mandamus, prohibition, quo warranto and certiorari, for purposes other than enforcing Fundamental Rights under Article 32(2).",
+   "who": [
+    "Parliament",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "Requires a law of Parliament.",
+    "For purposes other than those in Article 32(2)."
+   ],
+   "example": "Suppose Parliament wants the Supreme Court able to issue writs to enforce certain statutory duties. It could confer that power by law under Article 139.",
+   "connections": [
+    {
+     "ref": "article:32",
+     "why": "Writs for Fundamental Rights."
+    },
+    {
+     "ref": "article:226",
+     "why": "High Courts' wider writ power."
+    }
+   ],
+   "recap": "Parliament may let the Supreme Court issue writs for purposes beyond enforcing Fundamental Rights."
+  },
+  "text_sha256": "d824db4527d76ced7512dbbac93249fcc9e53d83b677b9b6c528dfaec46c714c"
+ },
+ {
+  "key": "article:139A",
+  "body": {
+   "goal": "Understand the Supreme Court's power to transfer cases.",
+   "explanation": "Where cases involving the same or substantially the same questions of law are pending before the Supreme Court and one or more High Courts, or before two or more High Courts, and the Supreme Court is satisfied, on its own motion or on application by the Attorney-General or a party, that they are substantial questions of general importance, it may withdraw and decide the cases itself, or decide the questions and return the cases to be disposed of accordingly (clause 1). It may also transfer any case from one High Court to another for the ends of justice (clause 2).",
+   "who": [
+    "The Supreme Court",
+    "High Courts",
+    "The Attorney-General",
+    "Parties"
+   ],
+   "conditions": [
+    "Clause (1) needs common substantial questions of general importance.",
+    "Clause (2) is for the ends of justice."
+   ],
+   "example": "Imagine the same question about a tax law is pending in five High Courts. The Supreme Court may withdraw the cases and decide the question once for all of them.",
+   "connections": [
+    {
+     "ref": "article:145",
+     "why": "Rules for proceedings under this Article."
+    }
+   ],
+   "recap": "The Supreme Court can pull together cases on common important questions, and transfer cases between High Courts for justice."
+  },
+  "text_sha256": "5bcefd1e84048f08c23d5e48c96ae7cd5b5de914bd1daf4731dfe914282b303a"
+ },
+ {
+  "key": "article:140",
+  "body": {
+   "goal": "Know that Parliament may give the Supreme Court supplemental powers.",
+   "explanation": "Parliament may by law confer on the Supreme Court supplemental powers, consistent with the Constitution, that appear necessary or desirable to enable it to exercise its jurisdiction more effectively.",
+   "who": [
+    "Parliament",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "The powers must not be inconsistent with the Constitution."
+   ],
+   "example": "Suppose a law gives the Court power to appoint commissions to gather evidence in certain cases. That would be a supplemental power under Article 140.",
+   "connections": [
+    {
+     "ref": "article:138",
+     "why": "Enlargement of jurisdiction."
+    }
+   ],
+   "recap": "Parliament may give the Supreme Court supplemental powers to exercise its jurisdiction effectively."
+  },
+  "text_sha256": "5d24a60e07b3c7b1b6d5175e8c35c3cfab829e5ba0ca06e08fce2598ece947c7"
+ },
+ {
+  "key": "article:141",
+  "body": {
+   "goal": "Understand that the law declared by the Supreme Court binds all courts.",
+   "explanation": "The law declared by the Supreme Court is binding on all courts within the territory of India.",
+   "who": [
+    "All courts in India",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "It is \"the law declared\" by the Supreme Court that binds."
+   ],
+   "example": "Imagine a district court faces a legal question the Supreme Court has already answered. The district court must follow the law the Supreme Court declared.",
+   "connections": [
+    {
+     "ref": "article:144",
+     "why": "All authorities act in aid of the Supreme Court."
+    }
+   ],
+   "recap": "Every court in India must follow the law declared by the Supreme Court."
+  },
+  "text_sha256": "f27d41adfe5bea58ead365d89efc99d34cf7efcde136d2c6b4607bdafafc7649"
+ },
+ {
+  "key": "article:142",
+  "body": {
+   "goal": "Know the Supreme Court's power to do complete justice and secure attendance, documents and contempt orders.",
+   "explanation": "In exercising its jurisdiction the Supreme Court may pass any decree or make any order necessary for doing complete justice in a pending cause or matter, enforceable throughout India as Parliament's law, or until then the President's order, prescribes (clause 1). Subject to Parliament's law, it has full power across India to order attendance of persons, discovery or production of documents, and investigation or punishment of contempt of itself (clause 2).",
+   "who": [
+    "The Supreme Court",
+    "Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "Orders are made in a pending cause or matter.",
+    "Clause (2) is subject to Parliament's law."
+   ],
+   "example": "Suppose the Court needs a document kept in another State to decide a case. It can order its production anywhere in India under clause (2).",
+   "connections": [
+    {
+     "ref": "article:129",
+     "why": "Contempt powers."
+    },
+    {
+     "ref": "article:144",
+     "why": "Authorities must aid the Court."
+    }
+   ],
+   "recap": "The Supreme Court can make orders needed for complete justice, enforceable nationwide, and compel attendance and documents and punish contempt."
+  },
+  "text_sha256": "ef26a30d545b076b93897206e10c543bb4c85aaa135bbc059830964546cf296d"
+ },
+ {
+  "key": "article:143",
+  "body": {
+   "goal": "Understand the President's power to seek the Supreme Court's opinion.",
+   "explanation": "If a question of law or fact of such public importance has arisen or is likely to arise that it is expedient to obtain the Supreme Court's opinion, the President may refer it, and the Court may, after such hearing as it thinks fit, report its opinion (clause 1). The President may also refer disputes of the kind in the proviso to Article 131, and the Court shall report its opinion (clause 2).",
+   "who": [
+    "The President",
+    "The Supreme Court"
+   ],
+   "conditions": [
+    "Clause (1): the Court \"may\" report; clause (2): it \"shall\" report."
+   ],
+   "example": "Imagine a serious doubt arises about the constitutional validity of a proposed course of action. The President may refer the question to the Supreme Court for its opinion.",
+   "connections": [
+    {
+     "ref": "article:131",
+     "why": "The proviso disputes under clause (2)."
+    },
+    {
+     "ref": "article:74",
+     "why": "The President acts on ministerial advice."
+    }
+   ],
+   "recap": "The President may refer important questions, and certain old-instrument disputes, to the Supreme Court for its opinion."
+  },
+  "text_sha256": "9d31505ea7777533fb7a1e0bfbf3c04cfcb8690fbf4a24dfea0d8b150faf5cc8"
+ },
+ {
+  "key": "article:144",
+  "body": {
+   "goal": "Know that all authorities must act in aid of the Supreme Court.",
+   "explanation": "All civil and judicial authorities in India must act in aid of the Supreme Court.",
+   "who": [
+    "All civil and judicial authorities in India"
+   ],
+   "conditions": [
+    "The duty applies throughout India."
+   ],
+   "example": "Suppose the Supreme Court orders a State official to produce records. The official must act in aid of the Court and comply.",
+   "connections": [
+    {
+     "ref": "article:142",
+     "why": "Enforcement of the Court's orders."
+    }
+   ],
+   "recap": "Every civil and judicial authority in India must support the Supreme Court."
+  },
+  "text_sha256": "e57b35e2183b9757378e9d53f94789cf5729db0aad5e0d2b7c9fd6eca18f959d"
+ },
+ {
+  "key": "article:145",
+  "body": {
+   "goal": "Understand the Supreme Court's rule-making power and the size of benches in certain cases.",
+   "explanation": "Subject to Parliament's law, the Supreme Court may, with the President's approval, make rules on its practice and procedure, including who may practise before it, appeals, proceedings to enforce Part III rights, transferred cases, criminal appeals on certificate, review, costs and fees, bail, stay, summary disposal of frivolous appeals, and inquiries under Article 317 (clause 1). Further clauses deal with bench sizes: cases involving a substantial question of constitutional interpretation, and references under Article 143, are heard by at least five Judges, and other matters relating to delivering decisions in open court and Judges' concurrence.",
+   "who": [
+    "The Supreme Court",
+    "The President",
+    "Parliament",
+    "Litigants and advocates"
+   ],
+   "conditions": [
+    "Rules need the President's approval and are subject to Parliament's law.",
+    "At least five Judges for substantial constitutional questions and Article 143 references."
+   ],
+   "example": "Imagine a case raising a substantial question about interpreting the Constitution. Under this Article it must be heard by a bench of at least five Judges.",
+   "connections": [
+    {
+     "ref": "article:137",
+     "why": "Review under the rules."
+    },
+    {
+     "ref": "article:143",
+     "why": "Advisory references."
+    }
+   ],
+   "recap": "The Supreme Court makes its procedural rules with the President's approval; constitutional questions need at least five Judges."
+  },
+  "text_sha256": "ca2c18e421cad044372e3d572f24a7318206aabdd322435c5c7215908dde6658"
+ },
+ {
+  "key": "article:146",
+  "body": {
+   "goal": "Know who appoints the Supreme Court's staff and how its expenses are met.",
+   "explanation": "The Chief Justice of India, or a Judge or officer the Chief Justice directs, appoints the Court's officers and servants; the President may require consultation with the Union Public Service Commission in specified cases (clause 1). Their conditions of service are prescribed by rules of the Chief Justice, subject to Parliament's law, with the President's approval needed for salaries, allowances, leave or pensions (clause 2). The Court's administrative expenses are charged on the Consolidated Fund of India, and fees it takes form part of that Fund (clause 3).",
+   "who": [
+    "The Chief Justice of India",
+    "Officers and servants of the Court",
+    "The President",
+    "The Union Public Service Commission"
+   ],
+   "conditions": [
+    "Expenses are charged, not voted.",
+    "Pay-related rules need the President's approval."
+   ],
+   "example": "Suppose the Court recruits a registrar from outside its staff in a case the President's rule specifies. The Union Public Service Commission must first be consulted.",
+   "connections": [
+    {
+     "ref": "article:112",
+     "why": "Charged expenditure."
+    },
+    {
+     "ref": "article:229",
+     "why": "The High Court equivalent."
+    }
+   ],
+   "recap": "The Chief Justice controls staff appointments and service rules; the Court's expenses are charged on the Consolidated Fund."
+  },
+  "text_sha256": "fdbbd75fcd37562b985860231b237f0e3ae53aa62b4c1b2fb2e60cd878bd729a"
+ },
+ {
+  "key": "article:147",
+  "body": {
+   "goal": "Understand what counts as a question of constitutional interpretation for appeals.",
+   "explanation": "In this Chapter and in Chapter V of Part VI, a substantial question of law as to interpretation of the Constitution includes such a question about the Government of India Act, 1935 (and enactments amending or supplementing it, and orders under it) and the Indian Independence Act, 1947 (and orders under it).",
+   "who": [
+    "Courts applying the appeal provisions"
+   ],
+   "conditions": [
+    "Applies for the purposes of this Chapter and Part VI, Chapter V."
+   ],
+   "example": "Imagine a case turns on the meaning of a section of the Government of India Act, 1935. For certificate purposes, it counts as a question of constitutional interpretation.",
+   "connections": [
+    {
+     "ref": "article:132",
+     "why": "Appeals on constitutional questions."
+    }
+   ],
+   "recap": "Questions about the 1935 Act and the 1947 Act count as constitutional questions for appeals."
+  },
+  "text_sha256": "6e0fe1d04f2e9632ccbca0c53bb73080c0477177e963bd6841baa586cd9b1f85"
+ },
+ {
+  "key": "article:148",
+  "body": {
+   "goal": "Learn about the Comptroller and Auditor-General's office and its independence.",
+   "explanation": "The Comptroller and Auditor-General of India is appointed by the President by warrant and can be removed only in the same manner and on the same grounds as a Supreme Court Judge (clause 1). Before entering office, the CAG takes the oath in the Third Schedule (clause 2). Salary and conditions are fixed by Parliament's law, or until then the Second Schedule, and cannot be varied to the CAG's disadvantage after appointment (clause 3). After leaving office the CAG cannot hold further office under the Union or any State (clause 4). Further clauses deal with the Audit and Accounts Department and the office's administrative expenses, charged on the Consolidated Fund.",
+   "who": [
+    "The Comptroller and Auditor-General",
+    "The President",
+    "Parliament",
+    "The Indian Audit and Accounts Department"
+   ],
+   "conditions": [
+    "Removal only like a Supreme Court Judge.",
+    "No disadvantageous changes after appointment.",
+    "No further government office after retirement."
+   ],
+   "example": "Suppose a government wished to remove a CAG whose audit reports were critical. It could not do so except by the procedure for removing a Supreme Court Judge.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "The removal procedure applied."
+    },
+    {
+     "ref": "article:149",
+     "why": "The CAG's duties."
+    },
+    {
+     "ref": "article:151",
+     "why": "Audit reports."
+    }
+   ],
+   "recap": "The CAG is appointed by the President, removable only like a Supreme Court Judge, protected in service conditions, and barred from later government office."
+  },
+  "text_sha256": "7ba872b448bb7533985124b25575962a7322739bf831580657ca358a885d8241"
+ },
+ {
+  "key": "article:149",
+  "body": {
+   "goal": "Know where the CAG's duties and powers come from.",
+   "explanation": "The CAG performs duties and exercises powers in relation to the accounts of the Union, the States and any other authority or body as Parliament's law prescribes; until then, those of the pre-Constitution Auditor-General of India for the Dominion and the Provinces.",
+   "who": [
+    "The Comptroller and Auditor-General",
+    "Parliament"
+   ],
+   "conditions": [
+    "Duties are defined by Parliament's law."
+   ],
+   "example": "Imagine a public body set up by Parliament. If the law so provides, the CAG audits its accounts.",
+   "connections": [
+    {
+     "ref": "article:148",
+     "why": "The CAG's office."
+    },
+    {
+     "ref": "article:150",
+     "why": "Form of accounts."
+    }
+   ],
+   "recap": "The CAG audits the accounts of the Union, States and other bodies as Parliament's law prescribes."
+  },
+  "text_sha256": "4353921b6e313c355d92488d1711c66308dabe0081b9669b7d72d14ff8db0d90"
+ },
+ {
+  "key": "article:150",
+  "body": {
+   "goal": "Know who decides the form of government accounts.",
+   "explanation": "The accounts of the Union and the States are kept in such form as the President prescribes on the advice of the Comptroller and Auditor-General.",
+   "who": [
+    "The President",
+    "The Comptroller and Auditor-General"
+   ],
+   "conditions": [
+    "The President acts on the CAG's advice."
+   ],
+   "example": "Suppose government accounts are to adopt a new classification. The form is prescribed by the President on the CAG's advice.",
+   "connections": [
+    {
+     "ref": "article:149",
+     "why": "The CAG's duties."
+    }
+   ],
+   "recap": "Union and State accounts follow the form the President prescribes on the CAG's advice."
+  },
+  "text_sha256": "ed40928addd4bde360993631492a22d45b747ddb32a43a94e7397a6e35a86e29"
+ },
+ {
+  "key": "article:151",
+  "body": {
+   "goal": "Understand how audit reports reach the legislatures.",
+   "explanation": "The CAG's reports on the Union's accounts go to the President, who causes them to be laid before each House of Parliament (clause 1). Reports on a State's accounts go to the Governor, who causes them to be laid before the State Legislature (clause 2).",
+   "who": [
+    "The CAG",
+    "The President",
+    "The Governor",
+    "Parliament and State Legislatures"
+   ],
+   "conditions": [
+    "Reports must be laid before the legislature."
+   ],
+   "example": "Imagine the CAG audits a State's spending on roads. The report goes to the Governor and is laid before the State Legislature.",
+   "connections": [
+    {
+     "ref": "article:148",
+     "why": "The CAG's office."
+    }
+   ],
+   "recap": "Union audit reports go to the President and Parliament; State audit reports go to the Governor and the State Legislature."
+  },
+  "text_sha256": "d5d83695fb171488caee4124eb9b2a5267562ba556748902b94eac4663557fb4"
+ }
+]

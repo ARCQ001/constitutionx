@@ -1,0 +1,907 @@
+[
+ {
+  "key": "article:301",
+  "body": {
+   "goal": "Understand the basic rule that trade, commerce and intercourse across India are free.",
+   "explanation": "Article 301 states the starting rule of Part XIII: trade, commerce and intercourse throughout the territory of India shall be free. \"Intercourse\" here means movement and dealings between people and places. The freedom is not absolute: it is \"subject to the other provisions of this Part\", so Articles 302 to 305 set out the restrictions that Parliament and the States may impose.",
+   "who": [
+    "Traders and people moving goods or dealing across India",
+    "Parliament and State Legislatures, whose laws must respect this freedom"
+   ],
+   "conditions": [
+    "The freedom applies throughout the territory of India.",
+    "It is subject to the other provisions of Part XIII (Articles 302 to 305)."
+   ],
+   "example": "Suppose a farmer in one State wants to sell grain to a buyer in another State. Article 301 starts from the position that this trade is free, unless a restriction permitted by Articles 302 to 305 applies.",
+   "connections": [
+    {
+     "ref": "article:302",
+     "why": "Parliament may restrict the freedom in the public interest."
+    },
+    {
+     "ref": "article:304",
+     "why": "States may impose certain taxes and reasonable restrictions."
+    }
+   ],
+   "recap": "Trade, commerce and intercourse across India are free, subject to the rest of Part XIII."
+  },
+  "text_sha256": "4e885769fe2d703a6fd4d15f878b372a8bffe33cec7e504c68ef33d4dab39888"
+ },
+ {
+  "key": "article:302",
+  "body": {
+   "goal": "Know that Parliament may restrict trade and commerce in the public interest.",
+   "explanation": "Article 302 allows Parliament, by law, to impose restrictions on the freedom of trade, commerce or intercourse, either between one State and another or within any part of India. The restrictions must be ones \"required in the public interest\". Article 303(1) then limits this power: Parliament may not use it to prefer one State over another or discriminate between States, except in the scarcity situation described in Article 303(2).",
+   "who": [
+    "Parliament",
+    "Traders and others affected by the restriction"
+   ],
+   "conditions": [
+    "The restriction must be made by law.",
+    "It must be required in the public interest.",
+    "It is subject to the bar on preference and discrimination in Article 303."
+   ],
+   "example": "Suppose Parliament passes a law restricting the movement of a hazardous chemical across the country for public safety. Article 302 is the provision that allows such a restriction.",
+   "connections": [
+    {
+     "ref": "article:301",
+     "why": "The freedom that this Article allows Parliament to restrict."
+    },
+    {
+     "ref": "article:303",
+     "why": "Limits on preference and discrimination between States."
+    }
+   ],
+   "recap": "Parliament may restrict trade, commerce and intercourse by law where the public interest requires it."
+  },
+  "text_sha256": "f9ae852c0229e7b72776a51206a7732227eec415ba89d58346b72b6a502dcfea"
+ },
+ {
+  "key": "article:303",
+  "body": {
+   "goal": "Understand the bar on laws that favour or discriminate between States in trade.",
+   "explanation": "Clause (1) says that, despite Article 302, neither Parliament nor a State Legislature may use any trade and commerce entry in the Seventh Schedule Lists to make a law giving preference to one State over another, or discriminating between States, or authorising either. Clause (2) creates one exception for Parliament only: it may make such a law if the law declares that it is necessary to deal with a situation arising from scarcity of goods in any part of India.",
+   "who": [
+    "Parliament",
+    "State Legislatures",
+    "States that might be favoured or disadvantaged"
+   ],
+   "conditions": [
+    "The bar applies to laws made by virtue of trade and commerce entries in the Seventh Schedule.",
+    "Only Parliament can use the exception.",
+    "The law must itself declare that the preference or discrimination is necessary because of scarcity of goods in some part of India."
+   ],
+   "example": "Suppose a flood causes a severe shortage of a staple food in one region. Parliament could pass a law giving that region priority for supplies, but only if the law declares this necessary to deal with the scarcity.",
+   "connections": [
+    {
+     "ref": "article:302",
+     "why": "The power to restrict that this Article limits."
+    },
+    {
+     "ref": "article:304",
+     "why": "Further State powers that apply despite this Article."
+    },
+    {
+     "ref": "schedule:seventh",
+     "why": "The Lists whose trade and commerce entries are referred to."
+    }
+   ],
+   "recap": "No law may favour or discriminate between States in trade, except a law of Parliament declared necessary because of scarcity of goods."
+  },
+  "text_sha256": "3e9e276f9998fa4dd728b9fac703f3c716da451c8ffb3ab7278034eac42030d3"
+ },
+ {
+  "key": "article:304",
+  "body": {
+   "goal": "Know what taxes and restrictions a State may impose on trade despite Articles 301 and 303.",
+   "explanation": "Article 304 allows a State Legislature, by law, to do two things despite Articles 301 and 303. Under clause (a), it may tax goods brought in from other States or Union territories if similar goods made in the State bear the same tax, without discriminating between the two. Under clause (b), it may impose reasonable restrictions on trade, commerce or intercourse with or within the State where the public interest requires. A Bill or amendment for clause (b) cannot be introduced or moved without the President's previous sanction.",
+   "who": [
+    "State Legislatures",
+    "The President, whose previous sanction is needed for clause (b) Bills",
+    "Traders bringing goods from other States"
+   ],
+   "conditions": [
+    "A clause (a) tax must not discriminate between imported goods and goods made in the State.",
+    "Clause (b) restrictions must be reasonable and required in the public interest.",
+    "A clause (b) Bill or amendment needs the President's previous sanction before it is introduced or moved."
+   ],
+   "example": "Suppose a State taxes all furniture sold in the State at the same rate, whether made locally or brought from another State. That fits clause (a). A higher rate only on furniture from other States would discriminate and would not fit.",
+   "connections": [
+    {
+     "ref": "article:301",
+     "why": "The freedom that this Article qualifies."
+    },
+    {
+     "ref": "article:303",
+     "why": "The bar on discrimination that this Article qualifies."
+    },
+    {
+     "ref": "article:255",
+     "why": "Effect of a missing recommendation or previous sanction where assent was given."
+    }
+   ],
+   "recap": "A State may impose non-discriminatory taxes on goods from other States and, with the President's prior sanction for the Bill, reasonable restrictions in the public interest."
+  },
+  "text_sha256": "60a100caac705f29beecd74c01c1fdada6cd96932df0439653d2578a05ea9084"
+ },
+ {
+  "key": "article:305",
+  "body": {
+   "goal": "Understand which laws are protected from Articles 301 and 303.",
+   "explanation": "Article 305 protects two kinds of law. First, Articles 301 and 303 do not affect existing laws (laws in force when the Constitution began), unless the President by order directs otherwise. Second, Article 301 does not affect laws relating to the matters in Article 19(6)(ii), which concerns trade, business, industry or service carried on by the State or a State-owned corporation, whether to the exclusion of citizens or not. This covers laws made before the Constitution (Fourth Amendment) Act, 1955, and allows Parliament or a State to make new ones.",
+   "who": [
+    "The President, who may direct otherwise for existing laws",
+    "Parliament and State Legislatures",
+    "State-owned undertakings running trade or business"
+   ],
+   "conditions": [
+    "Existing laws are saved from Articles 301 and 303 unless the President orders otherwise.",
+    "Laws about State trading under Article 19(6)(ii) are saved from Article 301."
+   ],
+   "example": "Suppose a State law makes a State-owned corporation the only body allowed to run bus services on certain routes. Article 305 keeps Article 301 from affecting that law.",
+   "connections": [
+    {
+     "ref": "article:19",
+     "why": "Clause (6)(ii) describes the State trading laws saved here."
+    },
+    {
+     "ref": "article:301",
+     "why": "The freedom that does not affect these laws."
+    }
+   ],
+   "recap": "Existing laws, and laws on State monopolies of the kind in Article 19(6)(ii), are protected from the freedom-of-trade rules."
+  },
+  "text_sha256": "07549533b3e02a58b9b7da186a4b0b44d80c713e98db0b3ce31326aa83dea5bb"
+ },
+ {
+  "key": "article:307",
+  "body": {
+   "goal": "Know that Parliament may set up an authority for the trade and commerce provisions.",
+   "explanation": "Article 307 allows Parliament, by law, to appoint whatever authority it considers appropriate to carry out the purposes of Articles 301 to 304. Parliament may also give that authority the powers and duties it thinks necessary.",
+   "who": [
+    "Parliament",
+    "Any authority appointed under the law"
+   ],
+   "conditions": [
+    "The authority is appointed by a law of Parliament.",
+    "Its purpose is to carry out Articles 301, 302, 303 and 304."
+   ],
+   "example": "Suppose Parliament creates a body to monitor obstacles to inter-State trade and report on them. Article 307 is the provision that allows such an authority.",
+   "connections": [
+    {
+     "ref": "article:301",
+     "why": "One of the provisions the authority serves."
+    },
+    {
+     "ref": "article:304",
+     "why": "The last of the provisions the authority serves."
+    }
+   ],
+   "recap": "Parliament may appoint an authority, with powers and duties, to carry out Articles 301 to 304."
+  },
+  "text_sha256": "9a876445710b732506268e5dc7f0285e9a112d0c5cdc35cc4be8c76763f3f284"
+ },
+ {
+  "key": "article:308",
+  "body": {
+   "goal": "Know how the word \"State\" is defined for Part XIV.",
+   "explanation": "Article 308 defines \"State\" for Part XIV (Services under the Union and the States), unless the context requires otherwise. The printed text says the expression \"does not include the State of Jammu and Kashmir\". These words appear in square brackets, and the source notes give their amendment history.",
+   "who": [
+    "Readers applying Part XIV"
+   ],
+   "conditions": [
+    "The definition applies only within Part XIV.",
+    "It yields where the context requires otherwise."
+   ],
+   "example": "Suppose a reader sees \"a civil service of a State\" in Article 311. Article 308 tells them how \"State\" is to be read in that Part, as printed.",
+   "connections": [
+    {
+     "ref": "article:309",
+     "why": "A provision of Part XIV that uses the word \"State\"."
+    }
+   ],
+   "recap": "Article 308 sets the meaning of \"State\" for Part XIV, as printed in this edition."
+  },
+  "text_sha256": "9e7f5430b3f9f1773253dd4f0633518ef251ecfd00bd823ef1bacf0b1bd70967"
+ },
+ {
+  "key": "article:309",
+  "body": {
+   "goal": "Understand who regulates recruitment and service conditions of government employees.",
+   "explanation": "Article 309 lets the appropriate Legislature (Parliament for Union services, a State Legislature for State services) make Acts regulating recruitment and the conditions of service of people in public services and posts. Until such an Act is made, the proviso lets the President (for the Union) or the Governor (for a State), or a person they direct, make rules on these matters. Those rules have effect subject to any Act made later.",
+   "who": [
+    "Parliament and State Legislatures",
+    "The President and Governors, or persons they direct",
+    "People appointed to public services and posts"
+   ],
+   "conditions": [
+    "The power is subject to the other provisions of the Constitution.",
+    "Rules made under the proviso apply until an Act makes provision.",
+    "Rules have effect subject to any such Act."
+   ],
+   "example": "Suppose there is no Act yet on promotions in a State's revenue department. The Governor may make rules on promotions under the proviso, and these will give way to an Act if the Legislature later passes one.",
+   "connections": [
+    {
+     "ref": "article:310",
+     "why": "Tenure of office \"during pleasure\"."
+    },
+    {
+     "ref": "article:311",
+     "why": "Protections on dismissal, removal and reduction in rank."
+    },
+    {
+     "ref": "article:320",
+     "why": "Public Service Commissions advise on recruitment matters."
+    }
+   ],
+   "recap": "Legislatures regulate public service recruitment and conditions by Act; until then, the President or Governor may make rules."
+  },
+  "text_sha256": "997e7e9bfd6cc7d0c04297c235c1b4992c8fd3ba27ddf01e5e710c135a7c5a37"
+ },
+ {
+  "key": "article:310",
+  "body": {
+   "goal": "Understand the rule that government servants hold office \"during the pleasure\" of the President or Governor.",
+   "explanation": "Clause (1) says that, except where the Constitution expressly provides otherwise, members of defence services, Union civil services and all-India services, and holders of defence or civil posts under the Union, hold office during the pleasure of the President. Members of State civil services and holders of State civil posts hold office during the pleasure of the Governor. Clause (2) lets a contract with a specially qualified person, who is not a member of those services, provide compensation if the post is abolished before an agreed period, or if the person must leave for reasons not connected with misconduct.",
+   "who": [
+    "The President and Governors",
+    "Members of defence, civil and all-India services",
+    "Specially qualified persons appointed on contract"
+   ],
+   "conditions": [
+    "The pleasure rule yields where the Constitution expressly provides otherwise; Article 311 is one such provision.",
+    "Compensation under clause (2) needs a contract made to secure special qualifications.",
+    "Compensation is not available where the person leaves because of misconduct."
+   ],
+   "example": "Suppose a State hires an outside expert on a five-year contract to set up a laboratory, and the post is abolished after two years. If the contract provides for it, clause (2) allows compensation to be paid.",
+   "connections": [
+    {
+     "ref": "article:311",
+     "why": "Procedural protections that limit the pleasure rule."
+    },
+    {
+     "ref": "article:309",
+     "why": "Recruitment and conditions of service."
+    }
+   ],
+   "recap": "Government servants hold office during the pleasure of the President or Governor, but contracts may provide compensation for early termination not caused by misconduct."
+  },
+  "text_sha256": "5c579971b471f73f58548a7fedd4a2fe071f01ae1fd8e8c6047c87095f2e5089"
+ },
+ {
+  "key": "article:311",
+  "body": {
+   "goal": "Understand the protections for civil servants against dismissal, removal or reduction in rank.",
+   "explanation": "Clause (1) says that a member of a civil service, or the holder of a civil post, cannot be dismissed or removed by an authority subordinate to the one that appointed them. Clause (2) says that they cannot be dismissed, removed or reduced in rank without an inquiry in which they are told the charges and given a reasonable opportunity to be heard. After the inquiry, the penalty may be imposed on the evidence gathered, and there is no further hearing on the penalty itself. The inquiry is not required in three cases: conviction on a criminal charge for the conduct; where the empowered authority records in writing that an inquiry is not reasonably practicable; or where the President or Governor is satisfied that holding it is not expedient in the interest of the security of the State. Clause (3) makes the authority's decision on reasonable practicability final.",
+   "who": [
+    "Members of civil services and holders of civil posts",
+    "Appointing and disciplinary authorities",
+    "The President and Governors"
+   ],
+   "conditions": [
+    "The dismissing authority must not be subordinate to the appointing authority.",
+    "An inquiry with notice of charges and a hearing is required, except in the three listed cases.",
+    "Reasons for dispensing with the inquiry as impracticable must be recorded in writing."
+   ],
+   "example": "Suppose a clerk is accused of falsifying records. Before dismissal, the clerk must be told the charges and heard in an inquiry, unless one of the clause (2) exceptions applies, such as a criminal conviction for the same conduct.",
+   "connections": [
+    {
+     "ref": "article:310",
+     "why": "The pleasure rule that this Article qualifies."
+    },
+    {
+     "ref": "article:320",
+     "why": "Commissions are consulted on disciplinary matters."
+    }
+   ],
+   "recap": "Civil servants cannot be removed by a subordinate authority and are entitled to an inquiry and hearing, except in three specified situations."
+  },
+  "text_sha256": "154b9d7074c53663ed43ea8c035cf5994978b85ad6f72e426a64541bc5ff3ba0"
+ },
+ {
+  "key": "article:312",
+  "body": {
+   "goal": "Understand how all-India services are created.",
+   "explanation": "Clause (1) lets Parliament create, by law, one or more all-India services common to the Union and the States, including an all-India judicial service, and regulate recruitment and conditions of service. It needs a resolution of the Council of States, supported by at least two-thirds of the members present and voting, declaring this necessary or expedient in the national interest. Clause (2) treats the Indian Administrative Service and the Indian Police Service as services created under this Article. Clause (3) keeps posts below district judge (as defined in Article 236) out of the judicial service. Clause (4) lets the law creating that service amend Chapter VI of Part VI without being treated as a constitutional amendment under Article 368.",
+   "who": [
+    "Parliament",
+    "The Council of States",
+    "Members of all-India services such as the IAS and IPS"
+   ],
+   "conditions": [
+    "A Council of States resolution with a two-thirds majority of members present and voting is needed.",
+    "An all-India judicial service cannot include posts inferior to district judge.",
+    "Amendments to Chapter VI of Part VI made by such a law are not Article 368 amendments."
+   ],
+   "example": "Suppose the Council of States passes a resolution by the required majority calling for a new all-India service for forest management. Parliament could then create it by law under Article 312.",
+   "connections": [
+    {
+     "ref": "article:236",
+     "why": "Definition of \"district judge\"."
+    },
+    {
+     "ref": "article:368",
+     "why": "Clause (4) says such laws are not amendments for this Article."
+    },
+    {
+     "ref": "article:312A",
+     "why": "Conditions of service of certain older services."
+    }
+   ],
+   "recap": "Parliament may create all-India services after a two-thirds Council of States resolution; the IAS and IPS are treated as created under this Article."
+  },
+  "text_sha256": "4eafadd8f1f1085c21753813a2f4e944e52de357df2bf859e3e23b49ca1980f7"
+ },
+ {
+  "key": "article:312A",
+  "body": {
+   "goal": "Understand Parliament's power over service conditions of officers appointed before the Constitution by the Secretary of State.",
+   "explanation": "Article 312A concerns people appointed to a civil service of the Crown in India by the Secretary of State (or Secretary of State in Council) before the Constitution began. Clause (1) lets Parliament, by law, vary or revoke their conditions of service, prospectively or retrospectively. For those still serving after the Constitution (Twenty-eighth Amendment) Act, 1972, this covers remuneration, leave, pension and disciplinary rights; for those who had left before it, pension. The proviso protects those who hold or held high constitutional offices, such as judges, the Comptroller and Auditor-General, Public Service Commission members and the Chief Election Commissioner, from disadvantageous changes after appointment, except where the conditions apply because of the earlier appointment. Clause (3) bars courts from hearing disputes over the old covenants and over Article 314 as originally enacted.",
+   "who": [
+    "Parliament",
+    "Officers appointed by the Secretary of State before the Constitution",
+    "Holders of the listed constitutional offices"
+   ],
+   "conditions": [
+    "Changes may be prospective or retrospective.",
+    "Protected office-holders cannot be disadvantaged after appointment, except as to conditions that apply because of the earlier appointment.",
+    "Courts, including the Supreme Court, have no jurisdiction over the disputes in clause (3).",
+    "The Article has effect despite Article 314 as originally enacted."
+   ],
+   "example": "Suppose a law changes leave rules for officers originally appointed by the Secretary of State. Article 312A allows Parliament to make that change, even retrospectively.",
+   "connections": [
+    {
+     "ref": "article:314",
+     "why": "The omitted Article whose original guarantees this Article overrides."
+    },
+    {
+     "ref": "article:312",
+     "why": "All-India services generally."
+    }
+   ],
+   "recap": "Parliament may change the service conditions of pre-Constitution Secretary of State appointees, with protection for those in high constitutional offices."
+  },
+  "text_sha256": "be35984b7206af5c9b5191724563c608bf6133bb5b7ac8cc145b0622be9b9a32"
+ },
+ {
+  "key": "article:313",
+  "body": {
+   "goal": "Know what law applied to public services right after the Constitution began.",
+   "explanation": "Article 313 is a transitional provision. Until other provision is made under the Constitution, laws in force just before the Constitution began, and applicable to any public service or post that continued as an all-India service or a Union or State service or post, continue in force so far as they are consistent with the Constitution.",
+   "who": [
+    "Public services and posts continuing from before the Constitution",
+    "Legislatures and authorities making new provision"
+   ],
+   "conditions": [
+    "The old laws apply only until other provision is made.",
+    "They continue only so far as consistent with the Constitution."
+   ],
+   "example": "Suppose an old pre-1950 rule governed leave in a department that continued after 1950. Article 313 kept that rule in force until new provision was made, if it was consistent with the Constitution.",
+   "connections": [
+    {
+     "ref": "article:309",
+     "why": "The power to make new provision on recruitment and conditions."
+    }
+   ],
+   "recap": "Pre-Constitution service laws continued until replaced, so far as consistent with the Constitution."
+  },
+  "text_sha256": "8581c5c601e727041be689e93574710faa8b84f257822ef8126a3000cdeb6697"
+ },
+ {
+  "key": "article:315",
+  "body": {
+   "goal": "Know which Public Service Commissions exist and how Joint Commissions are formed.",
+   "explanation": "Article 315 provides for a Public Service Commission for the Union and one for each State. Two or more States may agree to share one Commission: if each of their Legislatures passes a resolution, Parliament may by law provide for a Joint State Public Service Commission. At the request of a State's Governor, and with the President's approval, the Union Commission may agree to serve some or all of that State's needs. References to the Union or a State Commission mean the Commission serving that need for the matter in question.",
+   "who": [
+    "The Union Public Service Commission",
+    "State Public Service Commissions and Joint Commissions",
+    "Parliament, State Legislatures, Governors and the President"
+   ],
+   "conditions": [
+    "A Joint Commission needs resolutions of the Legislature of each State concerned and a law of Parliament.",
+    "The Union Commission serves a State only at the Governor's request and with the President's approval."
+   ],
+   "example": "Suppose two small States decide one Commission is enough for both. If both Legislatures pass resolutions, Parliament may create a Joint Commission for them.",
+   "connections": [
+    {
+     "ref": "article:316",
+     "why": "Appointment and term of members."
+    },
+    {
+     "ref": "article:320",
+     "why": "Functions of the Commissions."
+    }
+   ],
+   "recap": "There is a Union Commission and a Commission for each State; States may share a Joint Commission, or use the Union Commission with approval."
+  },
+  "text_sha256": "045dcb26209dd2d346db768809738958cb441ac3f645ced1343ebf330eee2f22"
+ },
+ {
+  "key": "article:316",
+  "body": {
+   "goal": "Understand how Public Service Commission members are appointed and how long they serve.",
+   "explanation": "The President appoints the Chairman and members of the Union Commission and Joint Commissions; the Governor appoints those of a State Commission. As nearly as may be, half the members must have held office for at least ten years under the Government of India or a State. If the Chairman's office is vacant, or the Chairman cannot act, the President or Governor may appoint another member to perform the duties. A member serves six years, or until age 65 (Union Commission) or 62 (State or Joint Commission), whichever comes first. A member may resign in writing, may be removed under Article 317, and cannot be re-appointed to the same office after the term ends.",
+   "who": [
+    "The President and Governors",
+    "Chairmen and members of Public Service Commissions"
+   ],
+   "conditions": [
+    "About half the members must have at least ten years of government service.",
+    "The term is six years or until the age limit, whichever is earlier.",
+    "There is no re-appointment to the same office after the term expires."
+   ],
+   "example": "Suppose a person joins a State Commission at age 59. They will serve only until 62, since that comes before the six-year term ends.",
+   "connections": [
+    {
+     "ref": "article:317",
+     "why": "Removal and suspension of members."
+    },
+    {
+     "ref": "article:319",
+     "why": "Restrictions on later employment."
+    },
+    {
+     "ref": "article:315",
+     "why": "The Commissions to which members are appointed."
+    }
+   ],
+   "recap": "Members are appointed by the President or Governor for six years or up to age 65 or 62, and cannot be re-appointed to the same office."
+  },
+  "text_sha256": "1d818e6e0099578a747701c7fcfba6c08edd0f50d977bae6238c958ed7a77390"
+ },
+ {
+  "key": "article:317",
+  "body": {
+   "goal": "Understand how members of a Public Service Commission can be removed or suspended.",
+   "explanation": "Under clause (1), the President may remove a Chairman or member for misbehaviour only after the Supreme Court, on a reference by the President, inquires under procedure prescribed under Article 145 and reports that the person ought to be removed. Under clause (2), while the reference is pending, the President (Union or Joint Commission) or the Governor (State Commission) may suspend the person. Under clause (3), the President may also remove a member who is adjudged insolvent, takes paid employment outside the office, or is in the President's opinion unfit because of infirmity of mind or body. Clause (4) treats an interest in a government contract, other than as an ordinary shareholder of an incorporated company, as misbehaviour.",
+   "who": [
+    "The President and Governors",
+    "The Supreme Court",
+    "Chairmen and members of Public Service Commissions"
+   ],
+   "conditions": [
+    "Removal for misbehaviour needs a Supreme Court inquiry and report.",
+    "Suspension lasts until the President passes orders on the report.",
+    "The clause (3) grounds do not need a Supreme Court reference."
+   ],
+   "example": "Suppose a Commission member is found to have a private share in profits from a government supply contract. Clause (4) treats this as misbehaviour, so the President may refer the matter to the Supreme Court and, during the reference, suspend the member.",
+   "connections": [
+    {
+     "ref": "article:145",
+     "why": "Procedure for the Supreme Court inquiry."
+    },
+    {
+     "ref": "article:316",
+     "why": "Term of office and resignation."
+    }
+   ],
+   "recap": "Members are removed for misbehaviour only after a Supreme Court inquiry, or by the President on grounds such as insolvency, outside paid work or infirmity."
+  },
+  "text_sha256": "b044c32e3851402c7ac0dc1b65556e859f4506476cc0b070ec1c73705a23e24a"
+ },
+ {
+  "key": "article:318",
+  "body": {
+   "goal": "Know who sets the size and service conditions of Public Service Commissions.",
+   "explanation": "Article 318 lets the President (for the Union Commission or a Joint Commission) and the Governor (for a State Commission) make regulations fixing the number of members and their conditions of service, and the number and conditions of service of the staff. A member's conditions of service cannot be changed to their disadvantage after appointment.",
+   "who": [
+    "The President and Governors",
+    "Members and staff of Public Service Commissions"
+   ],
+   "conditions": [
+    "The power is exercised by regulations.",
+    "A member's conditions cannot be varied to their disadvantage after appointment."
+   ],
+   "example": "Suppose a Governor wants to reduce the allowances of sitting Commission members. The proviso prevents this for members already appointed.",
+   "connections": [
+    {
+     "ref": "article:316",
+     "why": "Appointment and term of members."
+    },
+    {
+     "ref": "article:322",
+     "why": "Expenses are charged on the Consolidated Fund."
+    }
+   ],
+   "recap": "The President or Governor regulates the size and conditions of Commissions, but cannot worsen a member's conditions after appointment."
+  },
+  "text_sha256": "dd7ee6ae62eeb06f9ae5c3315083a5b83b4c26e94a36467ef225ab3639f0cf7e"
+ },
+ {
+  "key": "article:319",
+  "body": {
+   "goal": "Understand the limits on government employment after leaving a Public Service Commission.",
+   "explanation": "Article 319 limits later government employment for Commission members. The Chairman of the Union Commission cannot take any further employment under the Government of India or a State. The Chairman of a State Commission may become Chairman or member of the Union Commission, or Chairman of another State Commission. A Union Commission member may become Chairman of the Union Commission or of a State Commission. A State Commission member may become Chairman or member of the Union Commission, or Chairman of that or another State Commission. None of them may take any other employment under the Government of India or a State.",
+   "who": [
+    "Former Chairmen and members of Public Service Commissions",
+    "The Government of India and State Governments"
+   ],
+   "conditions": [
+    "The only permitted moves are those listed in clauses (a) to (d).",
+    "All other government employment is barred after leaving office."
+   ],
+   "example": "Suppose a retiring State Commission member is offered a post as secretary in a State department. Article 319 bars this, though they could be appointed Chairman of a State Commission.",
+   "connections": [
+    {
+     "ref": "article:316",
+     "why": "Term of office."
+    },
+    {
+     "ref": "article:315",
+     "why": "The Union and State Commissions."
+    }
+   ],
+   "recap": "After leaving a Commission, a member may move only to the Commission posts listed; other government employment is barred."
+  },
+  "text_sha256": "4b76005ce9e02265140091f8055d12cb02eed65d5cd5be47ab406e9d61bc0c15"
+ },
+ {
+  "key": "article:320",
+  "body": {
+   "goal": "Understand what Public Service Commissions do.",
+   "explanation": "Clause (1) gives the Union and State Commissions the duty to conduct examinations for appointments to their services. Clause (2) has the Union Commission help two or more States, at their request, with joint recruitment schemes for posts needing special qualifications. Clause (3) lists matters (a) to (e): methods of recruitment; principles for appointments, promotions and transfers; disciplinary matters; claims for legal costs incurred by a servant in respect of acts done in the execution of duty; and injury pension claims. A Commission must advise on any matter referred to it. The edition prints clause (3) with a gap at the page break: on PDF page 211 it ends \"The Union Public Service Commission or the State Public Service\", and page 212 begins at item (a). The proviso and clause (4) speak of the Commission being \"consulted\", which shows the list is about consultation, but the joining words are not printed. The President or Governor may make regulations excluding matters from consultation; these must be laid before the Legislature for at least fourteen days and may be modified. Clause (4) says consultation is not needed on Article 16(4) provisions or on giving effect to Article 335.",
+   "who": [
+    "The Union and State Public Service Commissions",
+    "The President and Governors",
+    "Civil servants and candidates"
+   ],
+   "conditions": [
+    "Exclusion regulations must be laid before the Legislature for at least fourteen days and may be modified.",
+    "Consultation is not required for Article 16(4) provisions or for Article 335.",
+    "The printed clause (3) has missing words at the page break; read the official text with the source notes."
+   ],
+   "example": "Suppose a State government proposes new rules for promoting engineers. Under clause (3)(b), the State Commission would be consulted on the principles for promotions, unless a regulation under the proviso excludes the matter.",
+   "connections": [
+    {
+     "ref": "article:16",
+     "why": "Clause (4) reservations are outside the consultation duty."
+    },
+    {
+     "ref": "article:335",
+     "why": "Claims of Scheduled Castes and Tribes to services are outside the consultation duty."
+    },
+    {
+     "ref": "article:321",
+     "why": "Additional functions may be given by law."
+    },
+    {
+     "ref": "article:323",
+     "why": "Reports on cases where advice was not accepted."
+    }
+   ],
+   "recap": "Commissions conduct examinations and advise on recruitment, promotions, discipline and certain claims, with exceptions set by regulation and clause (4)."
+  },
+  "text_sha256": "7d773622cb245593c759ff6f646bb0e161778327b2727c0ed1acf633a1aa4b65"
+ },
+ {
+  "key": "article:321",
+  "body": {
+   "goal": "Know that further functions may be given to Public Service Commissions by law.",
+   "explanation": "Article 321 lets Parliament (for the Union Commission) or a State Legislature (for a State Commission) give additional functions by Act. These may cover the services of the Union or the State, and also the services of any local authority, other body corporate constituted by law, or public institution.",
+   "who": [
+    "Parliament and State Legislatures",
+    "Union and State Public Service Commissions",
+    "Local authorities, statutory corporations and public institutions"
+   ],
+   "conditions": [
+    "Additional functions must be given by an Act of the relevant Legislature."
+   ],
+   "example": "Suppose a State Legislature passes an Act requiring the State Commission to recruit staff for municipal corporations. Article 321 allows this.",
+   "connections": [
+    {
+     "ref": "article:320",
+     "why": "The core functions that may be extended."
+    }
+   ],
+   "recap": "Legislatures may give Commissions extra functions by law, including for local bodies and public institutions."
+  },
+  "text_sha256": "4337e91796be1844ea35023226bbc8e790bd7c81b0be5e9ab71bde7e362327d0"
+ },
+ {
+  "key": "article:322",
+  "body": {
+   "goal": "Know how Public Service Commission expenses are paid.",
+   "explanation": "Article 322 charges the expenses of the Union or a State Public Service Commission, including salaries, allowances and pensions of members and staff, on the Consolidated Fund of India or of the State. Charged expenditure is not submitted to the vote of the Legislature, which helps protect the Commissions' independence.",
+   "who": [
+    "Union and State Public Service Commissions",
+    "Members and staff of the Commissions"
+   ],
+   "conditions": [
+    "Union Commission expenses are charged on the Consolidated Fund of India.",
+    "State Commission expenses are charged on the Consolidated Fund of the State."
+   ],
+   "example": "Suppose a Legislature is unhappy with a Commission's advice. Because the Commission's salaries are charged expenditure, they are not put to a vote in the annual demands for grants.",
+   "connections": [
+    {
+     "ref": "article:112",
+     "why": "Charged expenditure on the Consolidated Fund of India."
+    },
+    {
+     "ref": "article:202",
+     "why": "Charged expenditure on the Consolidated Fund of a State."
+    }
+   ],
+   "recap": "Commission expenses, including salaries and pensions, are charged on the Consolidated Fund of India or the State."
+  },
+  "text_sha256": "c38abc06e8e5445c49ccb339198e36a32ba1c95eee9d325b70f474a523e79d78"
+ },
+ {
+  "key": "article:323",
+  "body": {
+   "goal": "Understand the annual reporting duty of Public Service Commissions.",
+   "explanation": "The Union Commission must report on its work to the President every year. The President must lay a copy before each House of Parliament, with a memorandum giving reasons for any case where the Commission's advice was not accepted. A State Commission reports to the Governor, and a Joint Commission reports to the Governor of each State it serves on its work for that State. The Governor lays the report and a similar memorandum before the State Legislature.",
+   "who": [
+    "Union, State and Joint Public Service Commissions",
+    "The President and Governors",
+    "Parliament and State Legislatures"
+   ],
+   "conditions": [
+    "Reports are annual.",
+    "The memorandum must explain the reasons for not accepting the Commission's advice in any case."
+   ],
+   "example": "Suppose a State government did not follow the Commission's advice on a disciplinary case. The Governor's memorandum laid with the annual report must explain why.",
+   "connections": [
+    {
+     "ref": "article:320",
+     "why": "The advisory functions reported on."
+    }
+   ],
+   "recap": "Commissions report annually, and governments must explain to the Legislature any case where advice was not accepted."
+  },
+  "text_sha256": "ec2b1f87a042b2fe76ed34c2b9659cef4541f4e48bb7c4e60f475f31d23b79c4"
+ },
+ {
+  "key": "article:323A",
+  "body": {
+   "goal": "Understand how administrative tribunals for public service disputes can be created.",
+   "explanation": "Clause (1) lets Parliament, by law, provide for administrative tribunals to decide disputes and complaints about recruitment and conditions of service of people in public services and posts. This covers posts under the Union, a State, a local or other authority, and government-owned or controlled corporations. Under clause (2), the law may set up a tribunal for the Union and separate ones for States, set their powers (including contempt) and procedure, exclude the jurisdiction of all courts except the Supreme Court under Article 136, transfer pending cases, amend orders under Article 371D(3), and add incidental provisions. Clause (3) gives the Article effect despite anything else in the Constitution or other law.",
+   "who": [
+    "Parliament",
+    "Administrative tribunals",
+    "Government employees and candidates",
+    "The Supreme Court, whose Article 136 jurisdiction remains"
+   ],
+   "conditions": [
+    "Tribunals are created by a law of Parliament.",
+    "The Supreme Court's Article 136 jurisdiction cannot be excluded.",
+    "The Article overrides other provisions of the Constitution and other laws."
+   ],
+   "example": "Suppose a government employee disputes a decision fixing their seniority. If a tribunal has been set up under this Article, the employee would take the complaint to that tribunal.",
+   "connections": [
+    {
+     "ref": "article:136",
+     "why": "Supreme Court special leave jurisdiction that is preserved."
+    },
+    {
+     "ref": "article:323B",
+     "why": "Tribunals for other matters."
+    },
+    {
+     "ref": "article:371D",
+     "why": "Orders under clause (3) that the law may repeal or amend."
+    }
+   ],
+   "recap": "Parliament may create administrative tribunals for public service disputes, with power to exclude courts except the Supreme Court under Article 136."
+  },
+  "text_sha256": "9c5513a6a344e1e189497c79b65a633e96de3f0b1d23076618720ae5b3d6247c"
+ },
+ {
+  "key": "article:323B",
+  "body": {
+   "goal": "Understand which other matters may be sent to tribunals.",
+   "explanation": "Article 323B lets the appropriate Legislature, by law, create tribunals for disputes, complaints or offences on matters in clause (2) on which it can legislate. The matters include taxes, foreign exchange and customs, industrial and labour disputes, certain land reforms, urban property ceilings, elections (excluding matters in Articles 329 and 329A), essential goods, rent and tenancy, offences on these matters, and incidental matters. As under Article 323A, the law may create a hierarchy of tribunals, set powers and procedure, exclude all courts except the Supreme Court under Article 136, and transfer pending cases. The Explanation defines \"appropriate Legislature\" as Parliament or the State Legislature competent under Part XI.",
+   "who": [
+    "Parliament and State Legislatures",
+    "Tribunals created under the Article",
+    "Parties to disputes in the listed areas"
+   ],
+   "conditions": [
+    "The Legislature must have power under Part XI to legislate on the matter.",
+    "Election tribunals cannot cover matters in Articles 329 and 329A.",
+    "The Supreme Court's Article 136 jurisdiction cannot be excluded."
+   ],
+   "example": "Suppose a State with legislative power over rent control creates a rent tribunal. Article 323B(2)(h) covers rent and tenancy, so the State may set up such a tribunal.",
+   "connections": [
+    {
+     "ref": "article:323A",
+     "why": "Administrative tribunals for service matters."
+    },
+    {
+     "ref": "article:136",
+     "why": "Supreme Court jurisdiction that remains."
+    },
+    {
+     "ref": "article:329",
+     "why": "Election matters excluded from these tribunals."
+    },
+    {
+     "ref": "article:31A",
+     "why": "Defines the estates relevant to land reform matters."
+    }
+   ],
+   "recap": "Legislatures may create tribunals for listed matters such as tax, labour, land reform, rent and essential goods, preserving Supreme Court appeal under Article 136."
+  },
+  "text_sha256": "7451d1d0d226d70c208b69220ad80b4fa01b49e4fc9b7a36e4cb1fa637f22233"
+ },
+ {
+  "key": "article:324",
+  "body": {
+   "goal": "Understand the role and structure of the Election Commission.",
+   "explanation": "Clause (1) gives the Election Commission superintendence, direction and control of electoral rolls and of conducting elections to Parliament, State Legislatures, and the offices of President and Vice-President. The Commission has a Chief Election Commissioner and any number of other Election Commissioners the President fixes, all appointed by the President, subject to any law of Parliament. The Chief Election Commissioner chairs the Commission when there are others. Before general and certain biennial elections, the President may appoint Regional Commissioners after consulting the Commission. The Chief Election Commissioner can be removed only like a Supreme Court Judge, and their conditions cannot be worsened after appointment. Other Election Commissioners and Regional Commissioners can be removed only on the Chief Election Commissioner's recommendation. The President or Governor must provide staff when the Commission asks.",
+   "who": [
+    "The Election Commission and Chief Election Commissioner",
+    "Election Commissioners and Regional Commissioners",
+    "The President and Governors",
+    "Parliament"
+   ],
+   "conditions": [
+    "Appointments are made by the President, subject to any law of Parliament.",
+    "The Chief Election Commissioner can be removed only in the manner and on the grounds applicable to a Supreme Court Judge.",
+    "Other Election Commissioners and Regional Commissioners need the Chief Election Commissioner's recommendation for removal."
+   ],
+   "example": "Suppose the Commission needs more officers to run elections in a State. Clause (6) requires the Governor to make the staff available when the Commission asks.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "Removal of a Supreme Court Judge, which sets the standard for the Chief Election Commissioner."
+    },
+    {
+     "ref": "article:325",
+     "why": "One general electoral roll for each constituency."
+    },
+    {
+     "ref": "article:327",
+     "why": "Parliament's power over elections."
+    }
+   ],
+   "recap": "The Election Commission controls electoral rolls and elections for Parliament, State Legislatures, President and Vice-President, with protections for its members."
+  },
+  "text_sha256": "0c0184fb6a895d7e331b0c0dab708699dbf914fe71c2cf6094e050d5d781619f"
+ },
+ {
+  "key": "article:325",
+  "body": {
+   "goal": "Know that there is one general electoral roll with no exclusion on religion, race, caste or sex.",
+   "explanation": "Article 325 provides one general electoral roll for every territorial constituency for elections to Parliament and State Legislatures. No one may be left off such a roll, or claim inclusion in a special roll, only on grounds of religion, race, caste, sex, or any of them.",
+   "who": [
+    "Voters",
+    "The Election Commission and electoral registration authorities"
+   ],
+   "conditions": [
+    "There is one general roll per territorial constituency.",
+    "Religion, race, caste or sex alone cannot be grounds for exclusion or for a special roll."
+   ],
+   "example": "Suppose someone proposes a separate voter list for one religious community. Article 325 rules this out: everyone eligible is on the single general roll for the constituency.",
+   "connections": [
+    {
+     "ref": "article:326",
+     "why": "Who is entitled to be registered as a voter."
+    },
+    {
+     "ref": "article:324",
+     "why": "The Election Commission controls preparation of rolls."
+    }
+   ],
+   "recap": "Each constituency has one general electoral roll; religion, race, caste or sex cannot exclude anyone or create a special roll."
+  },
+  "text_sha256": "a039237263cb93afa9d56629b22ae8cc43eb6e156858e5df460ba49072283b03"
+ },
+ {
+  "key": "article:326",
+  "body": {
+   "goal": "Understand adult suffrage and who is entitled to vote.",
+   "explanation": "Article 326 says that elections to the House of the People and State Legislative Assemblies are on the basis of adult suffrage. Every citizen of India who is at least eighteen years old on the date fixed by law is entitled to be registered as a voter. This applies unless they are disqualified under the Constitution or a law of the appropriate Legislature on the grounds of non-residence, unsoundness of mind, crime, or corrupt or illegal practice.",
+   "who": [
+    "Citizens of India aged eighteen or over",
+    "Parliament and State Legislatures, which may set the qualifying date and the disqualifications"
+   ],
+   "conditions": [
+    "The person must be a citizen of India.",
+    "They must be at least eighteen on the date fixed by law.",
+    "Disqualification is possible only on the listed grounds."
+   ],
+   "example": "Suppose a citizen turns eighteen before the qualifying date fixed by law and is not disqualified. They are entitled to be registered as a voter for the State Assembly election.",
+   "connections": [
+    {
+     "ref": "article:325",
+     "why": "One general electoral roll."
+    },
+    {
+     "ref": "article:327",
+     "why": "Parliament's power to make election law."
+    }
+   ],
+   "recap": "Every citizen aged eighteen or over is entitled to vote for the Lok Sabha and State Assemblies, unless lawfully disqualified on the listed grounds."
+  },
+  "text_sha256": "fc00e2ac111b60fc435e0bd70452442ed64b33795282aa79b2d3fd322ffb4c98"
+ },
+ {
+  "key": "article:327",
+  "body": {
+   "goal": "Know Parliament's power to make laws about elections.",
+   "explanation": "Article 327 lets Parliament, by law and subject to the Constitution, make provision on all matters relating to elections to either House of Parliament and to State Legislatures. This includes preparing electoral rolls, delimiting constituencies, and everything else needed to secure the due constitution of the Houses.",
+   "who": [
+    "Parliament",
+    "Voters, candidates and the Election Commission"
+   ],
+   "conditions": [
+    "The power is subject to the provisions of the Constitution."
+   ],
+   "example": "Suppose Parliament wants to set rules on how nominations are filed for Assembly elections. Article 327 gives it that power.",
+   "connections": [
+    {
+     "ref": "article:328",
+     "why": "State power where Parliament has not provided."
+    },
+    {
+     "ref": "article:329",
+     "why": "Laws on delimitation under this Article cannot be questioned in court."
+    }
+   ],
+   "recap": "Parliament may make laws on all aspects of elections to Parliament and State Legislatures."
+  },
+  "text_sha256": "d4f76a7a54fed6643545698106e30569879eb055824a19f43de33fd3c700fe68"
+ },
+ {
+  "key": "article:328",
+  "body": {
+   "goal": "Know when a State Legislature may make election laws.",
+   "explanation": "Article 328 lets a State Legislature, subject to the Constitution, make laws on matters relating to elections to its own House or Houses, including preparing electoral rolls. It may do so only so far as Parliament has not made provision on the matter.",
+   "who": [
+    "State Legislatures",
+    "Parliament, whose provision takes priority"
+   ],
+   "conditions": [
+    "The power is subject to the Constitution.",
+    "It applies only where Parliament has not made provision.",
+    "It covers only elections to the State's own Legislature."
+   ],
+   "example": "Suppose Parliament's election law is silent on a minor procedural matter for State Assembly elections. The State Legislature could legislate on it under Article 328.",
+   "connections": [
+    {
+     "ref": "article:327",
+     "why": "Parliament's overriding power on elections."
+    },
+    {
+     "ref": "article:329",
+     "why": "Bar on court challenges."
+    }
+   ],
+   "recap": "A State may make laws on elections to its own Legislature where Parliament has not done so."
+  },
+  "text_sha256": "cc4ed3ea655548d6b31c1983c631b8ed7ab394a17c02570dd9472f7f6b4c1340"
+ },
+ {
+  "key": "article:329",
+  "body": {
+   "goal": "Understand the limits on court challenges in election matters.",
+   "explanation": "Article 329 applies notwithstanding anything in the Constitution. Clause (a) says that the validity of a law on delimitation of constituencies, or allotment of seats, made or purporting to be made under Article 327 or 328, cannot be questioned in any court. Clause (b) says that an election to Parliament or a State Legislature can be questioned only by an election petition, presented to the authority and in the manner provided by law of the appropriate Legislature.",
+   "who": [
+    "Courts",
+    "Candidates and voters who wish to challenge elections",
+    "Parliament and State Legislatures"
+   ],
+   "conditions": [
+    "Delimitation and seat-allotment laws under Articles 327 and 328 cannot be challenged in court.",
+    "Elections can be challenged only by an election petition under the relevant law."
+   ],
+   "example": "Suppose a losing candidate believes the winning candidate used corrupt practices. They must file an election petition before the authority named by law, rather than an ordinary suit.",
+   "connections": [
+    {
+     "ref": "article:327",
+     "why": "Parliament's election laws."
+    },
+    {
+     "ref": "article:328",
+     "why": "State election laws."
+    },
+    {
+     "ref": "article:323B",
+     "why": "Election tribunals cannot cover matters in this Article."
+    }
+   ],
+   "recap": "Delimitation laws cannot be challenged in court, and elections can be questioned only by an election petition."
+  },
+  "text_sha256": "53a29dd31ed1f747e0b4a2320639cc08e242f09be0cd50b8c2c7903227a2e7f1"
+ }
+]

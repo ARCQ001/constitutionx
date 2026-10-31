@@ -8,10 +8,19 @@ database tests compare it with the schema the migrations actually build.
 
 from __future__ import annotations
 
+from tests.schema_spec.ai_teacher import TABLES as AI_TEACHER
+from tests.schema_spec.amendment import TABLES as AMENDMENT
+from tests.schema_spec.constitution import TABLES as CONSTITUTION
 from tests.schema_spec.identity_content import TABLES as IDENTITY_CONTENT
 from tests.schema_spec.learning import TABLES as LEARNING
 from tests.schema_spec.spec import UNSPECIFIED, Col, Table
 
-TABLES: dict[str, Table] = {**IDENTITY_CONTENT, **LEARNING}
+TABLES: dict[str, Table] = {
+    **IDENTITY_CONTENT,
+    **LEARNING,
+    **AI_TEACHER,
+    **CONSTITUTION,
+    **AMENDMENT,
+}
 
 __all__ = ["TABLES", "UNSPECIFIED", "Col", "Table"]

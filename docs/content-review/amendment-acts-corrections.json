@@ -1,0 +1,309 @@
+{
+ "_about": "OCR corrections read against the page images, per file (SHA-256 prefix) and page. Each 'find' must occur in that page's OCR text, or the extractor reports it. 'complete' means every page of the file was compared with its image. Margin headings are the printed side notes, by section number. 'sections' gives explicit section starts (regular expressions searched in order from the enacting formula), read against the page images, for files whose layout the sequential rule misreads; 'heading' with an anchor is stated there (null: not printed) and 'note' records why.",
+ "83721135330e": {
+  "act": 98,
+  "complete": true,
+  "checked": "2026-10-31, both pages compared with their images at 110 dpi",
+  "pages": {
+   "1": [
+    {
+     "find": "[1st January, 2013}",
+     "replace": "[1st January, 2013]",
+     "why": "closing bracket printed ']' (page 1)"
+    },
+    {
+     "find": "1. (J) This Act may be called the Constitution (Ninety-eighth Amendment) Short title and\nAct, 2012. ; commencement.",
+     "replace": "1. (1) This Act may be called the Constitution (Ninety-eighth Amendment)\nAct, 2012.",
+     "why": "sub-section '(1)'; margin heading and stray ';' removed from the line (page 1)"
+    },
+    {
+     "find": "2. After article 371-1 of the Constitution, the following article shall be inserted, _ Insertion of new\nnamely:— article 371J.",
+     "replace": "2. After article 371-I of the Constitution, the following article shall be inserted,\nnamely:—",
+     "why": "printed 'article 371-I'; margin heading removed from the lines (page 1)"
+    },
+    {
+     "find": "“371J. (1) The President may, by order made with respect to the State of Special\n\nility of overnor for— provisions with\nKarnataka, provide for any special responsibility of the Governor for. respect to State\n\n(a) establishment of a separate development board for Hyderabad- of Karnataka.",
+     "replace": "“371J. (1) The President may, by order made with respect to the State of\nKarnataka, provide for any special responsibility of the Governor for—\n\n(a) establishment of a separate development board for Hyderabad-",
+     "why": "margin heading removed; a duplicated OCR line removed; 'for—' as printed (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "may provide for-—",
+     "replace": "may provide for—",
+     "why": "dash printed once (page 2)"
+    },
+    {
+     "find": "as may be specified in the order.”",
+     "replace": "as may be specified in the order.”.",
+     "why": "printed with a full stop after the closing quotation (page 2)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Insertion of new article 371J"
+  }
+ },
+ "301c37b48ef6": {
+  "act": 7,
+  "checked": "2026-10-31, section starts compared with the page images (pages 6-26)",
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "Short\\s+title\\s+and\\s+commencement\\s*\\.\\s*[-—–]",
+     "note": "The file prints this section without the figure '1.'; it is the Act's first section (number editorial).",
+     "heading": "Short title and commencement"
+    },
+    {
+     "number": "2",
+     "at": "(?<![\\d(])\\b2\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "3",
+     "at": "(?<![\\d(])\\b3\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "4",
+     "at": "(?<![\\d(])\\b4\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "5",
+     "at": "(?<![\\d(])\\b5\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "6",
+     "at": "(?<![\\d(])\\b6\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "7",
+     "at": "(?<![\\d(])\\b7\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "8",
+     "at": "(?<![\\d(])\\b8\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "9",
+     "at": "(?<![\\d(])\\b9\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "10",
+     "at": "(?<![\\d(])\\b10\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "11",
+     "at": "(?<![\\d(])\\b11\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "12",
+     "at": "(?<![\\d(])\\b12\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "13",
+     "at": "(?<![\\d(])\\b13\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "14",
+     "at": "(?<![\\d(])\\b14\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "15",
+     "at": "(?<![\\d(])\\b15\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "16",
+     "at": "(?<![\\d(])\\b16\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "17",
+     "at": "(?<![\\d(])\\b17\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "18",
+     "at": "(?<![\\d(])\\b18\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "19",
+     "at": "(?<![\\d(])\\b19\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "20",
+     "at": "(?<![\\d(])\\b20\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "21",
+     "at": "(?<![\\d(])\\b21\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "22",
+     "at": "(?<![\\d(])\\b22\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "23",
+     "at": "(?<![\\d(])\\b23\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "24",
+     "at": "(?<![\\d(])\\b24\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "25",
+     "at": "(?<![\\d(])\\b25\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "26",
+     "at": "(?<![\\d(])\\b26\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "27",
+     "at": "(?<![\\d(])\\b27\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "28",
+     "at": "(?<![\\d(])\\b28\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "29",
+     "at": "(?<![\\d(])\\b29\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    }
+   ],
+   "stop": "THE\\s+SCHEDULE\\s+\\(See\\s+section\\s+29\\)"
+  }
+ },
+ "92aee61f11e8": {
+  "act": 73,
+  "checked": "2026-10-31, page 10 compared with its image: the lines opening sections 3 and 4 are not printed",
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\s*\\.\\s+Short\\s+title\\s+and\\s+commencement"
+    },
+    {
+     "number": "2",
+     "at": "2\\s*\\.\\s+Insertion\\s+of\\s+new\\s+Part\\s+IX\\b"
+    },
+    {
+     "number": "3",
+     "at": "Constitution,\\s+after\\s+sub-clause\\s+\\(b\\)",
+     "heading": null,
+     "note": "Source defect: the official file does not print this section's opening line (page 10 runs from the end of section 2 straight to 'Constitution, after sub-clause (b)'). Its number, heading and the Article it amends are not in the file; the number is editorial, from its position, and no words are supplied."
+    },
+    {
+     "number": "4",
+     "at": "Constitution,\\s+the\\s+following\\s+Schedule\\s+shall\\s+be\\s+added",
+     "heading": null,
+     "note": "Source defect: the official file does not print this section's opening line (page 10 runs from section 3 straight to 'Constitution, the following Schedule shall be added'). Its number and heading are not in the file; the number is editorial, and the Schedule it adds (printed as the Eleventh Schedule) is part of this section."
+    }
+   ]
+  }
+ },
+ "049e28f7cff7": {
+  "act": 74,
+  "checked": "2026-10-31, section starts compared with the page images (pages 1-13)",
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\s*\\.\\s+Short\\s+title\\s+and\\s+commencement"
+    },
+    {
+     "number": "2",
+     "at": "2\\s*\\.\\s+Insertion\\s+of\\s+new\\s+Part\\s+IXA"
+    },
+    {
+     "number": "3",
+     "at": "3\\s*\\.\\s+Amendment\\s+of\\s+article\\s+280"
+    },
+    {
+     "number": "4",
+     "at": "4\\s*\\.\\s+Addition\\s+of\\s+Twelfth\\s+Schedule",
+     "note": "The Twelfth Schedule this section adds (entries 1-18) is part of the section; an earlier draft split its entries into sections 5-18."
+    }
+   ]
+  }
+ },
+ "9fd8cde6b5da": {
+  "act": 94,
+  "complete": true,
+  "checked": "2026-10-31, the page compared with its image (300 dpi OCR)",
+  "pages": {
+   "1": [
+    {
+     "find": "[12th fine, 2006.]",
+     "replace": "[12th June, 2006.]",
+     "why": "date printed '12th June' (page 1)"
+    },
+    {
+     "find": "AnAct further",
+     "replace": "An Act further",
+     "why": "word space as printed (page 1)"
+    },
+    {
+     "find": "Be it enacted",
+     "replace": "BE it enacted",
+     "why": "printed 'BE' in small capitals (page 1)"
+    },
+    {
+     "find": "Act, 2006. She. mile",
+     "replace": "Act, 2006.",
+     "why": "margin heading 'Short title.' removed from the line (page 1)"
+    },
+    {
+     "find": "2. Inarticle 164 of the Constitution, in clause (1), in the provisa, forthe word “Bihar”, Amerdment of\nthe words “Chhattisgarh, Jharkhand” shall be substituted, art: TOs.",
+     "replace": "2. In article 164 of the Constitution, in clause (1), in the proviso, for the word “Bihar”,\nthe words “Chhattisgarh, Jharkhand” shall be substituted.",
+     "why": "'In article', 'proviso', 'for the', the quotation marks and the closing full stop as printed; margin heading 'Amendment of article 164.' removed from the lines (page 1)"
+    },
+    {
+     "find": "K_N. CHATURVEDI,\nSeev. to the Gavi, ef India.",
+     "replace": "",
+     "why": "the signing officer's lines ('K.N. CHATURVEDI, Secy. to the Govt. of India.'), not enacted text, removed (page 1)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title",
+   "2": "Amendment of article 164"
+  }
+ },
+ "eff27952dea1": {
+  "act": 96,
+  "complete": true,
+  "checked": "2026-10-31, the page compared with its image (300 dpi OCR)",
+  "pages": {
+   "1": [
+    {
+     "find": "Be it enacted",
+     "replace": "BE it enacted",
+     "why": "printed 'BE' in small capitals (page 1)"
+    },
+    {
+     "find": "follows: —",
+     "replace": "follows:—",
+     "why": "no space before the dash (page 1)"
+    },
+    {
+     "find": "1, This Act may be called the Constitution (Ninety-sixth Amendment) Act, 2011. Short titie.",
+     "replace": "1. This Act may be called the Constitution (Ninety-sixth Amendment) Act, 2011.",
+     "why": "section number printed '1.'; margin heading 'Short title.' removed from the line (page 1)"
+    },
+    {
+     "find": "2. Inthe Eighth Schedule to the Constitution, in entry 15, for the word “Oriya”, the Amendment\n\nword “Odia” shall be substituted. of Eighth\nSchedule.",
+     "replace": "2. In the Eighth Schedule to the Constitution, in entry 15, for the word “Oriya”, the\nword “Odia” shall be substituted.",
+     "why": "'In the' as printed; margin heading 'Amendment of Eighth Schedule.' removed from the lines (page 1)"
+    },
+    {
+     "find": "V.K. BHASIN,\nSecy. to the Govt. of India.\n\nPRINTED BY DIRECTORATE OF PRINTING AT GOVERNMENT OF INDIA PRESS, MINTO ROAD,\nNEW DELHI AND PUBLISHED BY THE CONTROLLER OF PUBLICATIONS, DELHI—-2011.\n\nGMGIPMRND—2007GI(S3)—26-09-2011.",
+     "replace": "",
+     "why": "the signing officer's lines and the printer's lines (not enacted text) removed (page 1)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title",
+   "2": "Amendment of Eighth Schedule"
+  }
+ }
+}

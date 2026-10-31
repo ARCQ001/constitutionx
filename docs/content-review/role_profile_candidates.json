@@ -1,0 +1,349 @@
+{
+  "format": 1,
+  "status": "draft — unreviewed; drafted by an AI agent; nothing here is approved, loaded or served",
+  "profiles": [
+    {
+      "role_key": "role-prime-minister",
+      "origin": "ai_generated",
+      "name": "Prime Minister",
+      "description": "Heads the Council of Ministers, which aids and advises the President. Much that is associated with the Prime Minister is done by the Council of Ministers collectively, or by the President on advice; this profile keeps those apart.",
+      "constitutional_basis": "Articles 74, 75 and 78 of the Constitution (Part V, Chapter I), read with Articles 53 and 77.",
+      "version": "2",
+      "powers_and_responsibilities": [
+        {
+          "title": "Heads the Council of Ministers",
+          "description": "The Constitution provides for a Council of Ministers with the Prime Minister at its head, to aid and advise the President.",
+          "holder": "individual_office",
+          "quotes": [
+            "There shall be a Council of Ministers with the Prime Minister at the head to aid and advise the President"
+          ],
+          "references": [
+            {
+              "article_number": "74",
+              "clause": "(1)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "Advises the President on appointing the other Ministers",
+          "description": "The other Ministers are appointed by the President on the Prime Minister's advice.",
+          "holder": "individual_office",
+          "quotes": [
+            "the other Ministers shall be appointed by the President on the advice of the Prime Minister"
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(1)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "Must keep the President informed",
+          "description": "It is the Prime Minister's duty to communicate to the President all decisions of the Council of Ministers on the administration of the Union's affairs and proposals for legislation, and to furnish related information the President calls for. These are duties, not discretionary powers.",
+          "holder": "individual_office",
+          "quotes": [
+            "to communicate to the President all decisions of the Council of Ministers relating to the administration of the affairs of the Union and proposals for legislation",
+            "to furnish such information relating to the administration of the affairs of the Union and proposals for legislation as the President may call for"
+          ],
+          "references": [
+            {
+              "article_number": "78",
+              "clause": "(a), (b)",
+              "pdf_page": 67,
+              "printed_page": 36
+            }
+          ],
+          "kind": "responsibility"
+        }
+      ],
+      "limits_and_prohibited": [
+        {
+          "title": "The Council of Ministers may not exceed fifteen per cent of the House of the People",
+          "description": "The total number of Ministers, including the Prime Minister, may not exceed fifteen per cent of the total number of members of the House of the People. This edition records clause (1A) as inserted by the Constitution (Ninety-first Amendment) Act, 2003, with effect from 1 January 2004.",
+          "holder": "constitution",
+          "quotes": [
+            "The total number of Ministers, including the Prime Minister, in the Council of Ministers shall not exceed fifteen per cent. of the total number of members of the House of the People."
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(1A)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ],
+          "kind": "prohibited"
+        },
+        {
+          "title": "A member disqualified under the Tenth Schedule cannot be appointed a Minister for that period",
+          "description": "A member of either House who belongs to a political party and is disqualified under paragraph 2 of the Tenth Schedule is also disqualified from appointment as a Minister, from the date of disqualification until the date their term as a member would have expired, or until they are declared elected in an earlier election to either House, whichever is earlier.",
+          "holder": "constitution",
+          "quotes": [
+            "shall also be disqualified to be appointed as a Minister under clause (1)"
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(1B)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ],
+          "kind": "prohibited"
+        },
+        {
+          "title": "A Minister who is not a member of Parliament for six consecutive months ceases to be a Minister",
+          "description": "A Minister who, for any period of six consecutive months, is not a member of either House of Parliament ceases to be a Minister when that period ends. So a non-member can be appointed, but stops being a Minister at the end of six consecutive months if still not a member. The clause says “A Minister”; it does not separately name the Prime Minister.",
+          "holder": "constitution",
+          "quotes": [
+            "A Minister who for any period of six consecutive months is not a member of either House of Parliament shall at the expiration of that period cease to be a Minister."
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(5)",
+              "pdf_page": 66,
+              "printed_page": 35
+            }
+          ]
+        },
+        {
+          "title": "Ministers hold office during the President's pleasure",
+          "description": "The Ministers hold office during the pleasure of the President.",
+          "holder": "president",
+          "quotes": [
+            "The Ministers shall hold office during the pleasure of the President."
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(2)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "Answerable to the House of the People, collectively",
+          "description": "The Council of Ministers, which the Prime Minister heads, is collectively responsible to the House of the People.",
+          "holder": "parliament",
+          "quotes": [
+            "The Council of Ministers shall be collectively responsible to the House of the People."
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(3)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        }
+      ],
+      "requires_other_authority": [
+        {
+          "title": "Appointing a Minister",
+          "description": "The Prime Minister advises; the appointment itself is the President's.",
+          "holder": "president",
+          "requires": "appointment by the President, on the Prime Minister's advice",
+          "quotes": [
+            "the other Ministers shall be appointed by the President on the advice of the Prime Minister"
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(1)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "A Minister taking office",
+          "description": "Before a Minister enters upon office, the President administers the oaths of office and of secrecy in the forms set out in the Third Schedule.",
+          "holder": "president",
+          "requires": "the oaths of office and of secrecy, administered by the President (Third Schedule forms)",
+          "quotes": [
+            "Before a Minister enters upon his office, the President shall administer to him the oaths of office and of secrecy"
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(4)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "Taking executive action and allocating business",
+          "description": "All executive action of the Government of India is expressed to be taken in the President's name, and the President makes the rules for transacting the Government's business and allocating it among Ministers. Those rules are not part of this source and have not been reviewed here.",
+          "holder": "president",
+          "requires": "action in the President's name, under the business rules the President makes",
+          "quotes": [
+            "All executive action of the Government of India shall be expressed to be taken in the name of the President.",
+            "The President shall make rules for the more convenient transaction of the business of the Government of India, and for the allocation among Ministers of the said business."
+          ],
+          "references": [
+            {
+              "article_number": "77",
+              "clause": "(1), (3)",
+              "pdf_page": 66,
+              "printed_page": 35
+            }
+          ]
+        },
+        {
+          "title": "Advice the President sends back",
+          "description": "The President may require the Council of Ministers to reconsider its advice, and acts in accordance with the advice given after reconsideration. This edition records the proviso as inserted by the Constitution (Forty-fourth Amendment) Act, 1978, with effect from 20 June 1979.",
+          "holder": "council_of_ministers",
+          "requires": "reconsideration by the Council of Ministers, if the President requires it",
+          "quotes": [
+            "the President may require the Council of Ministers to reconsider such advice",
+            "the President shall act in accordance with the advice tendered after such reconsideration"
+          ],
+          "references": [
+            {
+              "article_number": "74",
+              "clause": "(1) proviso",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "A decision taken by one Minister alone",
+          "description": "If the President so requires, the Prime Minister must submit for the Council of Ministers' consideration any matter decided by a Minister but not considered by the Council.",
+          "holder": "council_of_ministers",
+          "requires": "consideration by the Council of Ministers, if the President requires it",
+          "quotes": [
+            "if the President so requires, to submit for the consideration of the Council of Ministers any matter on which a decision has been taken by a Minister but which has not been considered by the Council"
+          ],
+          "references": [
+            {
+              "article_number": "78",
+              "clause": "(c)",
+              "pdf_page": 67,
+              "printed_page": 36
+            }
+          ]
+        },
+        {
+          "title": "Ministers' salaries and allowances",
+          "description": "Ministers' salaries and allowances are what Parliament determines by law (until then, as in the Second Schedule).",
+          "holder": "parliament",
+          "requires": "a law made by Parliament",
+          "quotes": [
+            "The salaries and allowances of Ministers shall be such as Parliament may from time to time by law determine"
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(6)",
+              "pdf_page": 66,
+              "printed_page": 35
+            }
+          ]
+        }
+      ],
+      "individual_and_collective": [
+        {
+          "title": "The Prime Minister (individual office)",
+          "description": "Heads the Council of Ministers, advises on appointing the other Ministers, and owes the President the duties in Article 78. The Prime Minister is appointed by the President.",
+          "holder": "individual_office",
+          "quotes": [
+            "The Prime Minister shall be appointed by the President",
+            "It shall be the duty of the Prime Minister"
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(1)",
+              "pdf_page": 65,
+              "printed_page": 34
+            },
+            {
+              "article_number": "78",
+              "clause": null,
+              "pdf_page": 67,
+              "printed_page": 36
+            }
+          ]
+        },
+        {
+          "title": "The Council of Ministers (collective)",
+          "description": "Aids and advises the President, and is collectively responsible to the House of the People. Whether, and what, advice was tendered to the President may not be inquired into in any court.",
+          "holder": "council_of_ministers",
+          "quotes": [
+            "collectively responsible to the House of the People",
+            "shall not be inquired into in any court"
+          ],
+          "references": [
+            {
+              "article_number": "75",
+              "clause": "(3)",
+              "pdf_page": 65,
+              "printed_page": 34
+            },
+            {
+              "article_number": "74",
+              "clause": "(2)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "The President",
+          "description": "The executive power of the Union is vested in the President, exercised directly or through subordinate officers in accordance with the Constitution. In exercising functions, the President acts in accordance with the Council of Ministers' advice.",
+          "holder": "president",
+          "quotes": [
+            "The executive power of the Union shall be vested in the President and shall be exercised by him either directly or through officers subordinate to him in accordance with this Constitution.",
+            "act in accordance with such advice"
+          ],
+          "references": [
+            {
+              "article_number": "53",
+              "clause": "(1)",
+              "pdf_page": 57,
+              "printed_page": 26
+            },
+            {
+              "article_number": "74",
+              "clause": "(1)",
+              "pdf_page": 65,
+              "printed_page": 34
+            }
+          ]
+        },
+        {
+          "title": "Parliament",
+          "description": "Fixes Ministers' salaries by law, holds the Council of Ministers responsible through the House of the People, and may by law confer functions on authorities other than the President.",
+          "holder": "parliament",
+          "quotes": [
+            "prevent Parliament from conferring by law functions on authorities other than the President"
+          ],
+          "references": [
+            {
+              "article_number": "53",
+              "clause": "(3)(b)",
+              "pdf_page": 57,
+              "printed_page": 26
+            }
+          ]
+        }
+      ],
+      "not_covered": [
+        "How a Prime Minister is chosen, confidence votes and dissolution of the House of the People rest on other Articles and on conventions not in this source; they are not summarised.",
+        "The rules the President makes under Article 77(3) (on transacting and allocating government business) are not in this source and have not been reviewed.",
+        "Emergency, ordinance and financial powers exercised on advice (for example Articles 123, 352 and 112–117) are outside this profile until those Articles are extracted and reviewed."
+      ],
+      "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026; Part V Articles from the unreviewed Part V extraction. This PDF prints no page numbers: references give the PDF page, and the reference page (PDF page − 31, the Part III convention) is derived, not printed. Amendment footnotes are described only as recorded in that edition. A learning summary, not legal advice."
+    }
+  ]
+}

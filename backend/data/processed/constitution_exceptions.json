@@ -1,0 +1,87 @@
+{
+ "exceptions": [],
+ "extractor_version": "1",
+ "orphan_markers": [
+  {
+   "label": "1",
+   "pdf_page": 178
+  },
+  {
+   "label": "1",
+   "pdf_page": 179
+  },
+  {
+   "label": "1",
+   "pdf_page": 208
+  },
+  {
+   "label": "3",
+   "pdf_page": 209
+  },
+  {
+   "label": "1",
+   "pdf_page": 210
+  },
+  {
+   "label": "2",
+   "pdf_page": 212
+  },
+  {
+   "label": "2",
+   "pdf_page": 213
+  },
+  {
+   "label": "1",
+   "pdf_page": 310
+  },
+  {
+   "label": "1",
+   "pdf_page": 313
+  },
+  {
+   "label": "1",
+   "pdf_page": 314
+  },
+  {
+   "label": "1",
+   "pdf_page": 344
+  },
+  {
+   "label": "1",
+   "pdf_page": 345
+  },
+  {
+   "label": "2",
+   "pdf_page": 349
+  },
+  {
+   "label": "2",
+   "pdf_page": 350
+  },
+  {
+   "label": "1",
+   "pdf_page": 352
+  },
+  {
+   "label": "1",
+   "pdf_page": 353
+  },
+  {
+   "label": "1",
+   "pdf_page": 369
+  },
+  {
+   "label": "1",
+   "pdf_page": 370
+  },
+  {
+   "label": "1",
+   "pdf_page": 373
+  },
+  {
+   "label": "1",
+   "pdf_page": 374
+  }
+ ],
+ "unused_notes": []
+}

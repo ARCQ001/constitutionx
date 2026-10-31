@@ -1,0 +1,920 @@
+[
+ {
+  "key": "article:1",
+  "body": {
+   "goal": "Know what India is called in the Constitution and what its territory consists of.",
+   "explanation": "India, that is Bharat, is a Union of States (clause 1). The States and their territories are those specified in the First Schedule (clause 2). The territory of India comprises the territories of the States, the Union territories specified in the First Schedule, and such other territories as may be acquired (clause 3).",
+   "who": [
+    "The Union",
+    "The States and Union territories listed in the First Schedule"
+   ],
+   "conditions": [
+    "The list of States and Union territories is in the First Schedule; laws under Articles 2 and 3 amend it as may be necessary (Article 4).",
+    "Territory may also include \"such other territories as may be acquired\"."
+   ],
+   "example": "Suppose a student wants to know whether a particular Union territory is part of India. Article 1(3)(b) answers by pointing to the First Schedule, where Union territories are listed.",
+   "connections": [
+    {
+     "ref": "schedule:first",
+     "why": "Names the States and Union territories."
+    },
+    {
+     "ref": "article:2",
+     "why": "Admission or establishment of new States."
+    },
+    {
+     "ref": "article:3",
+     "why": "Changes to States' areas, boundaries and names."
+    },
+    {
+     "ref": "article:4",
+     "why": "Laws under Articles 2 and 3 amend the First Schedule as may be necessary."
+    }
+   ],
+   "recap": "India, that is Bharat, is a Union of States; its territory is the States, the Union territories in the First Schedule, and any territory acquired."
+  },
+  "text_sha256": "97abdc207309f94f5f72f3ed4a8b0d0b0172b33f891df11662bf25a1a157df18"
+ },
+ {
+  "key": "article:2",
+  "body": {
+   "goal": "Understand Parliament's power to admit or establish new States.",
+   "explanation": "Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit. Forming new States out of existing ones, or changing their areas, boundaries or names, is dealt with separately in Article 3.",
+   "who": [
+    "Parliament",
+    "Territories admitted or States established"
+   ],
+   "conditions": [
+    "Done by a law of Parliament.",
+    "On terms and conditions Parliament thinks fit.",
+    "Such a law is not an amendment of the Constitution for the purposes of Article 368 (Article 4)."
+   ],
+   "example": "Imagine a territory joins India by agreement. Parliament could, by law, admit it as a new State on terms it sets.",
+   "connections": [
+    {
+     "ref": "article:3",
+     "why": "Reorganising existing States."
+    },
+    {
+     "ref": "article:4",
+     "why": "Such laws contain the amendments of the First and Fourth Schedules that may be necessary."
+    },
+    {
+     "ref": "article:368",
+     "why": "Laws under Article 2 are not amendments of the Constitution for the purposes of this Article (Article 4)."
+    }
+   ],
+   "recap": "Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit."
+  },
+  "text_sha256": "2929ce5a02b48a880c28af257b485376c4438e544a3efb49a78753556e9c10de"
+ },
+ {
+  "key": "article:3",
+  "body": {
+   "goal": "Learn how Parliament can form new States and change the area, boundaries or name of existing States.",
+   "explanation": "Parliament may by law form a new State by separating territory from a State or uniting States or parts of them, increase or diminish the area of a State, alter its boundaries, or alter its name. A Bill for these purposes may be introduced in either House only on the President's recommendation, and, where it affects the area, boundaries or name of a State, only after the President has referred it to that State's Legislature to express its views within the period specified or allowed, and that period has expired. Explanation I: in clauses (a) to (e) \"State\" includes a Union territory, but not in the proviso. Explanation II: clause (a) includes uniting part of a State or Union territory to another.",
+   "who": [
+    "Parliament",
+    "The President",
+    "Legislatures of the affected States",
+    "Union territories"
+   ],
+   "conditions": [
+    "The President's recommendation is needed to introduce the Bill.",
+    "The affected State Legislature's views are sought, within a set period; the text requires reference and the expiry of the period, not the Legislature's agreement.",
+    "The proviso does not apply to Union territories."
+   ],
+   "example": "Suppose a district of one State is to be transferred to a neighbouring State. The Bill could be introduced in either House only on the President's recommendation, after the President had referred it to the Legislatures of the States concerned for their views and the period for those views had expired.",
+   "connections": [
+    {
+     "ref": "article:4",
+     "why": "Such laws contain the amendments of the First and Fourth Schedules that may be necessary, and are not amendments of the Constitution for the purposes of Article 368."
+    },
+    {
+     "ref": "schedule:first",
+     "why": "Lists the States and their territories."
+    }
+   ],
+   "recap": "Parliament may by law form new States and change the area, boundaries or name of States. The Bill needs the President's recommendation and, where it affects a State's area, boundaries or name, must first be referred to that State's Legislature for its views and the period allowed must have expired; the Legislature's agreement is not required, and in the proviso \"State\" does not include a Union territory."
+  },
+  "text_sha256": "eaa06c5f4621a28545212cb82fce1137a4811273e489deda0d03f12219737c8d"
+ },
+ {
+  "key": "article:4",
+  "body": {
+   "goal": "Understand how laws under Articles 2 and 3 amend the First and Fourth Schedules as may be necessary, and why such laws are not amendments of the Constitution for the purposes of Article 368.",
+   "explanation": "A law under Article 2 or 3 must contain such provisions for the amendment of the First Schedule (States and territories) and the Fourth Schedule (seats in the Council of States) as may be necessary to give effect to it, and may also contain supplemental, incidental and consequential provisions, including on representation in Parliament and in the Legislatures of the States affected (clause 1). Such a law is not to be deemed an amendment of the Constitution for the purposes of Article 368 (clause 2), so the procedure of Article 368 does not apply to it.",
+   "who": [
+    "Parliament"
+   ],
+   "conditions": [
+    "Applies only to laws under Article 2 or Article 3.",
+    "Clause (2) excludes such laws from Article 368."
+   ],
+   "example": "Imagine Parliament creates a new State. The same law would contain whatever amendments of the First Schedule, and of the seats in the Fourth Schedule, are necessary to give it effect, and it would not be an amendment of the Constitution for the purposes of Article 368.",
+   "connections": [
+    {
+     "ref": "schedule:first",
+     "why": "Lists the States and Union territories."
+    },
+    {
+     "ref": "schedule:fourth",
+     "why": "Allocates seats in the Council of States."
+    },
+    {
+     "ref": "article:368",
+     "why": "Laws under Articles 2 and 3 are not amendments of the Constitution for the purposes of this Article."
+    }
+   ],
+   "recap": "A law under Article 2 or 3 contains the amendments of the First and Fourth Schedules that may be necessary to give it effect, and is not an amendment of the Constitution for the purposes of Article 368."
+  },
+  "text_sha256": "d485a4f8f089d61044cfe9a636fbfb331af449ad42bda94cf699d4a904e0403f"
+ },
+ {
+  "key": "article:5",
+  "body": {
+   "goal": "Know who became a citizen of India when the Constitution began.",
+   "explanation": "At the commencement of the Constitution, a person domiciled in India became a citizen if they were born in India, or either parent was born in India, or they had been ordinarily resident in India for at least five years immediately before commencement.",
+   "who": [
+    "Persons domiciled in India at the commencement of the Constitution"
+   ],
+   "conditions": [
+    "Domicile in India is required in every case.",
+    "Then any one of: birth in India; a parent born in India; five years' ordinary residence.",
+    "It speaks of citizenship \"at the commencement\"; later citizenship is governed by Parliament's law (Article 11)."
+   ],
+   "example": "Suppose a person domiciled in India in 1950 was born abroad but had lived in India for six years. They became a citizen at the commencement under clause (c).",
+   "connections": [
+    {
+     "ref": "article:6",
+     "why": "Migrants from Pakistan."
+    },
+    {
+     "ref": "article:9",
+     "why": "Voluntary acquisition of foreign citizenship."
+    },
+    {
+     "ref": "article:11",
+     "why": "Parliament regulates citizenship by law."
+    }
+   ],
+   "recap": "At the start, domicile in India plus birth, a parent's birth, or five years' residence made a person a citizen."
+  },
+  "text_sha256": "63b18a74405f5ad731b118ef048b925185dcc2e25d2e28f3a77c4681b9781edf"
+ },
+ {
+  "key": "article:6",
+  "body": {
+   "goal": "Understand citizenship at commencement for people who migrated to India from the territory now in Pakistan.",
+   "explanation": "Despite Article 5, such a person was deemed a citizen at commencement if they, a parent or a grandparent was born in India as defined in the Government of India Act, 1935, and: if they migrated before 19 July 1948, they had been ordinarily resident in India since migrating; or if they migrated on or after that date, they had been registered as a citizen by an appointed officer on an application made before commencement. Registration required at least six months' residence before the application.",
+   "who": [
+    "Persons who migrated to India from the territory now included in Pakistan"
+   ],
+   "conditions": [
+    "Birth of the person, a parent or a grandparent in India as defined in 1935.",
+    "19 July 1948 divides the two routes.",
+    "Registration needed six months' prior residence."
+   ],
+   "example": "Imagine someone migrated in 1949 whose grandparent was born in pre-1947 India. They needed to have registered as a citizen before the Constitution began, after six months' residence.",
+   "connections": [
+    {
+     "ref": "article:7",
+     "why": "Migrants to Pakistan."
+    },
+    {
+     "ref": "article:5",
+     "why": "The general rule at commencement."
+    }
+   ],
+   "recap": "Migrants from Pakistan with Indian-born roots became citizens by continuous residence (before 19 July 1948) or by registration (on or after it)."
+  },
+  "text_sha256": "179b3f4a504c9421531d0005ea62fd2d73bdb83299a49d0277b893c754dd1ee1"
+ },
+ {
+  "key": "article:7",
+  "body": {
+   "goal": "Understand the citizenship rule for people who migrated from India to Pakistan after 1 March 1947.",
+   "explanation": "Despite Articles 5 and 6, a person who after 1 March 1947 migrated from India to the territory now in Pakistan is not deemed a citizen of India. The proviso excepts a person who returned under a permit for resettlement or permanent return issued under law; such a person is treated, for Article 6(b), as having migrated to India after 19 July 1948.",
+   "who": [
+    "Persons who migrated from India to Pakistan after 1 March 1947",
+    "Those who returned under a resettlement or permanent-return permit"
+   ],
+   "conditions": [
+    "The cut-off date is 1 March 1947.",
+    "The exception needs a permit issued under law."
+   ],
+   "example": "Suppose a person moved to Pakistan in 1948 and later returned under a resettlement permit. The proviso lets them seek citizenship as a post-19 July 1948 migrant under Article 6.",
+   "connections": [
+    {
+     "ref": "article:6",
+     "why": "Migrants to India and its registration route."
+    }
+   ],
+   "recap": "Migration to Pakistan after 1 March 1947 meant no citizenship, unless the person returned under a resettlement or permanent-return permit."
+  },
+  "text_sha256": "49a15c2208fa417775a1b0fb7416553a10429526565cdec8e639173bf1759ae0"
+ },
+ {
+  "key": "article:8",
+  "body": {
+   "goal": "Know how persons of Indian origin living abroad could be registered as citizens.",
+   "explanation": "Despite Article 5, a person living outside India who, or whose parent or grandparent, was born in India as defined in the Government of India Act, 1935, is deemed a citizen if registered as a citizen by India's diplomatic or consular representative in the country where they live, on an application made before or after commencement, in the prescribed form.",
+   "who": [
+    "Persons of Indian origin ordinarily residing outside India",
+    "India's diplomatic and consular representatives"
+   ],
+   "conditions": [
+    "Birth of the person, a parent or a grandparent in India as defined in 1935.",
+    "Registration by the diplomatic or consular representative on an application."
+   ],
+   "example": "Imagine a person living abroad whose grandmother was born in undivided India. They could apply to the Indian embassy there to be registered as a citizen under this Article.",
+   "connections": [
+    {
+     "ref": "article:9",
+     "why": "Voluntary foreign citizenship excludes this route."
+    }
+   ],
+   "recap": "Persons of Indian origin abroad could become citizens by registering with India's diplomatic or consular representative."
+  },
+  "text_sha256": "8f14faf75223d8158b5dbc0cee41eebd7cef2a0b9e24034cceae6db8a597fd02"
+ },
+ {
+  "key": "article:9",
+  "body": {
+   "goal": "Understand that voluntarily taking foreign citizenship excludes citizenship under Articles 5, 6 and 8.",
+   "explanation": "No person is a citizen by virtue of Article 5, or deemed a citizen by virtue of Article 6 or 8, if they have voluntarily acquired the citizenship of any foreign State.",
+   "who": [
+    "Persons who voluntarily acquired citizenship of a foreign State"
+   ],
+   "conditions": [
+    "The acquisition must be voluntary.",
+    "It applies to citizenship under Articles 5, 6 and 8."
+   ],
+   "example": "Suppose a person who would otherwise qualify under Article 5 had voluntarily taken the citizenship of another country. Article 9 prevents them being a citizen under Article 5.",
+   "connections": [
+    {
+     "ref": "article:5",
+     "why": "Citizenship at commencement."
+    },
+    {
+     "ref": "article:8",
+     "why": "Registration of persons abroad."
+    }
+   ],
+   "recap": "Voluntarily acquiring foreign citizenship rules out citizenship under Articles 5, 6 and 8."
+  },
+  "text_sha256": "b79fc76e05feb25e848c65d0572ab34cf2f15084120b85c1edc1c90cd8bb3e4e"
+ },
+ {
+  "key": "article:10",
+  "body": {
+   "goal": "Know that citizenship under Part II continues, subject to Parliament's law.",
+   "explanation": "Every person who is or is deemed to be a citizen under the earlier provisions of Part II continues to be a citizen, subject to any law made by Parliament.",
+   "who": [
+    "Citizens under Articles 5 to 8",
+    "Parliament"
+   ],
+   "conditions": [
+    "Subject to any law Parliament makes."
+   ],
+   "example": "Suppose someone became a citizen at the commencement under Article 5. Their citizenship continues, unless a law of Parliament provides otherwise.",
+   "connections": [
+    {
+     "ref": "article:11",
+     "why": "Parliament's power over citizenship."
+    },
+    {
+     "ref": "article:5",
+     "why": "Citizenship at the commencement."
+    }
+   ],
+   "recap": "Citizenship under Part II continues, subject to Parliament's laws."
+  },
+  "text_sha256": "dc8caf4a25c29fb69bc5582a48a6e01cbd7cdd190649e99ecaa8c76a5eaf0bba"
+ },
+ {
+  "key": "article:11",
+  "body": {
+   "goal": "Understand that Parliament regulates citizenship by law.",
+   "explanation": "Nothing in Part II limits Parliament's power to provide for the acquisition and termination of citizenship and all other matters relating to citizenship. Part II fixed citizenship at the commencement; after that, Parliament's law governs.",
+   "who": [
+    "Parliament",
+    "Everyone whose citizenship is acquired or ends under Parliament's law"
+   ],
+   "conditions": [
+    "The power covers acquisition, termination and all other matters relating to citizenship."
+   ],
+   "example": "Imagine a child is born in India today. Whether they are a citizen is decided by the law Parliament has made on citizenship, not by Article 5.",
+   "connections": [
+    {
+     "ref": "article:5",
+     "why": "Citizenship at commencement only."
+    },
+    {
+     "ref": "article:10",
+     "why": "Continuance subject to Parliament's law."
+    }
+   ],
+   "recap": "Parliament decides by law how citizenship is acquired and lost and everything else about it."
+  },
+  "text_sha256": "74b1a9c7988983e9957b65fef7d914d3f5ddd4ac19253d4354be6dcf50090e05"
+ },
+ {
+  "key": "article:36",
+  "body": {
+   "goal": "Know that \"the State\" in Part IV means the same as in Part III.",
+   "explanation": "In Part IV, unless the context otherwise requires, \"the State\" has the same meaning as in Part III (Article 12): the Union and State Governments and Legislatures and local or other authorities.",
+   "who": [
+    "The bodies defined in Article 12"
+   ],
+   "conditions": [
+    "Applies \"unless the context otherwise requires\"."
+   ],
+   "example": "Suppose a municipality is planning local services. As part of \"the State\", it is among those Part IV principles are addressed to.",
+   "connections": [
+    {
+     "ref": "article:12",
+     "why": "The definition adopted here."
+    },
+    {
+     "ref": "article:37",
+     "why": "How Part IV applies."
+    }
+   ],
+   "recap": "\"The State\" in the Directive Principles has the Article 12 meaning."
+  },
+  "text_sha256": "f0143e7ed126bafc0f082351655cb5b2ee94d89dcdab43cc449dcb53b9c1f55a"
+ },
+ {
+  "key": "article:37",
+  "body": {
+   "goal": "Understand the nature of the Directive Principles: not enforceable in court, yet fundamental in governance.",
+   "explanation": "The provisions of Part IV are not enforceable by any court. But the principles they lay down are fundamental in the governance of the country, and it is the duty of the State to apply them in making laws.",
+   "who": [
+    "The State, which must apply the principles in law-making",
+    "Courts, which cannot enforce Part IV directly"
+   ],
+   "conditions": [
+    "Not enforceable by any court.",
+    "A duty on the State to apply them in making laws."
+   ],
+   "example": "Suppose a person goes to court asking to be given a job under Article 41's right to work. Article 37 means a court cannot enforce that provision directly, though the State must apply it when making laws.",
+   "connections": [
+    {
+     "ref": "article:32",
+     "why": "In contrast, Part III rights are enforceable in court."
+    },
+    {
+     "ref": "article:31C",
+     "why": "Protects certain laws giving effect to these principles."
+    }
+   ],
+   "recap": "Directive Principles are not court-enforceable, but are fundamental to governance and the State must apply them when making laws."
+  },
+  "text_sha256": "933d6df4fd5c59477fadb61fb21b5be9477efcbf6f5871a94aa75d9cc708629e"
+ },
+ {
+  "key": "article:38",
+  "body": {
+   "goal": "Know the general aim of the Directive Principles: a social order based on justice.",
+   "explanation": "The State shall strive to promote the welfare of the people by securing and protecting, as effectively as it may, a social order in which justice — social, economic and political — informs all institutions of national life (clause 1). In particular, it shall strive to minimise inequalities in income and endeavour to eliminate inequalities in status, facilities and opportunities among individuals and among groups living in different areas or engaged in different vocations (clause 2).",
+   "who": [
+    "The State",
+    "Individuals and groups facing inequality"
+   ],
+   "conditions": [
+    "A Directive Principle: not enforceable by courts (Article 37).",
+    "The words \"strive\" and \"endeavour\" describe the effort expected."
+   ],
+   "example": "Imagine a government designing a scheme to bring public facilities to remote districts that lack them. That effort reflects clause (2)'s aim of reducing inequality between areas.",
+   "connections": [
+    {
+     "ref": "article:37",
+     "why": "The status of Part IV."
+    },
+    {
+     "ref": "article:39",
+     "why": "Specific principles of policy."
+    }
+   ],
+   "recap": "The State must strive for welfare through social, economic and political justice and reduce inequalities between individuals and groups."
+  },
+  "text_sha256": "82d4380d53888154872b7e30197e28ee5350740dead03dfb1b945789e1b15ed3"
+ },
+ {
+  "key": "article:39",
+  "body": {
+   "goal": "Learn the particular economic and social aims the State's policy must pursue.",
+   "explanation": "The State shall direct its policy towards securing: an adequate means of livelihood for citizens, men and women equally; distribution of ownership and control of the community's material resources to best serve the common good; an economic system that does not concentrate wealth and means of production to the common detriment; equal pay for equal work for men and women; protection of workers' health and strength and children's tender age, so that no one is forced by economic necessity into unsuitable work; and opportunities for children to develop in health, freedom and dignity, protected against exploitation and abandonment.",
+   "who": [
+    "The State",
+    "Citizens, workers, women and children"
+   ],
+   "conditions": [
+    "A Directive Principle: not enforceable by courts (Article 37).",
+    "Article 31C protects certain laws giving effect to Part IV."
+   ],
+   "example": "Suppose a law requires employers to pay men and women the same wage for the same work. Such a law gives effect to clause (d).",
+   "connections": [
+    {
+     "ref": "article:31C",
+     "why": "Protection of laws implementing these principles."
+    },
+    {
+     "ref": "article:24",
+     "why": "The Fundamental Right against child labour in hazardous work."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "Policy must aim at livelihood for all, fair distribution of resources, no harmful concentration of wealth, equal pay, and protection of workers and children."
+  },
+  "text_sha256": "0a40f7e1cbaded491d382b703a6b1f07577743dd5d4c8d1999aee91622d633b9"
+ },
+ {
+  "key": "article:39A",
+  "body": {
+   "goal": "Understand the State's aim of equal justice and free legal aid.",
+   "explanation": "The State shall secure that the legal system promotes justice on the basis of equal opportunity, and shall in particular provide free legal aid, by legislation, schemes or otherwise, so that no citizen is denied opportunities for securing justice because of economic or other disabilities.",
+   "who": [
+    "The State",
+    "Citizens who cannot afford or otherwise access legal help"
+   ],
+   "conditions": [
+    "A Directive Principle: not enforceable by courts (Article 37).",
+    "The means may be legislation, schemes or any other way."
+   ],
+   "example": "Imagine a daily-wage worker who cannot pay a lawyer in a property dispute. A free legal aid scheme set up by the State gives effect to Article 39A.",
+   "connections": [
+    {
+     "ref": "article:14",
+     "why": "Equality before the law."
+    },
+    {
+     "ref": "article:22",
+     "why": "The arrested person's right to a lawyer."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State must make the legal system fair for all and provide free legal aid so poverty or disability does not block justice."
+  },
+  "text_sha256": "4ca4aaac67ca71c7ddb12a8fb80d92a0a21fdcbed8341aed81a7e9f29ae820aa"
+ },
+ {
+  "key": "article:40",
+  "body": {
+   "goal": "Know the directive to organise village panchayats as units of self-government.",
+   "explanation": "The State shall take steps to organise village panchayats and give them the powers and authority needed to function as units of self-government.",
+   "who": [
+    "The State",
+    "Village panchayats"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37); Part IX now sets out the constitutional framework for Panchayats."
+   ],
+   "example": "Suppose a State law gives village panchayats powers over local roads and water supply. That carries out Article 40.",
+   "connections": [
+    {
+     "ref": "part:IX",
+     "why": "The detailed constitutional provisions on Panchayats."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should organise village panchayats and empower them for local self-government."
+  },
+  "text_sha256": "a13cb3d111f8cd922250598c5b1555c01bbc2624900f3bc34bf97a3f1b7fb086"
+ },
+ {
+  "key": "article:41",
+  "body": {
+   "goal": "Understand the directive on work, education and public assistance, within the State's capacity.",
+   "explanation": "Within the limits of its economic capacity and development, the State shall make effective provision for securing the right to work, to education, and to public assistance in cases of unemployment, old age, sickness and disablement, and in other cases of undeserved want.",
+   "who": [
+    "The State",
+    "Unemployed, elderly, sick and disabled persons, and others in undeserved want"
+   ],
+   "conditions": [
+    "Limited by the State's economic capacity and development.",
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Imagine a State begins an old-age pension scheme as its finances allow. That is effective provision for public assistance under Article 41.",
+   "connections": [
+    {
+     "ref": "article:21A",
+     "why": "Education for children aged six to fourteen is a Fundamental Right."
+    },
+    {
+     "ref": "article:37",
+     "why": "The status of Part IV."
+    }
+   ],
+   "recap": "As far as its means allow, the State should secure work, education and public assistance in unemployment, old age, sickness, disablement and other undeserved want."
+  },
+  "text_sha256": "8471d3d7d0993fd788a70fbcc9ea452bebc520e0bcd2ef546deef7d262c85217"
+ },
+ {
+  "key": "article:42",
+  "body": {
+   "goal": "Know the directive on humane working conditions and maternity relief.",
+   "explanation": "The State shall make provision for securing just and humane conditions of work and for maternity relief.",
+   "who": [
+    "The State",
+    "Workers",
+    "Women workers needing maternity relief"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Suppose a law gives women workers paid leave around childbirth. It gives effect to Article 42.",
+   "connections": [
+    {
+     "ref": "article:43",
+     "why": "Living wage and decent conditions."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should secure just and humane working conditions and maternity relief."
+  },
+  "text_sha256": "4ba8345dafe8ca659f985b49a32a972510e0ceeccc69cc44551b9010ab08ae5b"
+ },
+ {
+  "key": "article:43",
+  "body": {
+   "goal": "Understand the directive on a living wage and a decent life for all workers.",
+   "explanation": "The State shall endeavour to secure for all workers — agricultural, industrial or otherwise — work, a living wage, conditions of work ensuring a decent standard of life, and full enjoyment of leisure and social and cultural opportunities. In particular, it shall endeavour to promote cottage industries on an individual or co-operative basis in rural areas.",
+   "who": [
+    "The State",
+    "All workers, including agricultural workers",
+    "Rural cottage industries"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37).",
+    "The means may be legislation, economic organisation or any other way."
+   ],
+   "example": "Imagine a programme supporting village weavers' co-operatives with credit and markets. That promotes rural cottage industries under Article 43.",
+   "connections": [
+    {
+     "ref": "article:42",
+     "why": "Humane working conditions."
+    },
+    {
+     "ref": "article:43A",
+     "why": "Workers' participation in management."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should try to secure work, a living wage, decent conditions and leisure for all workers, and promote rural cottage industries."
+  },
+  "text_sha256": "edd052e3602ef9cabed61f737999beaee02b0d3e111f1e668149a674867c9f9c"
+ },
+ {
+  "key": "article:43A",
+  "body": {
+   "goal": "Know the directive on workers' participation in managing industry.",
+   "explanation": "The State shall take steps, by legislation or otherwise, to secure the participation of workers in the management of undertakings, establishments or other organisations engaged in any industry.",
+   "who": [
+    "The State",
+    "Workers in industry",
+    "Industrial undertakings"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Suppose a rule requires worker representatives on the management council of a factory. That gives effect to Article 43A.",
+   "connections": [
+    {
+     "ref": "article:43",
+     "why": "Workers' living wage and conditions."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should secure workers' participation in the management of industry."
+  },
+  "text_sha256": "a31d3f39a4d85e43cfb47f164d2b0124f0a65e19982dcb83bc2a64bfaec3657a"
+ },
+ {
+  "key": "article:43B",
+  "body": {
+   "goal": "Know the directive to promote co-operative societies.",
+   "explanation": "The State shall endeavour to promote voluntary formation, autonomous functioning, democratic control and professional management of co-operative societies.",
+   "who": [
+    "The State",
+    "Co-operative societies and their members"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Imagine farmers form a milk co-operative and elect its board freely. State support for such voluntary, democratic co-operatives reflects Article 43B.",
+   "connections": [
+    {
+     "ref": "part:IXB",
+     "why": "Constitutional provisions on co-operative societies."
+    },
+    {
+     "ref": "article:19",
+     "why": "The right to form co-operative societies."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should promote voluntary, autonomous, democratic and professionally managed co-operatives."
+  },
+  "text_sha256": "c81bf5eb8373f0048d1fad09fc17aa0404d3ccc4372bb0c9228b7156925e0cf6"
+ },
+ {
+  "key": "article:44",
+  "body": {
+   "goal": "Know the directive on a uniform civil code.",
+   "explanation": "The State shall endeavour to secure for the citizens a uniform civil code throughout the territory of India.",
+   "who": [
+    "The State",
+    "Citizens"
+   ],
+   "conditions": [
+    "A Directive Principle: not enforceable by courts (Article 37).",
+    "The word \"endeavour\" describes an aim."
+   ],
+   "example": "Suppose a legislature considers a single set of civil rules on certain family matters for all citizens. That would be an effort towards the aim stated in Article 44.",
+   "connections": [
+    {
+     "ref": "article:37",
+     "why": "The status of Part IV."
+    },
+    {
+     "ref": "article:25",
+     "why": "Freedom of religion, which the State also respects."
+    }
+   ],
+   "recap": "The State should endeavour to secure a uniform civil code for citizens throughout India."
+  },
+  "text_sha256": "b581d7ef69e036db1f50690c2ff61b3dec515bfaf9cb27cb16ef03eed04ec790"
+ },
+ {
+  "key": "article:45",
+  "body": {
+   "goal": "Know the directive on early childhood care and education below six.",
+   "explanation": "The State shall endeavour to provide early childhood care and education for all children until they complete the age of six years.",
+   "who": [
+    "The State",
+    "Children up to six years"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Imagine a government runs pre-school centres with nutrition and play-based learning for children under six. That is an effort under Article 45.",
+   "connections": [
+    {
+     "ref": "article:21A",
+     "why": "Free and compulsory education from six to fourteen."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should provide early childhood care and education for all children until they turn six."
+  },
+  "text_sha256": "c1432f362e70a05e9928f7a5d022be17c5e21ab476fb55656cf9de7e0190e564"
+ },
+ {
+  "key": "article:46",
+  "body": {
+   "goal": "Understand the directive to promote the interests of weaker sections, especially the Scheduled Castes and Scheduled Tribes.",
+   "explanation": "The State shall promote with special care the educational and economic interests of the weaker sections of the people, particularly the Scheduled Castes and the Scheduled Tribes, and protect them from social injustice and all forms of exploitation.",
+   "who": [
+    "The State",
+    "Weaker sections, in particular the Scheduled Castes and Scheduled Tribes"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Suppose a State funds scholarships for Scheduled Tribe students. That promotes their educational interests under Article 46.",
+   "connections": [
+    {
+     "ref": "article:15",
+     "why": "Special provisions for advancement."
+    },
+    {
+     "ref": "article:16",
+     "why": "Reservation in public employment."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should promote with special care the education and economy of weaker sections and protect them from injustice and exploitation."
+  },
+  "text_sha256": "e5ee0783fa8ed6f771e63279d6bbfc9e208313b61f960ffcc899262195bb473a"
+ },
+ {
+  "key": "article:47",
+  "body": {
+   "goal": "Know the State's primary duties on nutrition, living standards and public health, including on intoxicants.",
+   "explanation": "The State shall regard raising the level of nutrition and the standard of living and improving public health as among its primary duties. In particular, it shall endeavour to bring about prohibition of the consumption, except for medicinal purposes, of intoxicating drinks and of drugs injurious to health.",
+   "who": [
+    "The State",
+    "The people"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37).",
+    "The prohibition aim excepts medicinal purposes."
+   ],
+   "example": "Imagine a State running a mid-day meal and public health campaign. That pursues the primary duties in Article 47.",
+   "connections": [
+    {
+     "ref": "article:21",
+     "why": "Life and personal liberty."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "Better nutrition, living standards and public health are among the State's primary duties, including efforts towards prohibition of harmful intoxicants except for medicine."
+  },
+  "text_sha256": "9f4c19f0cb65828ce7e69deb4880d21fd8ac8d20b0565a7c820662535a7797dd"
+ },
+ {
+  "key": "article:48",
+  "body": {
+   "goal": "Understand the directive on modern agriculture and animal husbandry.",
+   "explanation": "The State shall endeavour to organise agriculture and animal husbandry on modern and scientific lines and, in particular, take steps to preserve and improve breeds and to prohibit the slaughter of cows and calves and other milch and draught cattle.",
+   "who": [
+    "The State",
+    "Farmers and livestock keepers"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Suppose a State runs a scientific breed-improvement programme for dairy cattle. That gives effect to Article 48.",
+   "connections": [
+    {
+     "ref": "article:48A",
+     "why": "Protection of environment and wildlife."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should modernise agriculture and animal husbandry, improve breeds, and take steps to prohibit slaughter of cows, calves and other milch and draught cattle."
+  },
+  "text_sha256": "4c2764b8f0c24794b4bb29d642ebae14245100bc60acf06d9e079fc9145d1d8f"
+ },
+ {
+  "key": "article:48A",
+  "body": {
+   "goal": "Know the directive on protecting the environment, forests and wildlife.",
+   "explanation": "The State shall endeavour to protect and improve the environment and to safeguard the forests and wild life of the country.",
+   "who": [
+    "The State",
+    "Forests, wildlife and the environment"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Imagine a State declares a protected area for an endangered species. That safeguards wildlife under Article 48A.",
+   "connections": [
+    {
+     "ref": "article:51A",
+     "why": "Clause (g): citizens' duty to protect the natural environment."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should protect and improve the environment and safeguard forests and wildlife."
+  },
+  "text_sha256": "f43c00c445afabb49a0a034bb19f3829784d3af477a51037f15e159cee943c0b"
+ },
+ {
+  "key": "article:49",
+  "body": {
+   "goal": "Understand the State's obligation to protect monuments and places of national importance.",
+   "explanation": "The State must protect every monument, place or object of artistic or historic interest declared by or under law made by Parliament to be of national importance from spoliation, disfigurement, destruction, removal, disposal or export, as the case may be.",
+   "who": [
+    "The State",
+    "Monuments, places and objects declared of national importance"
+   ],
+   "conditions": [
+    "Covers what Parliament's law declares to be of national importance.",
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Suppose a monument declared of national importance faces damage from unregulated construction. Article 49 makes protecting it the State's obligation.",
+   "connections": [
+    {
+     "ref": "article:51A",
+     "why": "Clause (f): citizens' duty to preserve heritage."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State must protect monuments, places and objects declared nationally important from damage, removal or export."
+  },
+  "text_sha256": "ed4c78eca3fabe1047fef849808636508d92336566c760f046dd374b1b47931e"
+ },
+ {
+  "key": "article:50",
+  "body": {
+   "goal": "Know the directive to separate the judiciary from the executive.",
+   "explanation": "The State shall take steps to separate the judiciary from the executive in the public services of the State, so that judicial functions are not performed by executive officers.",
+   "who": [
+    "The State",
+    "The judiciary and the executive"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Imagine criminal trials once heard by district revenue officers are transferred to judicial magistrates. That separates judiciary from executive under Article 50.",
+   "connections": [
+    {
+     "ref": "article:233",
+     "why": "Appointment of district judges."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should keep judicial functions separate from the executive in its public services."
+  },
+  "text_sha256": "f1659ddb2fbe35a0bd7a0f9a99a44be9b58f268d6539bf98af20953b08989100"
+ },
+ {
+  "key": "article:51",
+  "body": {
+   "goal": "Understand the directive on international peace and relations.",
+   "explanation": "The State shall endeavour to promote international peace and security, maintain just and honourable relations between nations, foster respect for international law and treaty obligations, and encourage settlement of international disputes by arbitration.",
+   "who": [
+    "The State in its foreign relations"
+   ],
+   "conditions": [
+    "A Directive Principle (Article 37)."
+   ],
+   "example": "Suppose India and another country have a boundary dispute and agree to refer it to arbitration. That reflects clause (d).",
+   "connections": [
+    {
+     "ref": "article:253",
+     "why": "Parliament's power to implement international agreements."
+    },
+    {
+     "ref": "article:37",
+     "why": "Directive Principles are not enforceable by courts but are fundamental in governance."
+    }
+   ],
+   "recap": "The State should promote peace, honourable relations, respect for international law and arbitration of disputes."
+  },
+  "text_sha256": "9944c6eaaccebe011374d2a5d6f41410f12e34e0abf692da638ff2f5c4b1167d"
+ },
+ {
+  "key": "article:51A",
+  "body": {
+   "goal": "Know the Fundamental Duties of every citizen.",
+   "explanation": "Every citizen has the duty to: abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; cherish the ideals of the freedom struggle; uphold the sovereignty, unity and integrity of India; defend the country and render national service when called upon; promote harmony and brotherhood across religious, linguistic and regional diversities, and renounce practices derogatory to the dignity of women; value the composite culture; protect the natural environment and have compassion for living creatures; develop scientific temper, humanism and the spirit of inquiry and reform; safeguard public property and abjure violence; strive for excellence; and, for a parent or guardian, provide opportunities for education to a child or ward aged six to fourteen.",
+   "who": [
+    "Every citizen",
+    "Parents and guardians of children aged six to fourteen (clause k)"
+   ],
+   "conditions": [
+    "The duties are addressed to citizens.",
+    "The Article itself does not state a penalty."
+   ],
+   "example": "Imagine a citizen chooses to report vandalism of a public bus stop rather than ignore it. That reflects clause (i), safeguarding public property.",
+   "connections": [
+    {
+     "ref": "article:21A",
+     "why": "Children's right to education; clause (k) is the matching duty."
+    },
+    {
+     "ref": "article:48A",
+     "why": "The State's aim to protect the environment."
+    }
+   ],
+   "recap": "Citizens have eleven duties, from respecting the Constitution and national symbols to protecting the environment and educating their children."
+  },
+  "text_sha256": "a69e2566ff63db26333b7f8642f96ab7f1f075af185e5ad4b0af00091e288d31"
+ }
+]

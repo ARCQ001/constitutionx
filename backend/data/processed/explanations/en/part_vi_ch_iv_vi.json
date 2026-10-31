@@ -1,0 +1,697 @@
+[
+ {
+  "key": "article:213",
+  "body": {
+   "goal": "Understand the Governor's power to make Ordinances when the State Legislature is not in session.",
+   "explanation": "When the Assembly (or, where there is a Council, both Houses) is not in session and the Governor is satisfied that immediate action is necessary, the Governor may promulgate Ordinances (clause 1). But the Governor needs the President's instructions if an equivalent Bill would have needed the President's previous sanction, would have had to be reserved, or an equivalent Act would have been invalid without the President's assent. An Ordinance has the force of a State Act, must be laid before the Legislature and lapses six weeks after it reassembles unless disapproved earlier, and may be withdrawn (clause 2). It is void so far as it makes a provision a State Act could not validly make (clause 3).",
+   "who": [
+    "The Governor",
+    "The State Legislature",
+    "The President"
+   ],
+   "conditions": [
+    "Only when the Legislature is not in session.",
+    "Some Ordinances need the President's instructions.",
+    "Lapses six weeks after reassembly."
+   ],
+   "example": "Suppose a State needs an urgent law during a recess on a matter that would need no Presidential sanction. The Governor may issue an Ordinance, which lapses six weeks after the Legislature reassembles unless replaced by an Act.",
+   "connections": [
+    {
+     "ref": "article:123",
+     "why": "The President's equivalent power."
+    },
+    {
+     "ref": "article:200",
+     "why": "Reservation of Bills."
+    }
+   ],
+   "recap": "During a recess the Governor may make Ordinances with the force of State law, sometimes only on the President's instructions, lapsing six weeks after reassembly."
+  },
+  "text_sha256": "9bf04570fb751728113c428835adc3270b3e61fd0aec2af79ef09aefef3b7a60"
+ },
+ {
+  "key": "article:214",
+  "body": {
+   "goal": "Know that there is a High Court for each State.",
+   "explanation": "There shall be a High Court for each State. Clauses (2) and (3) are printed as omitted, and the notes explain the changes.",
+   "who": [
+    "High Courts",
+    "States"
+   ],
+   "conditions": [
+    "Parliament may establish a common High Court for two or more States (Article 231)."
+   ],
+   "example": "Imagine a student asks which provision guarantees each State a High Court. Article 214 does, subject to Article 231.",
+   "connections": [
+    {
+     "ref": "article:231",
+     "why": "Common High Courts."
+    },
+    {
+     "ref": "article:216",
+     "why": "Constitution of High Courts."
+    }
+   ],
+   "recap": "Each State has a High Court."
+  },
+  "text_sha256": "4d21d97af51df84ffb58d2bb324585fd7271e0f8006bd3bc00a88953771d1c4d"
+ },
+ {
+  "key": "article:215",
+  "body": {
+   "goal": "Understand that High Courts are courts of record with contempt power.",
+   "explanation": "Every High Court is a court of record and has all such powers, including power to punish for contempt of itself.",
+   "who": [
+    "High Courts"
+   ],
+   "conditions": [
+    "Contempt power relates to contempt of the High Court itself."
+   ],
+   "example": "Suppose a party ignores a High Court's injunction. The High Court can punish that contempt.",
+   "connections": [
+    {
+     "ref": "article:129",
+     "why": "The Supreme Court equivalent."
+    }
+   ],
+   "recap": "High Courts are courts of record that can punish contempt of themselves."
+  },
+  "text_sha256": "856efe844edb843a96f48c9a7cad8224112415686808001a4f295b7dfb30b9e1"
+ },
+ {
+  "key": "article:216",
+  "body": {
+   "goal": "Know how a High Court is constituted.",
+   "explanation": "Every High Court consists of a Chief Justice and such other Judges as the President from time to time deems necessary to appoint. The printed proviso is shown as omitted.",
+   "who": [
+    "High Court Chief Justices and Judges",
+    "The President"
+   ],
+   "conditions": [
+    "The number of Judges is as the President deems necessary."
+   ],
+   "example": "Imagine a High Court with a growing backlog. The President may decide more Judges are necessary.",
+   "connections": [
+    {
+     "ref": "article:217",
+     "why": "Appointment of Judges."
+    }
+   ],
+   "recap": "A High Court has a Chief Justice and as many Judges as the President deems necessary."
+  },
+  "text_sha256": "b354b4866c02a95d3b312bafe203818c6b4dc929cfea474360f6577d8b8b2345"
+ },
+ {
+  "key": "article:217",
+  "body": {
+   "goal": "Learn how High Court Judges are appointed and leave office, as printed in this edition.",
+   "explanation": "As printed, every High Court Judge is appointed by the President by warrant on the recommendation of the National Judicial Appointments Commission, and holds office (additional or acting Judges as Article 224 provides) until sixty-two (clause 1). A Judge may resign to the President, be removed as a Supreme Court Judge may be, and vacates office on appointment to the Supreme Court or transfer to another High Court. A citizen qualifies with ten years in judicial office in India or ten years as an advocate of a High Court (clause 2). Disputes about a Judge's age are decided by the President after consulting the Chief Justice of India, whose decision is final (clause 3). The NJAC wording carries notes on its status; read them.",
+   "who": [
+    "High Court Judges",
+    "The President",
+    "The Chief Justice of India"
+   ],
+   "conditions": [
+    "Retirement at sixty-two.",
+    "Removal as for Supreme Court Judges.",
+    "The printed NJAC wording is to be read with its notes."
+   ],
+   "example": "Suppose a district judge has held judicial office for eleven years. They meet clause (2)(a)'s qualification.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "Removal procedure."
+    },
+    {
+     "ref": "article:124A",
+     "why": "The Commission as printed."
+    },
+    {
+     "ref": "article:224",
+     "why": "Additional and acting Judges."
+    }
+   ],
+   "recap": "High Court Judges serve till sixty-two, are removable like Supreme Court Judges, and need ten years' judicial office or advocacy."
+  },
+  "text_sha256": "68ef1f3062a90e8bc529d7172023bc396f40bde2fcef84bb98ea7a0c71e1721e"
+ },
+ {
+  "key": "article:218",
+  "body": {
+   "goal": "Know that the removal procedure for Supreme Court Judges applies to High Court Judges.",
+   "explanation": "Clauses (4) and (5) of Article 124, on removal of Judges and the procedure for investigating misbehaviour or incapacity, apply to High Courts, reading \"High Court\" for \"Supreme Court\".",
+   "who": [
+    "High Court Judges",
+    "Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "Removal requires proved misbehaviour or incapacity and the special majorities in both Houses."
+   ],
+   "example": "Imagine misbehaviour is alleged against a High Court Judge. The same parliamentary removal process as for Supreme Court Judges applies.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "Clauses (4) and (5)."
+    }
+   ],
+   "recap": "High Court Judges are removed in the same way as Supreme Court Judges."
+  },
+  "text_sha256": "52723a89f045ca14c01ccafa20b06788bd396cbb363c7e2934b6c2e211abb253"
+ },
+ {
+  "key": "article:219",
+  "body": {
+   "goal": "Know the oath taken by High Court Judges.",
+   "explanation": "Every person appointed a High Court Judge, before entering office, makes and subscribes before the Governor or a person the Governor appoints an oath or affirmation in the Third Schedule form.",
+   "who": [
+    "High Court Judges",
+    "The Governor"
+   ],
+   "conditions": [
+    "Before entering office."
+   ],
+   "example": "Suppose a newly appointed Judge is to assume office. They first take the Third Schedule oath before the Governor or the Governor's appointee.",
+   "connections": [
+    {
+     "ref": "schedule:third",
+     "why": "The form of oath."
+    }
+   ],
+   "recap": "High Court Judges take the Third Schedule oath before the Governor before entering office."
+  },
+  "text_sha256": "a2b13bf7702971689b84dbe27f43140955b2b1cea5e6fe0e255c541aa848fc4f"
+ },
+ {
+  "key": "article:220",
+  "body": {
+   "goal": "Understand the limit on practice after serving as a permanent High Court Judge.",
+   "explanation": "A person who has held office as a permanent High Court Judge after the commencement of the Constitution may not plead or act in any court or before any authority in India except the Supreme Court and the other High Courts. The Explanation excludes certain former Part B States' High Courts.",
+   "who": [
+    "Former permanent High Court Judges"
+   ],
+   "conditions": [
+    "Applies to permanent Judges, not additional or acting ones.",
+    "Practice remains possible in the Supreme Court and other High Courts."
+   ],
+   "example": "Imagine a retired permanent Judge of one High Court wishes to appear before a district court. Article 220 forbids that, though they may appear in the Supreme Court or a different High Court.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "Retired Supreme Court Judges may not practise in any court (clause 7)."
+    }
+   ],
+   "recap": "Retired permanent High Court Judges may practise only in the Supreme Court and other High Courts."
+  },
+  "text_sha256": "73da5c3c50feb4e13cb2e4d9b663d47bb2ebcf2cadd1b1692293d286b3242a7d"
+ },
+ {
+  "key": "article:221",
+  "body": {
+   "goal": "Know how High Court Judges' pay and service rights are fixed and protected.",
+   "explanation": "High Court Judges are paid salaries determined by Parliament's law, or until then the Second Schedule (clause 1). Their allowances, leave and pension are as determined by or under Parliament's law, or the Second Schedule, and may not be varied to their disadvantage after appointment (clause 2).",
+   "who": [
+    "High Court Judges",
+    "Parliament"
+   ],
+   "conditions": [
+    "No change to a Judge's disadvantage after appointment."
+   ],
+   "example": "Suppose a law would reduce sitting Judges' leave rights. Clause (2)'s proviso prevents that.",
+   "connections": [
+    {
+     "ref": "article:125",
+     "why": "The Supreme Court equivalent."
+    },
+    {
+     "ref": "article:202",
+     "why": "Their salaries are charged on the State's Consolidated Fund."
+    }
+   ],
+   "recap": "High Court Judges' pay is set by Parliament and their allowances, leave and pension cannot be worsened after appointment."
+  },
+  "text_sha256": "e4a3e5db4d88ceb81548bc900134a3733d5661c10860dac9309d69bdad329ddb"
+ },
+ {
+  "key": "article:222",
+  "body": {
+   "goal": "Understand the transfer of High Court Judges, as printed.",
+   "explanation": "As printed, the President may, on the recommendation of the National Judicial Appointments Commission, transfer a Judge from one High Court to another (clause 1). A transferred Judge receives, in addition to salary, a compensatory allowance fixed by Parliament's law or meanwhile by the President's order (clause 2). The reference to the Commission is part of the amendment noted with Article 124A.",
+   "who": [
+    "High Court Judges",
+    "The President"
+   ],
+   "conditions": [
+    "The printed NJAC wording is read with its notes."
+   ],
+   "example": "Imagine a Judge is transferred to a High Court in another State. They receive a compensatory allowance on top of salary.",
+   "connections": [
+    {
+     "ref": "article:124B",
+     "why": "Recommendation of transfers, as printed."
+    }
+   ],
+   "recap": "The President may transfer High Court Judges, who then receive a compensatory allowance."
+  },
+  "text_sha256": "093740a50a6bc63bb6461e230af239bbedbb44cfb87308f08d3f50ec1a5cfec6"
+ },
+ {
+  "key": "article:223",
+  "body": {
+   "goal": "Know who acts as Chief Justice of a High Court.",
+   "explanation": "When the office of Chief Justice of a High Court is vacant, or the Chief Justice cannot perform the duties through absence or otherwise, the duties are performed by another Judge of that Court whom the President appoints.",
+   "who": [
+    "The President",
+    "High Court Judges"
+   ],
+   "conditions": [
+    "Applies to vacancy or inability."
+   ],
+   "example": "Suppose a High Court's Chief Justice retires and no successor is yet appointed. The President appoints another Judge to act.",
+   "connections": [
+    {
+     "ref": "article:126",
+     "why": "The Supreme Court equivalent."
+    }
+   ],
+   "recap": "The President appoints a Judge to act as Chief Justice of a High Court when needed."
+  },
+  "text_sha256": "a480348f7e9defaf6e81b882c05cef3e0bcb6d5d3a5f75e9916eb39bfce76048"
+ },
+ {
+  "key": "article:224",
+  "body": {
+   "goal": "Understand additional and acting High Court Judges, as printed.",
+   "explanation": "If a temporary increase in business or arrears requires more Judges, the President may, as printed in consultation with the National Judicial Appointments Commission, appoint qualified persons as additional Judges for up to two years (clause 1). If a Judge other than the Chief Justice is unable to act or is acting as Chief Justice, the President may appoint a qualified acting Judge until the permanent Judge resumes (clause 2). No additional or acting Judge holds office beyond sixty-two (clause 3). The NJAC reference is noted with Article 124A.",
+   "who": [
+    "The President",
+    "Additional and acting Judges"
+   ],
+   "conditions": [
+    "Additional Judges: up to two years.",
+    "No one serves beyond sixty-two."
+   ],
+   "example": "Imagine a High Court with a large backlog. The President may appoint additional Judges for up to two years.",
+   "connections": [
+    {
+     "ref": "article:217",
+     "why": "Regular appointments."
+    },
+    {
+     "ref": "article:124A",
+     "why": "The Commission named in the printed text; read with its notes."
+    }
+   ],
+   "recap": "Additional Judges (up to two years) and acting Judges may be appointed to meet temporary needs, never beyond sixty-two."
+  },
+  "text_sha256": "92e595f6c64fc20bf149da52644555cacac9c392aa5a33eb78be1f22573720c2"
+ },
+ {
+  "key": "article:224A",
+  "body": {
+   "goal": "Know when retired Judges may sit in a High Court, as printed.",
+   "explanation": "As printed, the National Judicial Appointments Commission, on reference by the Chief Justice of a High Court and with the President's previous consent, may request a former Judge of that or any High Court to sit and act as a Judge of the High Court; the person gets allowances the President determines and has the court's powers but is not otherwise its Judge, and must consent.",
+   "who": [
+    "Retired High Court Judges",
+    "The President",
+    "High Court Chief Justices"
+   ],
+   "conditions": [
+    "Consent is required.",
+    "The printed NJAC wording is read with its notes."
+   ],
+   "example": "Suppose a High Court needs help clearing old appeals. A retired Judge may be requested, with consent, to sit for a time.",
+   "connections": [
+    {
+     "ref": "article:128",
+     "why": "The Supreme Court equivalent."
+    }
+   ],
+   "recap": "Retired Judges may, with consent, be asked to sit in a High Court with its powers."
+  },
+  "text_sha256": "ec30198f6b7c8610374c2b1377b6649edb4e4aa0a3a867f28fb30d8440c1f7fc"
+ },
+ {
+  "key": "article:225",
+  "body": {
+   "goal": "Understand the jurisdiction of the High Courts that existed at the commencement.",
+   "explanation": "Subject to the Constitution and the appropriate Legislature's laws, an existing High Court's jurisdiction, the law it administers, and its Judges' powers, including rule-making and arranging sittings, remain as they were before the Constitution. Any earlier restriction on original jurisdiction in revenue matters no longer applies.",
+   "who": [
+    "High Courts existing at the commencement",
+    "Legislatures"
+   ],
+   "conditions": [
+    "Subject to the Constitution and valid laws."
+   ],
+   "example": "Imagine an old High Court that had original civil jurisdiction before 1950. It continues to have it, unless a valid law changes it.",
+   "connections": [
+    {
+     "ref": "article:226",
+     "why": "The writ jurisdiction."
+    }
+   ],
+   "recap": "Existing High Courts keep their earlier jurisdiction and powers, subject to the Constitution and law, without the old revenue restriction."
+  },
+  "text_sha256": "ccde8b46f0b024bc9eb2230f06fbd3c318955799619f008f69fc441b67d9153a"
+ },
+ {
+  "key": "article:226",
+  "body": {
+   "goal": "Understand the High Courts' power to issue writs.",
+   "explanation": "Despite Article 32, every High Court may issue to any person or authority, including any Government, within its territories directions, orders or writs, including habeas corpus, mandamus, prohibition, quo warranto and certiorari, to enforce Part III rights and for any other purpose (clause 1). It may also do so where the cause of action arises wholly or partly within its territories, though the Government or person is elsewhere (clause 2). Further clauses deal with interim orders and their vacation, and preserve the Supreme Court's power under Article 32 (clause 4).",
+   "who": [
+    "High Courts",
+    "Persons and authorities, including Governments",
+    "Anyone seeking a writ"
+   ],
+   "conditions": [
+    "Covers Part III rights \"and for any other purpose\".",
+    "Territorial reach includes where the cause of action arises."
+   ],
+   "example": "Suppose a State authority refuses to perform a duty the law imposes on it. A person affected may seek a writ of mandamus from the High Court.",
+   "connections": [
+    {
+     "ref": "article:32",
+     "why": "The Supreme Court's writ jurisdiction."
+    },
+    {
+     "ref": "article:227",
+     "why": "Superintendence over courts."
+    }
+   ],
+   "recap": "High Courts may issue writs to anyone, including Governments, for Fundamental Rights and any other purpose, where the cause of action arises."
+  },
+  "text_sha256": "72bad839408529a952da43ac98cb4c4376a47398335e1daec50367996a3413d7"
+ },
+ {
+  "key": "article:227",
+  "body": {
+   "goal": "Know the High Court's superintendence over courts and tribunals.",
+   "explanation": "Every High Court has superintendence over all courts and tribunals in its territories (clause 1). It may call for returns, make rules and prescribe forms for their practice and proceedings, and prescribe how their books and accounts are kept (clause 2), and settle tables of fees for court officers and practitioners (clause 3), consistent with law and with the Governor's previous approval. It has no superintendence over courts or tribunals under Armed Forces laws (clause 4).",
+   "who": [
+    "High Courts",
+    "Subordinate courts and tribunals",
+    "The Governor"
+   ],
+   "conditions": [
+    "Rules need consistency with law and the Governor's approval.",
+    "Armed Forces courts and tribunals are excluded."
+   ],
+   "example": "Imagine a High Court prescribes a uniform form for case registers in district courts. It does so under clause (2), with the Governor's approval.",
+   "connections": [
+    {
+     "ref": "article:235",
+     "why": "Control over subordinate courts."
+    },
+    {
+     "ref": "article:226",
+     "why": "Writ jurisdiction."
+    }
+   ],
+   "recap": "High Courts supervise all courts and tribunals in their territories (except Armed Forces bodies) and can regulate their procedure and fees."
+  },
+  "text_sha256": "e01ceb066d2596f2a55379e2ac282a08c261283d933c377a24b5fe6995015ecf"
+ },
+ {
+  "key": "article:228",
+  "body": {
+   "goal": "Understand when a High Court must take over a case raising a constitutional question.",
+   "explanation": "If a High Court is satisfied that a case pending in a subordinate court involves a substantial question of constitutional interpretation needed to decide it, the High Court must withdraw the case and may either decide it itself or decide the question and return the case, with its decision on the question, to be disposed of in conformity with it.",
+   "who": [
+    "High Courts",
+    "Subordinate courts",
+    "Parties"
+   ],
+   "conditions": [
+    "The question must be substantial, constitutional, and necessary for deciding the case."
+   ],
+   "example": "Suppose a civil case in a district court turns on the meaning of an Article of the Constitution. The High Court must withdraw it.",
+   "connections": [
+    {
+     "ref": "article:139A",
+     "why": "The Supreme Court's transfer power."
+    },
+    {
+     "ref": "article:147",
+     "why": "What counts as constitutional interpretation."
+    }
+   ],
+   "recap": "A High Court must withdraw a subordinate court's case that turns on a substantial constitutional question."
+  },
+  "text_sha256": "b1687cf63bf00a6cd102ab1e802e2808cbf65575de9c6939364adf3fdba8f0c4"
+ },
+ {
+  "key": "article:229",
+  "body": {
+   "goal": "Know who appoints High Court staff and how its expenses are met.",
+   "explanation": "The Chief Justice, or a Judge or officer directed by the Chief Justice, appoints the High Court's officers and servants; the Governor may require consultation with the State Public Service Commission in specified cases (clause 1). Their service conditions are prescribed by the Chief Justice's rules, subject to State law, with the Governor's approval for pay-related rules (clause 2). Administrative expenses are charged on the State's Consolidated Fund, and court fees form part of it (clause 3).",
+   "who": [
+    "High Court Chief Justices",
+    "Court staff",
+    "The Governor",
+    "The State Public Service Commission"
+   ],
+   "conditions": [
+    "Expenses are charged, not voted.",
+    "Pay rules need the Governor's approval."
+   ],
+   "example": "Imagine a High Court recruits a new registrar. The Chief Justice makes the appointment, consulting the Public Service Commission where the Governor's rule requires.",
+   "connections": [
+    {
+     "ref": "article:146",
+     "why": "The Supreme Court equivalent."
+    }
+   ],
+   "recap": "The Chief Justice controls High Court staff and rules; expenses are charged on the State's Consolidated Fund."
+  },
+  "text_sha256": "ea182f1d83d81628d9b733de318ae3cd7e10ddff85530846bf675a052fd4c294"
+ },
+ {
+  "key": "article:230",
+  "body": {
+   "goal": "Understand how High Court jurisdiction relates to Union territories.",
+   "explanation": "Parliament may by law extend a High Court's jurisdiction to, or exclude it from, any Union territory (clause 1). Where a State's High Court has jurisdiction over a Union territory, the State Legislature cannot change that jurisdiction, and the Governor's role under Article 227 for that territory's courts is the President's (clause 2).",
+   "who": [
+    "Parliament",
+    "High Courts",
+    "Union territories",
+    "The President"
+   ],
+   "conditions": [
+    "Only Parliament can extend or exclude such jurisdiction."
+   ],
+   "example": "Suppose a Union territory has no High Court of its own. Parliament may extend a neighbouring State's High Court's jurisdiction to it.",
+   "connections": [
+    {
+     "ref": "article:231",
+     "why": "Common High Courts."
+    },
+    {
+     "ref": "article:241",
+     "why": "High Courts for Union territories."
+    }
+   ],
+   "recap": "Parliament can extend High Court jurisdiction to Union territories, beyond the reach of State Legislatures."
+  },
+  "text_sha256": "fc0af2150a8ab4093a51e2e22bca1deffb91693996f5365f5e2c0b0ffe02a4d1"
+ },
+ {
+  "key": "article:231",
+  "body": {
+   "goal": "Know that Parliament may establish a common High Court for two or more States.",
+   "explanation": "Parliament may by law establish a common High Court for two or more States, or for States and a Union territory (clause 1). For such a court, the Governor's role under Article 227 belongs to the Governor of the State where the subordinate courts are, and references in Articles 219 and 229 to the State mean the State of the principal seat (or, if the seat is in a Union territory, the President, the Union Public Service Commission, Parliament and the Consolidated Fund of India) (clause 2).",
+   "who": [
+    "Parliament",
+    "Common High Courts",
+    "Governors"
+   ],
+   "conditions": [
+    "Established by Parliament's law."
+   ],
+   "example": "Imagine two small neighbouring States share one High Court. Parliament establishes it by law under Article 231.",
+   "connections": [
+    {
+     "ref": "article:214",
+     "why": "A High Court for each State."
+    }
+   ],
+   "recap": "Parliament may set up one High Court for several States, with rules on which Governor and State bodies act for it."
+  },
+  "text_sha256": "47e13082502aaa6828496a4840996e9d7a6a0c24711eb01a57ffb89ee3e31686"
+ },
+ {
+  "key": "article:232",
+  "body": {
+   "goal": "Know what this edition prints under Article 232.",
+   "explanation": "Under the heading \"Interpretation\", this edition prints only a note: Articles 230, 231 and 232 were substituted by Articles 230 and 231 by the Constitution (Seventh Amendment) Act, 1956, with effect from 1 November 1956. It sets out no separate rule; its subject is now covered by Articles 230 and 231.",
+   "who": [
+    "Readers of the edition"
+   ],
+   "conditions": [
+    "The contents print it with a substitution note; nothing operative follows from it here."
+   ],
+   "example": null,
+   "connections": [
+    {
+     "ref": "article:230",
+     "why": "The substituted provision on Union territories."
+    },
+    {
+     "ref": "article:231",
+     "why": "The substituted provision on common High Courts."
+    }
+   ],
+   "recap": "Article 232 prints only a note that its subject was replaced by Articles 230 and 231 in 1956."
+  },
+  "text_sha256": "13583b5a50616730a375470bc90bf6dd389c6e27f58b80bba1d996b3fd7220d3"
+ },
+ {
+  "key": "article:233",
+  "body": {
+   "goal": "Learn how district judges are appointed.",
+   "explanation": "The Governor appoints, posts and promotes district judges in consultation with the High Court (clause 1). A person not already in Union or State service is eligible only if they have been an advocate or pleader for at least seven years and are recommended by the High Court (clause 2).",
+   "who": [
+    "The Governor",
+    "The High Court",
+    "District judges and candidates"
+   ],
+   "conditions": [
+    "Consultation with the High Court.",
+    "Seven years' practice and High Court recommendation for outside candidates."
+   ],
+   "example": "Suppose an advocate with eight years' practice wants to become a district judge. They must be recommended by the High Court for the Governor to appoint them.",
+   "connections": [
+    {
+     "ref": "article:236",
+     "why": "Who counts as a district judge."
+    },
+    {
+     "ref": "article:235",
+     "why": "High Court control."
+    }
+   ],
+   "recap": "The Governor appoints district judges in consultation with the High Court; outside candidates need seven years' practice and its recommendation."
+  },
+  "text_sha256": "788a1e9b966e67ee5c35c229905e8d825ce55c82a66c7b85362eae1d3ea97250"
+ },
+ {
+  "key": "article:233A",
+  "body": {
+   "goal": "Understand the validation of certain past district judge appointments and decisions.",
+   "explanation": "Despite any court decision, appointments, postings, promotions or transfers of district judges made before the Constitution (Twentieth Amendment) Act, 1966 otherwise than under Articles 233 or 235 are not void merely for that reason (clause a), and things done or decided by such judges before that Act are not invalid merely because of their irregular appointment (clause b).",
+   "who": [
+    "District judges appointed before 1966",
+    "Parties whose cases they decided"
+   ],
+   "conditions": [
+    "Applies only to actions before the Twentieth Amendment, and only to that ground of invalidity."
+   ],
+   "example": "Imagine a district judge appointed in 1960 without the required consultation. Article 233A prevents that appointment, and the cases they decided, from being treated as void for that reason alone.",
+   "connections": [
+    {
+     "ref": "article:233",
+     "why": "The normal appointment rule."
+    }
+   ],
+   "recap": "Pre-1966 irregular district judge appointments and their decisions are validated against challenge on that ground."
+  },
+  "text_sha256": "2def16a352adf2ff1abe8545f5829b56a81c0374a6d3a7af946ffab2e8b73f4a"
+ },
+ {
+  "key": "article:234",
+  "body": {
+   "goal": "Know how other judicial officers are recruited.",
+   "explanation": "Persons other than district judges are appointed to a State's judicial service by the Governor under rules the Governor makes after consulting the State Public Service Commission and the High Court.",
+   "who": [
+    "The Governor",
+    "The State Public Service Commission",
+    "The High Court",
+    "Candidates for judicial service"
+   ],
+   "conditions": [
+    "Rules are made after consulting both bodies."
+   ],
+   "example": "Suppose a State recruits civil judges through an examination. The rules for it are made by the Governor after consulting the Commission and the High Court.",
+   "connections": [
+    {
+     "ref": "article:236",
+     "why": "Definition of judicial service."
+    }
+   ],
+   "recap": "Lower judicial officers are recruited by the Governor under rules made after consulting the Public Service Commission and the High Court."
+  },
+  "text_sha256": "c26d71bb8e0ceccf7b300ed2ca98ce338b35bc69565b74c2a6bfb966fc109934"
+ },
+ {
+  "key": "article:235",
+  "body": {
+   "goal": "Understand the High Court's control over subordinate courts.",
+   "explanation": "Control over district courts and courts subordinate to them, including posting, promotion and leave of judicial officers below district judge, is vested in the High Court. This does not take away any right of appeal they have under their service law, or let the High Court deal with them otherwise than under those conditions of service.",
+   "who": [
+    "High Courts",
+    "Judicial officers below district judge"
+   ],
+   "conditions": [
+    "Exercised in accordance with the conditions of service prescribed by law."
+   ],
+   "example": "Imagine a civil judge is to be transferred to another district. That is part of the High Court's control under Article 235.",
+   "connections": [
+    {
+     "ref": "article:227",
+     "why": "Superintendence."
+    },
+    {
+     "ref": "article:50",
+     "why": "Separation of the judiciary from the executive."
+    }
+   ],
+   "recap": "The High Court controls subordinate courts and the posting and promotion of junior judicial officers, within their service law."
+  },
+  "text_sha256": "0a135742500853d089af555ada4c3bf42cfe6dacd88f39e819afb1dbd92601c3"
+ },
+ {
+  "key": "article:236",
+  "body": {
+   "goal": "Know who counts as a district judge and what judicial service means.",
+   "explanation": "\"District judge\" includes judges of city civil courts, additional, joint and assistant district judges, chief judges of small cause courts, chief and additional chief presidency magistrates, and sessions, additional sessions and assistant sessions judges. \"Judicial service\" means a service made up only of persons meant to fill the post of district judge and civil judicial posts below it.",
+   "who": [
+    "The listed judicial officers"
+   ],
+   "conditions": [
+    "Definitions for Chapter VI of Part VI."
+   ],
+   "example": "Suppose someone asks whether a sessions judge is covered by Article 233. Article 236 says a sessions judge is a district judge for this Chapter.",
+   "connections": [
+    {
+     "ref": "article:233",
+     "why": "Appointment of district judges."
+    }
+   ],
+   "recap": "\"District judge\" covers many senior judicial posts; \"judicial service\" covers posts up to district judge."
+  },
+  "text_sha256": "b95a97444021cda144536400d07f45f5199ba11604cc63399237c12c7e17f92e"
+ },
+ {
+  "key": "article:237",
+  "body": {
+   "goal": "Know how the subordinate judiciary provisions can be applied to magistrates.",
+   "explanation": "The Governor may, by public notification, direct that this Chapter and rules under it apply, from a date the Governor fixes, to any class of magistrates in the State as they apply to the judicial service, with any exceptions and modifications specified.",
+   "who": [
+    "The Governor",
+    "Magistrates"
+   ],
+   "conditions": [
+    "By public notification, with possible exceptions and modifications."
+   ],
+   "example": "Imagine a State wants its judicial magistrates placed under High Court control like civil judges. The Governor may so direct by notification.",
+   "connections": [
+    {
+     "ref": "article:235",
+     "why": "High Court control applied to magistrates."
+    }
+   ],
+   "recap": "The Governor may extend the subordinate-judiciary provisions to classes of magistrates by notification."
+  },
+  "text_sha256": "5c252647cc106c5816e270c1eec1cbd3dae3236c5fd2170fda6fd4c044177b6d"
+ }
+]

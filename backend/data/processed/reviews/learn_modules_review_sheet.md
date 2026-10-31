@@ -23,7 +23,7 @@ sub-heading `* * * *` and has no module (A1).
 
 - Order: 1 of 8, in printed order
 - Printed sub-heading: `General`
-- Printed page: 6 (PDF 37)
+- PDF page 37 (derived reference page 6; the PDF prints no page numbers)
 - Articles printed under it: 12, 13
 - Articles linked (explains): 12, 13
 - Printed but not linked (omitted, A8): none
@@ -45,7 +45,7 @@ Ledger line (template, not a decision):
 
 - Order: 2 of 8, in printed order
 - Printed sub-heading: `Right to Equality`
-- Printed page: 6 (PDF 37)
+- PDF page 37 (derived reference page 6; the PDF prints no page numbers)
 - Articles printed under it: 14, 15, 16, 17, 18
 - Articles linked (explains): 14, 15, 16, 17, 18
 - Printed but not linked (omitted, A8): none
@@ -67,7 +67,7 @@ Ledger line (template, not a decision):
 
 - Order: 3 of 8, in printed order
 - Printed sub-heading: `Right to Freedom`
-- Printed page: 9 (PDF 40)
+- PDF page 40 (derived reference page 9; the PDF prints no page numbers)
 - Articles printed under it: 19, 20, 21, 21A, 22
 - Articles linked (explains): 19, 20, 21, 21A, 22
 - Printed but not linked (omitted, A8): none
@@ -89,7 +89,7 @@ Ledger line (template, not a decision):
 
 - Order: 4 of 8, in printed order
 - Printed sub-heading: `Right against Exploitation`
-- Printed page: 14 (PDF 45)
+- PDF page 45 (derived reference page 14; the PDF prints no page numbers)
 - Articles printed under it: 23, 24
 - Articles linked (explains): 23, 24
 - Printed but not linked (omitted, A8): none
@@ -111,7 +111,7 @@ Ledger line (template, not a decision):
 
 - Order: 5 of 8, in printed order
 - Printed sub-heading: `Right to Freedom of Religion`
-- Printed page: 14 (PDF 45)
+- PDF page 45 (derived reference page 14; the PDF prints no page numbers)
 - Articles printed under it: 25, 26, 27, 28
 - Articles linked (explains): 25, 26, 27, 28
 - Printed but not linked (omitted, A8): none
@@ -133,7 +133,7 @@ Ledger line (template, not a decision):
 
 - Order: 6 of 8, in printed order
 - Printed sub-heading: `Cultural and Educational Rights`
-- Printed page: 15 (PDF 46)
+- PDF page 46 (derived reference page 15; the PDF prints no page numbers)
 - Articles printed under it: 29, 30
 - Articles linked (explains): 29, 30
 - Printed but not linked (omitted, A8): none
@@ -155,7 +155,7 @@ Ledger line (template, not a decision):
 
 - Order: 7 of 8, in printed order
 - Printed sub-heading: `[Saving of Certain Laws]`
-- Printed page: 16 (PDF 47)
+- PDF page 47 (derived reference page 16; the PDF prints no page numbers)
 - Articles printed under it: 31A, 31B, 31C, 31D
 - Articles linked (explains): 31A, 31B, 31C
 - Printed but not linked (omitted, A8): 31D
@@ -177,7 +177,7 @@ Ledger line (template, not a decision):
 
 - Order: 8 of 8, in printed order
 - Printed sub-heading: `Right to Constitutional Remedies`
-- Printed page: 19 (PDF 50)
+- PDF page 50 (derived reference page 19; the PDF prints no page numbers)
 - Articles printed under it: 32, 32A, 33, 34, 35
 - Articles linked (explains): 32, 33, 34, 35
 - Printed but not linked (omitted, A8): 32A

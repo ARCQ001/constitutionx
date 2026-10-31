@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/cache/local_user_data.dart';
+import '../../../core/errors/app_error.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/security/session_owner.dart';
 import '../../../core/theme/app_colors.dart';
@@ -28,6 +29,7 @@ import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_navigation.dart';
 import '../../../shared/components/app_overlays.dart';
 import '../../../shared/components/app_section_header.dart';
+import '../data/account_export.dart';
 import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/formatting/dates.dart';
 import '../../../shared/models/view_state.dart';
@@ -44,6 +46,25 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   var _signingOut = false;
+  var _exporting = false;
+
+  Future<void> _export() async {
+    setState(() => _exporting = true);
+    String message;
+    try {
+      final where = await ref.read(accountExporterProvider).export();
+      message = 'Your data was saved to $where.';
+    } on AppError catch (error) {
+      message = error.code == AppErrorCode.rateLimited
+          ? 'You can download your data once a day. Please try again tomorrow.'
+          : error.message;
+    }
+    if (!mounted) return;
+    setState(() => _exporting = false);
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   void initState() {
@@ -94,6 +115,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ViewSuccess<UserProfile>(:final data) => _ProfileBody(
             profile: data,
             signingOut: _signingOut,
+            exporting: _exporting,
+            onExport: _export,
             onEdit: () => context.push(AppRoutes.editProfile),
             onSignOut: _signOut,
             onDelete: () => context.push(AppRoutes.deleteAccount),
@@ -119,6 +142,8 @@ class _ProfileBody extends StatelessWidget {
   const _ProfileBody({
     required this.profile,
     required this.signingOut,
+    required this.exporting,
+    required this.onExport,
     required this.onEdit,
     required this.onSignOut,
     required this.onDelete,
@@ -126,6 +151,8 @@ class _ProfileBody extends StatelessWidget {
 
   final UserProfile profile;
   final bool signingOut;
+  final bool exporting;
+  final VoidCallback onExport;
   final VoidCallback onEdit;
   final VoidCallback onSignOut;
   final VoidCallback onDelete;
@@ -186,6 +213,15 @@ class _ProfileBody extends StatelessWidget {
           icon: Icons.edit_outlined,
           variant: AppButtonVariant.secondary,
           onPressed: onEdit,
+          isFullWidth: true,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        AppButton(
+          label: 'Download my data',
+          icon: Icons.download_outlined,
+          variant: AppButtonVariant.secondary,
+          onPressed: exporting ? null : onExport,
+          isLoading: exporting,
           isFullWidth: true,
         ),
         const SizedBox(height: AppSpacing.xs),

@@ -1,0 +1,482 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "scenario_key": "rp-prime-minister-first-weeks",
+      "origin": "ai_generated",
+      "role": {
+        "name": "Prime Minister",
+        "description": "Heads the Council of Ministers, which aids and advises the President. Much that is associated with the Prime Minister is done by the Council of Ministers collectively, or by the President on advice; this profile keeps those apart.",
+        "constitutional_basis": "Articles 74, 75 and 78 of the Constitution (Part V, Chapter I), read with Articles 53 and 77.",
+        "powers": [
+          {
+            "title": "Heads the Council of Ministers",
+            "description": "The Constitution provides for a Council of Ministers with the Prime Minister at its head, to aid and advise the President.",
+            "article_refs": [
+              "74"
+            ],
+            "kind": "power",
+            "holder": "individual_office"
+          },
+          {
+            "title": "Advises the President on appointing the other Ministers",
+            "description": "The other Ministers are appointed by the President on the Prime Minister's advice.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "power",
+            "holder": "individual_office"
+          },
+          {
+            "title": "Must keep the President informed",
+            "description": "It is the Prime Minister's duty to communicate to the President all decisions of the Council of Ministers on the administration of the Union's affairs and proposals for legislation, and to furnish related information the President calls for. These are duties, not discretionary powers.",
+            "article_refs": [
+              "78"
+            ],
+            "kind": "responsibility",
+            "holder": "individual_office"
+          },
+          {
+            "title": "The Prime Minister (individual office)",
+            "description": "Heads the Council of Ministers, advises on appointing the other Ministers, and owes the President the duties in Article 78. The Prime Minister is appointed by the President.",
+            "article_refs": [
+              "75",
+              "78"
+            ],
+            "kind": "who_holds",
+            "holder": "individual_office"
+          },
+          {
+            "title": "The Council of Ministers (collective)",
+            "description": "Aids and advises the President, and is collectively responsible to the House of the People. Whether, and what, advice was tendered to the President may not be inquired into in any court.",
+            "article_refs": [
+              "75",
+              "74"
+            ],
+            "kind": "who_holds",
+            "holder": "council_of_ministers"
+          },
+          {
+            "title": "The President",
+            "description": "The executive power of the Union is vested in the President, exercised directly or through subordinate officers in accordance with the Constitution. In exercising functions, the President acts in accordance with the Council of Ministers' advice.",
+            "article_refs": [
+              "53",
+              "74"
+            ],
+            "kind": "who_holds",
+            "holder": "president"
+          },
+          {
+            "title": "Parliament",
+            "description": "Fixes Ministers' salaries by law, holds the Council of Ministers responsible through the House of the People, and may by law confer functions on authorities other than the President.",
+            "article_refs": [
+              "53"
+            ],
+            "kind": "who_holds",
+            "holder": "parliament"
+          }
+        ],
+        "limitations": [
+          {
+            "title": "The Council of Ministers may not exceed fifteen per cent of the House of the People",
+            "description": "The total number of Ministers, including the Prime Minister, may not exceed fifteen per cent of the total number of members of the House of the People. This edition records clause (1A) as inserted by the Constitution (Ninety-first Amendment) Act, 2003, with effect from 1 January 2004.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "prohibited",
+            "holder": "constitution"
+          },
+          {
+            "title": "A member disqualified under the Tenth Schedule cannot be appointed a Minister for that period",
+            "description": "A member of either House who belongs to a political party and is disqualified under paragraph 2 of the Tenth Schedule is also disqualified from appointment as a Minister, from the date of disqualification until the date their term as a member would have expired, or until they are declared elected in an earlier election to either House, whichever is earlier.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "prohibited",
+            "holder": "constitution"
+          },
+          {
+            "title": "A Minister who is not a member of Parliament for six consecutive months ceases to be a Minister",
+            "description": "A Minister who, for any period of six consecutive months, is not a member of either House of Parliament ceases to be a Minister when that period ends. So a non-member can be appointed, but stops being a Minister at the end of six consecutive months if still not a member. The clause says “A Minister”; it does not separately name the Prime Minister.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "limit",
+            "holder": "constitution"
+          },
+          {
+            "title": "Ministers hold office during the President's pleasure",
+            "description": "The Ministers hold office during the pleasure of the President.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "limit",
+            "holder": "president"
+          },
+          {
+            "title": "Answerable to the House of the People, collectively",
+            "description": "The Council of Ministers, which the Prime Minister heads, is collectively responsible to the House of the People.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "limit",
+            "holder": "parliament"
+          },
+          {
+            "title": "Appointing a Minister",
+            "description": "The Prime Minister advises; the appointment itself is the President's.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "requires_approval",
+            "holder": "president",
+            "requires": "appointment by the President, on the Prime Minister's advice"
+          },
+          {
+            "title": "A Minister taking office",
+            "description": "Before a Minister enters upon office, the President administers the oaths of office and of secrecy in the forms set out in the Third Schedule.",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "requires_approval",
+            "holder": "president",
+            "requires": "the oaths of office and of secrecy, administered by the President (Third Schedule forms)"
+          },
+          {
+            "title": "Taking executive action and allocating business",
+            "description": "All executive action of the Government of India is expressed to be taken in the President's name, and the President makes the rules for transacting the Government's business and allocating it among Ministers. Those rules are not part of this source and have not been reviewed here.",
+            "article_refs": [
+              "77"
+            ],
+            "kind": "requires_approval",
+            "holder": "president",
+            "requires": "action in the President's name, under the business rules the President makes"
+          },
+          {
+            "title": "Advice the President sends back",
+            "description": "The President may require the Council of Ministers to reconsider its advice, and acts in accordance with the advice given after reconsideration. This edition records the proviso as inserted by the Constitution (Forty-fourth Amendment) Act, 1978, with effect from 20 June 1979.",
+            "article_refs": [
+              "74"
+            ],
+            "kind": "requires_approval",
+            "holder": "council_of_ministers",
+            "requires": "reconsideration by the Council of Ministers, if the President requires it"
+          },
+          {
+            "title": "A decision taken by one Minister alone",
+            "description": "If the President so requires, the Prime Minister must submit for the Council of Ministers' consideration any matter decided by a Minister but not considered by the Council.",
+            "article_refs": [
+              "78"
+            ],
+            "kind": "requires_approval",
+            "holder": "council_of_ministers",
+            "requires": "consideration by the Council of Ministers, if the President requires it"
+          },
+          {
+            "title": "Ministers' salaries and allowances",
+            "description": "Ministers' salaries and allowances are what Parliament determines by law (until then, as in the Second Schedule).",
+            "article_refs": [
+              "75"
+            ],
+            "kind": "requires_approval",
+            "holder": "parliament",
+            "requires": "a law made by Parliament"
+          }
+        ]
+      },
+      "title": "First weeks as Prime Minister",
+      "description": "A fictional new government. You act as Prime Minister on three decisions about forming and running the Council of Ministers. Results show what the cited clauses say; they are educational consequences, not predictions of real-world outcomes, and not a complete legal verdict.",
+      "version": "3",
+      "nodes": [
+        {
+          "key": "appoint",
+          "situation": "You have just been appointed Prime Minister. You want Asha Rao, a respected economist who is not a member of either House of Parliament and is not disqualified under the Tenth Schedule, as Finance Minister. The Council of Ministers has 60 members including you, in a fictional House of the People of 540 members. (All names and events are fictional.)",
+          "terminal": false,
+          "established": {
+            "house_members": 540,
+            "current_ministers": 60,
+            "appointee_member_of_parliament": false,
+            "appointee_disqualified_tenth_schedule": false
+          },
+          "derivations": [
+            {
+              "key": "total_ministers_after",
+              "sum_of": [
+                "current_ministers",
+                "ministers_added"
+              ],
+              "inputs": [
+                {
+                  "key": "ministers_added",
+                  "question": "How many people would your decision make Ministers? (a whole number; 0 if none)"
+                },
+                {
+                  "key": "removes_ministers",
+                  "question": "Does your decision remove anyone from the Council of Ministers?"
+                }
+              ],
+              "unless": [
+                "removes_ministers"
+              ],
+              "unless_reason": "Removing Ministers is outside what this situation supports, so the resulting size of the Council of Ministers is not determined here."
+            }
+          ]
+        },
+        {
+          "key": "size",
+          "situation": "Months later, after a reshuffle, the Council of Ministers has 60 members including you. Coalition partners ask for 30 more ministerial posts, which would make 90. The fictional House of the People has 540 members, so fifteen per cent is 81.",
+          "terminal": false,
+          "established": {
+            "house_members": 540,
+            "current_ministers": 60
+          },
+          "derivations": [
+            {
+              "key": "total_ministers_after",
+              "sum_of": [
+                "current_ministers",
+                "ministers_added"
+              ],
+              "inputs": [
+                {
+                  "key": "ministers_added",
+                  "question": "How many people would your decision make Ministers? (a whole number; 0 if none)"
+                },
+                {
+                  "key": "removes_ministers",
+                  "question": "Does your decision remove anyone from the Council of Ministers?"
+                }
+              ],
+              "unless": [
+                "removes_ministers"
+              ],
+              "unless_reason": "Removing Ministers is outside what this situation supports, so the resulting size of the Council of Ministers is not determined here."
+            }
+          ]
+        },
+        {
+          "key": "solo",
+          "situation": "A Minister approved a major policy alone; the Council of Ministers has not considered it. The President requires the matter to be submitted for the Council's consideration, and has also called for information about the decision.",
+          "terminal": false,
+          "established": {
+            "president_requires_council_consideration": true,
+            "minister_decided_matter": true,
+            "council_considered_matter": false,
+            "president_called_for_information": true
+          },
+          "duties": [
+            "Responding when the President requires a Minister's decision to go to the Council",
+            "Responding to the President's request for information"
+          ]
+        },
+        {
+          "key": "end",
+          "situation": "The first weeks are over. Review what each decision showed about the office.",
+          "terminal": true
+        }
+      ],
+      "options": [
+        {
+          "key": "appoint-advise",
+          "node": "appoint",
+          "order": 0,
+          "title": "Advise the President to appoint her",
+          "action": "Advise the President to appoint Asha Rao as a Minister, and plan for her to become a member of either House within six months.",
+          "outcome": {
+            "status": "conditional",
+            "explanation": "Ministers are appointed by the President on the Prime Minister's advice (Article 75(1)). Before she enters upon office the President administers the oaths of office and of secrecy (75(4)). A non-member can be a Minister, but a Minister who for six consecutive months is not a member of either House ceases to be a Minister when that period ends (75(5)). Conditions or approvals needed: appointment by the President; the oaths before taking office; membership of either House before six consecutive months as a Minister have passed. What this shows: the Prime Minister advises; the appointment is the President's, and it carries a time condition.",
+            "consequence": "Educational consequence under the evaluated clauses: the appointment can proceed through the President, subject to the oaths and the six-month condition. Not a prediction of real-world events.",
+            "next": "size",
+            "score_delta": 3,
+            "references": [
+              {
+                "article_number": "75",
+                "clause": "(1)",
+                "pdf_page": 65,
+                "printed_page": 34
+              },
+              {
+                "article_number": "75",
+                "clause": "(4)",
+                "pdf_page": 65,
+                "printed_page": 34
+              },
+              {
+                "article_number": "75",
+                "clause": "(5)",
+                "pdf_page": 66,
+                "printed_page": 35
+              }
+            ]
+          }
+        },
+        {
+          "key": "appoint-announce",
+          "node": "appoint",
+          "order": 1,
+          "title": "Announce her appointment yourself",
+          "action": "Announce that Asha Rao is Finance Minister with immediate effect, without involving the President.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "Under Article 75(1) the other Ministers are appointed by the President on the Prime Minister's advice. An appointment made by the Prime Minister alone is not the procedure the clause sets out. What this shows: the power to appoint is the President's; the Prime Minister's part is to advise.",
+            "consequence": "Educational consequence: the announcement does not follow the constitutional procedure; the compliant route is to advise the President.",
+            "next": "size",
+            "score_delta": -2,
+            "references": [
+              {
+                "article_number": "75",
+                "clause": "(1)",
+                "pdf_page": 65,
+                "printed_page": 34
+              }
+            ]
+          }
+        },
+        {
+          "key": "appoint-drop",
+          "node": "appoint",
+          "order": 2,
+          "title": "Drop her: non-members can never be Ministers",
+          "action": "Abandon the appointment because you believe a non-member of Parliament can never be a Minister.",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "No evaluated clause requires you to advise this appointment, but the reason is mistaken: under Article 75(5) a non-member can be a Minister, and ceases to be one only if still not a member at the end of six consecutive months. What this shows: membership is a time condition, not a bar to appointment.",
+            "consequence": "Educational consequence: no appointment is made; the belief behind it misreads Article 75(5).",
+            "next": "size",
+            "score_delta": 0,
+            "references": [
+              {
+                "article_number": "75",
+                "clause": "(5)",
+                "pdf_page": 66,
+                "printed_page": 35
+              }
+            ]
+          }
+        },
+        {
+          "key": "size-90",
+          "node": "size",
+          "order": 0,
+          "title": "Advise appointments up to 90",
+          "action": "Advise the President to appoint enough Ministers to bring the Council of Ministers, including you, to 90.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "Article 75(1A) caps the total number of Ministers, including the Prime Minister, at fifteen per cent of the members of the House of the People: 81 for this situation's fictional House of 540. What this shows: the size of the Council is fixed by the Constitution, not by the Prime Minister or coalition partners.",
+            "consequence": "Educational consequence: a Council of 90 would exceed the limit; the compliant alternative is to stay at or below 81.",
+            "next": "solo",
+            "score_delta": -2,
+            "references": [
+              {
+                "article_number": "75",
+                "clause": "(1A)",
+                "pdf_page": 65,
+                "printed_page": 34
+              }
+            ]
+          }
+        },
+        {
+          "key": "size-81",
+          "node": "size",
+          "order": 1,
+          "title": "Keep the Council at 81 or fewer",
+          "action": "Keep the total number of Ministers, including you, at or below 81.",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "A Council of Ministers of 81 or fewer, including the Prime Minister, is within the fifteen per cent limit of Article 75(1A) for this situation's fictional House of 540. No prohibition was found in the evaluated clause; that is not a complete legal clearance. What this shows: the limit counts the Prime Minister too.",
+            "consequence": "Educational consequence: the Council stays within the constitutional limit.",
+            "next": "solo",
+            "score_delta": 3,
+            "references": [
+              {
+                "article_number": "75",
+                "clause": "(1A)",
+                "pdf_page": 65,
+                "printed_page": 34
+              }
+            ]
+          }
+        },
+        {
+          "key": "solo-submit",
+          "node": "solo",
+          "order": 0,
+          "title": "Submit the matter to the Council only",
+          "action": "Submit the Minister's decision for the consideration of the Council of Ministers, as the President requires, without yet answering the President's request for information.",
+          "outcome": {
+            "status": "conditional",
+            "explanation": "This meets one of two duties. Article 78(c) makes it the Prime Minister's duty, if the President so requires, to submit for the Council's consideration a matter decided by a Minister but not considered by the Council: that is done. The President has also called for information about the decision, and Article 78(b) makes furnishing it the Prime Minister's duty: that is still outstanding. Conditions or approvals needed: furnishing the information the President called for. What this shows: the Prime Minister's duties to the President are separate, and meeting one does not meet the other.",
+            "consequence": "Educational consequence under the evaluated clauses: the matter goes before the Council, but the information request remains to be answered. Next step: furnish the information the President called for.",
+            "next": "end",
+            "score_delta": 1,
+            "references": [
+              {
+                "article_number": "78",
+                "clause": "(c)",
+                "pdf_page": 67,
+                "printed_page": 36
+              },
+              {
+                "article_number": "78",
+                "clause": "(b)",
+                "pdf_page": 67,
+                "printed_page": 36
+              }
+            ]
+          }
+        },
+        {
+          "key": "solo-refuse",
+          "node": "solo",
+          "order": 1,
+          "title": "Refuse: the Minister's decision stands",
+          "action": "Decline the President's request and let the Minister's decision stand without the Council considering it.",
+          "outcome": {
+            "status": "prohibited",
+            "explanation": "When the President requires it, Article 78(c) makes submission to the Council of Ministers the Prime Minister's duty. Declining is contrary to that duty. What this shows: some of the Prime Minister's responsibilities are duties owed to the President, not choices.",
+            "consequence": "Educational consequence: the duty in Article 78(c) is not met; the compliant alternative is to submit the matter.",
+            "next": "end",
+            "score_delta": -2,
+            "references": [
+              {
+                "article_number": "78",
+                "clause": "(c)",
+                "pdf_page": 67,
+                "printed_page": 36
+              }
+            ]
+          }
+        },
+        {
+          "key": "solo-information",
+          "node": "solo",
+          "order": 2,
+          "title": "First send the President the information requested",
+          "action": "Furnish the information the President has called for, then submit the matter to the Council.",
+          "outcome": {
+            "status": "permitted",
+            "explanation": "Article 78(b) makes it the Prime Minister's duty to furnish information on the administration of the Union's affairs that the President calls for, and 78(c) to submit the matter to the Council when required. What this shows: both duties run from the Prime Minister to the President.",
+            "consequence": "Educational consequence: the President is informed and the matter goes before the Council.",
+            "next": "end",
+            "score_delta": 3,
+            "references": [
+              {
+                "article_number": "78",
+                "clause": "(b)",
+                "pdf_page": 67,
+                "printed_page": 36
+              },
+              {
+                "article_number": "78",
+                "clause": "(c)",
+                "pdf_page": 67,
+                "printed_page": 36
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

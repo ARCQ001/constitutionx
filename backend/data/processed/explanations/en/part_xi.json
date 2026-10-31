@@ -1,0 +1,495 @@
+[
+ {
+  "key": "article:245",
+  "body": {
+   "goal": "Know the territorial reach of laws made by Parliament and State Legislatures.",
+   "explanation": "Subject to the Constitution, Parliament may make laws for the whole or any part of India, and a State Legislature for the whole or any part of its State (clause 1). A law of Parliament is not invalid because it operates outside India (clause 2).",
+   "who": [
+    "Parliament",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Subject to the Constitution, including the division of subjects in Article 246."
+   ],
+   "example": "Suppose Parliament makes a law punishing certain acts by Indian citizens abroad. Clause (2) means it is not invalid merely for operating outside India.",
+   "connections": [
+    {
+     "ref": "article:246",
+     "why": "The subjects each may legislate on."
+    }
+   ],
+   "recap": "Parliament legislates for all or part of India (even with effect abroad); a State Legislature for all or part of its State."
+  },
+  "text_sha256": "91b8783fd19322826101adbbefedbe04fcf49b65bd9e35f598b046b9b2357200"
+ },
+ {
+  "key": "article:246",
+  "body": {
+   "goal": "Understand how law-making subjects are divided between Parliament and the States.",
+   "explanation": "Parliament has exclusive power over matters in List I (Union List) of the Seventh Schedule (clause 1). Parliament and State Legislatures both have power over List III (Concurrent List) (clause 2). A State Legislature has exclusive power over List II (State List) for its State (clause 3). Parliament may legislate on any matter for territory not included in a State, even if in the State List (clause 4).",
+   "who": [
+    "Parliament",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "The Union List prevails over the others; the Concurrent List over the State List, as clauses (1) to (3) arrange.",
+    "Article 246A makes special provision for GST."
+   ],
+   "example": "Imagine a subject like defence. It is in the Union List, so only Parliament can make laws on it.",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "The three Lists."
+    },
+    {
+     "ref": "article:254",
+     "why": "Conflicts on concurrent matters."
+    },
+    {
+     "ref": "article:248",
+     "why": "Residuary power."
+    },
+    {
+     "ref": "article:246A",
+     "why": "Special provision for goods and services tax."
+    }
+   ],
+   "recap": "Union List for Parliament, State List for States, Concurrent List for both, as set out in the Seventh Schedule."
+  },
+  "text_sha256": "c621ac02c34b85e9e0b0fe325e503aff82b8bbd0a1bb706a117df6f2b70bccc7"
+ },
+ {
+  "key": "article:246A",
+  "body": {
+   "goal": "Know the special law-making power for goods and services tax.",
+   "explanation": "Despite Articles 246 and 254, Parliament and every State Legislature have power to make laws on goods and services tax imposed by the Union or that State (clause 1). Parliament alone may legislate where the supply takes place in the course of inter-State trade or commerce (clause 2). For the GST referred to in Article 279A(5), the Article takes effect from the date the GST Council recommends.",
+   "who": [
+    "Parliament",
+    "State Legislatures",
+    "The GST Council"
+   ],
+   "conditions": [
+    "Inter-State supplies are for Parliament alone."
+   ],
+   "example": "Suppose goods are sold from one State to a buyer in another. The GST on that inter-State supply is a matter for Parliament's law.",
+   "connections": [
+    {
+     "ref": "article:269A",
+     "why": "GST on inter-State supplies."
+    },
+    {
+     "ref": "article:279A",
+     "why": "The GST Council."
+    }
+   ],
+   "recap": "Both Parliament and the States legislate on GST, with inter-State supplies reserved to Parliament."
+  },
+  "text_sha256": "dc956a15b200de1e9784879e6db49d10d4bb0fa2532852b6cac6ef495a1b5065"
+ },
+ {
+  "key": "article:247",
+  "body": {
+   "goal": "Know that Parliament may set up additional courts for Union laws.",
+   "explanation": "Despite this Chapter, Parliament may by law establish additional courts for better administration of laws made by Parliament or existing laws on Union List matters.",
+   "who": [
+    "Parliament"
+   ],
+   "conditions": [
+    "For laws on Union List matters."
+   ],
+   "example": "Imagine Parliament creates special courts to try offences under a Union law on currency. It can do so under Article 247.",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "The Union List."
+    }
+   ],
+   "recap": "Parliament may create additional courts to administer Union-List laws."
+  },
+  "text_sha256": "b05fa0b9b5d46087a781bcbac9abf7d73eea4b28fbb20cc9c5bc71b1bdc59ca8"
+ },
+ {
+  "key": "article:248",
+  "body": {
+   "goal": "Understand Parliament's residuary power.",
+   "explanation": "Subject to Article 246A, Parliament has exclusive power over any matter not in the Concurrent or State List (clause 1), including taxes not mentioned in either (clause 2).",
+   "who": [
+    "Parliament"
+   ],
+   "conditions": [
+    "Subject to Article 246A on GST."
+   ],
+   "example": "Suppose a new kind of tax is not mentioned in any List. Parliament alone can impose it under its residuary power.",
+   "connections": [
+    {
+     "ref": "article:246",
+     "why": "The enumerated division."
+    }
+   ],
+   "recap": "Anything not in the State or Concurrent List, including unlisted taxes, belongs to Parliament."
+  },
+  "text_sha256": "2d060442ab1e1eaeb8e16235ca8a455e379779dabdd7e3c0fec0a465778661d0"
+ },
+ {
+  "key": "article:249",
+  "body": {
+   "goal": "Know when Parliament may legislate on State List matters in the national interest.",
+   "explanation": "If the Council of States resolves by two-thirds of members present and voting that it is necessary or expedient in the national interest for Parliament to legislate on GST under Article 246A or a State List matter specified, Parliament may do so while the resolution is in force (clause 1). The resolution lasts up to one year and may be renewed a year at a time (clause 2). A law made under it ceases to have effect, to the extent of incompetence, six months after the resolution ends (clause 3).",
+   "who": [
+    "The Council of States",
+    "Parliament"
+   ],
+   "conditions": [
+    "Two-thirds of members present and voting in the Council of States.",
+    "One-year resolutions, renewable."
+   ],
+   "example": "Imagine the Council of States resolves that a State List matter needs a national law. Parliament may then legislate on it while the resolution lasts.",
+   "connections": [
+    {
+     "ref": "article:251",
+     "why": "Conflicts with State laws."
+    },
+    {
+     "ref": "article:250",
+     "why": "Emergency power."
+    }
+   ],
+   "recap": "A two-thirds resolution of the Council of States lets Parliament legislate on State matters in the national interest for a year at a time."
+  },
+  "text_sha256": "ef3df39945b84f0d83fc27a07e09ccc83436434cbb94d4d47b443523fe35a40d"
+ },
+ {
+  "key": "article:250",
+  "body": {
+   "goal": "Understand Parliament's power over State List matters during an Emergency.",
+   "explanation": "While a Proclamation of Emergency is in operation, Parliament may make laws on GST under Article 246A or any State List matter for all or part of India (clause 1). Such a law ceases to have effect, to the extent Parliament would otherwise lack competence, six months after the Proclamation ends, except for things done before (clause 2).",
+   "who": [
+    "Parliament"
+   ],
+   "conditions": [
+    "Only during a Proclamation of Emergency.",
+    "Lapses six months after the Emergency ends."
+   ],
+   "example": "Suppose an Emergency is proclaimed. Parliament may make laws on matters normally reserved to the States.",
+   "connections": [
+    {
+     "ref": "article:352",
+     "why": "Proclamation of Emergency."
+    },
+    {
+     "ref": "article:251",
+     "why": "Conflicts with State laws."
+    }
+   ],
+   "recap": "During an Emergency Parliament may legislate on State matters; such laws lapse six months later."
+  },
+  "text_sha256": "db78ddb96fdc4beb6449459c731d67ff70b3320b6d2d3560059768278068f04b"
+ },
+ {
+  "key": "article:251",
+  "body": {
+   "goal": "Know how conflicts are resolved between Parliament's laws under Articles 249 and 250 and State laws.",
+   "explanation": "Articles 249 and 250 do not stop a State Legislature from making laws within its power, but where a State law is repugnant to a law Parliament made under those Articles, Parliament's law prevails, whether earlier or later, and the State law is inoperative to that extent while Parliament's law continues.",
+   "who": [
+    "Parliament",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "The State law is inoperative, not void, and only while Parliament's law lasts."
+   ],
+   "example": "Imagine Parliament's Emergency law and a State law conflict. The State law is inoperative to that extent until Parliament's law lapses.",
+   "connections": [
+    {
+     "ref": "article:254",
+     "why": "Conflicts on concurrent matters."
+    }
+   ],
+   "recap": "Parliament's Article 249/250 laws prevail over conflicting State laws, which are suspended while they last."
+  },
+  "text_sha256": "b1255f2210c5ca3ec65237129e14dbb5b1f333f3eb15f82fcf384baacb6ea360"
+ },
+ {
+  "key": "article:252",
+  "body": {
+   "goal": "Understand how Parliament may legislate on State matters by consent of States.",
+   "explanation": "If the Legislatures of two or more States resolve that a matter Parliament cannot otherwise legislate on for States should be regulated by Parliament's law, Parliament may pass such an Act, which applies to those States and any State that later adopts it by resolution (clause 1). Such an Act may be amended or repealed only by Parliament in the same manner, not by those States (clause 2).",
+   "who": [
+    "State Legislatures",
+    "Parliament"
+   ],
+   "conditions": [
+    "Resolutions of all Houses of at least two States.",
+    "Only Parliament can amend or repeal it."
+   ],
+   "example": "Suppose two States both want a single law on a State subject. They pass resolutions, and Parliament legislates for them.",
+   "connections": [
+    {
+     "ref": "article:246",
+     "why": "The normal division of powers."
+    }
+   ],
+   "recap": "On the resolution of two or more States, Parliament may legislate on State matters for them and others who adopt the law."
+  },
+  "text_sha256": "1ea7e3b1779e84caa2f3b569028db41d9218bb30f94801b088d5f4bf79c6b8ae"
+ },
+ {
+  "key": "article:253",
+  "body": {
+   "goal": "Know Parliament's power to implement international agreements.",
+   "explanation": "Despite the rest of this Chapter, Parliament may make laws for all or part of India to implement any treaty, agreement or convention with other countries, or any decision of an international conference, association or other body.",
+   "who": [
+    "Parliament"
+   ],
+   "conditions": [
+    "Applies notwithstanding the division of subjects."
+   ],
+   "example": "Imagine India signs an international convention on a subject in the State List. Parliament can still legislate to implement it.",
+   "connections": [
+    {
+     "ref": "article:51",
+     "why": "Respect for international law and treaties."
+    }
+   ],
+   "recap": "Parliament can make laws on any subject to implement international agreements."
+  },
+  "text_sha256": "02fb193e6fc2129297ed0e19bd6f46e12d760633000917acf40d52ca24866d05"
+ },
+ {
+  "key": "article:254",
+  "body": {
+   "goal": "Understand how conflicts between Union and State laws are resolved.",
+   "explanation": "If a State law is repugnant to a law of Parliament that Parliament is competent to enact, or to an existing law on a Concurrent List matter, the Union or existing law prevails and the State law is void to the extent of repugnancy (clause 1). But a State law on a Concurrent List matter repugnant to an earlier law of Parliament or an existing law prevails in that State if it has been reserved for the President and received assent; Parliament may still later legislate to add to, amend, vary or repeal it (clause 2).",
+   "who": [
+    "Parliament",
+    "State Legislatures",
+    "The President"
+   ],
+   "conditions": [
+    "A Presidential assent route exists for State laws on concurrent matters.",
+    "Parliament can later override even such a State law."
+   ],
+   "example": "Suppose a State law on a concurrent subject conflicts with an earlier Union law. If it was reserved for and assented to by the President, it prevails in that State.",
+   "connections": [
+    {
+     "ref": "article:246",
+     "why": "The Concurrent List."
+    },
+    {
+     "ref": "article:201",
+     "why": "Reservation of Bills."
+    }
+   ],
+   "recap": "Union law prevails over conflicting State law, except a State concurrent law with Presidential assent, until Parliament legislates again."
+  },
+  "text_sha256": "df0f0b3bec6c038025865908786ed52f4d8f8527ebcfe33757ae0607fc0ba7a3"
+ },
+ {
+  "key": "article:255",
+  "body": {
+   "goal": "Know that missing recommendations or sanctions are procedural only.",
+   "explanation": "An Act of Parliament or of a State Legislature is not invalid merely because a recommendation or previous sanction required by the Constitution was not given, if assent was given — by the Governor or President where the Governor's recommendation was required, by the Rajpramukh or President where the Rajpramukh's was required, and by the President where the President's recommendation or sanction was required.",
+   "who": [
+    "Parliament and State Legislatures",
+    "The President and Governors"
+   ],
+   "conditions": [
+    "Cured by the right assent, as the clauses list."
+   ],
+   "example": "Imagine a Bill needing the President's recommendation was introduced without it but the President later assented. The Act is not invalid for that reason.",
+   "connections": [
+    {
+     "ref": "article:117",
+     "why": "Recommendations for financial Bills."
+    }
+   ],
+   "recap": "Assent by the right authority cures a missing recommendation or previous sanction."
+  },
+  "text_sha256": "d852e433cd5ddbaa6c242d3a7be5c54b5e2810b73dd5b19ffaf8c35d372d3749"
+ },
+ {
+  "key": "article:256",
+  "body": {
+   "goal": "Understand the States' duty to comply with Union laws.",
+   "explanation": "Every State's executive power must be exercised to ensure compliance with Parliament's laws and existing laws applying in the State, and the Union's executive power extends to giving the State directions necessary for that purpose.",
+   "who": [
+    "State Governments",
+    "The Union Government"
+   ],
+   "conditions": [
+    "Directions must appear necessary to the Government of India for that purpose."
+   ],
+   "example": "Suppose a State is not enforcing a law of Parliament that applies there. The Union may direct the State to ensure compliance.",
+   "connections": [
+    {
+     "ref": "article:365",
+     "why": "Effect of failure to comply with Union directions."
+    }
+   ],
+   "recap": "States must exercise executive power to comply with Union laws, and the Union may direct them to do so."
+  },
+  "text_sha256": "8d1bc358e93d151263303b5381050d0f7f94d842a351cda6e54adf76fef8ec74"
+ },
+ {
+  "key": "article:257",
+  "body": {
+   "goal": "Know the Union's control over States in certain cases.",
+   "explanation": "State executive power must not impede or prejudice the Union's, and the Union may give directions for that purpose (clause 1). The Union may direct States on constructing and maintaining communications declared of national or military importance (clause 2), and on protecting railways in the State (clause 3), and must pay the extra costs such directions cause (clause 4).",
+   "who": [
+    "State Governments",
+    "The Union Government"
+   ],
+   "conditions": [
+    "Extra costs are paid by the Union as agreed or determined by an arbitrator."
+   ],
+   "example": "Imagine the Union directs a State to maintain a road declared of military importance. The Union pays the extra cost involved.",
+   "connections": [
+    {
+     "ref": "article:256",
+     "why": "Compliance with Union laws."
+    }
+   ],
+   "recap": "States must not obstruct Union executive power and may be directed on strategic communications and railways, at Union cost for extras."
+  },
+  "text_sha256": "07482505705b45134d956e1412b1dd18c05a86088d860cf0e197fb5665cca2d1"
+ },
+ {
+  "key": "article:258",
+  "body": {
+   "goal": "Understand how the Union may give functions to States.",
+   "explanation": "The President may, with a State Government's consent, entrust to it or its officers functions in any matter within Union executive power (clause 1). A law of Parliament applying in a State may confer powers and duties on the State or its officers even on matters outside the State Legislature's power (clause 2). The Union pays the State extra administrative costs as agreed or determined by an arbitrator appointed by the Chief Justice of India (clause 3).",
+   "who": [
+    "The President",
+    "State Governments",
+    "Parliament"
+   ],
+   "conditions": [
+    "Clause (1) needs the State's consent."
+   ],
+   "example": "Suppose the Union asks a State's officers, with consent, to carry out a Union census function. That is an entrustment under clause (1).",
+   "connections": [
+    {
+     "ref": "article:258A",
+     "why": "States entrusting functions to the Union."
+    }
+   ],
+   "recap": "The Union may entrust its functions to consenting States or impose duties by law, paying the extra costs."
+  },
+  "text_sha256": "f2afb5870b91b27d6e07c83cb39b4f624fe39d5bc8bbad3e106a9eb9aed22464"
+ },
+ {
+  "key": "article:258A",
+  "body": {
+   "goal": "Know that States may entrust functions to the Union.",
+   "explanation": "Despite anything in the Constitution, a Governor may, with the Government of India's consent, entrust to it or its officers functions in any matter within the State's executive power, conditionally or unconditionally.",
+   "who": [
+    "Governors",
+    "The Government of India"
+   ],
+   "conditions": [
+    "Needs the Union Government's consent."
+   ],
+   "example": "Imagine a State asks the Union to manage a State project with the Union's consent. Article 258A allows that.",
+   "connections": [
+    {
+     "ref": "article:258",
+     "why": "The reverse arrangement."
+    }
+   ],
+   "recap": "States may, with consent, hand State executive functions to the Union."
+  },
+  "text_sha256": "763f744f84d0604b928ca9234767816efbbbd83c3395b2a9a6663ce89e7b66d9"
+ },
+ {
+  "key": "article:260",
+  "body": {
+   "goal": "Understand the Union's jurisdiction over territories outside India by agreement.",
+   "explanation": "The Government of India may, by agreement with the Government of a territory outside India, undertake executive, legislative or judicial functions vested in that territory's government, subject to any law on the exercise of foreign jurisdiction.",
+   "who": [
+    "The Government of India",
+    "Governments of territories outside India"
+   ],
+   "conditions": [
+    "By agreement, subject to foreign jurisdiction law."
+   ],
+   "example": "Suppose a neighbouring territory agrees that India will run some of its services. India can undertake them under Article 260.",
+   "connections": [
+    {
+     "ref": "article:253",
+     "why": "International agreements."
+    }
+   ],
+   "recap": "By agreement, India may perform governmental functions for territories outside India, subject to law."
+  },
+  "text_sha256": "2c963c1512778c06f2509f7b1ce51352759e226a01a4dcfa836e7a601caf59e1"
+ },
+ {
+  "key": "article:261",
+  "body": {
+   "goal": "Know that public acts and court decisions are recognised throughout India.",
+   "explanation": "Full faith and credit is given throughout India to public acts, records and judicial proceedings of the Union and every State (clause 1). Parliament provides by law how they are proved and their effect (clause 2). Final judgments or orders of civil courts anywhere in India can be executed anywhere in India according to law (clause 3).",
+   "who": [
+    "The Union and the States",
+    "Courts and litigants"
+   ],
+   "conditions": [
+    "Execution is \"according to law\"."
+   ],
+   "example": "Imagine a civil court in one State orders payment by someone who lives in another. The decree can be executed in the other State according to law.",
+   "connections": [
+    {
+     "ref": "article:142",
+     "why": "Enforcement of Supreme Court orders."
+    }
+   ],
+   "recap": "Public acts and court proceedings are respected nationwide, and civil court decisions can be executed anywhere in India."
+  },
+  "text_sha256": "48ffa1a3caa25b0fac7f297e1a1cc455d047f4681069a25006ad6fb84095312b"
+ },
+ {
+  "key": "article:262",
+  "body": {
+   "goal": "Understand how inter-State river water disputes are settled.",
+   "explanation": "Parliament may by law provide for adjudicating disputes or complaints on the use, distribution or control of waters of inter-State rivers or river valleys (clause 1), and may by law exclude the jurisdiction of the Supreme Court and other courts over such disputes (clause 2).",
+   "who": [
+    "Parliament",
+    "States sharing rivers",
+    "Courts"
+   ],
+   "conditions": [
+    "Court jurisdiction may be excluded only by Parliament's law."
+   ],
+   "example": "Suppose two States disagree over sharing a river's water. Parliament's law may send the dispute to a tribunal rather than the courts.",
+   "connections": [
+    {
+     "ref": "article:131",
+     "why": "The Supreme Court's original jurisdiction."
+    }
+   ],
+   "recap": "Parliament may provide for adjudicating inter-State river disputes and exclude courts from them."
+  },
+  "text_sha256": "2e2e8eeee104e185153e578dc2e0c7eb6d56429f024596f08687773681c2cc8e"
+ },
+ {
+  "key": "article:263",
+  "body": {
+   "goal": "Know about the Inter-State Council.",
+   "explanation": "If the President considers the public interest would be served, the President may by order establish a Council to inquire into and advise on disputes between States, investigate and discuss subjects of common interest to States or the Union and States, and make recommendations for better co-ordination of policy and action, and define its duties, organisation and procedure.",
+   "who": [
+    "The President",
+    "The Union and the States"
+   ],
+   "conditions": [
+    "Established by the President's order where the public interest would be served."
+   ],
+   "example": "Imagine several States and the Union need to co-ordinate on a shared policy problem. An Inter-State Council can discuss it and recommend action.",
+   "connections": [
+    {
+     "ref": "article:262",
+     "why": "River water disputes."
+    }
+   ],
+   "recap": "The President may set up an Inter-State Council to advise on disputes and co-ordinate common policies."
+  },
+  "text_sha256": "e810eff885fb9b89fc9fe1e1a2eda90e4d3d004dd08dd92c72f60bea8cf580ac"
+ }
+]

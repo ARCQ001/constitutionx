@@ -1,0 +1,318 @@
+[
+ {
+  "key": "article:361",
+  "body": {
+   "goal": "Understand the legal protection given to the President and Governors.",
+   "explanation": "Clause (1) says the President and the Governor (or Rajpramukh) of a State are not answerable to any court for exercising the powers and duties of their office, or for acts done in that capacity. Two provisos qualify this: the President's conduct may be reviewed by a body designated by either House of Parliament when investigating an impeachment charge under Article 61, and people may still bring proceedings against the Government of India or of a State. During their term, no criminal proceedings may be started or continued against them (clause (2)), and no court may issue process for their arrest or imprisonment (clause (3)). Clause (4) allows civil proceedings about acts in their personal capacity only after two months' written notice giving the details set out there.",
+   "who": [
+    "The President",
+    "Governors of States",
+    "People with claims against them or against the Government"
+   ],
+   "conditions": [
+    "Official acts cannot be questioned against them personally in court, except in the impeachment process.",
+    "Proceedings against the Government itself remain available.",
+    "Criminal proceedings and arrest are barred only during the term of office.",
+    "Civil suits for personal acts need two months' prior written notice."
+   ],
+   "example": "Suppose someone wants to sue a Governor over a private property dispute from before the Governor took office. They must first deliver written notice with the required details and wait two months.",
+   "connections": [
+    {
+     "ref": "article:61",
+     "why": "Impeachment of the President, where conduct may be reviewed."
+    },
+    {
+     "ref": "article:300",
+     "why": "Suits by and against the Government of India and the States."
+    }
+   ],
+   "recap": "The President and Governors are not answerable in court for official acts and are shielded from criminal process during their term, but the Government can still be sued."
+  },
+  "text_sha256": "0674dee5296f6fdbf036c6746bf5eb52dd3b7580e66da1b1648b9a2f86e2a15b"
+ },
+ {
+  "key": "article:361A",
+  "body": {
+   "goal": "Know the protection for publishing reports of legislative proceedings.",
+   "explanation": "Article 361A protects anyone from civil or criminal proceedings for publishing in a newspaper a substantially true report of the proceedings of either House of Parliament or of a State Legislature, unless the publication is proved to have been made with malice. The protection does not cover reports of secret sittings. Clause (2) applies the same protection to reports broadcast by wireless telegraphy as part of a broadcasting programme or service. The Explanation includes news agency reports within \"newspaper\".",
+   "who": [
+    "Newspapers, news agencies and broadcasters",
+    "Readers and listeners of legislative reports"
+   ],
+   "conditions": [
+    "The report must be substantially true.",
+    "There is no protection if malice is proved.",
+    "Reports of secret sittings are not protected."
+   ],
+   "example": "Suppose a newspaper accurately reports a heated debate in a State Assembly. It cannot be sued or prosecuted for that report unless malice is proved.",
+   "connections": [
+    {
+     "ref": "article:105",
+     "why": "Privileges of Parliament and its members."
+    },
+    {
+     "ref": "article:194",
+     "why": "Privileges of State Legislatures and their members."
+    },
+    {
+     "ref": "article:19",
+     "why": "Freedom of speech and expression."
+    }
+   ],
+   "recap": "Substantially true, non-malicious reports of open legislative proceedings in newspapers or broadcasts are protected from legal action."
+  },
+  "text_sha256": "338518a0d96440302c244b405e2348e2da7b992883e9cd6bc28fcfea0078f868"
+ },
+ {
+  "key": "article:361B",
+  "body": {
+   "goal": "Understand the bar on remunerative political posts after disqualification for defection.",
+   "explanation": "Article 361B says a member of a House who belongs to a political party and is disqualified under paragraph 2 of the Tenth Schedule is also disqualified from holding any remunerative political post. The bar lasts from the date of disqualification until the member's term would have expired, or until the member is elected to a House again, whichever is earlier. A \"remunerative political post\" is an office under the Government of India or a State paid from public revenue, or an office under a body wholly or partly owned by those Governments and paid by that body. Posts whose pay is only compensatory are excluded.",
+   "who": [
+    "Members of Parliament and State Legislatures belonging to political parties",
+    "Governments and government-owned bodies making appointments"
+   ],
+   "conditions": [
+    "It applies only after disqualification under paragraph 2 of the Tenth Schedule.",
+    "It ends at the earlier of the end of the original term or re-election to a House.",
+    "Compensatory payments do not make a post remunerative."
+   ],
+   "example": "Suppose a legislator is disqualified for defection and then offered the paid chairmanship of a State-owned corporation. Article 361B bars the appointment until the original term would have ended or the person is re-elected.",
+   "connections": [
+    {
+     "ref": "schedule:tenth",
+     "why": "Disqualification on the ground of defection."
+    },
+    {
+     "ref": "article:102",
+     "why": "Disqualifications for members of Parliament."
+    },
+    {
+     "ref": "article:191",
+     "why": "Disqualifications for members of State Legislatures."
+    }
+   ],
+   "recap": "A legislator disqualified for defection cannot hold a paid political post until the original term ends or they are re-elected."
+  },
+  "text_sha256": "3cc82d62f1a625eafc6519d269121c144c6707c493c81a418de97ce0e45238b8"
+ },
+ {
+  "key": "article:363",
+  "body": {
+   "goal": "Understand the bar on courts hearing disputes over treaties with former Rulers.",
+   "explanation": "Clause (1) bars the Supreme Court and all other courts from hearing disputes arising out of any treaty, agreement, covenant, engagement, sanad or similar instrument made before the Constitution by the Ruler of an Indian State, to which the Government of the Dominion of India or a predecessor Government was a party, and which continued in operation. It also bars disputes about rights or liabilities under constitutional provisions relating to such instruments. The bar is subject to Article 143, so the President may still refer such questions to the Supreme Court for its opinion. Clause (2) defines \"Indian State\" and \"Ruler\" for this Article.",
+   "who": [
+    "Courts, including the Supreme Court",
+    "Former Rulers of Indian States and their successors",
+    "The President"
+   ],
+   "conditions": [
+    "The instrument must predate the Constitution and involve the Dominion or a predecessor Government.",
+    "The bar is subject to the President's power of reference under Article 143."
+   ],
+   "example": "Suppose a former Ruler's descendant sues over a term of a pre-1950 merger agreement. Article 363 bars courts from hearing the dispute, though the President could seek the Supreme Court's opinion under Article 143.",
+   "connections": [
+    {
+     "ref": "article:143",
+     "why": "The President's power to consult the Supreme Court."
+    },
+    {
+     "ref": "article:363A",
+     "why": "End of recognition of Rulers and abolition of privy purses."
+    }
+   ],
+   "recap": "Courts cannot hear disputes over pre-Constitution treaties and covenants with Rulers of Indian States, except through a presidential reference."
+  },
+  "text_sha256": "a22b7839329c1b18f4dbb38fdf7fb4e0c0b5684798ecb1603d68373f91a91c55"
+ },
+ {
+  "key": "article:363A",
+  "body": {
+   "goal": "Know that recognition of former Rulers ended and privy purses were abolished.",
+   "explanation": "Article 363A applies despite anything in the Constitution or any law. From the commencement of the Constitution (Twenty-sixth Amendment) Act, 1971, anyone previously recognised by the President as the Ruler of an Indian State, or as a Ruler's successor, ceased to be so recognised. From the same date, privy purses were abolished, all rights, liabilities and obligations relating to them were extinguished, and no one may be paid any sum as a privy purse.",
+   "who": [
+    "Former Rulers of Indian States and their successors",
+    "The Union Government"
+   ],
+   "conditions": [
+    "It takes effect from the commencement of the Twenty-sixth Amendment Act, 1971.",
+    "It overrides anything in the Constitution or any law."
+   ],
+   "example": "Suppose a former royal family claims an annual privy purse payment today. Article 363A means no such payment can be made.",
+   "connections": [
+    {
+     "ref": "article:363",
+     "why": "Bar on courts in disputes over Rulers' treaties."
+    },
+    {
+     "ref": "article:366",
+     "why": "Clause (22) defines \"Ruler\"."
+    }
+   ],
+   "recap": "Since the Twenty-sixth Amendment in 1971, former Rulers are no longer recognised and privy purses are abolished."
+  },
+  "text_sha256": "8433d7c682ccd086c7d09681d66686de22beda90f37d2e87cf75798aeb57dc29"
+ },
+ {
+  "key": "article:364",
+  "body": {
+   "goal": "Understand the special power over laws applying to major ports and aerodromes.",
+   "explanation": "Article 364 lets the President, despite anything in the Constitution, direct by public notification that from a specified date a law of Parliament or of a State shall not apply to a major port or aerodrome, or shall apply with exceptions or modifications. It also allows the President to direct that an existing law ceases to have effect there, except for things already done, or applies with modifications. A \"major port\" is one declared so by law, including all areas within its limits; \"aerodrome\" has the meaning used in the laws on airways and air navigation.",
+   "who": [
+    "The President",
+    "Major ports and aerodromes",
+    "Parliament and State Legislatures, whose laws may be modified there"
+   ],
+   "conditions": [
+    "Directions must be made by public notification.",
+    "Things done before the specified date are not affected when an existing law ceases."
+   ],
+   "example": "Suppose a State's local licensing law would complicate operations at a major port. The President could notify that the law does not apply there, or applies with changes.",
+   "connections": [
+    {
+     "ref": "schedule_part:seventh/List_I",
+     "why": "The Union List entries on major ports and aerodromes."
+    },
+    {
+     "ref": "article:366",
+     "why": "Clause (19) defines \"public notification\"."
+    }
+   ],
+   "recap": "The President may notify that particular laws do not apply, or apply with changes, at major ports and aerodromes."
+  },
+  "text_sha256": "798c86d4fef8d7a7d9b96fad224d07153347836ae896e7f9a65fbbf68c5b1c3b"
+ },
+ {
+  "key": "article:365",
+  "body": {
+   "goal": "Understand the effect of a State failing to follow Union directions.",
+   "explanation": "Article 365 says that if a State fails to comply with, or give effect to, directions given in the exercise of the Union's executive power under any provision of the Constitution, the President may lawfully hold that a situation has arisen in which the State's government cannot be carried on in accordance with the Constitution. That is the situation in which Article 356 allows President's Rule.",
+   "who": [
+    "The President",
+    "State Governments",
+    "The Union Government"
+   ],
+   "conditions": [
+    "The directions must have been given under a provision of the Constitution.",
+    "The State must have failed to comply with them or give effect to them."
+   ],
+   "example": "Suppose the Union directs a State during an emergency under Article 353 and the State refuses to act. The President may treat this as a failure of constitutional government in that State.",
+   "connections": [
+    {
+     "ref": "article:356",
+     "why": "President's Rule when constitutional government fails."
+    },
+    {
+     "ref": "article:256",
+     "why": "Union directions to States to ensure compliance with Union laws."
+    },
+    {
+     "ref": "article:257",
+     "why": "Union control over States in certain cases."
+    }
+   ],
+   "recap": "If a State ignores lawful Union directions, the President may treat it as a failure of constitutional machinery under Article 356."
+  },
+  "text_sha256": "58c1deafdbf06d6a23b058c5460d3e95b5ae097ae90e4e63ad25542c299eee62"
+ },
+ {
+  "key": "article:366",
+  "body": {
+   "goal": "Know where the Constitution's key terms are defined.",
+   "explanation": "Article 366 defines expressions used across the Constitution, unless the context requires otherwise. Examples include \"agricultural income\", \"Anglo-Indian\", \"article\", \"clause\", \"corporation tax\", \"existing law\", \"goods\", \"goods and services tax\", \"High Court\", \"pension\", \"Proclamation of Emergency\", \"public notification\", \"Ruler\", \"Scheduled Castes\", \"Scheduled Tribes\", \"services\", \"socially and educationally backward classes\", \"tax on the sale or purchase of goods\" and \"Union territory\". Several entries (such as 4A and 21) are printed as omitted. Clause (26B) says that, in Articles 246A, 268, 269, 269A and 279A, \"State\" includes a Union territory with a Legislature.",
+   "who": [
+    "Anyone reading or applying the Constitution",
+    "Courts and governments interpreting its terms"
+   ],
+   "conditions": [
+    "Definitions apply unless the context requires otherwise.",
+    "Some entries are printed as omitted; see the official text."
+   ],
+   "example": "Suppose a reader wonders whether \"State\" in the GST provisions covers Delhi. Clause (26B) says it includes a Union territory with a Legislature for those Articles.",
+   "connections": [
+    {
+     "ref": "article:367",
+     "why": "Rules of interpretation for the Constitution."
+    },
+    {
+     "ref": "article:341",
+     "why": "The basis of the definition of Scheduled Castes."
+    },
+    {
+     "ref": "article:342",
+     "why": "The basis of the definition of Scheduled Tribes."
+    }
+   ],
+   "recap": "Article 366 is the Constitution's dictionary, defining terms such as existing law, goods and services tax, Scheduled Castes and Union territory."
+  },
+  "text_sha256": "568742228adf2e30f3a1717b04e93508e0ec087107e3d210b01c6859afedbfc9"
+ },
+ {
+  "key": "article:367",
+  "body": {
+   "goal": "Understand how the Constitution is to be interpreted.",
+   "explanation": "Clause (1) applies the General Clauses Act, 1897, with any adaptations made under Article 372, to interpreting the Constitution as it applied to an Act of the Dominion Legislature, unless the context requires otherwise. Clause (2) says references to Acts or laws of Parliament or a State Legislature include Ordinances made by the President or a Governor. Clause (3) defines \"foreign State\" as any State other than India, but lets the President, subject to any law of Parliament, declare by order that a State is not foreign for specified purposes. Clause (4) is printed as omitted.",
+   "who": [
+    "Anyone interpreting the Constitution",
+    "The President",
+    "Parliament"
+   ],
+   "conditions": [
+    "The General Clauses Act applies unless the context requires otherwise.",
+    "The President's declarations on foreign States are subject to Parliament's law."
+   ],
+   "example": "Suppose a provision speaks of \"laws made by Parliament\". Clause (2) means an Ordinance made by the President also counts.",
+   "connections": [
+    {
+     "ref": "article:366",
+     "why": "Definitions of terms."
+    },
+    {
+     "ref": "article:123",
+     "why": "Ordinances made by the President."
+    },
+    {
+     "ref": "article:213",
+     "why": "Ordinances made by Governors."
+    }
+   ],
+   "recap": "The General Clauses Act helps interpret the Constitution, references to laws include Ordinances, and \"foreign State\" means any State other than India."
+  },
+  "text_sha256": "4f4d519bf1eb23a10ef63002f09d52dfdf7090da4691cb6cf6536f919bfe98e9"
+ },
+ {
+  "key": "article:368",
+  "body": {
+   "goal": "Understand how the Constitution is amended.",
+   "explanation": "Clause (1) says Parliament may, in exercise of its constituent power, amend any provision by addition, variation or repeal, following this Article's procedure. Under clause (2), an amendment starts with a Bill in either House. It must pass each House by a majority of the total membership and two-thirds of members present and voting. The President must then assent, and the Constitution stands amended. Some subjects also need ratification by at least half of the State Legislatures before the Bill goes to the President: Articles 54, 55, 73, 162, 241 and 279A; Chapter IV of Part V, Chapter V of Part VI and Chapter I of Part XI; the Seventh Schedule Lists; representation of States in Parliament; and this Article itself. Clause (3) says Article 13 does not apply to amendments under this Article. Clauses (4) and (5), as printed, bar court challenges to amendments and declare no limit on the amending power. The edition's note on those clauses says the inserting section has been declared invalid by the Supreme Court; read the note with the text.",
+   "who": [
+    "Parliament",
+    "The President",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "A special majority is needed in each House.",
+    "The President must assent once the Bill is passed.",
+    "The listed subjects also need ratification by at least half of the State Legislatures.",
+    "Read clauses (4) and (5) with the printed source note."
+   ],
+   "example": "Suppose Parliament wants to move an entry from the State List to the Union List. Besides the special majority in each House, at least half of the State Legislatures must ratify the Bill before it goes to the President.",
+   "connections": [
+    {
+     "ref": "article:13",
+     "why": "Laws inconsistent with fundamental rights; clause (3) excludes amendments."
+    },
+    {
+     "ref": "schedule:seventh",
+     "why": "Changes to the Lists need State ratification."
+    },
+    {
+     "ref": "article:54",
+     "why": "Election of the President, among the entrenched provisions."
+    }
+   ],
+   "recap": "Amendments need a special majority in both Houses and the President's assent, plus ratification by half the States for federal provisions."
+  },
+  "text_sha256": "e0cec5479dfeb17c13a712313c3828376a11fd28741949553a2602056ac1a40e"
+ }
+]

@@ -23,7 +23,11 @@
 ///   `pending_progress_events.not_before_ms`;
 /// - 2: adds `pending_quiz_submissions.not_before_ms` (the server's
 ///   `Retry-After` for an unresolved attempt), and the progress column where
-///   an early version-1 file lacks it.
+///   an early version-1 file lacks it;
+/// - 3: adds the Learn tables (ADR 0019) — [CachedContent], the offline copy
+///   of served Constitution text, labelled with its edition; [ReadingPositions],
+///   each user's place in what they read; [LocalSettings], device preferences
+///   such as the reader's text size. Created in place: no existing row changes.
 library;
 
 import 'package:drift/drift.dart';
@@ -91,12 +95,72 @@ class PendingQuizSubmissions extends Table {
   ];
 }
 
-@DriftDatabase(tables: [PendingProgressEvents, PendingQuizSubmissions])
+/// One served Constitution document kept for reading offline: the outline,
+/// a unit, an Article or an explanation, exactly as the server sent it.
+/// Official text is not user data, so rows are not owner-scoped; the edition
+/// says what the copy is a copy of, and is shown wherever the copy is read.
+class CachedContent extends Table {
+  /// `outline`, `unit:<id>`, `article:<id>`, `explanation:<id>`, `pack`.
+  TextColumn get key => text()();
+
+  /// The source version the document belongs to, e.g. `2026-05-01`.
+  TextColumn get edition => text()();
+
+  /// The server's JSON for the document (its `data`), never edited.
+  TextColumn get json => text()();
+
+  IntColumn get savedAtMs => integer()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}
+
+/// Where a user last was in something they read: the "Continue reading"
+/// entry and the scroll position restored when it is opened again.
+class ReadingPositions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get ownerId => text()();
+
+  /// `article:<id>` or `unit:<id>`.
+  TextColumn get itemKey => text()();
+
+  /// What to show in "Continue reading", e.g. `Article 21A — Right to education`.
+  TextColumn get label => text()();
+
+  /// The scroll offset, in logical pixels.
+  RealColumn get offset => real().withDefault(const Constant(0))();
+
+  IntColumn get updatedAtMs => integer()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {ownerId, itemKey},
+  ];
+}
+
+/// Device preferences that are not secrets and not anyone's data.
+class LocalSettings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}
+
+@DriftDatabase(
+  tables: [
+    PendingProgressEvents,
+    PendingQuizSubmissions,
+    CachedContent,
+    ReadingPositions,
+    LocalSettings,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -113,6 +177,11 @@ class AppDatabase extends _$AppDatabase {
           pendingQuizSubmissions,
           pendingQuizSubmissions.notBeforeMs,
         );
+      }
+      if (from < 3) {
+        await migrator.createTable(cachedContent);
+        await migrator.createTable(readingPositions);
+        await migrator.createTable(localSettings);
       }
     },
   );
@@ -139,6 +208,9 @@ class AppDatabase extends _$AppDatabase {
     )..where((row) => row.ownerId.equals(ownerId))).go();
     await (delete(
       pendingQuizSubmissions,
+    )..where((row) => row.ownerId.equals(ownerId))).go();
+    await (delete(
+      readingPositions,
     )..where((row) => row.ownerId.equals(ownerId))).go();
   });
 
@@ -170,6 +242,11 @@ class AppDatabase extends _$AppDatabase {
     }
     await events.go();
     await quizzes.go();
+    final positions = delete(readingPositions);
+    if (ownerId != null) {
+      positions.where((row) => row.ownerId.equals(ownerId).not());
+    }
+    await positions.go();
   });
 
   /// How much unsynced work [ownerId] has, kept current.

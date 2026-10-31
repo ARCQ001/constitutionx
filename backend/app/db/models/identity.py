@@ -173,6 +173,10 @@ class RequestIdempotency(Record, Base):
     quiz_attempt_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("quiz_attempt.id", ondelete="CASCADE")
     )
+    # The decision a role-play record replays (migration 0009, ADR 0015).
+    role_play_step_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("role_play_step.id", ondelete="CASCADE")
+    )
     progress_status: Mapped[ProgressStatus | None] = mapped_column(PROGRESS_STATUS)
     completed_at: Mapped[datetime | None]
     xp_awarded: Mapped[int]

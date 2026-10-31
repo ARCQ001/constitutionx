@@ -74,9 +74,10 @@ def test_each_section_states_the_module_as_committed() -> None:
     for module, section in zip(ARTIFACT.modules, _sections(cli.render_sheet()), strict=True):
         assert _line(section, "Order") == f"{module.order_index} of 8, in printed order"
         assert _line(section, "Printed sub-heading") == f"`{module.title}`"
-        assert _line(section, "Printed page") == (
-            f"{module.heading_printed_page} (PDF {module.heading_pdf_page})"
-        )
+        assert (
+            f"- PDF page {module.heading_pdf_page} (derived reference page "
+            f"{module.heading_printed_page}; the PDF prints no page numbers)"
+        ) in section
         assert _line(section, "Articles printed under it") == ", ".join(module.printed_articles)
         assert _line(section, "Articles linked (explains)") == ", ".join(module.article_numbers)
         assert _line(section, "Review SHA-256") == f"`{module.review_sha256}`"

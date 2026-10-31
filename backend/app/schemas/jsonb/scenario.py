@@ -68,12 +68,27 @@ class ApplicableProvision(JsonbModel):
 
 
 class ScenarioOption(JsonbModel):
+    """One action's result. The last three keys are an additive, optional extension (owner
+    approved 19 Oct 2026; no migration): they may be absent, so every result stored before
+    them still validates, and they never change what ``status`` means.
+
+    * ``rule_status`` — the deciding rule's own status; with ``status == "conditional"`` it
+      says what the action would be once the listed facts are confirmed.
+    * ``undetermined_reason`` — only with ``status == "unknown"``: ``missing_facts`` (the
+      ``questions`` would decide it) or ``outside_rule_set`` (provided facts take the case
+      outside the reviewed rules; other provisions have not been evaluated).
+    * ``questions`` — the clarifying questions for this action alone.
+    """
+
     title: str
     description: str
     status: Literal["permitted", "prohibited", "conditional", "unknown"]
     preconditions: list[str]
     rule_id: str | None
     citations: list[Citation]
+    rule_status: Literal["permitted", "prohibited", "conditional"] | None = None
+    undetermined_reason: Literal["missing_facts", "outside_rule_set"] | None = None
+    questions: list[str] = []
 
 
 class ScenarioResult(JsonbModel):

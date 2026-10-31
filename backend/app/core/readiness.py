@@ -4,7 +4,7 @@
 reachable. Phase 0 wires no dependencies, so the registry starts empty and the
 service is ready as soon as it is running. Each later phase registers its own
 check (Phase 3 PostgreSQL, Phase 2/4 Redis, Phase 8 object storage, Phase 11
-Pinecone, Phase 12 Gemini) rather than editing this module.
+Chroma, Phase 12 Gemini) rather than editing this module.
 
 Provider error detail MUST NOT reach the response (REQ-OBS-005): a failing
 check reports ``down`` and nothing else. The cause belongs in the logs.

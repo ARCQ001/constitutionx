@@ -64,7 +64,7 @@ jobs:
           set -euo pipefail
           # Section 43.2 pattern list. Matches an assignment carrying a
           # real-looking value; empty placeholders in .env.example are expected.
-          NAMES='GEMINI_API_KEY|PINECONE_API_KEY|JWT_SECRET|IDENTIFIER_HASH_SECRET|MEDIA_SECRET_KEY|MEDIA_ACCESS_KEY|DATABASE_URL|REDIS_URL'
+          NAMES='GEMINI_API_KEY|CHROMA_API_KEY|PINECONE_API_KEY|JWT_SECRET|IDENTIFIER_HASH_SECRET|MEDIA_SECRET_KEY|MEDIA_ACCESS_KEY|DATABASE_URL|REDIS_URL'
           VALUE='[[:space:]]*[:=][[:space:]]*["]?[A-Za-z0-9_./+-]{8,}'
           EXCLUDE='^([.]github/workflows/|docs/purpose[.]md$|backend/[.]env[.]example$)'
           if git ls-files | grep -Ev "$EXCLUDE" | tr '\n' '\0' \
@@ -271,10 +271,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: "REQ-AI-004 - Gemini and Pinecone confined to app/ai/"
+      - name: "REQ-AI-004 - Gemini and the vector store (Chroma) confined to app/ai/"
         run: |
           set -euo pipefail
-          PROVIDERS='google[.]generativeai|google[.]genai|import[[:space:]]+pinecone|from[[:space:]]+pinecone'
+          PROVIDERS='google[.]generativeai|google[.]genai|import[[:space:]]+(pinecone|chromadb)|from[[:space:]]+(pinecone|chromadb)'
           offenders=$(grep -rlEI "$PROVIDERS" backend/app --include='*.py' | grep -v '^backend/app/ai/' || true)
           if [ -n "$offenders" ]; then
             echo "::error::LLM or vector-DB client used outside app/ai/ (REQ-AI-003, REQ-AI-004):"
@@ -283,10 +283,22 @@ jobs:
           fi
           echo "OK: providers confined to backend/app/ai/"
 
+      - name: "v3.5 §8.2 - LangGraph confined to app/ai/; pdfminer to the user-document worker"
+        run: |
+          set -euo pipefail
+          graph=$(grep -rlEI '(import|from)[[:space:]]+lang(graph|chain)' backend/app --include='*.py' | grep -v '^backend/app/ai/' || true)
+          pdf=$(grep -rlEI '(import|from)[[:space:]]+pdfminer' backend/app --include='*.py' | grep -v '^backend/app/workers/user_documents/' || true)
+          if [ -n "$graph$pdf" ]; then
+            echo "::error::LangGraph outside app/ai/ or pdfminer outside app/workers/user_documents/ (ADR 0016):"
+            echo "$graph $pdf"
+            exit 1
+          fi
+          echo "OK: LangGraph and pdfminer confined"
+
       - name: "REQ-AI-004 - no provider credentials in Dart"
         run: |
           set -euo pipefail
-          if [ -d mobile/lib ] && grep -rniEI '(gemini|pinecone|api_key|apikey|secret_key)' mobile/lib --include='*.dart'; then
+          if [ -d mobile/lib ] && grep -rniEI '(gemini|chroma|pinecone|api_key|apikey|secret_key)' mobile/lib --include='*.dart'; then
             echo "::error::Provider name or credential in Dart source (REQ-AI-004, REQ-FE-008)."
             exit 1
           fi

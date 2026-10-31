@@ -26,7 +26,9 @@ The rules:
   its committed record; objective, body, reviewer and review time empty — with
   its relations ``(learning_module, explains, article)``. A module that is
   present and identical, its relations exactly the committed set, is left
-  alone, whatever its status. Anything else is a conflict: a field that
+  alone, whatever its status; its objective and body count as identical when
+  empty or exactly a committed lesson's delivered text (the lesson tool writes
+  them after the lesson's own review). Anything else is a conflict: a field that
   differs, a missing or extra relation, or any relation touching a module that
   is not of that shape (reversed, another relation type or endpoint type),
   points at nothing, or reaches another source (A7, R5).
@@ -215,18 +217,43 @@ def _relation_conflicts(
     return linked, found
 
 
-def _identical(row: StoredModule, module: ExtractedModule) -> bool:
+def committed_lesson_texts() -> dict[int, tuple[str, str]]:
+    """Module order → the (objective, body) a delivered committed lesson leaves on it.
+
+    Empty if the lesson file cannot be read: a module holding lesson text is then a
+    conflict, so an unreadable file can only make the check stricter, never looser.
+    """
+    from scripts.learn_lesson.candidates import LessonCandidateError, read_lessons
+    from scripts.part_iii.artifact import ArtifactError, read_artifact
+
+    try:
+        return read_lessons(read_artifact()).delivered_text()
+    except (LessonCandidateError, ArtifactError):
+        return {}
+
+
+def _identical(
+    row: StoredModule, module: ExtractedModule, delivered: Mapping[int, tuple[str, str]]
+) -> bool:
+    """Equal to the committed record; ``objective`` and ``body`` empty, or exactly the text
+    of the committed lesson for that module (written only by the lesson delivery tool)."""
+    text = (row.objective, row.body)
     return (
         row.order_index == module.order_index
         and row.title == module.title
         and row.topic == module.topic
-        and row.objective is None
-        and row.body is None
+        and (text == (None, None) or text == delivered.get(module.order_index))
     )
 
 
-def plan_learn_load(snapshot: LearnSnapshot, artifact: LearnArtifact) -> LearnLoadPlan:
-    """Inserts and conflicts, decided from the snapshot alone (no database)."""
+def plan_learn_load(
+    snapshot: LearnSnapshot,
+    artifact: LearnArtifact,
+    delivered: Mapping[int, tuple[str, str]] | None = None,
+) -> LearnLoadPlan:
+    """Inserts and conflicts, decided from the snapshot alone (no database). ``delivered``
+    defaults to the committed lessons' text (``committed_lesson_texts``)."""
+    lessons = committed_lesson_texts() if delivered is None else delivered
     if snapshot.source is None:  # nothing else can be judged without it
         return LearnLoadPlan(None, (), (), tuple(_source_conflicts(snapshot, artifact)))
     source_id = snapshot.source.id
@@ -247,7 +274,7 @@ def plan_learn_load(snapshot: LearnSnapshot, artifact: LearnArtifact) -> LearnLo
             links[module.order_index] = expected
             continue
         stored = linked.get(row.id, [])
-        if not _identical(row, module):
+        if not _identical(row, module, lessons):
             conflicts.append(
                 f"module {module.order_index}: differs from its committed record ({row.status})"
             )
@@ -255,7 +282,7 @@ def plan_learn_load(snapshot: LearnSnapshot, artifact: LearnArtifact) -> LearnLo
             conflicts.append(
                 f"module {module.order_index}: its relations are not the committed Articles"
             )
-        if _identical(row, module) and sorted(stored) == sorted(expected):
+        if _identical(row, module, lessons) and sorted(stored) == sorted(expected):
             unchanged.append(module.order_index)
     return LearnLoadPlan(
         source_id=source_id,

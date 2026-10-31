@@ -1,0 +1,442 @@
+[
+ {
+  "key": "article:152",
+  "body": {
+   "goal": "Understand what \"State\" means in Part VI, as printed in this edition.",
+   "explanation": "Article 152 is a definition for Part VI. As printed, it says that in this Part, unless the context otherwise requires, \"State\" does not include the State of Jammu and Kashmir. The text carries notes recording how it came to read this way and later changes affecting Jammu and Kashmir; read those notes, and Appendices II and III, for the position this edition records.",
+   "who": [
+    "The States to which Part VI applies"
+   ],
+   "conditions": [
+    "Applies \"unless the context otherwise requires\".",
+    "The printed notes and Appendices record later changes; this explanation draws no further conclusion."
+   ],
+   "example": "Suppose a reader wonders whether Part VI's provisions on Governors apply to a particular State. Article 152 and its printed notes are the starting point.",
+   "connections": [
+    {
+     "ref": "appendix:II",
+     "why": "The 2019 order printed in this edition."
+    },
+    {
+     "ref": "appendix:III",
+     "why": "The declaration under Article 370(3)."
+    },
+    {
+     "ref": "article:370",
+     "why": "The provision on Jammu and Kashmir."
+    }
+   ],
+   "recap": "Article 152 defines \"State\" for Part VI; as printed it excludes Jammu and Kashmir, and its notes record the later position."
+  },
+  "text_sha256": "a32a4de77c62149f80ca591e603becb5b2df78394144d553c0f0928f3596b246"
+ },
+ {
+  "key": "article:153",
+  "body": {
+   "goal": "Know that each State has a Governor.",
+   "explanation": "There is a Governor for each State, and the same person may be appointed Governor of two or more States.",
+   "who": [
+    "Governors of States"
+   ],
+   "conditions": [
+    "One person may serve as Governor of more than one State."
+   ],
+   "example": "Imagine a Governor of one State is also asked to take charge of a neighbouring State. Article 153's proviso allows that.",
+   "connections": [
+    {
+     "ref": "article:155",
+     "why": "Appointment by the President."
+    },
+    {
+     "ref": "article:158",
+     "why": "Emoluments when one person governs two States."
+    }
+   ],
+   "recap": "Every State has a Governor; one person may be Governor of several States."
+  },
+  "text_sha256": "37005874f7d1cf16443490ad889a0a1b98766c5819b5318f5603e44cd7bad53f"
+ },
+ {
+  "key": "article:154",
+  "body": {
+   "goal": "Understand that the executive power of a State is vested in the Governor.",
+   "explanation": "The executive power of the State is vested in the Governor, exercised directly or through subordinate officers in accordance with the Constitution (clause 1). This does not transfer to the Governor functions existing law gives other authorities, nor prevent Parliament or the State Legislature from giving functions by law to authorities subordinate to the Governor (clause 2).",
+   "who": [
+    "The Governor",
+    "Officers subordinate to the Governor",
+    "Parliament and the State Legislature"
+   ],
+   "conditions": [
+    "Exercised in accordance with the Constitution, including Article 163 on ministerial advice."
+   ],
+   "example": "Suppose a State department issues an order. It is an exercise of the executive power vested in the Governor, carried out by officers.",
+   "connections": [
+    {
+     "ref": "article:163",
+     "why": "Advice of the Council of Ministers."
+    },
+    {
+     "ref": "article:162",
+     "why": "Extent of State executive power."
+    },
+    {
+     "ref": "article:53",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "State executive power is vested in the Governor, exercised under the Constitution directly or through officers."
+  },
+  "text_sha256": "327868014c5129e91a7860c68fec7daf1f6ce624b41f9d78f33167e88a6b8780"
+ },
+ {
+  "key": "article:155",
+  "body": {
+   "goal": "Know who appoints the Governor.",
+   "explanation": "The Governor of a State is appointed by the President by warrant under the President's hand and seal.",
+   "who": [
+    "The President",
+    "Governors"
+   ],
+   "conditions": [
+    "Appointment is by the President, acting under Article 74."
+   ],
+   "example": "Imagine a State's Governor's term is ending. The President appoints the successor by warrant.",
+   "connections": [
+    {
+     "ref": "article:156",
+     "why": "Term of office."
+    },
+    {
+     "ref": "article:157",
+     "why": "Qualifications."
+    },
+    {
+     "ref": "article:74",
+     "why": "The President acts on the advice of the Council of Ministers."
+    }
+   ],
+   "recap": "The President appoints each Governor by warrant."
+  },
+  "text_sha256": "ac356412c4a2ddc51aff0934eb6033f3bc2d367a1b6f19115151153eccb51aec"
+ },
+ {
+  "key": "article:156",
+  "body": {
+   "goal": "Learn the Governor's term of office.",
+   "explanation": "The Governor holds office during the pleasure of the President (clause 1), may resign by writing to the President (clause 2), and subject to these holds office for five years, continuing until the successor enters office (clause 3).",
+   "who": [
+    "Governors",
+    "The President"
+   ],
+   "conditions": [
+    "The five years are subject to the President's pleasure and resignation."
+   ],
+   "example": "Suppose a Governor's five years end before a successor is appointed. The Governor continues until the successor takes office.",
+   "connections": [
+    {
+     "ref": "article:155",
+     "why": "Appointment."
+    }
+   ],
+   "recap": "Governors serve at the President's pleasure, normally for five years, until a successor takes office, and may resign."
+  },
+  "text_sha256": "29e17078cbef88f70404f726cfeb80c6de56b05f5fc3e509bd36fb2a8a98b9e2"
+ },
+ {
+  "key": "article:157",
+  "body": {
+   "goal": "Know the qualifications to be Governor.",
+   "explanation": "To be appointed Governor, a person must be a citizen of India and at least thirty-five years old.",
+   "who": [
+    "Persons appointed Governor"
+   ],
+   "conditions": [
+    "Citizenship and age thirty-five."
+   ],
+   "example": "Imagine a thirty-two-year-old citizen is proposed as Governor. They are not yet eligible under Article 157.",
+   "connections": [
+    {
+     "ref": "article:158",
+     "why": "Conditions of office."
+    }
+   ],
+   "recap": "A Governor must be a citizen aged at least thirty-five."
+  },
+  "text_sha256": "84589846794020947125ac5d0d77dd51209f7e55958e36a121ac081bfab2a103"
+ },
+ {
+  "key": "article:158",
+  "body": {
+   "goal": "Understand the conditions attached to the Governor's office.",
+   "explanation": "The Governor may not be a member of Parliament or of a State Legislature; a member appointed Governor vacates the seat on taking office (clause 1). The Governor holds no other office of profit (clause 2). The Governor has rent-free official residences and emoluments fixed by Parliament's law or, until then, the Second Schedule (clause 3). Where one person governs two or more States, emoluments are allocated among them as the President orders (clause 3A). Emoluments cannot be reduced during the term (clause 4).",
+   "who": [
+    "Governors",
+    "Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "No legislative seat or other office of profit.",
+    "Emoluments cannot be diminished during the term."
+   ],
+   "example": "Suppose one person is Governor of two States. The President decides how the two States share the Governor's emoluments.",
+   "connections": [
+    {
+     "ref": "schedule:second",
+     "why": "Emoluments until Parliament legislates."
+    },
+    {
+     "ref": "article:59",
+     "why": "The President's equivalent conditions."
+    }
+   ],
+   "recap": "No legislative seat or other office of profit; rent-free residence and protected emoluments, shared among States if governing several."
+  },
+  "text_sha256": "9f1f6b97ae52fb0b1c45b2bfee7be9013a1eb0ee03a08547a6534b44f20cdb71"
+ },
+ {
+  "key": "article:159",
+  "body": {
+   "goal": "Know the Governor's oath or affirmation.",
+   "explanation": "Every Governor, and anyone discharging the Governor's functions, before entering office makes and subscribes, before the Chief Justice of the High Court for the State or, in the Chief Justice's absence, its senior-most available Judge, an oath or affirmation in the printed form: to faithfully execute the office, to preserve, protect and defend the Constitution and the law, and to devote themselves to the service and well-being of the people of the State. The form offers \"swear in the name of God\" or \"solemnly affirm\" (printed one above the other).",
+   "who": [
+    "Governors and persons discharging the Governor's functions",
+    "The Chief Justice of the High Court or senior-most Judge"
+   ],
+   "conditions": [
+    "Before entering office.",
+    "Swear or affirm, as the person chooses."
+   ],
+   "example": "Imagine a High Court's Chief Justice is unavailable when a new Governor takes office. The senior-most available Judge of that High Court administers the oath.",
+   "connections": [
+    {
+     "ref": "article:60",
+     "why": "The President's oath."
+    }
+   ],
+   "recap": "Governors swear or affirm before the State's High Court Chief Justice to execute their office and defend the Constitution and the law."
+  },
+  "text_sha256": "aee88721dd134fe8d15952be1c081b07590541f4e54beaaf9a16120974536f97"
+ },
+ {
+  "key": "article:160",
+  "body": {
+   "goal": "Know that the President may provide for the Governor's functions in unforeseen situations.",
+   "explanation": "The President may make such provision as the President thinks fit for discharging a Governor's functions in any contingency not provided for in this Chapter.",
+   "who": [
+    "The President"
+   ],
+   "conditions": [
+    "Only for contingencies not covered by the Chapter."
+   ],
+   "example": "Suppose a Governor dies suddenly and no successor is yet appointed. The President may provide for someone to discharge the Governor's functions meanwhile.",
+   "connections": [
+    {
+     "ref": "article:70",
+     "why": "The parallel for the President's functions."
+    }
+   ],
+   "recap": "The President may provide for the Governor's functions in any contingency the Chapter does not cover."
+  },
+  "text_sha256": "29e1be30835b9d2615f5e70b205b05fbbbb739c45943893961ebb1e36798ab6e"
+ },
+ {
+  "key": "article:161",
+  "body": {
+   "goal": "Understand the Governor's power to pardon and reduce sentences.",
+   "explanation": "The Governor may grant pardons, reprieves, respites or remissions of punishment, or suspend, remit or commute the sentence of any person convicted of an offence against a law relating to a matter to which the State's executive power extends.",
+   "who": [
+    "Governors",
+    "Persons convicted under State-matter laws"
+   ],
+   "conditions": [
+    "Limited to offences against laws on matters within the State's executive power.",
+    "Exercised in accordance with the Constitution (Article 163)."
+   ],
+   "example": "Imagine a person convicted under a State law seeks remission of sentence. The Governor has power to grant it under Article 161.",
+   "connections": [
+    {
+     "ref": "article:72",
+     "why": "The President's pardoning power."
+    },
+    {
+     "ref": "article:162",
+     "why": "Extent of State executive power."
+    },
+    {
+     "ref": "article:163",
+     "why": "The Governor acts on the advice of the Council of Ministers."
+    }
+   ],
+   "recap": "The Governor may pardon or reduce sentences for offences against laws on State executive matters."
+  },
+  "text_sha256": "e7be8b686a5aff0172867732cef3e82758d18fcd655c28fe84409b5b37840ff9"
+ },
+ {
+  "key": "article:162",
+  "body": {
+   "goal": "Know how far a State's executive power extends.",
+   "explanation": "Subject to the Constitution, a State's executive power extends to matters on which its Legislature can make laws. On matters where both the State Legislature and Parliament can legislate, the State's executive power is subject to, and limited by, executive power the Constitution or Parliament's law expressly confers on the Union or its authorities.",
+   "who": [
+    "State Governments",
+    "The Union Government"
+   ],
+   "conditions": [
+    "On concurrent matters, express Union executive power prevails."
+   ],
+   "example": "Suppose a concurrent matter where a law of Parliament expressly gives a Union authority executive power. The State's executive power on it is limited accordingly.",
+   "connections": [
+    {
+     "ref": "article:73",
+     "why": "Extent of Union executive power."
+    },
+    {
+     "ref": "schedule:seventh",
+     "why": "The legislative Lists."
+    }
+   ],
+   "recap": "State executive power follows State legislative power, limited on concurrent matters by express Union power."
+  },
+  "text_sha256": "80c1b31887f8e0442976e5117d9811b3df68c8b7a1494588abe1cce6bb14ba4a"
+ },
+ {
+  "key": "article:163",
+  "body": {
+   "goal": "Understand the Council of Ministers' role and the Governor's discretion.",
+   "explanation": "A Council of Ministers headed by the Chief Minister aids and advises the Governor in exercising functions, except where the Constitution requires the Governor to act in discretion (clause 1). If a question arises whether a matter is one for the Governor's discretion, the Governor's decision in discretion is final, and an act cannot be questioned on the ground that the Governor ought or ought not to have acted in discretion (clause 2). No court may inquire into the advice Ministers gave the Governor (clause 3).",
+   "who": [
+    "The Governor",
+    "The Council of Ministers",
+    "The Chief Minister"
+   ],
+   "conditions": [
+    "Discretion exists only where the Constitution requires it.",
+    "Courts cannot inquire into the advice given."
+   ],
+   "example": "Imagine the Constitution requires the Governor to act in discretion on a particular matter. There the Governor is not bound to follow the Council's advice.",
+   "connections": [
+    {
+     "ref": "article:74",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "article:164",
+     "why": "Ministers' appointment and responsibility."
+    }
+   ],
+   "recap": "The Governor acts on the Council of Ministers' advice except in matters of constitutional discretion, decided finally by the Governor."
+  },
+  "text_sha256": "3362c83b0384917b9d935ad0b5e13000fbb67585286882c6742e3ec1c2dc2cdb"
+ },
+ {
+  "key": "article:164",
+  "body": {
+   "goal": "Learn the rules on State Ministers.",
+   "explanation": "The Governor appoints the Chief Minister, and other Ministers on the Chief Minister's advice; Ministers hold office during the Governor's pleasure; Chhattisgarh, Jharkhand, Madhya Pradesh and Odisha must have a Minister in charge of tribal welfare (clause 1). The Council may not exceed fifteen per cent. of the Legislative Assembly, nor be fewer than twelve (clause 1A). A member disqualified for defection under the Tenth Schedule cannot be appointed a Minister for the stated period (clause 1B). The Council is collectively responsible to the Legislative Assembly (clause 2); Ministers take oaths in the Third Schedule form (clause 3); a Minister not a member of the Legislature for six consecutive months ceases to be a Minister (clause 4); salaries are fixed by the State Legislature's law or the Second Schedule (clause 5).",
+   "who": [
+    "The Governor",
+    "The Chief Minister",
+    "State Ministers",
+    "The Legislative Assembly"
+   ],
+   "conditions": [
+    "Size between twelve and fifteen per cent. of the Assembly.",
+    "Collective responsibility to the Assembly.",
+    "Six months to become a member."
+   ],
+   "example": "Suppose a State Assembly has 60 members. Fifteen per cent. is nine, but the Council cannot have fewer than twelve Ministers.",
+   "connections": [
+    {
+     "ref": "article:75",
+     "why": "The Union equivalent."
+    },
+    {
+     "ref": "schedule:tenth",
+     "why": "Defection disqualification."
+    },
+    {
+     "ref": "schedule:third",
+     "why": "Forms of oaths."
+    }
+   ],
+   "recap": "Chief Minister appointed by the Governor, Ministers on the CM's advice; size 12 to 15 per cent.; collectively responsible to the Assembly."
+  },
+  "text_sha256": "8a059a262167772a843a17064d08e25adba7553234235fe7698f83c22b90ee09"
+ },
+ {
+  "key": "article:165",
+  "body": {
+   "goal": "Know the Advocate-General's office.",
+   "explanation": "The Governor appoints as Advocate-General a person qualified to be a High Court Judge (clause 1). The Advocate-General advises the State Government on legal matters referred, performs other assigned legal duties, and discharges functions under the Constitution or law (clause 2), holding office during the Governor's pleasure with remuneration the Governor determines (clause 3).",
+   "who": [
+    "The Advocate-General",
+    "The Governor",
+    "The State Government"
+   ],
+   "conditions": [
+    "Must be qualified to be a High Court Judge.",
+    "Holds office during the Governor's pleasure."
+   ],
+   "example": "Imagine a State Government needs legal advice on a dispute with the Union. It may ask the Advocate-General.",
+   "connections": [
+    {
+     "ref": "article:76",
+     "why": "The Attorney-General for India."
+    },
+    {
+     "ref": "article:177",
+     "why": "The Advocate-General's right to speak in the Legislature."
+    }
+   ],
+   "recap": "The Advocate-General, qualified as a High Court Judge, is the State's chief legal adviser, serving at the Governor's pleasure."
+  },
+  "text_sha256": "2096e7a1a8f9e296a10f185d19bb8058d97fe980ba7838a46080431085ba1c55"
+ },
+ {
+  "key": "article:166",
+  "body": {
+   "goal": "Understand how State government business is conducted in the Governor's name.",
+   "explanation": "All executive action of a State Government is expressed to be taken in the Governor's name (clause 1). Orders in the Governor's name are authenticated as the Governor's rules specify and cannot be challenged on the ground that the Governor did not make them (clause 2). The Governor makes rules for transacting government business and allocating it among Ministers, except business the Governor must do in discretion (clause 3). Clause (4) is printed as omitted.",
+   "who": [
+    "The State Government",
+    "The Governor",
+    "Ministers and authenticating officers"
+   ],
+   "conditions": [
+    "Discretionary business is not allocated among Ministers."
+   ],
+   "example": "Suppose a State order is signed by an authorised secretary in the Governor's name under the rules. Its validity cannot be questioned on the ground that the Governor personally did not make it.",
+   "connections": [
+    {
+     "ref": "article:77",
+     "why": "The Union equivalent."
+    }
+   ],
+   "recap": "State executive action is in the Governor's name, authenticated under the Governor's rules, which also allocate business among Ministers."
+  },
+  "text_sha256": "2697d26c699bf5b00f7490c68fb08af75dcdd9697db4eae1cea9fc6ff41dae89"
+ },
+ {
+  "key": "article:167",
+  "body": {
+   "goal": "Know the Chief Minister's duties to inform the Governor.",
+   "explanation": "The Chief Minister must communicate to the Governor all decisions of the Council of Ministers on State administration and proposals for legislation; furnish information on these the Governor calls for; and, if the Governor requires, submit to the Council any matter a Minister has decided without the Council considering it.",
+   "who": [
+    "The Chief Minister",
+    "The Governor",
+    "The Council of Ministers"
+   ],
+   "conditions": [
+    "Clause (c) applies when the Governor requires."
+   ],
+   "example": "Imagine the Governor asks for information about a proposed State Bill. The Chief Minister must furnish it.",
+   "connections": [
+    {
+     "ref": "article:78",
+     "why": "The Prime Minister's equivalent duties."
+    }
+   ],
+   "recap": "The Chief Minister keeps the Governor informed of Council decisions and legislative proposals and refers individual decisions to the Council when asked."
+  },
+  "text_sha256": "6f4dfdee8ec5e46cbd2d5e0bcede3b7a026ed551673954e4e2a010ec4529f84b"
+ }
+]

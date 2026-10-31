@@ -50,6 +50,7 @@ class IdempotencyRepository:
         streak_days: int,
         at: datetime,
         quiz_attempt_id: uuid.UUID | None = None,
+        role_play_step_id: uuid.UUID | None = None,
         progress_status: ProgressStatus | None = None,
         completed_at: datetime | None = None,
     ) -> None:
@@ -62,6 +63,7 @@ class IdempotencyRepository:
                 content_type=content_type,
                 content_id=content_id,
                 quiz_attempt_id=quiz_attempt_id,
+                role_play_step_id=role_play_step_id,
                 progress_status=progress_status,
                 completed_at=completed_at,
                 xp_awarded=xp_awarded,

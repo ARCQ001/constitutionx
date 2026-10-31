@@ -207,6 +207,19 @@ void main() {
         'This quiz has changed. Reload it before submitting.',
         false,
       ),
+      // Spec v3.5 section 34 (ADR 0016), verbatim; asking again can succeed.
+      AppErrorCode.aiInsufficientEvidence: (
+        "I couldn't find enough source material to answer that reliably.",
+        true,
+      ),
+      AppErrorCode.aiCitationValidationFailed: (
+        "I couldn't verify sources for that answer, so I'm not showing it.",
+        true,
+      ),
+      AppErrorCode.aiUpstreamTimeout: (
+        'The AI Teacher took too long to answer. Please try again.',
+        true,
+      ),
       // The client's own (REQ-CACHE-010): signing in again can succeed.
       AppErrorCode.accountSwitchCancelled: (
         "You weren't signed in. The other account's updates are still on "

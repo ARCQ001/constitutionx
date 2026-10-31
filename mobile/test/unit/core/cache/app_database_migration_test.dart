@@ -81,7 +81,7 @@ void main() {
   for (final withNotBefore in [false, true]) {
     test(
       'a version-1 file ${withNotBefore ? 'with' : 'without'} the progress '
-      'throttle column upgrades to 2 keeping every row, key and body',
+      'throttle column upgrades to the current version keeping every row, key and body',
       () async {
         final file = await _version1File(withNotBefore: withNotBefore);
         final db = AppDatabase(NativeDatabase(file));
@@ -108,7 +108,19 @@ void main() {
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.read<int>('user_version'), 2);
+        expect(version.read<int>('user_version'), db.schemaVersion);
+        // Version 3 (ADR 0019) adds the Learn tables in place, empty and usable.
+        await db
+            .into(db.localSettings)
+            .insert(
+              LocalSettingsCompanion.insert(
+                key: 'reader.text_scale',
+                value: '1.15',
+              ),
+            );
+        expect(await db.select(db.localSettings).get(), hasLength(1));
+        expect(await db.select(db.cachedContent).get(), isEmpty);
+        expect(await db.select(db.readingPositions).get(), isEmpty);
       },
     );
   }
