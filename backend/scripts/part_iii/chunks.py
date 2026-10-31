@@ -15,6 +15,10 @@ estimator); the provider's count is not needed to keep chunks inside the budget.
 ``chunk_id = sha256(document|version|structural_path|chunk_index)[:32]`` (REQ-ING-003).
 ``source_id`` is environment-specific (a database row), so the committed file records the
 source by document and version and the indexer adds the row id at upsert (ADR 0016).
+
+Part V: the owner authorized on 1 Nov 2026 indexing the approved texts of Articles 52, 53 and
+74–78 (Chapter I, The Executive) for retrieval. They are chunked by the same rules under
+``Part V/Article N``; every Part III chunk, and so its id, is unchanged.
 """
 
 from __future__ import annotations
@@ -22,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 
 from scripts.part_iii.artifact import Artifact, ExtractedArticle
@@ -79,9 +84,11 @@ def _groups(body: list[str]) -> list[list[str]]:
     return groups
 
 
-def article_chunks(article: ExtractedArticle) -> list[Chunk]:
+def article_chunks(
+    article: ExtractedArticle, part: str = "III", chapter: str | None = None
+) -> list[Chunk]:
     body_text, _, notes = article.official_text.partition("\n---\n")
-    path = f"Part III/Article {article.number}"
+    path = f"Part {part}/Article {article.number}"
     whole = tokens(article.official_text) <= MAX_TOKENS
     groups = [[article.official_text]] if whole else _groups(body_text.splitlines())
     if notes and not whole:
@@ -103,8 +110,8 @@ def article_chunks(article: ExtractedArticle) -> list[Chunk]:
                 authority=SOURCE["authority"],
                 version=SOURCE["version"],
                 effective_date=SOURCE["effective_date"],
-                part="III",
-                chapter=None,
+                part=part,
+                chapter=chapter,
                 article=article.number,
                 clause=None,
                 section=None,
@@ -123,8 +130,11 @@ def article_chunks(article: ExtractedArticle) -> list[Chunk]:
     return chunks
 
 
-def build_chunks(part_iii: Artifact) -> list[Chunk]:
-    return [c for article in part_iii.articles for c in article_chunks(article)]
+def build_chunks(part_iii: Artifact, part_v: Sequence[ExtractedArticle] = ()) -> list[Chunk]:
+    """Part III's chunks, then those of the given Part V (Chapter I) Articles."""
+    return [c for article in part_iii.articles for c in article_chunks(article)] + [
+        c for article in part_v for c in article_chunks(article, part="V", chapter="I")
+    ]
 
 
 def chunks_jsonl(chunks: list[Chunk]) -> bytes:

@@ -1,6 +1,6 @@
 {
   "canonical_chunks": {
-    "chunks": 33,
+    "chunks": 40,
     "embedding_dim": 768,
     "embedding_model": "gemini-embedding-2",
     "namespace": "constitutionx-authoritative",
@@ -11,9 +11,9 @@
       "overlap": "one paragraph",
       "target_tokens": 700
     },
-    "sha256": "318ab49c8dde9c5da40ec371bf348c4ed77db817807cf0c3c7936a7a537894d3",
+    "sha256": "0e75ca2d26386507277a43c1b14fa4236242a1fe886d1717beef0d6eca35fdfc",
     "tokens_max": 839,
-    "tokens_total": 8531
+    "tokens_total": 10011
   },
   "constitution_inventory": {
     "counts": {

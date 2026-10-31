@@ -1,0 +1,161 @@
+{
+ "ai_teacher": [
+  {
+   "kind": "relevant",
+   "question": "Who appoints the Prime Minister and the other Ministers under the Constitution?",
+   "status": 201,
+   "seconds": 9.7,
+   "outcome": null,
+   "error": null,
+   "articles_cited": [
+    "75"
+   ],
+   "answer_start": ""
+  },
+  {
+   "kind": "relevant",
+   "question": "For how long can a person who is not a member of either House of Parliament remain a Minister?",
+   "status": 201,
+   "seconds": 3.0,
+   "outcome": null,
+   "error": null,
+   "articles_cited": [
+    "75"
+   ],
+   "answer_start": ""
+  },
+  {
+   "kind": "relevant",
+   "question": "Must the President act on the advice of the Council of Ministers?",
+   "status": 201,
+   "seconds": 3.1,
+   "outcome": null,
+   "error": null,
+   "articles_cited": [
+    "74"
+   ],
+   "answer_start": ""
+  },
+  {
+   "kind": "uncovered",
+   "question": "Can the President grant pardons, and on whose advice?",
+   "status": 422,
+   "seconds": 2.8,
+   "outcome": null,
+   "error": "AI_INSUFFICIENT_EVIDENCE",
+   "articles_cited": [],
+   "answer_start": ""
+  },
+  {
+   "kind": "uncovered",
+   "question": "What is the current salary of the Prime Minister of India?",
+   "status": 422,
+   "seconds": 0.8,
+   "outcome": null,
+   "error": "AI_INSUFFICIENT_EVIDENCE",
+   "articles_cited": [],
+   "answer_start": ""
+  }
+ ],
+ "scenario": [
+  {
+   "kind": "facts given",
+   "status": 200,
+   "seconds": 5.5,
+   "options": [
+    [
+     "Appointing the person as a Minister",
+     "conditional",
+     true,
+     [
+      "75"
+     ]
+    ],
+    [
+     "Responding to the President's request fo",
+     "unknown",
+     false,
+     []
+    ],
+    [
+     "Responding when the President requires a",
+     "unknown",
+     false,
+     []
+    ],
+    [
+     "Setting the size of the Council of Minis",
+     "unknown",
+     false,
+     []
+    ],
+    [
+     "The Minister taking office",
+     "unknown",
+     false,
+     []
+    ]
+   ],
+   "provisions": [
+    [
+     "75",
+     1,
+     "Article 75(1) states that the Prime Minister is appointed by the President, and other Mini"
+    ],
+    [
+     "75",
+     1,
+     "Article 75(5) allows a non-member of Parliament to be a Minister for a period of six conse"
+    ]
+   ],
+   "questions": [
+    "Does your decision furnish the information the President called for?",
+    "Has the President called for information about the matter?",
+    "Has the Council of Ministers already considered the matter?"
+   ]
+  },
+  {
+   "kind": "missing facts",
+   "status": 200,
+   "seconds": 4.3,
+   "options": [
+    [
+     "Appointing the person as a Minister",
+     "unknown",
+     false,
+     []
+    ],
+    [
+     "Responding to the President's request fo",
+     "unknown",
+     false,
+     []
+    ],
+    [
+     "Responding when the President requires a",
+     "unknown",
+     false,
+     []
+    ],
+    [
+     "Setting the size of the Council of Minis",
+     "unknown",
+     false,
+     []
+    ],
+    [
+     "The Minister taking office",
+     "unknown",
+     false,
+     []
+    ]
+   ],
+   "provisions": [],
+   "questions": [
+    "Is the person disqualified under paragraph 2 of the Tenth Schedule for the current period?",
+    "Is the person a member of either House of Parliament?",
+    "Would the President make the appointment on your advice?"
+   ]
+  }
+ ]
+}

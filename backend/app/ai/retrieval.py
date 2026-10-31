@@ -199,6 +199,23 @@ class ChromaStore:
         batch = list(ids)
         await self._run(lambda: self._collection(namespace).delete(ids=batch))
 
+    async def stored_metadata(
+        self, ids: Sequence[str], *, namespace: str
+    ) -> dict[str, dict[str, Any]]:
+        """The metadata stored for each of [ids] that is present (indexing tools)."""
+        if not ids:
+            return {}
+        batch = list(ids)
+
+        def work() -> dict[str, dict[str, Any]]:
+            got = self._collection(namespace).get(ids=batch, include=["metadatas"])
+            found = got.get("ids") or []
+            metadatas = got.get("metadatas") or [None] * len(found)
+            return {str(i): dict(m or {}) for i, m in zip(found, metadatas, strict=True)}
+
+        stored: dict[str, dict[str, Any]] = await self._run(work)
+        return stored
+
     async def delete_where(self, filter: Mapping[str, Any], *, namespace: str) -> None:
         if not filter:
             raise ValueError("a filtered delete needs a filter")  # never "delete everything"

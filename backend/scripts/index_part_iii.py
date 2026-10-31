@@ -1,4 +1,5 @@
-"""Chunk Part III and index it in Chroma — §13 (REQ-ING-003–007), REQ-RAG-002, REQ-COST-006.
+"""Chunk Part III (and the approved Part V Articles) and index them in Chroma — §13
+(REQ-ING-003–007), REQ-RAG-002, REQ-COST-006.
 
 Run from ``backend/``::
 
@@ -8,11 +9,17 @@ Run from ``backend/``::
     python -m scripts.index_part_iii upsert --database-url-env DEMO_DATABASE_URL
 
 ``chunks`` is deterministic and needs no network. ``upsert`` reads the approved source row's
-id from the named database (read-only), embeds every chunk with the configured embedding
-model and upserts to the authoritative collection; ``--dry-run`` reports the chunk count,
-estimated tokens and the number of embedding calls, and calls nothing (REQ-COST-006). The
-collection must carry the configured model, dimension and metric or the run stops before
-embedding (REQ-RAG-002).
+id from the named database (read-only), embeds every chunk the collection does not already
+hold with the same text (each vector records its chunk's ``text_sha256``) with the configured
+embedding model and upserts it to the authoritative collection, so a repeated run embeds
+nothing; ``--dry-run`` reports the chunk count, how many are already indexed and the number
+of embedding calls, and embeds nothing (REQ-COST-006). The collection must carry the
+configured model, dimension and metric or the run stops before embedding (REQ-RAG-002).
+
+Part V: on 1 Nov 2026 the owner authorized indexing the approved public texts of Articles
+52, 53 and 74–78 (``PART_V_INDEXED``). Each is taken from the Part V extraction and must be
+identical to the approved whole-Constitution record (its ``text_sha256``), or nothing is
+written. This adds approved sources to retrieval; it approves no new content.
 Credentials come from the environment and are never printed.
 """
 
@@ -20,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import sys
 from collections.abc import Sequence
@@ -29,7 +37,8 @@ from app.ai.quota import DailyQuota
 from app.ai.retrieval import ChromaStore, Vector
 from app.core.config import Settings, get_settings
 from app.core.redis import RedisClient
-from scripts.part_iii.artifact import ArtifactError, read_artifact
+from scripts.constitution.load import read_corpus
+from scripts.part_iii.artifact import ArtifactError, ExtractedArticle, read_artifact
 from scripts.part_iii.chunks import (
     CHUNKS_NAME,
     MANIFEST_KEY,
@@ -44,6 +53,44 @@ from scripts.quiz.target import TargetError, resolve_target
 from scripts.role_play.store import read_source
 
 BATCH = 50
+# The owner's authorization of 1 Nov 2026: these approved Part V Articles join retrieval.
+PART_V_INDEXED = ("52", "53", "74", "75", "76", "77", "78")
+
+
+def part_v_articles() -> list[ExtractedArticle]:
+    """The authorized Part V Articles, each checked against its approved record."""
+    from scripts.part_v.artifact import combined_corpus
+
+    by_number = combined_corpus().by_number()
+    approved = {r["key"]: r["text_sha256"] for r in read_corpus().records}
+    articles = []
+    for number in PART_V_INDEXED:
+        article = by_number[number]
+        digest = hashlib.sha256(article.official_text.encode("utf-8")).hexdigest()
+        if digest != approved.get(f"article:{number}"):
+            raise ArtifactError(f"Article {number} differs from its approved record")
+        articles.append(article)
+    return articles
+
+
+def indexed_chunks() -> list[Chunk]:
+    return build_chunks(read_artifact(), part_v_articles())
+
+
+def text_sha256(chunk: Chunk) -> str:
+    return hashlib.sha256(chunk.text.encode("utf-8")).hexdigest()
+
+
+def pending(
+    chunks: Sequence[Chunk], stored: dict[str, dict[str, object]], source_id: str
+) -> list[Chunk]:
+    """The chunks the collection does not hold with this text and source (to embed)."""
+    return [
+        c
+        for c in chunks
+        if stored.get(c.chunk_id, {}).get("text_sha256") != text_sha256(c)
+        or stored[c.chunk_id].get("source_id") != source_id
+    ]
 
 
 def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
@@ -59,7 +106,7 @@ def _chunks(verify: bool) -> int:
     # The recorded model and dimension are the configured defaults (§39), so the committed
     # manifest never depends on one machine's environment; ``upsert`` checks the live values.
     fields = Settings.model_fields
-    chunks = build_chunks(read_artifact())
+    chunks = indexed_chunks()
     jsonl = chunks_jsonl(chunks)
     entry = manifest_entry(
         chunks, jsonl, fields["embedding_model"].default, fields["embedding_dim"].default
@@ -94,6 +141,7 @@ def _metadata(chunk: Chunk, source_id: str) -> dict[str, object]:
         "page": chunk.page,
         "structural_path": chunk.structural_path,
         "token_count": chunk.token_count,
+        "text_sha256": text_sha256(chunk),
     }
     return {k: v for k, v in meta.items() if v is not None}  # Chroma metadata takes no nulls
 
@@ -107,29 +155,34 @@ async def _upsert(url: str, dry_run: bool) -> int:
     ):
         sys.stdout.write("EMBEDDING_MODEL/EMBEDDING_DIM differ from the manifest; re-chunk.\n")
         return 1
-    chunks = build_chunks(read_artifact())
-    calls = -(-len(chunks) // BATCH)
-    sys.stdout.write(
-        f"{len(chunks)} chunks, ~{sum(c.token_count for c in chunks)} tokens, "
-        f"{calls} embedding call(s) of up to {BATCH}, model {settings.embedding_model}, "
-        f"dim {settings.embedding_dim}, namespace {settings.vector_collection}\n"
-    )
+    chunks = indexed_chunks()
     async with session_scope(url, read_only=True) as session:
         source = await read_source(session, lock=False)
     if source is None:
         sys.stdout.write("The approved source row is not loaded: nothing indexed.\n")
         return 1
-    if dry_run:
-        sys.stdout.write("Dry run: no embedding or vector call made.\n")
-        return 0
     store = ChromaStore(settings)
     if (dim := await store.dimension()) != settings.embedding_dim:
         sys.stdout.write(f"Index dimension {dim} != EMBEDDING_DIM {settings.embedding_dim}.\n")
         return 1
+    stored = await store.stored_metadata(
+        [c.chunk_id for c in chunks], namespace=settings.vector_collection
+    )
+    todo = pending(chunks, stored, str(source.id))
+    calls = -(-len(todo) // BATCH)
+    sys.stdout.write(
+        f"{len(chunks)} chunks, {len(chunks) - len(todo)} already indexed with the same text; "
+        f"{len(todo)} to embed (~{sum(c.token_count for c in todo)} tokens, {calls} embedding "
+        f"call(s) of up to {BATCH}), model {settings.embedding_model}, "
+        f"dim {settings.embedding_dim}, namespace {settings.vector_collection}\n"
+    )
+    if dry_run:
+        sys.stdout.write("Dry run: no embedding call made, nothing written.\n")
+        return 0
     # Counted against the shared daily ceilings like the app's own calls (REQ-COST-003).
     client = GeminiClient(settings, DailyQuota(RedisClient(settings), settings))
-    for start in range(0, len(chunks), BATCH):
-        batch = chunks[start : start + BATCH]
+    for start in range(0, len(todo), BATCH):
+        batch = todo[start : start + BATCH]
         vectors, _ = await client.embed(
             [c.text for c in batch], kind="document", titles=[c.title for c in batch]
         )
@@ -140,7 +193,7 @@ async def _upsert(url: str, dry_run: bool) -> int:
             ],
             namespace=settings.vector_collection,
         )
-    sys.stdout.write(f"Upserted {len(chunks)} vectors.\n")
+    sys.stdout.write(f"Upserted {len(todo)} vectors; {len(chunks)} chunks indexed.\n")
     return 0
 
 
