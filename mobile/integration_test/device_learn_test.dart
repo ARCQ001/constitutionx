@@ -66,6 +66,10 @@ const _approvedExplanation = {
   'article:76': 1,
   'article:77': 1,
   'article:78': 1,
+  // read offline from the saved pack (version 1 verified on the demo)
+  'article:21': 1,
+  'article:60': 1,
+  'schedule:eighth': 1,
 };
 
 /// Part V Articles published from the 31 Oct batch, with a phrase each must show.
@@ -160,6 +164,9 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 /// Drags the scrollable on screen until [finder] is visible (bounded, no silent pass).
+/// Drags until [finder] is hit-testable (bounded, no silent pass). A target that is built
+/// but out of view is approached from its own side through the list that holds it; one
+/// not built yet is searched for downwards.
 Future<void> _scrollTo(
   WidgetTester tester,
   Finder finder, {
@@ -168,12 +175,45 @@ Future<void> _scrollTo(
   for (var i = 0; i < 25; i++) {
     await tester.pump(const Duration(milliseconds: 150));
     if (finder.hitTestable().evaluate().isNotEmpty) return;
-    final scrollable = find.byType(Scrollable).hitTestable();
+    var scrollable = find.byType(Scrollable).hitTestable();
+    var dy = step;
+    if (finder.evaluate().isNotEmpty) {
+      final holder = find.ancestor(
+        of: finder.first,
+        matching: find.byType(Scrollable),
+      );
+      if (holder.evaluate().isNotEmpty) scrollable = holder.first;
+      final target = tester.getRect(finder.first);
+      final view = tester.getRect(scrollable.first);
+      if (target.bottom <= view.top) {
+        dy = -step; // above the viewport: bring it down
+      } else if (target.top < view.bottom) {
+        dy = target.center.dy < view.center.dy ? 150 : -150; // half covered
+      }
+    }
     if (scrollable.evaluate().isEmpty) continue;
-    await tester.drag(scrollable.first, Offset(0, step));
+    await tester.drag(scrollable.first, Offset(0, dy));
     await _settle(tester);
   }
   throw TestFailure('Could not scroll to $finder');
+}
+
+/// Moves the screen's vertical list back to its start. Screens restore where the reader
+/// left them (the reader saves its position; lists keep their offset), so a check that
+/// expects the top of a screen first returns there; lazy lists build only rows near the
+/// viewport.
+Future<void> _scrollToTop(WidgetTester tester) async {
+  for (final element in find.byType(Scrollable).hitTestable().evaluate()) {
+    final position = (element as StatefulElement).state is ScrollableState
+        ? (element.state as ScrollableState).position
+        : null;
+    if (position == null || position.axis != Axis.vertical) continue;
+    if (position.pixels > position.minScrollExtent) {
+      position.jumpTo(position.minScrollExtent);
+      await _settle(tester);
+    }
+    return;
+  }
 }
 
 /// Drags until [finder] is built (a lazy list builds only rows near the viewport).
@@ -182,6 +222,10 @@ Future<void> _scrollUntilBuilt(
   Finder finder, {
   double step = -400,
 }) async {
+  await tester.pump(const Duration(milliseconds: 150));
+  if (finder.evaluate().isNotEmpty) return;
+  // the list may have been restored part-way down: search it from its start
+  await _scrollToTop(tester);
   for (var i = 0; i < 25; i++) {
     await tester.pump(const Duration(milliseconds: 150));
     if (finder.evaluate().isNotEmpty) return;
@@ -211,7 +255,7 @@ Future<void> _openTop(WidgetTester tester, String key) async {
     await _scrollTo(tester, find.text('Constitution'));
     await tester.tap(find.text('Constitution'));
     await _settle(tester);
-    await _until(tester, _card(key));
+    await _scrollUntilBuilt(tester, _card(key));
     await _scrollTo(tester, _card(key));
     await tester.tap(_card(key));
   }
@@ -343,11 +387,15 @@ Future<String> _openOutline(WidgetTester tester) async {
     for (final item in items)
       if (item.omitted && p01.contains(item.crumb.key)) item.crumb.key,
   ];
-  final tiles = [
-    for (final section in ConstitutionSection.values)
-      if (find.text(section.title).evaluate().isNotEmpty) section.title,
-  ];
-  _check(tiles.length == 4, 'hub tiles on screen: $tiles');
+  // The hub is one lazy list (edition banner, the Preamble card with the opening of its
+  // text, the four section tiles, then "On this device"): later tiles are built only
+  // when scrolled to, so each is brought into view before it is counted.
+  final tiles = <String>[];
+  for (final section in ConstitutionSection.values) {
+    await _scrollUntilBuilt(tester, find.text(section.title));
+    tiles.add(section.title);
+  }
+  _check(tiles.length == 4, 'hub tiles: $tiles');
   _check(!loaded.fromDevice, 'the outline came from the device copy');
   await _scrollTo(tester, find.text('Constitution'));
   await tester.tap(find.text('Constitution'));
@@ -378,6 +426,31 @@ Future<String> _show(WidgetTester tester, String key) async {
   return ' (opened by route)';
 }
 
+/// Waits for [key]'s official text block. A reader that ends in an error, or is still
+/// loading after 30 s, fails with its controller's state, so the cause is reported (the
+/// error message names it: offline, timeout, internal…) rather than a bare timeout.
+Future<void> _awaitText(WidgetTester tester, String key, Finder block) async {
+  final id = _id(key);
+  ViewState<Object?> state() => key.startsWith('article:')
+      ? _container(tester).read(readingControllerProvider(id))
+      : _container(tester).read(unitControllerProvider(id));
+  final watch = Stopwatch()..start();
+  while (watch.elapsed < const Duration(seconds: 30)) {
+    await tester.pump(const Duration(milliseconds: 100));
+    if (block.evaluate().isNotEmpty) return;
+    switch (state()) {
+      case ViewError(:final message):
+        throw TestFailure('$key reader shows an error: "$message"');
+      case ViewSuccess():
+        // loaded, but reopened where the reader left it: the text block sits above the
+        // part of the lazy list that is built
+        await _scrollToTop(tester);
+      default:
+    }
+  }
+  throw TestFailure('$key reader shows no text after 30 s; state ${state()}');
+}
+
 String _explanationLabel(String key, Loaded<Explanation>? explanation) {
   _check(explanation != null, 'no explanation loaded for $key');
   final version = explanation!.value.version;
@@ -402,7 +475,7 @@ Future<String> _checkUnit(
     of: screen,
     matching: find.byType(OfficialTextBlock),
   );
-  await _until(tester, block, timeout: const Duration(seconds: 30));
+  await _awaitText(tester, key, block);
   final id = _id(key);
   final loaded = switch (_container(tester).read(unitControllerProvider(id))) {
     ViewSuccess(:final data) => data,
@@ -421,6 +494,8 @@ Future<String> _checkUnit(
         .isNotEmpty,
     'not on screen: $phrase',
   );
+  // the banner heads the screen: back to the top, which a restored position may hide
+  await _scrollToTop(tester);
   final banner = find
       .descendant(of: screen, matching: find.textContaining('You are offline'))
       .evaluate()
@@ -465,7 +540,7 @@ Future<String> _checkArticle(
     of: screen,
     matching: find.byType(OfficialTextBlock),
   );
-  await _until(tester, block, timeout: const Duration(seconds: 30));
+  await _awaitText(tester, key, block);
   final id = _id(key);
   final loaded = switch (_container(
     tester,
@@ -492,6 +567,8 @@ Future<String> _checkArticle(
     'not on screen: $phrase',
   );
   _check(article.omitted == omitted, 'omitted is ${article.omitted}');
+  // the banner heads the screen: back to the top, which a restored position may hide
+  await _scrollToTop(tester);
   final banner = find
       .descendant(of: screen, matching: find.textContaining('You are offline'))
       .evaluate()
@@ -639,6 +716,8 @@ Future<void> _awaitBackend(WidgetTester tester, {required bool up}) async {
 /// Pulls the outline down to reload it (the screen's RefreshIndicator).
 Future<Loaded<Outline>> _refreshOutline(WidgetTester tester) async {
   final before = _container(tester).read(outlineControllerProvider);
+  // pull-to-refresh starts only from the top of the list
+  await _scrollToTop(tester);
   await tester.fling(
     find.byType(Scrollable).hitTestable().first,
     const Offset(0, 500),
@@ -660,7 +739,39 @@ Future<Loaded<Outline>> _refreshOutline(WidgetTester tester) async {
 Future<void> _toOutline(WidgetTester tester) async {
   _go(tester, AppRoutes.constitution);
   await _settle(tester);
-  await _until(tester, _hero, timeout: const Duration(seconds: 30));
+  // the hub keeps its scroll offset: back to its start, where the Preamble card is
+  await _until(
+    tester,
+    find.byWidgetPredicate((_) {
+      if (_hero.evaluate().isNotEmpty) return true;
+      return find.text('On this device').evaluate().isNotEmpty ||
+          find.byType(SectionTile).evaluate().isNotEmpty;
+    }),
+    timeout: const Duration(seconds: 30),
+  );
+  await _scrollToTop(tester);
+  await _until(tester, _hero, timeout: const Duration(seconds: 10));
+}
+
+/// The hub's offline-copy button ("Save", or "Update" once a copy exists), scrolled into
+/// view: the card sits under "On this device", after the section tiles.
+Future<Finder> _offlineButton(WidgetTester tester) async {
+  await _scrollUntilBuilt(
+    tester,
+    find.byIcon(Icons.download_for_offline_outlined),
+  );
+  final save = find.widgetWithText(TextButton, 'Save');
+  final update = find.widgetWithText(TextButton, 'Update');
+  await _until(
+    tester,
+    find.byWidgetPredicate(
+      (_) => save.evaluate().isNotEmpty || update.evaluate().isNotEmpty,
+    ),
+    timeout: const Duration(seconds: 30),
+  );
+  final button = save.evaluate().isNotEmpty ? save : update;
+  await _scrollTo(tester, button);
+  return button;
 }
 
 Future<void> _fling(WidgetTester tester, int times) async {
@@ -877,7 +988,15 @@ Future<void> _firstRun(WidgetTester tester) async {
   await _flow('timed scrolling', () async {
     await _toOutline(tester);
     await _openTop(tester, 'part:III');
-    await _until(tester, _tile('article:12'));
+    // Part III lists its eight headings ("General", "Right to Equality"…), with the Articles
+    // one level down; the contents start once scrolled to (lazy list)
+    await _scrollUntilBuilt(
+      tester,
+      find.descendant(
+        of: _unitOf('part:III'),
+        matching: find.byType(CrumbTile),
+      ),
+    );
     await _binding.watchPerformance(
       () => _fling(tester, 4),
       reportKey: 'contents_scroll_frames',
@@ -899,31 +1018,81 @@ Future<void> _firstRun(WidgetTester tester) async {
   });
 
   await _toOutline(tester);
-  await _flow('save for offline reading', () async {
-    final before = _container(tester).read(offlineCopyProvider);
-    final save = find.widgetWithText(TextButton, 'Save');
-    final update = find.widgetWithText(TextButton, 'Update');
-    await _until(
+  // What a failed save must leave as it was: the copy on the device before this run saves.
+  final copyBefore = await _container(
+    tester,
+  ).read(constitutionRepositoryProvider).offlineArticleCount();
+  debugPrint('CX_ACTION go_offline');
+  await _flow('save while offline keeps the copy', () async {
+    await _awaitBackend(tester, up: false);
+    // connections opened before the tunnel went away must idle out first
+    await tester.pump(const Duration(seconds: 20));
+    await _toOutline(tester);
+    await tester.tap(await _offlineButton(tester));
+    await _waitFor(
       tester,
-      find.byWidgetPredicate(
-        (_) => save.evaluate().isNotEmpty || update.evaluate().isNotEmpty,
-      ),
-      timeout: const Duration(seconds: 30),
+      () => _container(tester).read(offlineCopyProvider) is ViewError,
+      'the save to fail',
     );
-    await tester.tap(save.evaluate().isNotEmpty ? save : update);
+    final message = switch (_container(tester).read(offlineCopyProvider)) {
+      ViewError(:final message) => message,
+      _ => '',
+    };
+    final after = await _container(
+      tester,
+    ).read(constitutionRepositoryProvider).offlineArticleCount();
+    _check(after == copyBefore, 'the copy went from $copyBefore to $after');
+    await _settle(tester);
+    _check(
+      find.text(message).evaluate().isNotEmpty,
+      'the failure is not shown',
+    );
+    await _offlineButton(tester); // offered again: the save can be retried
+    return 'the save failed with "$message"; the device copy kept its $after '
+        'Articles; the button is offered again';
+  });
+  debugPrint('CX_ACTION go_online');
+  await _flow('save for offline reading', () async {
+    await _awaitBackend(tester, up: true);
+    await _toOutline(tester);
+    final served = _outline(tester).value.items
+        .where((i) => i.crumb.kind == ItemKind.article && i.crumb.id != null)
+        .length;
+    final button = await _offlineButton(tester);
+    final before = _container(tester).read(offlineCopyProvider);
+    final watch = Stopwatch()..start();
+    await tester.tap(button);
     await _waitFor(
       tester,
       () {
         final state = _container(tester).read(offlineCopyProvider);
-        return !identical(state, before) && state is ViewSuccess;
+        return !identical(state, before) &&
+            (state is ViewSuccess || state is ViewError);
       },
       'the copy to be saved',
-      timeout: const Duration(seconds: 60),
+      timeout: const Duration(seconds: 90),
     );
-    final count = switch (_container(tester).read(offlineCopyProvider)) {
-      ViewSuccess(:final data) => data,
-      _ => -1,
-    };
+    final seconds = (watch.elapsedMilliseconds / 1000).toStringAsFixed(1);
+    final state = _container(tester).read(offlineCopyProvider);
+    if (state case ViewError(:final message)) {
+      throw TestFailure('the save failed: "$message"');
+    }
+    final count = (state as ViewSuccess<int>).data;
+    // success is shown only once the whole pack is stored: items this run never opened
+    // are already in the store when it appears
+    final store = _container(tester).read(constitutionStoreProvider);
+    final article21 = await store.read('article:${_id('article:21')}');
+    final eighth = await store.read('unit:${_id('schedule:eighth')}');
+    _check(
+      count == served,
+      'saved $count Articles; the outline serves $served',
+    );
+    _check(article21 != null, 'Article 21 is not in the store at success');
+    _check(
+      eighth != null,
+      'the Eighth Schedule is not in the store at success',
+    );
+    await _settle(tester);
     _check(
       find
           .text('$count Articles saved on this device for offline reading.')
@@ -931,7 +1100,9 @@ Future<void> _firstRun(WidgetTester tester) async {
           .isNotEmpty,
       'the saved count is not on screen',
     );
-    return '"$count Articles saved on this device for offline reading."';
+    return '"$count Articles saved on this device for offline reading." after '
+        '${seconds}s; every served Article ($served) stored; Article 21 and the '
+        'Eighth Schedule were in the store when success was shown';
   });
 
   debugPrint('CX_ACTION go_offline');
@@ -969,18 +1140,16 @@ Future<void> _firstRun(WidgetTester tester) async {
     parts.add(
       'Article 4 by Next: ${await _checkArticle(tester, 'article:4', phrase: 'No such law as aforesaid shall be deemed to be an amendment', explained: true, phase: 'offline')}',
     );
-    await _toOutline(tester);
-    await _openTop(tester, 'part:III');
-    final article21 = _tile('article:21');
-    await _scrollTo(tester, article21);
-    await tester.tap(article21);
+    // Article 21 sits under Part III's "Right to Freedom" heading: opened by its route
+    _push(tester, AppRoutes.constitutionArticle(_id('article:21')));
     await _settle(tester);
     final reader21 = _readerOf('article:21');
     final block21 = find.descendant(
       of: reader21,
       matching: find.byType(OfficialTextBlock),
     );
-    await _until(tester, block21, timeout: const Duration(seconds: 30));
+    await _awaitText(tester, 'article:21', block21);
+    await _scrollToTop(tester); // the banner heads the screen
     _check(
       find
           .descendant(
@@ -992,6 +1161,31 @@ Future<void> _firstRun(WidgetTester tester) async {
       'Article 21 shows no offline banner',
     );
     parts.add('Article 21 (never opened this run) read from the saved copy');
+    // a Schedule with its structured layout and explanation, a laid-out Article and a
+    // Part V Article with its explanation, all from the saved pack
+    parts.add(
+      'Eighth Schedule: ${await _checkUnit(tester, 'schedule:eighth', phrase: 'Assamese', explained: true, phase: 'offline')}',
+    );
+    await _scrollUntilBuilt(
+      tester,
+      find.descendant(
+        of: _unitOf('schedule:eighth'),
+        matching: find.byType(StructuredBlocks),
+      ),
+    );
+    parts.add(
+      'Article 60: ${await _checkArticle(tester, 'article:60', phrase: 'Every President and every person acting as President', explained: true, phase: 'offline')}',
+    );
+    await _scrollUntilBuilt(
+      tester,
+      find.descendant(
+        of: _readerOf('article:60'),
+        matching: find.byType(StructuredBlocks),
+      ),
+    );
+    parts.add(
+      'Article 74: ${await _checkArticle(tester, 'article:74', phrase: 'Council of Ministers with the Prime Minister at the head', explained: true, phase: 'offline')}',
+    );
     await _toOutline(tester);
     await _openSearch(tester);
     final state = await _search(tester, '4');
@@ -1057,6 +1251,30 @@ Future<void> _restartRun(WidgetTester tester) async {
     _check(count > 0, 'no saved copy after the restart');
     return '"$count Articles saved on this device for offline reading." without saving again';
   });
+  debugPrint('CX_ACTION go_offline');
+  await _flow('offline reading after restart', () async {
+    await _awaitBackend(tester, up: false);
+    await tester.pump(const Duration(seconds: 20));
+    final parts = <String>[];
+    _push(tester, AppRoutes.constitutionArticle(_id('article:4')));
+    await _settle(tester);
+    parts.add(
+      'Article 4: ${await _checkArticle(tester, 'article:4', phrase: 'No such law as aforesaid shall be deemed to be an amendment', explained: true, phase: 'offline-after-restart')}',
+    );
+    _push(tester, AppRoutes.constitutionArticle(_id('article:21')));
+    await _settle(tester);
+    parts.add(
+      'Article 21: ${await _checkArticle(tester, 'article:21', phrase: 'No person shall be deprived of his life or personal liberty', explained: true, phase: 'offline-after-restart')}',
+    );
+    _push(tester, AppRoutes.constitutionUnit(_id('schedule:eighth')));
+    await _settle(tester);
+    parts.add(
+      'Eighth Schedule: ${await _checkUnit(tester, 'schedule:eighth', phrase: 'Assamese', explained: true, phase: 'offline-after-restart')}',
+    );
+    return parts.join('; ');
+  });
+  debugPrint('CX_ACTION go_online');
+  await _awaitBackend(tester, up: true);
   await _flow('bookmark after restart', () async {
     _check(bookmarked != null, 'the first run created no bookmark');
     _push(tester, AppRoutes.constitutionBookmarks);
@@ -1100,8 +1318,30 @@ Future<void> _restartRun(WidgetTester tester) async {
   });
   await _toOutline(tester);
   await _flow('continue reading after restart', () async {
-    await _until(tester, find.text('Continue reading'));
-    return '"Continue reading" card shown for the last place read';
+    // the card sits under "On this device", below the section tiles of the lazy hub list
+    final card = find.text('Continue reading');
+    await _scrollUntilBuilt(tester, card);
+    await _scrollTo(tester, card);
+    final label = tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.ancestor(of: card, matching: find.byType(Column)).first,
+            matching: find.byType(Text),
+          ),
+        )
+        .map((t) => t.data)
+        .whereType<String>()
+        .firstWhere((t) => t != 'Continue reading', orElse: () => '');
+    _check(label.isNotEmpty, 'the card names no place');
+    await tester.tap(card);
+    await _settle(tester);
+    await _until(
+      tester,
+      find.byWidgetPredicate((w) => w is ReaderScreen || w is UnitScreen),
+      timeout: const Duration(seconds: 30),
+    );
+    return '"Continue reading" card shown after the restart for "$label"; it opened '
+        'that place';
   });
   marker.deleteSync();
 }
