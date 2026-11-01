@@ -97,3 +97,24 @@ def test_a_constitution_layout_needs_a_structured_record(
     assert code == 1 and "no layout" in err
     code, out, _ = run(capsys, "constitution_layout", "article:60", "approved", *base)
     assert code == 0 and json.loads(out)["target"] == "layout"
+
+
+def test_an_amendment_act_line_binds_its_version_and_its_own_official_file(
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    from scripts.amendments import ledger as acts_ledger
+
+    monkeypatch.setattr(acts_ledger, "LEDGER_PATH", tmp_path / "amendment_acts.jsonl")
+    checks = tool.CHECKS["amendment_act"]
+    base = ["--reviewer", "o@example.test", "--quote", "x", "--confirmed", *checks, "--dry-run"]
+    code, out, _ = run(capsys, "amendment_act", "94,96", "approved", *base)
+    lines = [json.loads(line) for line in out.splitlines()]
+    records = acts_ledger.read_extraction()
+    assert code == 0 and [line["act_number"] for line in lines] == [94, 96]
+    for line in lines:
+        record = records[line["act_number"]]
+        assert line["review_sha256"] == acts_ledger.review_fingerprint(record)
+        assert line["file_sha256"] == record["file_sha256"]
+    assert run(capsys, "amendment_act", "999", "approved", *base)[0] == 1

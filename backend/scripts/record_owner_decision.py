@@ -80,6 +80,12 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "articles_match_printed_list",
         "source_and_empty_text_confirmed",
     ),
+    "amendment_act": (
+        "text_matches_the_official_file",
+        "sections_and_headings_correct",
+        "provision_links_correct",
+        "source_defects_disclosed",
+    ),
     **_constitution_checks(),
 }
 
@@ -191,6 +197,32 @@ def _role_profile(_kind: str, key: str, base: dict[str, Any], checks: dict[str, 
     )
 
 
+def _amendment_act(_kind: str, key: str, base: dict[str, Any], checks: dict[str, bool]) -> Entries:
+    """One line per Act number (comma-separated), each bound to its extracted version and its
+    own official file (not the Constitution PDF)."""
+    from scripts.amendments import ledger as al
+
+    records = al.read_extraction()
+    fields = {k: v for k, v in base.items() if k != "source_sha256"}
+    lines: list[BaseModel] = []
+    for number in [k.strip() for k in key.split(",") if k.strip()]:
+        if not number.isdigit() or int(number) not in records:
+            raise RefusedError(f"no Act {number} in the extraction")
+        record = records[int(number)]
+        lines.append(
+            al.ActDecision(
+                act_number=int(number),
+                review_sha256=al.review_fingerprint(record),
+                file_sha256=record["file_sha256"],
+                checks=al.Checks(**checks),
+                **fields,
+            )
+        )
+    if not lines:
+        raise RefusedError("no Act number given")
+    return lines, al.LEDGER_PATH, lambda es, now: al.ledger_problems(es, records, now)
+
+
 def _quiz_question(_kind: str, key: str, base: dict[str, Any], checks: dict[str, bool]) -> Entries:
     from scripts.part_iii.artifact import read_artifact
     from scripts.quiz import ledger as ql
@@ -278,6 +310,7 @@ KINDS = {
     "constitution_text": _constitution,
     "constitution_explanation": _constitution,
     "constitution_layout": _constitution,
+    "amendment_act": _amendment_act,
 }
 
 
@@ -309,6 +342,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         no_changes = (
             "part_v",
             "learn_module",
+            "amendment_act",
             *(k for k in CHECKS if k.startswith("constitution_")),
         )
         if args.kind in no_changes and args.decision == "changes_requested":
