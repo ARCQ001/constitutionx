@@ -1,0 +1,466 @@
+{
+ "role_play": {
+  "Advising the Government": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Courts, advice and private work": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Taking and holding the office": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "The Attorney-General in Parliament": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "After the count": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Pressure on the Commission": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "What the Commission runs": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Who goes on the roll": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Answering to the Assembly together": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Choosing your Ministers": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "prohibited"
+   ]
+  },
+  "How large can the Council be?": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Keeping the Governor informed": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Turning policy into law": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Auditing a State": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "First months in office": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted"
+   ]
+  },
+  "Protecting the auditor": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "The auditor's mandate": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "A State Government in crisis": {
+   "error": 429,
+   "at": 2,
+   "detail": "RATE_LIMITED"
+  },
+  "A State Ordinance": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Advice or discretion?": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Calling and closing the State Legislature": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Forming a State Government": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "State Bills on the Governor's desk": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Water from the village well": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "An arrest at the station": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "A Proclamation of Emergency": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "An Ordinance between sessions": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Bills on the President's desk": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Calling and closing Parliament": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Forming a new Union Government": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Three petitions for pardon": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "First weeks as Prime Minister": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "A motion to remove the Speaker": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "A tied division": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Deadlock between the Houses": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Holding and leaving the chair": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  },
+  "Is it a Money Bill?": {
+   "error": 429,
+   "at": 0,
+   "detail": "RATE_LIMITED"
+  }
+ },
+ "scenario": {
+  "Turned away from a shop, restaurant or public well": {
+   "status": 200,
+   "seconds": 5.2,
+   "options": [
+    [
+     "Applying a State special provision for women or children to the place",
+     "unknown"
+    ],
+    [
+     "Refusing the citizen access to the shop, restaurant, hotel or place of entertainment",
+     "unknown"
+    ],
+    [
+     "Refusing the citizen the use of the well, tank, bathing ghat, road or place of public resort",
+     "unknown"
+    ]
+   ],
+   "clarifying_questions": 1,
+   "articles": [],
+   "error": null
+  },
+  "Charged under a law made after the act": {
+   "status": 200,
+   "seconds": 3.2,
+   "options": [
+    [
+     "Convicting and penalising within the law in force at the time",
+     "unknown"
+    ],
+    [
+     "Convicting the person for the act",
+     "prohibited"
+    ],
+    [
+     "Imposing the greater penalty",
+     "unknown"
+    ]
+   ],
+   "clarifying_questions": 0,
+   "articles": [
+    "20"
+   ],
+   "error": null
+  },
+  "Money Bill: where it starts and what the Council of States can do": {
+   "status": 200,
+   "seconds": 3.0,
+   "options": [
+    [
+     "Introducing the Money Bill in the Council of States",
+     "prohibited"
+    ],
+    [
+     "The Council of States changing the Money Bill",
+     "unknown"
+    ],
+    [
+     "Treating the Money Bill as passed by both Houses in the form the House of the People passed it",
+     "unknown"
+    ],
+    [
+     "Treating the Money Bill as passed without the Council of States' amendments",
+     "unknown"
+    ]
+   ],
+   "clarifying_questions": 3,
+   "articles": [
+    "109"
+   ],
+   "error": null
+  },
+  "The President's power to make an Ordinance": {
+   "status": 200,
+   "seconds": 2.9,
+   "options": [
+    [
+     "Continuing to enforce the Ordinance",
+     "unknown"
+    ],
+    [
+     "Making the provision by Ordinance",
+     "unknown"
+    ],
+    [
+     "Promulgating the Ordinance",
+     "conditional"
+    ]
+   ],
+   "clarifying_questions": 1,
+   "articles": [
+    "123"
+   ],
+   "error": null
+  },
+  "Proclaiming a national emergency": {
+   "status": 200,
+   "seconds": 3.4,
+   "options": [
+    [
+     "Issuing a Proclamation of Emergency",
+     "prohibited"
+    ],
+    [
+     "Keeping the Proclamation in force after the House of the People disapproves it",
+     "unknown"
+    ],
+    [
+     "Keeping the Proclamation in force beyond one month",
+     "unknown"
+    ]
+   ],
+   "clarifying_questions": 4,
+   "articles": [
+    "352"
+   ],
+   "error": null
+  },
+  "A child aged six to fourteen without a school place": {
+   "status": 200,
+   "seconds": 3.5,
+   "options": [
+    [
+     "Claiming a free school place in a particular manner",
+     "unknown"
+    ],
+    [
+     "Refusing the child free and compulsory education",
+     "prohibited"
+    ]
+   ],
+   "clarifying_questions": 0,
+   "articles": [
+    "21A"
+   ],
+   "error": null
+  },
+  "Reserving seats in a Panchayat": {
+   "status": 200,
+   "seconds": 2.8,
+   "options": [
+    [
+     "Adopting the Panchayat seat-reservation plan",
+     "unknown"
+    ],
+    [
+     "Reserving Panchayat seats for backward classes",
+     "unknown"
+    ]
+   ],
+   "clarifying_questions": 4,
+   "articles": [],
+   "error": null
+  },
+  "Dismissing a government servant: who may do it, and after what inquiry": {
+   "status": 200,
+   "seconds": 3.5,
+   "options": [
+    [
+     "Dismissing or removing the civil servant",
+     "prohibited"
+    ]
+   ],
+   "clarifying_questions": 0,
+   "articles": [
+    "311"
+   ],
+   "error": null
+  }
+ },
+ "scenario_served": 53
+}

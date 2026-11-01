@@ -1,6 +1,6 @@
 # Remaining work against 1 November 2026
 
-Updated 1 Nov 2026, morning. Device: the POCO M4 Pro (serial 49MVGYPN5PVSSK8P), not yet connected today; nothing on it changed. One tracker for the whole project. Spending stays at ₹0.
+Updated 1 Nov 2026, afternoon (after the owner's standing authorization of 1 Nov; see owner-decisions.md). Device: the POCO M4 Pro (serial 49MVGYPN5PVSSK8P), not yet connected today; nothing on it changed. One tracker for the whole project. Spending stays at ₹0.
 
 "Working demo" means it runs on the demo backend with reviewed content. "Complete" means every required item is implemented, reviewed, published and phone-verified. Nothing below is phone-verified yet.
 
@@ -21,22 +21,22 @@ Updated 1 Nov 2026, morning. Device: the POCO M4 Pro (serial 49MVGYPN5PVSSK8P), 
 | Extraction | 106 Acts, 502 sections, 0 extraction problems; SHA-256 `597d86c8…` | — |
 | OCR against page images | **Done 1 Nov for every OCR Act** (15, 72, 75, 94, 96, 97, 98, 101, 102, 103, 105): margin headings, page heads, signatures and hand-written or typed notes removed and recorded; the Gazette's own misprints kept as printed and listed | — |
 | Act 75 punctuation | "rent, its" settled from the approved Constitution's Article 323B(2)(h); no clearer official copy of the Act exists online (the Legislative Department's file is the Gazette copy; the National Portal's typed copy is withdrawn). Two marks in the amending words stay ambiguous | A clearer official copy, or your decision on each mark |
-| Decision batch | `amendment-acts-batch-2026-11-01.md` (supersedes 31 Oct): **103 ready, 3 held** (15, 72, 75: ambiguous marks only), each with its decision fingerprint; exact text in the `.html` | Owner decisions |
-| Publishing path | **Built and tested 1 Nov**: `record_owner_decision.py amendment_act`, `scripts/amendments/ledger.py` and `review.py` (`check`, `apply --dry-run`, `apply`). Tests: exact-version binding; stale, unchecked, wrong-file and unloaded decisions refused; a draft unlike the decided version refused; a disabled reviewer refused; idempotent; sections, links, bookmarks and the offline copy served once approved | After decisions: load the Acts as drafts on the demo, apply, phone check |
+| Publication | **103 Acts published on the demo 1 Nov** under the standing authorization (agent-prepared, source-checked; backup first). Served through the Acts list, search, bookmarks and the offline pack (103 Acts, 486 sections, 1.79 MB). All 103 are fully extracted searchable text; no Act is counted from a page image | Acts 15, 72 and 75 held: marks the official copy cannot settle (no clearer official copy found) |
+| Publishing path | Built and tested 1 Nov, and used: `record_owner_decision.py amendment_act`, `scripts/amendments/ledger.py` and `review.py` (`check`, `apply --dry-run`, `apply`). Tests: exact-version binding; stale, unchecked, wrong-file and unloaded decisions refused; a draft unlike the decided version refused; a disabled reviewer refused; idempotent; sections, links, bookmarks and the offline copy served once approved | Phone check |
 
 ## Scenario Engine
 
 | Item | State | Needs |
 |---|---|---|
-| Content | **D (Article 22) and R (Prime Minister rules) approved and served** 31 Oct | — |
-| Retrieval | **Part III and Part V Articles 52, 53, 74–78 indexed** (40 chunks; your 1 Nov authorization). PM retrieval checked with relevant, missing-information and uncovered questions; threshold unchanged; outcomes still from the Rule Engine | The rest of the Constitution is not in retrieval (a separate decision) |
+| Content | **53 cases served**: D and R (31 Oct) plus 51 agent-prepared cases published 1 Nov (fundamental rights; citizenship, elections and legislative process; Union and State institutions, local government, emergencies). Every quote validated verbatim against the approved text; clause pages located in the approved PDF | — |
+| Retrieval | **127 chunks**: Part III, Part V 52/53/74–78, and the 84 Articles the 1 Nov content cites. PM retrieval checked with relevant, missing-information and uncovered questions; threshold unchanged; outcomes still from the Rule Engine | The rest of the Constitution is not in retrieval (a separate decision) |
 | Checks | API flows passed; emulator: see Role Play below (one harness covers both) | Phone check |
 
 ## Role Play
 
 | Item | State | Needs |
 |---|---|---|
-| Content | **G (arrest, well), S (PM situations) and P (PM profile) approved and served** 31 Oct; written decisions on in the local `.env.demo` | — |
+| Content | **54 scenarios across 13 roles served** (11 with source-cited profiles: Prime Minister, President, Governor, Chief Minister, Speaker of the Lok Sabha, Chief Election Commissioner, CAG, Attorney-General, Sarpanch (illustrative), Municipal Chairperson (illustrative), High Court Chief Justice; plus the two illustrative 31 Oct roles). 51 agent-prepared scenarios published 1 Nov; 6 more Prime Minister scenarios crediting each power to its actual holder | — |
 | Checks | Emulator 1 Nov (after the network fix): **first run 10/10, restart 2/2**. Citations from both engines open the reader on the cited Article with its text loaded; decision, offline retry, written decision, summary and resume after restart pass. XP once per scenario: 10 completed sessions for the synthetic account, one 15 XP event per scenario (both 31 Oct), none added on 1 Nov | Phone check |
 
 ## Prime Minister coverage (agreed scope, tracked)

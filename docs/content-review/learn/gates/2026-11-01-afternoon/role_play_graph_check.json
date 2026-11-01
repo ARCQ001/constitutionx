@@ -1,0 +1,326 @@
+{
+ "rp-arrest-article-22": {
+  "paths": 16,
+  "options": 9,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-public-well-articles-15-17": {
+  "paths": 4,
+  "options": 4,
+  "distinct_consequences": 4,
+  "problems": []
+ },
+ "rp-prime-minister-first-weeks": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-president-assent-to-bills": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-president-ordinance-in-recess": {
+  "paths": 36,
+  "options": 10,
+  "distinct_consequences": 10,
+  "problems": []
+ },
+ "rp-president-pardon-petitions": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-president-emergency-proclamation": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-president-sessions-and-dissolution": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-president-appointing-prime-minister": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-governor-assent-and-reservation": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-governor-ordinance-in-recess": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-governor-appointing-chief-minister": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-governor-discretion-limits": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-governor-report-under-356": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-governor-sessions-and-dissolution": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-chief-minister-informing-governor": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-chief-minister-choosing-ministers": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-chief-minister-council-size": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-chief-minister-collective-responsibility": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-chief-minister-laws-and-ordinances": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-speaker-casting-vote": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-speaker-money-bill": {
+  "paths": 24,
+  "options": 9,
+  "distinct_consequences": 9,
+  "problems": []
+ },
+ "rp-speaker-removal": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-speaker-joint-sitting": {
+  "paths": 24,
+  "options": 9,
+  "distinct_consequences": 9,
+  "problems": []
+ },
+ "rp-speaker-office-tenure": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-cec-electoral-roll": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-cec-tenure-protection": {
+  "paths": 24,
+  "options": 9,
+  "distinct_consequences": 9,
+  "problems": []
+ },
+ "rp-cec-election-disputes": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-cec-commission-scope": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-cag-oath-and-report": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-cag-independence": {
+  "paths": 24,
+  "options": 9,
+  "distinct_consequences": 9,
+  "problems": []
+ },
+ "rp-cag-duties-accounts": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-cag-state-accounts": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-ag-in-parliament": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-ag-advice-duty": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-ag-appointment-tenure": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-ag-courts-and-briefs": {
+  "paths": 8,
+  "options": 6,
+  "distinct_consequences": 6,
+  "problems": []
+ },
+ "rp-pm-sessions-prorogation-dissolution": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-pm-ordinance-in-recess": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-pm-emergency-cabinet-in-writing": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-pm-president-rule-in-a-state": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-pm-tenth-schedule-appointment": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-pm-business-rules-and-houses": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-sarpanch-term-and-elections": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-sarpanch-reservation-and-rotation": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-sarpanch-taxes-funds-audit": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-sarpanch-gram-sabha-plans-disqualification": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-municipal-chair-wards-committees": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-municipal-chair-composition-and-reservation": {
+  "paths": 12,
+  "options": 7,
+  "distinct_consequences": 7,
+  "problems": []
+ },
+ "rp-municipal-chair-dissolution-and-election": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-municipal-chair-taxes-functions-funds": {
+  "paths": 16,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ },
+ "rp-hc-chief-justice-officers-and-expenses": {
+  "paths": 27,
+  "options": 9,
+  "distinct_consequences": 9,
+  "problems": []
+ },
+ "rp-hc-chief-justice-writs-and-superintendence": {
+  "paths": 24,
+  "options": 9,
+  "distinct_consequences": 9,
+  "problems": []
+ },
+ "rp-hc-chief-justice-absence-control-contempt": {
+  "paths": 18,
+  "options": 8,
+  "distinct_consequences": 8,
+  "problems": []
+ }
+}

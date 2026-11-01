@@ -1,0 +1,902 @@
+== start 2026-11-01 14:20:35 IST commit f2dc39c
+== dart format
+Formatted 289 files (0 changed) in 1.93 seconds.
+exit 0
+== flutter analyze
+Analyzing mobile...                                             
+No issues found! (ran in 27.8s)
+exit 0
+== flutter test
+00:00 +0: loading C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart
+00:00 +0: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart: signed in, the shell offers exactly the working modules: Home, Articles, Learn, Quizzes and Profile; Articles stays the first screen
+00:03 +1: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_accessibility_test.dart: dark: the Articles list meets the contrast, touch-target and labelling guidelines
+00:04 +2: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_first_frame_test.dart: while the Articles load is in flight, the first onstage frame after sign-in already shows the skeleton, which then gives way to the content (ADR 0008; REQ-UIX-008)
+00:05 +3: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:05 +4: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:06 +5: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:06 +6: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:06 +7: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:06 +8: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:07 +9: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:07 +10: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:07 +11: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:08 +12: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:08 +13: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_journey_test.dart: sign in, page through the list, read Article 31C from page 2 as committed, and come back to the list as it was left
+00:08 +14: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/articles_accessibility_test.dart: the "Back to Articles" error state keeps its action at 200% text (REQ-A11Y-005)
+00:08 +15: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart: an Article a module links but the server no longer serves offers "Back to module", which returns to it
+00:08 +16: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart: an Article a module links but the server no longer serves offers "Back to module", which returns to it
+00:08 +17: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart: an Article a module links but the server no longer serves offers "Back to module", which returns to it
+00:09 +18: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:09 +19: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:09 +20: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:10 +21: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:10 +22: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:11 +23: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:11 +24: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:11 +25: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_route_test.dart: a row opens its Article with the bearer; Back returns to the list as it was left, with no reload
+00:11 +26: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart: signing out from Profile clears the session and every user's data: signing in again loads Learn and Profile afresh
+00:12 +27: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart: signing out from Profile clears the session and every user's data: signing in again loads Learn and Profile afresh
+00:13 +28: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/app_navigation_test.dart: signing out from Profile clears the session and every user's data: signing in again loads Learn and Profile afresh
+00:13 +29: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_session_test.dart: an expired access token on the Article is refreshed once, stored, and the read retried once with the new one (ADR 0011)
+00:13 +30: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_session_test.dart: an expired access token on the Article is refreshed once, stored, and the read retried once with the new one (ADR 0011)
+00:14 +31: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/article_detail_session_test.dart: an expired access token on the Article is refreshed once, stored, and the read retried once with the new one (ADR 0011)
+00:14 +32: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/auth_flow_test.dart: a signed-out user signs in and lands on Articles; the session is stored before it is used
+00:15 +33: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/auth_flow_test.dart: a signed-out user signs in and lands on Articles; the session is stored before it is used
+00:15 +34: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/auth_flow_test.dart: a signed-out user signs in and lands on Articles; the session is stored before it is used
+00:16 +35: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: dark: the Learn list meets the contrast, touch-target and labelling guidelines
+00:16 +36: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: dark: the Learn list meets the contrast, touch-target and labelling guidelines
+00:17 +37: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: dark: the Learn list meets the contrast, touch-target and labelling guidelines
+00:17 +38: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: opening records "started"; "Mark as complete" is confirmed, announced once with its XP, and shown as completed
+00:17 +39: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: opening records "started"; "Mark as complete" is confirmed, announced once with its XP, and shown as completed
+00:18 +40: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: opening records "started"; "Mark as complete" is confirmed, announced once with its XP, and shown as completed
+00:18 +41: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: a 1000-row list builds only its visible window
+00:18 +42: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: a 1000-row list builds only its visible window
+00:19 +43: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: offline, a completion is kept on the device and shown as waiting — then sent once its retry falls due
+00:19 +44: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: offline, a completion is kept on the device and shown as waiting — then sent once its retry falls due
+00:19 +45: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: offline, a completion is kept on the device and shown as waiting — then sent once its retry falls due
+00:19 +46: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: offline, a completion is kept on the device and shown as waiting — then sent once its retry falls due
+00:19 +47: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: offline, a completion is kept on the device and shown as waiting — then sent once its retry falls due
+00:19 +48: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: offline, a completion is kept on the device and shown as waiting — then sent once its retry falls due
+00:19 +49: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: dark: Edit profile meets the contrast, touch-target and labelling guidelines
+00:19 +50: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: scrolling a long list stays responsive
+00:20 +51: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: scrolling a long list stays responsive
+00:20 +52: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: scrolling a long list stays responsive
+00:20 +53: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: signing out warns about unsynced updates; Cancel keeps them, confirming purges them
+00:20 +54: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: signing out warns about unsynced updates; Cancel keeps them, confirming purges them
+00:21 +55: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: signing out warns about unsynced updates; Cancel keeps them, confirming purges them
+00:21 +56: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: signing out warns about unsynced updates; Cancel keeps them, confirming purges them
+00:21 +57: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/progress_journey_test.dart: signing out warns about unsynced updates; Cancel keeps them, confirming purges them
+00:21 +58: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:21 +59: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +60: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +61: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +62: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +63: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +64: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +65: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +66: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +67: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +68: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +69: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +70: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +71: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:22 +72: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:23 +73: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:23 +74: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:23 +75: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/performance/articles_scroll_smoke_test.dart: the visible window stays bounded after scrolling
+00:23 +76: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/network/api_error_mapper_test.dart: a response is judged by its envelope code AUTH_SESSION_EXPIRED
+00:23 +77: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +78: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +79: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +80: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +81: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +82: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +83: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +84: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +85: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +86: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +87: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +88: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +89: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +90: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +91: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +92: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +93: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +94: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +95: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +96: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +97: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +98: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +99: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +100: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:23 +101: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +102: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +103: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +104: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +105: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +106: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +107: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +108: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +109: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +110: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +111: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +112: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +113: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +114: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: light: registration meets the contrast, touch-target and labelling guidelines
+00:24 +115: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: the Learn list at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:24 +116: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: the Learn list at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:24 +117: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/network/api_interceptors_test.dart: every attempt — the refresh and the retry too — carries its own request id (ADR 0011, C2)
+00:25 +118: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +119: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +120: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +121: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +122: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +123: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +124: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +125: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a Learn module at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +126: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Profile at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:25 +127: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Edit profile at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +128: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/network/auth_interceptor_test.dart: only protected requests carry the bearer, and only while signed in
+00:26 +129: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +130: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +131: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +132: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +133: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +134: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +135: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +136: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +137: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +138: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: Delete account at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +139: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/network/auth_interceptor_test.dart: an unavailable refresh (offline) keeps the credentials and fails the request with a retryable error (D17)
+00:26 +140: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +141: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +142: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +143: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +144: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +145: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +146: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +147: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +148: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +149: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +150: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +151: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +152: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +153: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +154: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +155: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: registration at 200% text on a 320 dp phone: no overflow, every action reachable (REQ-A11Y-005)
+00:26 +156: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +157: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +158: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +159: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +160: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +161: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +162: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +163: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +164: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +165: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +166: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +167: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +168: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +169: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +170: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +171: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +172: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +173: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +174: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +175: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +176: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +177: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +178: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +179: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +180: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +181: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: a module's title is a header, and its rows read as one sentence each (REQ-A11Y-008)
+00:27 +182: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/integration/learn_account_accessibility_test.dart: the loading skeletons announce themselves once, not their placeholder shapes
+00:28 +183: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SecureTokenStore the session is one value under one key, read back whole and removed on its own
+00:28 +184: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SecureTokenStore nothing stored reads as signed out, removing nothing
+00:28 +185: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SecureTokenStore a stored value that is not a session reads as signed out, and is removed (S9-D6)
+00:28 +186: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SecureTokenStore iOS releases it after the first unlock, to this device only; Android keeps the package defaults (ADR 0011)
+00:28 +187: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SessionTokens a TokenPair becomes a session that expires after the lifetimes the server gave, in UTC (ADR 0011, K1)
+00:28 +188: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SessionTokens anything else is refused, so it is never stored or sent
+00:28 +189: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SessionTokens a session never prints its tokens (REQ-FE-007)
+00:28 +190: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: SessionTokens it survives a JSON round trip and compares by value
+00:28 +191: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: ActiveSession restore loads the stored session before the app starts
+00:28 +192: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: ActiveSession sign-in stores the session before using it
+00:28 +193: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: ActiveSession a refreshed pair is kept only within the session it was refreshed for (S9-D10)
+00:28 +194: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: ActiveSession sign-out stops the token at once; a write under way is discarded, and the stored copy is removed after it (S9-D10)
+00:28 +195: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: ActiveSession a restore overtaken by a sign-in keeps the newer session
+00:28 +196: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: ActiveSession the session provider uses the store provider
+00:28 +197: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a failed read begins signed out and keeps the stored copy
+00:28 +198: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: the contrast helper matches known WCAG values black on white is 21:1
+00:28 +199: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: the contrast helper matches known WCAG values black on white is 21:1
+00:28 +200: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: the contrast helper matches known WCAG values black on white is 21:1
+00:28 +201: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +202: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +203: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +204: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +205: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +206: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +207: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +208: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +209: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +210: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +211: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +212: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +213: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +214: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +215: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +216: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/security/token_store_test.dart: storage failures (S9-D6) a refused refresh still ends the session and signals sign-out when the stored copy cannot be removed
+00:28 +217: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: light theme meets REQ-A11Y-002 primary on surface reaches 3:1 for meaningful non-text
+00:28 +218: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: light theme meets REQ-A11Y-002 error on surface reaches 3:1 for meaningful non-text
+00:28 +219: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: light theme meets REQ-A11Y-002 success on surface reaches 3:1 for meaningful non-text
+00:28 +220: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: light theme meets REQ-A11Y-002 warning on surface reaches 3:1 for meaningful non-text
+00:28 +221: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: light theme meets REQ-A11Y-002 info on surface reaches 3:1 for meaningful non-text
+00:28 +222: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onPrimary on primary reaches 4.5:1 for normal text
+00:28 +223: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onPrimaryContainer on primaryContainer reaches 4.5:1 for normal text
+00:28 +224: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onSecondary on secondary reaches 4.5:1 for normal text
+00:28 +225: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onBackground on background reaches 4.5:1 for normal text
+00:28 +226: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onSurface on surface reaches 4.5:1 for normal text
+00:28 +227: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onSurfaceVariant on surfaceVariant reaches 4.5:1 for normal text
+00:28 +228: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onSurfaceVariant on surface reaches 4.5:1 for normal text
+00:28 +229: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onError on error reaches 4.5:1 for normal text
+00:28 +230: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onSuccess on success reaches 4.5:1 for normal text
+00:28 +231: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onWarning on warning reaches 4.5:1 for normal text
+00:28 +232: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 onInfo on info reaches 4.5:1 for normal text
+00:28 +233: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 outline on surface reaches 3:1 for meaningful non-text
+00:28 +234: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 outline on background reaches 3:1 for meaningful non-text
+00:28 +235: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 primary on surface reaches 3:1 for meaningful non-text
+00:28 +236: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 error on surface reaches 3:1 for meaningful non-text
+00:28 +237: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 success on surface reaches 3:1 for meaningful non-text
+00:28 +238: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 warning on surface reaches 3:1 for meaningful non-text
+00:28 +239: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: dark theme meets REQ-A11Y-002 info on surface reaches 3:1 for meaningful non-text
+00:28 +240: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +241: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +242: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +243: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +244: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +245: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +246: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +247: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +248: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +249: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +250: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +251: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +252: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +253: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +254: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +255: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +256: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +257: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +258: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +259: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +260: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +261: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +262: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +263: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +264: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +265: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +266: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +267: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +268: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +269: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +270: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +271: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +272: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +273: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +274: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +275: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:29 +276: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light primary loading spinner reaches 3:1
+00:30 +277: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/articles_paging_test.dart: the first page is page 1 of 20, and keeps the server's has_next
+00:30 +278: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light secondary loading spinner reaches 3:1
+00:30 +279: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/articles_paging_test.dart: the next page is appended: loaded Articles stay, in order and as the same objects
+00:30 +280: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light tertiary loading spinner reaches 3:1
+00:30 +281: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light tertiary loading spinner reaches 3:1
+00:30 +282: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light tertiary loading spinner reaches 3:1
+00:30 +283: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light tertiary loading spinner reaches 3:1
+00:30 +284: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light tertiary loading spinner reaches 3:1
+00:30 +285: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/articles_paging_test.dart: a failed next page keeps every loaded Article and reports a user-safe, retryable failure
+00:30 +286: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light destructive loading spinner reaches 3:1
+00:30 +287: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light destructive loading spinner reaches 3:1
+00:30 +288: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light destructive loading spinner reaches 3:1
+00:30 +289: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/articles_paging_test.dart: cancellation (REQ-FE-010) disposing the controller cancels the page in flight, and nothing is written
+00:30 +290: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/articles_paging_test.dart: cancellation (REQ-FE-010) a purge on sign-out cancels the first load, and its late answer is dropped (REQ-CACHE-010)
+00:30 +291: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light loading is not rendered as disabled
+00:30 +292: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light loading is not rendered as disabled
+00:30 +293: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) light loading is not rendered as disabled
+00:31 +294: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) dark primary loading spinner reaches 3:1
+00:31 +295: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) dark secondary loading spinner reaches 3:1
+00:31 +296: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) dark tertiary loading spinner reaches 3:1
+00:31 +297: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) dark destructive loading spinner reaches 3:1
+00:31 +298: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/article_detail_controller_test.dart: starts in Initial, and loads through Loading to Success
+00:31 +299: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) dark loading is not rendered as disabled
+00:31 +300: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) dark loading is not rendered as disabled
+00:31 +301: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/core/theme/contrast_test.dart: composited AppButton states (REQ-A11Y-002, REQ-DS-003) dark loading is not rendered as disabled
+00:31 +302: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/article_detail_controller_test.dart: a retryable failure is offered again, and a retry can recover
+00:31 +303: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/article_detail_controller_test.dart: cancellation (REQ-FE-010) when nothing listens any more the controller is disposed, and its request cancelled
+00:31 +304: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/article_detail_controller_test.dart: cancellation (REQ-FE-010) an answer that arrives after disposal writes nothing
+00:31 +305: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/article_detail_controller_test.dart: cancellation (REQ-FE-010) a newer load supersedes the one in flight
+00:31 +306: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts are all 30, 3 of them omitted
+00:31 +307: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 12 parses, and rebuilds byte for byte
+00:31 +308: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 13 parses, and rebuilds byte for byte
+00:31 +309: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 14 parses, and rebuilds byte for byte
+00:31 +310: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 15 parses, and rebuilds byte for byte
+00:31 +311: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 16 parses, and rebuilds byte for byte
+00:31 +312: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 17 parses, and rebuilds byte for byte
+00:31 +313: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 18 parses, and rebuilds byte for byte
+00:31 +314: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 19 parses, and rebuilds byte for byte
+00:31 +315: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 20 parses, and rebuilds byte for byte
+00:31 +316: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 21 parses, and rebuilds byte for byte
+00:31 +317: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 21A parses, and rebuilds byte for byte
+00:31 +318: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 22 parses, and rebuilds byte for byte
+00:31 +319: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 23 parses, and rebuilds byte for byte
+00:31 +320: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 24 parses, and rebuilds byte for byte
+00:31 +321: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 25 parses, and rebuilds byte for byte
+00:31 +322: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 26 parses, and rebuilds byte for byte
+00:31 +323: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 27 parses, and rebuilds byte for byte
+00:31 +324: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 28 parses, and rebuilds byte for byte
+00:31 +325: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 29 parses, and rebuilds byte for byte
+00:31 +326: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 30 parses, and rebuilds byte for byte
+00:31 +327: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 31 parses, and rebuilds byte for byte
+00:31 +328: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 31A parses, and rebuilds byte for byte
+00:31 +329: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 31B parses, and rebuilds byte for byte
+00:31 +330: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 31C parses, and rebuilds byte for byte
+00:31 +331: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 31D parses, and rebuilds byte for byte
+00:31 +332: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 32 parses, and rebuilds byte for byte
+00:32 +333: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 32A parses, and rebuilds byte for byte
+00:32 +334: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 33 parses, and rebuilds byte for byte
+00:32 +335: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 34 parses, and rebuilds byte for byte
+00:32 +336: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 35 parses, and rebuilds byte for byte
+00:32 +337: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts Article 15: italics, three markers and their notes
+00:32 +338: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts notes keep their own italics (Article 19, note 3)
+00:32 +339: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts an omitted Article is its omission note and nothing more (31, 31D, 32A)
+00:32 +340: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the committed Part III texts printed quotes are kept exactly: curly in 13, two apostrophes in 35
+00:32 +341: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the form, on synthetic fixtures every _ toggles italics, and empty runs are kept for the rebuild
+00:32 +342: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the form, on synthetic fixtures a marker inside italics stays italic, and rebuilds there
+00:32 +343: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the form, on synthetic fixtures a marker may repeat; a note body is words, never markers
+00:32 +344: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the form, on synthetic fixtures nothing is trimmed or normalised
+00:32 +345: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: the form, on synthetic fixtures a marker with a leading zero is printed text, not a marker
+00:32 +346: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed an empty text
+00:32 +347: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed an empty paragraph
+00:32 +348: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed unbalanced italics
+00:32 +349: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed unbalanced italics in a note
+00:32 +350: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed a marker without its note
+00:32 +351: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed a note without its marker
+00:32 +352: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed markers out of order
+00:32 +353: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed notes misnumbered
+00:32 +354: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed a separator with no notes
+00:32 +355: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed a trailing separator
+00:32 +356: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed a note not in the form
+00:32 +357: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed an empty note
+00:32 +358: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed a second separator
+00:32 +359: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/official_text_test.dart: text not in the form is refused, never half-parsed the committed texts never contain a marker the form would miss
+00:32 +360: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: a page is requested with its bounds and the bearer, and keeps the server's has_next
+00:32 +361: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: the default page is the first, 20 long (section 30.1)
+00:32 +362: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: a detail is requested by id and keeps its text and source
+00:32 +363: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: an id is sent as one path segment, whatever it holds
+00:32 +364: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: a missing Article is not found, and no retry can fix it (ADR 0007)
+00:32 +365: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives list: 429
+00:32 +366: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives detail: 429
+00:32 +367: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives list: 503
+00:32 +368: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives detail: 503
+00:32 +369: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives list: 500
+00:32 +370: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives detail: 500
+00:32 +371: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives list: 400
+00:32 +372: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives detail: 400
+00:32 +373: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives list: timeout
+00:32 +374: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives detail: timeout
+00:32 +375: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/articles/remote_article_repository_test.dart: every failure leaves as the catalog error the shared mapper gives list: offline
+00:33 +376: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +377: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +378: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +379: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +380: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +381: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +382: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +383: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration posts the trimmed email and exact password with no bearer, and returns the new profile
+00:33 +384: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration a signed-in device still sends registration with no bearer (S9-D3)
+00:33 +385: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration 409 CONFLICT_EMAIL_ALREADY_REGISTERED is emailAlreadyRegistered, retryable with another email (K3)
+00:33 +386: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: registration 429 is rateLimited and 400 is validationFailed
+00:33 +387: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: the profile GET /auth/me carries the bearer and maps a null name as null
+00:33 +388: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: the profile PATCH sends only what changed and returns the stored profile
+00:33 +389: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: the profile a local created_at is internal
+00:33 +390: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: the profile an offset out of range is internal
+00:33 +391: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: the profile no email is internal
+00:33 +392: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: deletion (D6, D7) DELETE carries the bearer and the password, and returns the receipt
+00:33 +393: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: deletion (D6, D7) a wrong password is invalidCredentials: no refresh, and the session stays (S8-D5)
+00:33 +394: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: cancellation is unauthenticated: never a bearer, never a refresh (S9-D3)
+00:33 +395: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: cancellation is unauthenticated: never a bearer, never a refresh (S9-D3)
+00:33 +396: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_repository_test.dart: deletion (D6, D7) offline is offline: nothing was deleted, so retrying can help
+00:33 +397: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: the repository posts the trimmed email and exact password and returns the new session
+00:33 +398: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: the repository a 401 from cancellation is the wrong-credentials answer and is never refreshed, even with a session held
+00:33 +399: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: the repository 409 CONFLICT_INVALID_TRANSITION is invalidTransition
+00:33 +400: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: the repository 403 FORBIDDEN_ACCOUNT_DELETION_PENDING is accountDeletionPending
+00:33 +401: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: the repository 403 FORBIDDEN_ACCOUNT_DISABLED is accountDisabled
+00:33 +402: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: the repository 429 RATE_LIMITED is rateLimited
+00:33 +403: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: the repository a 200 that is not a token pair is internal, and nothing is kept
+00:33 +404: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_restore_test.dart: restoring through the auth controller success holds only the fresh tokens and signs in
+00:34 +405: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: the same account signing back in is never asked and keeps its own work
+00:34 +406: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: the same account signing back in is never asked and keeps its own work
+00:34 +407: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: the same account signing back in is never asked and keeps its own work
+00:34 +408: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: the same account signing back in is never asked and keeps its own work
+00:34 +409: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_test.dart: email  → emailMissing
+00:34 +410: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a different account is asked first, with both kinds of work counted, and no session is held while asking
+00:34 +411: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a different account is asked first, with both kinds of work counted, and no session is held while asking
+00:34 +412: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a different account is asked first, with both kinds of work counted, and no session is held while asking
+00:34 +413: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_test.dart: email   reader@example.tes… → fine
+00:34 +414: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +415: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +416: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +417: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +418: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +419: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +420: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +421: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +422: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +423: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +424: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +425: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a late write for the old account cannot recreate its purged rows
+00:34 +426: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_test.dart: email a@bbbbbbbbbbbbbbbbbb… → emailInvalid
+00:34 +427: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cancelling erases nothing, holds and stores nothing, and ends the new session on the server with its own token
+00:34 +428: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cancelling erases nothing, holds and stores nothing, and ends the new session on the server with its own token
+00:34 +429: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cancelling erases nothing, holds and stores nothing, and ends the new session on the server with its own token
+00:34 +430: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cancelling erases nothing, holds and stores nothing, and ends the new session on the server with its own token
+00:34 +431: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cancelling erases nothing, holds and stores nothing, and ends the new session on the server with its own token
+00:34 +432: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cancelling erases nothing, holds and stores nothing, and ends the new session on the server with its own token
+00:34 +433: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cancelling erases nothing, holds and stores nothing, and ends the new session on the server with its own token
+00:34 +434: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_test.dart: request bodies a profile update sends only what changed; an emptied name is an explicit null (S8-D3)
+00:34 +435: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: with no screen able to ask, the answer is "cancel", never "discard"
+00:34 +436: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: with no screen able to ask, the answer is "cancel", never "discard"
+00:34 +437: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: with no screen able to ask, the answer is "cancel", never "discard"
+00:34 +438: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: with no screen able to ask, the answer is "cancel", never "discard"
+00:34 +439: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: with no screen able to ask, the answer is "cancel", never "discard"
+00:34 +440: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: with no screen able to ask, the answer is "cancel", never "discard"
+00:34 +441: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: the asking screen going away answers "cancel"
+00:34 +442: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: a failed sign-in asks nothing and erases nothing
+00:34 +443: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cleanup that cannot run a purge that fails holds nothing, ends the new tokens and says to try again
+00:34 +444: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: cleanup that cannot run a count that fails holds nothing, ends the new tokens and says to try again
+00:34 +445: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/account_switch_test.dart: the warning names both kinds of work and the lost result recovery
+00:35 +446: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: startup (S10-D3; S9-D6) a valid session starts signed in
+00:35 +447: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: startup (S10-D3; S9-D6) an expired access token starts signed in
+00:35 +448: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: startup (S10-D3; S9-D6) an expired refresh token starts signed out, and is cleared from memory and storage so it is never sent
+00:35 +449: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: startup (S10-D3; S9-D6) an expired one that storage cannot remove still starts signed out, held nowhere in memory
+00:35 +450: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: startup (S10-D3; S9-D6) nothing stored, or a store that cannot be read, starts signed out and deletes nothing
+00:35 +451: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: sign-in a stored session signs in
+00:35 +452: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: sign-in one storage cannot keep is held for this run, still signed in (S9-D6)
+00:35 +453: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: sign-in a discarded one stays signed out (S10-D10)
+00:35 +454: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: sign-in a refused one stays signed out and throws its error
+00:35 +455: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: sign-out clears this device and purges user data whatever the server answers (D14; REQ-CACHE-010; S10-D4) 204
+00:35 +456: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_controller_test.dart: sign-out clears this device and purges user data whatever the server answers (D14; REQ-CACHE-010; S10-D4) 503
+00:35 +457: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +458: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +459: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +460: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +461: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +462: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +463: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +464: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:35 +465: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in sends the trimmed email and the exact password, with no bearer, and returns the session the server issued
+00:36 +466: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: 400 VALIDATION_FAILED is validationFailed, and never a refresh
+00:36 +467: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: 401 AUTH_INVALID_CREDENTIALS is invalidCredentials, and never a refresh
+00:36 +468: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: 403 FORBIDDEN_ACCOUNT_DISABLED is accountDisabled, and never a refresh
+00:36 +469: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: 403 FORBIDDEN_ACCOUNT_DELETION_PENDING is accountDeletionPending, and never a refresh
+00:36 +470: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: 429 RATE_LIMITED is rateLimited, and never a refresh
+00:36 +471: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: 500 INTERNAL_ERROR is internal, and never a refresh
+00:36 +472: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: 503 UPSTREAM_UNAVAILABLE is upstreamUnavailable, and never a refresh
+00:36 +473: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: a timeout is upstreamUnavailable, and never a refresh
+00:36 +474: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: offline is offline, and never a refresh
+00:36 +475: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: a 200 that is not a TokenPair is internal, and never a refresh
+00:36 +476: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-in: a 200 without an envelope is internal, and never a refresh
+00:36 +477: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/credentials_test.dart: the email is trimmed; the password is kept exactly as typed
+00:36 +478: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/credentials_test.dart: the email is trimmed; the password is kept exactly as typed
+00:36 +479: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/credentials_test.dart: the email is trimmed; the password is kept exactly as typed
+00:36 +480: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/credentials_test.dart: the email is trimmed; the password is kept exactly as typed
+00:36 +481: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/credentials_test.dart: the email is trimmed; the password is kept exactly as typed
+00:36 +482: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-out: offline is offline
+00:36 +483: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-out: offline is offline
+00:36 +484: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-out: offline is offline
+00:36 +485: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: sign-out: offline is offline
+00:36 +486: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/credentials_test.dart: credentials never print the email or the password
+00:36 +487: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: login is a path that never carries a bearer; logout is not (S9-D3)
+00:36 +488: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: the request bodies never print the password or the token
+00:36 +489: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/auth/auth_repository_test.dart: the app binds this repository
+00:36 +490: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/constitution/constitution_store_test.dart: documents are kept with their edition and read back unchanged
+00:37 +491: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/constitution/constitution_store_test.dart: reading positions are per user, the latest is "Continue reading", and purging a user removes only theirs
+00:37 +492: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/constitution/constitution_store_test.dart: the reader text size is remembered
+00:37 +493: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/constitution/constitution_store_test.dart: page labels never show a calculated printed page
+00:37 +494: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: starts Initial, shows Loading while asked, then Success
+00:37 +495: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: no served module is Empty, never Success([]) (REQ-UIX-009)
+00:37 +496: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: a offline failure is Error with its catalog message and retryability
+00:37 +497: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: a authSessionExpired failure is Error with its catalog message and retryability
+00:37 +498: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: the next page is appended in order, and a module already shown is never repeated
+00:37 +499: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: a failed next page keeps every loaded module and its retry loads the same page again
+00:37 +500: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: a next page is never asked for twice at once, nor past the last
+00:37 +501: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: a reload supersedes the request in flight, whose late answer is never written
+00:37 +502: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: disposal cancels the request in flight (REQ-FE-010)
+00:37 +503: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: one module loads to Success with the module as served
+00:37 +504: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/learn_controller_test.dart: one module a module the server does not serve is a non-retryable Error, so the screen offers the way back (A5)
+00:38 +505: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list asks for page and page_size with the bearer, and maps each item exactly as served
+00:38 +506: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list an empty page is an empty list, not an error
+00:38 +507: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list a null topic and position are kept null, never invented
+00:38 +508: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list a missing title key is internal: nothing malformed is shown
+00:38 +509: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list a null title is internal: nothing malformed is shown
+00:38 +510: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list an unknown status is internal: nothing malformed is shown
+00:38 +511: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list a count as text is internal: nothing malformed is shown
+00:38 +512: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list a negative count is internal: nothing malformed is shown
+00:38 +513: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list a local timestamp is internal: nothing malformed is shown
+00:38 +514: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list no meta is internal: nothing malformed is shown
+00:38 +515: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: the list a body that is not a JSON object is internal
+00:38 +516: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module maps the detail: source, linked Articles in served order, and a null objective and body kept null (P3)
+00:38 +517: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module an authored objective and body pass through untouched
+00:38 +518: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module the id is encoded into the path
+00:38 +519: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module 404 RESOURCE_NOT_FOUND is notFound, which no retry can fix (A5)
+00:38 +520: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module a source_id naming another source is internal
+00:38 +521: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module no articles key is internal
+00:38 +522: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module no objective key is internal
+00:38 +523: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module a linked Article without a title is internal
+00:38 +524: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: one module an effective date with a time is internal
+00:38 +525: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: failures map through the shared catalog offline is offline
+00:38 +526: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: failures map through the shared catalog 503 is upstreamUnavailable
+00:38 +527: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: failures map through the shared catalog 429 is rateLimited
+00:38 +528: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: failures map through the shared catalog 500 without an envelope is internal
+00:38 +529: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: failures map through the shared catalog a receive timeout is upstreamUnavailable
+00:38 +530: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/learn/remote_learn_repository_test.dart: a cancelled request ends in LearnRequestCancelled, never an error to show (REQ-FE-010)
+00:38 +531: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: deletion success drops the tokens at once, before any receipt is shown
+00:39 +532: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: deletion a controller disposed while the request is in flight still signs out fully when it succeeds
+00:39 +533: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: deletion a wrong password keeps the session exactly as it was
+00:39 +534: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: deletion an unavailable service keeps the session exactly as it was
+00:39 +535: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: deletion a rate limit keeps the session exactly as it was
+00:39 +536: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: late answers a profile that arrives after sign-out is never shown
+00:39 +537: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: late answers a profile save that answers after sign-out does not refill the next user's profile
+00:39 +538: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/account_session_test.dart: registration an account created but not signed in to is never registered again, and nothing is stored
+00:39 +539: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/local_data_lifecycle_test.dart: the sign-out warning counts queued progress and unanswered quiz attempts, and warns even when the count cannot be read
+00:39 +540: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/local_data_lifecycle_test.dart: signing out removes all of this user's pending work and nobody else's
+00:40 +541: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/local_data_lifecycle_test.dart: a deletion that succeeds removes all of the account's pending work, after its tokens are gone
+00:40 +542: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/local_data_lifecycle_test.dart: a deletion refused by a wrong password keeps the pending work and the session
+00:40 +543: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/local_data_lifecycle_test.dart: a deletion refused by an unavailable service keeps the pending work and the session
+00:40 +544: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/profile/local_data_lifecycle_test.dart: a session that ends without sign-out keeps the work for the same user
+00:40 +545: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: a new confirmation is announced once with its XP; the total is the server's, re-read, never summed here
+00:40 +546: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: a replayed answer is applied but never announced or counted
+00:40 +547: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: a delayed summary never replaces a newer one
+00:40 +548: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: a stale read never undoes a completion already confirmed
+00:40 +549: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: a queued event shows as waiting, never as confirmed
+00:40 +550: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: answers that arrive after the account changed are not applied for the new one
+00:40 +551: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: a record that began before sign-out never lands after it
+00:41 +552: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: without a session nothing is queued or sent
+00:41 +553: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_controller_test.dart: failed events can be retried or discarded by their owner
+00:41 +554: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_queue_store_test.dart: an event is written once with its key and exact body, and survives a restart unchanged
+00:41 +555: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_queue_store_test.dart: two events never share a key or an event id
+00:41 +556: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_queue_store_test.dart: a row is only ever seen for the user who queued it
+00:42 +557: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a confirmed event is sent with its stored key and body, then removed
+00:42 +558: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_queue_store_test.dart: a postponed event is not due before its time; a failed one never is until the owner retries
+00:42 +559: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: an answer that never arrived is sent again with the same key and the same body, even after a restart
+00:43 +560: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_queue_store_test.dart: discarding removes only the failed events
+00:43 +561: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: two drains at once never send concurrently, and nothing is sent twice
+00:44 +562: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_queue_store_test.dart: purging an owner removes everything they queued, and nobody else's
+00:44 +563: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a transient failure backs off exponentially, stops the drain, and gives up after the cap — shown, never retried forever
+00:44 +564: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a transient failure backs off exponentially, stops the drain, and gives up after the cap — shown, never retried forever
+00:44 +565: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a transient failure backs off exponentially, stops the drain, and gives up after the cap — shown, never retried forever
+00:44 +566: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a transient failure backs off exponentially, stops the drain, and gives up after the cap — shown, never retried forever
+00:44 +567: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a transient failure backs off exponentially, stops the drain, and gives up after the cap — shown, never retried forever
+00:44 +568: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a transient failure backs off exponentially, stops the drain, and gives up after the cap — shown, never retried forever
+00:44 +569: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a 429 waits for the server's Retry-After before anything is sent
+00:44 +570: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a 429 waits for the server's Retry-After before anything is sent
+00:44 +571: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a 429 waits for the server's Retry-After before anything is sent
+00:44 +572: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a 429 waits for the server's Retry-After before anything is sent
+00:44 +573: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a 429 waits for the server's Retry-After before anything is sent
+00:44 +574: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a 429 waits for the server's Retry-After before anything is sent
+00:44 +575: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: the exact request: the quiz version and canonical answers, one key
+00:44 +576: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: the exact request: the quiz version and canonical answers, one key
+00:45 +577: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: "Sync now" does bring an ordinary backoff forward
+00:45 +578: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: nothing is submitted until every question is answered
+00:45 +579: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: a refused event is never resent automatically, and a retry keeps its key and body
+00:45 +580: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a double tap makes one request
+00:45 +581: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_throttle_test.dart: the server's Retry-After is kept with the attempt: after a restart "Send again" still waits for it, then repeats the same key and body
+00:45 +582: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_throttle_test.dart: the server's Retry-After is kept with the attempt: after a restart "Send again" still waits for it, then repeats the same key and body
+00:45 +583: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_throttle_test.dart: the server's Retry-After is kept with the attempt: after a restart "Send again" still waits for it, then repeats the same key and body
+00:45 +584: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_throttle_test.dart: the server's Retry-After is kept with the attempt: after a restart "Send again" still waits for it, then repeats the same key and body
+00:45 +585: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_throttle_test.dart: the server's Retry-After is kept with the attempt: after a restart "Send again" still waits for it, then repeats the same key and body
+00:45 +586: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:45 +587: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:45 +588: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:45 +589: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:45 +590: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:45 +591: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:46 +592: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:46 +593: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a changed quiz is explained; reloading is the user's choice, and nothing is kept
+00:46 +594: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: another user's events are never sent, and a switch mid-drain stops it at once
+00:46 +595: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/progress/progress_sync_test.dart: another user's events are never sent, and a switch mid-drain stops it at once
+00:46 +596: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a key conflict is shown as such; a new attempt has a new key only when the user starts one
+00:46 +597: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a key conflict is shown as such; a new attempt has a new key only when the user starts one
+00:46 +598: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: an attempt whose outcome is unknown cannot be dropped: starting over keeps it, and the next send repeats its key and body
+00:46 +599: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: killed after the server recorded the attempt but before the row was removed: reopening recovers the original result, not a second attempt
+00:46 +600: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a submission that began before sign-out stores and sends nothing
+00:46 +601: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a session that ended keeps the attempt for the same user
+00:47 +602: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a retake after a result is a new attempt with a new key, on the quiz as it is now
+00:47 +603: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a graded attempt re-reads XP from the server; nothing is added here
+00:47 +604: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a graded attempt re-reads XP from the server; nothing is added here
+00:47 +605: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a graded attempt re-reads XP from the server; nothing is added here
+00:47 +606: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a graded attempt re-reads XP from the server; nothing is added here
+00:47 +607: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/quiz/quiz_session_test.dart: a graded attempt re-reads XP from the server; nothing is added here
+00:47 +608: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/video_repository_test.dart: caption tracks and transcript segments are parsed
+00:47 +609: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/video_repository_test.dart: a video without a transcript is an empty list, not an error
+00:47 +610: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/video_repository_test.dart: a progress report carries a UTC sent_at and its own key
+00:47 +611: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/video_repository_test.dart: reports in a playback session carry its token and increasing sequence
+00:48 +612: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/watch_meter_test.dart: normal playback accrues; a report is due after 10 s
+00:48 +613: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/watch_meter_test.dart: a seek forward or back is not watching
+00:48 +614: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/watch_meter_test.dart: paused time and explicit jumps are not counted
+00:48 +615: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/unit/features/visual_learning/watch_meter_test.dart: a failed report puts its seconds back
+00:48 +616: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/account_restore_test.dart: a pending account is offered restoring, explained, and nothing is sent until it is confirmed
+00:51 +617: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/account_switch_dialog_test.dart: signing in as another account asks first; Cancel keeps the work and says so, and nothing is held
+00:52 +618: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/ai_teacher_screens_test.dart: an answer shows its sources, the AI notice and a report control
+00:53 +619: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/ai_teacher_screens_test.dart: an answer shows its sources, the AI notice and a report control
+00:53 +620: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/ai_teacher_screens_test.dart: an answer shows its sources, the AI notice and a report control
+00:54 +621: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/ai_upload_confirmation_test.dart: the dialog names the file and cancel uploads nothing
+00:54 +622: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/account_switch_dialog_test.dart: confirming discards the other account's work, then signs in
+00:54 +623: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/account_restore_test.dart: a rate limit keeps the offer, with the catalog message
+00:54 +624: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/ai_teacher_screens_test.dart: a saved conversation is listed and reopened with its sources
+00:54 +625: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/ai_teacher_screens_test.dart: a saved conversation is listed and reopened with its sources
+00:55 +626: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/ai_teacher_screens_test.dart: a saved conversation is listed and reopened with its sources
+00:55 +627: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/account_restore_test.dart: an ambiguous offline answer can be retried; finding the account already restored, the retry signs in
+00:56 +628: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/account_restore_test.dart: an ambiguous offline answer can be retried; finding the account already restored, the retry signs in
+00:56 +629: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:56 +630: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:56 +631: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:56 +632: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:57 +633: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:57 +634: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:57 +635: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:58 +636: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:58 +637: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:58 +638: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:59 +639: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:59 +640: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the Amendments section lists the Acts in number order and says they are a separate collection
+00:59 +641: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_paging_test.dart: the first page fills the list with no footer while more is not yet needed
+00:59 +642: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_paging_test.dart: the first page fills the list with no footer while more is not yet needed
+01:00 +643: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_paging_test.dart: the first page fills the list with no footer while more is not yet needed
+01:00 +644: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_paging_test.dart: the first page fills the list with no footer while more is not yet needed
+01:00 +645: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: "Sign out" asks first, and Cancel keeps the session
+01:00 +646: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: "Sign out" asks first, and Cancel keeps the session
+01:01 +647: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: "Sign out" asks first, and Cancel keeps the session
+01:01 +648: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: "Sign out" asks first, and Cancel keeps the session
+01:01 +649: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: "Sign out" asks first, and Cancel keeps the session
+01:01 +650: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: "Sign out" asks first, and Cancel keeps the session
+01:01 +651: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the reader keeps the sections and the Statement of Objects and Reasons apart, shows the source and bookmarks the Act
+01:02 +652: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: the reader keeps the sections and the Statement of Objects and Reasons apart, shows the source and bookmarks the Act
+01:02 +653: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/app_test.dart: the component gallery (REQ-DS-006) scrolls through its sections without overflowing
+01:02 +654: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: confirming sends logout with the session, then signs out, forgets the user's data and shows sign-in (D14; REQ-CACHE-010)
+01:02 +655: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: confirming sends logout with the session, then signs out, forgets the user's data and shows sign-in (D14; REQ-CACHE-010)
+01:02 +656: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_sign_out_test.dart: confirming sends logout with the session, then signs out, forgets the user's data and shows sign-in (D14; REQ-CACHE-010)
+01:02 +657: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/amendment_screens_test.dart: a scanned Act says its text was read from the page images and no date is invented
+01:03 +658: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_paging_test.dart: a failed page keeps every row and offers "Try again" inline, which loads it (REQ-ERR-003)
+01:03 +659: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_paging_test.dart: a failed page keeps every row and offers "Try again" inline, which loads it (REQ-ERR-003)
+01:03 +660: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_paging_test.dart: a failed page keeps every row and offers "Try again" inline, which loads it (REQ-ERR-003)
+01:04 +661: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: Loading shows a skeleton, not a spinner (REQ-UIX-008)
+01:04 +662: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: Loading shows a skeleton, not a spinner (REQ-UIX-008)
+01:04 +663: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: Loading shows a skeleton, not a spinner (REQ-UIX-008)
+01:04 +664: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: Loading shows a skeleton, not a spinner (REQ-UIX-008)
+01:05 +665: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: Initial renders nothing; Loading is a skeleton in the final layout, not a spinner (REQ-UIX-008)
+01:05 +666: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: Initial renders nothing; Loading is a skeleton in the final layout, not a spinner (REQ-UIX-008)
+01:05 +667: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: Initial renders nothing; Loading is a skeleton in the final layout, not a spinner (REQ-UIX-008)
+01:05 +668: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: Initial renders nothing; Loading is a skeleton in the final layout, not a spinner (REQ-UIX-008)
+01:05 +669: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: Initial renders nothing; Loading is a skeleton in the final layout, not a spinner (REQ-UIX-008)
+01:05 +670: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: Initial renders nothing; Loading is a skeleton in the final layout, not a spinner (REQ-UIX-008)
+01:05 +671: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: Initial renders nothing; Loading is a skeleton in the final layout, not a spinner (REQ-UIX-008)
+01:06 +672: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppButton meets the 48 dp touch target (REQ-A11Y-003)
+01:06 +673: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppButton meets the 48 dp touch target (REQ-A11Y-003)
+01:06 +674: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppButton meets the 48 dp touch target (REQ-A11Y-003)
+01:06 +675: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppButton meets the 48 dp touch target (REQ-A11Y-003)
+01:06 +676: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: a non-retryable error REQUIRES a next action: "Sign in", which ends the session and leads to sign-in (ADR 0007)
+01:06 +677: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppButton an enabled button is one node with a tap action
+01:07 +678: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppButton an enabled button is one node with a tap action
+01:07 +679: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppButton an enabled button is one node with a tap action
+01:07 +680: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppButton an enabled button is one node with a tap action
+01:07 +681: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppButton an enabled button is one node with a tap action
+01:07 +682: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppButton an enabled button is one node with a tap action
+01:07 +683: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppButton an enabled button is one node with a tap action
+01:07 +684: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: a retryable failure offers "Try again", which loads again (REQ-ERR-003)
+01:07 +685: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppButton loading and disabled both stay non-interactive to assistive technology
+01:07 +686: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: the empty state survives 200% text scale (REQ-A11Y-005)
+01:07 +687: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: the empty state survives 200% text scale (REQ-A11Y-005)
+01:07 +688: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +689: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +690: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +691: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +692: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +693: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +694: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +695: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +696: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +697: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +698: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +699: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +700: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +701: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +702: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +703: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +704: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: an Article that is not served offers "Back to Articles", never "Try again", and goes back to the list (ADR 0007)
+01:07 +705: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/articles_screen_test.dart: the list is builder-based, not a full materialisation (REQ-PERF-002)
+01:08 +706: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppChip a tappable chip has a tap action, activated once, and keeps its selected state
+01:08 +707: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/control_semantics_test.dart: AppChip a tappable chip has a tap action, activated once, and keeps its selected state
+01:08 +708: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: the title, reference, badge and source read sensibly to a screen reader (REQ-A11Y-004)
+01:08 +709: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: the title, reference, badge and source read sensibly to a screen reader (REQ-A11Y-004)
+01:08 +710: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: the title, reference, badge and source read sensibly to a screen reader (REQ-A11Y-004)
+01:08 +711: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: the title, reference, badge and source read sensibly to a screen reader (REQ-A11Y-004)
+01:08 +712: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: the title, reference, badge and source read sensibly to a screen reader (REQ-A11Y-004)
+01:08 +713: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/article_detail_screen_test.dart: the title, reference, badge and source read sensibly to a screen reader (REQ-A11Y-004)
+01:08 +714: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField shows its label, helper and error
+01:08 +715: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField shows its label, helper and error
+01:08 +716: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField shows its label, helper and error
+01:08 +717: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField shows its label, helper and error
+01:08 +718: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField shows its label, helper and error
+01:08 +719: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField reports changes
+01:09 +720: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField passes autofill hints, the keyboard action and the credential switches to its field (F12)
+01:09 +721: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField submits from the keyboard action
+01:09 +722: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: AppTextField an interactive suffix is exactly 48 dp, leaving the text the rest of the row
+01:09 +723: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/controls_test.dart: both themes render every component dark theme (REQ-UIX-013)
+01:09 +724: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/feedback_test.dart: AppCitationList shows the Article and version
+01:09 +725: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/components/feedback_test.dart: AppCitationList shows the Article and version
+01:10 +726: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:10 +727: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:10 +728: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:10 +729: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:10 +730: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:10 +731: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +732: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +733: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +734: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +735: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +736: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +737: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +738: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +739: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +740: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +741: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +742: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +743: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:11 +744: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:12 +745: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:12 +746: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:12 +747: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:12 +748: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:12 +749: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:13 +750: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:13 +751: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:13 +752: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:13 +753: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:14 +754: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:16 +755: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:16 +756: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:16 +757: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:16 +758: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:17 +759: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: Learn leads to the Constitution hub: the Preamble, then the Parts, Schedules, Appendices and Amendments as searchable cards
+01:17 +760: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/home_screen_test.dart: Explore opens each module in its tab, and Home keeps its place
+01:17 +761: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: no served module is the empty state, and "Check again" asks again
+01:18 +762: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: a Part lists its contents, and an Article opens in the reader with official text, source and explanation kept apart
+01:18 +763: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: a Part lists its contents, and an Article opens in the reader with official text, source and explanation kept apart
+01:18 +764: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: a Part lists its contents, and an Article opens in the reader with official text, source and explanation kept apart
+01:19 +765: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/official_text_view_test.dart: every committed Article renders each printed paragraph and note, character for character
+01:19 +766: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/official_text_view_test.dart: every committed Article renders each printed paragraph and note, character for character
+01:19 +767: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: a session the server will not refresh ends: the stored session is cleared and sign-in shows (ADR 0011, D17)
+01:20 +768: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: a session the server will not refresh ends: the stored session is cleared and sign-in shows (ADR 0011, D17)
+01:20 +769: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: an Article with no reviewed explanation says so, and printed page numbers appear only where printed
+01:20 +770: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: an Article with no reviewed explanation says so, and printed page numbers appear only where printed
+01:20 +771: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: an Article with no reviewed explanation says so, and printed page numbers appear only where printed
+01:20 +772: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: an Article with no reviewed explanation says so, and printed page numbers appear only where printed
+01:20 +773: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: an Article with no reviewed explanation says so, and printed page numbers appear only where printed
+01:20 +774: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: an Article with no reviewed explanation says so, and printed page numbers appear only where printed
+01:20 +775: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/home_screen_test.dart: dark: Home meets the touch-target, labelling and contrast guidelines
+01:20 +776: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/home_screen_test.dart: dark: Home meets the touch-target, labelling and contrast guidelines
+01:20 +777: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/home_screen_test.dart: dark: Home meets the touch-target, labelling and contrast guidelines
+01:20 +778: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: a failed next page keeps the loaded rows, and its retry adds the next page once, with no duplicate
+01:20 +779: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: a failed next page keeps the loaded rows, and its retry adds the next page once, with no duplicate
+01:20 +780: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: a failed next page keeps the loaded rows, and its retry adds the next page once, with no duplicate
+01:20 +781: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: an omitted Article shows the omission and the source note, no invented text, no pending explanation and no "Mark as complete"
+01:21 +782: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/home_screen_test.dart: light: Home meets the touch-target, labelling and contrast guidelines
+01:21 +783: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: a module shows its title, linked Articles in served order and its source, and nothing for a null objective or body (P3)
+01:21 +784: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: a module shows its title, linked Articles in served order and its source, and nothing for a null objective or body (P3)
+01:21 +785: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: searching "21" lists Article 21 first and 21A after it, marked as another Article with that number
+01:21 +786: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: an authored objective and body are shown exactly as served
+01:22 +787: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/learn_screens_test.dart: an authored objective and body are shown exactly as served
+01:22 +788: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: offline, a read Article comes from the device copy with its edition named
+01:22 +789: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/constitution_screens_test.dart: offline, a read Article comes from the device copy with its edition named
+01:22 +790: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/offline_messages_test.dart: Articles, nothing loaded: connect and try again, with "Try again" that loads the list
+01:23 +791: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/offline_messages_test.dart: Articles, nothing loaded: connect and try again, with "Try again" that loads the list
+01:23 +792: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/offline_messages_test.dart: Articles, nothing loaded: connect and try again, with "Try again" that loads the list
+01:24 +793: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/offline_messages_test.dart: Articles, nothing loaded: connect and try again, with "Try again" that loads the list
+01:24 +794: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/offline_messages_test.dart: Articles, nothing loaded: connect and try again, with "Try again" that loads the list
+01:24 +795: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_export_test.dart: the export is saved as a dated JSON file and the user is told where
+01:24 +796: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_export_test.dart: the export is saved as a dated JSON file and the user is told where
+01:25 +797: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_export_test.dart: the export is saved as a dated JSON file and the user is told where
+01:25 +798: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_export_test.dart: the export is saved as a dated JSON file and the user is told where
+01:25 +799: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: Profile shows the account as served: name, email, time zone and the date it was created, never an id
+01:26 +800: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: Profile shows the account as served: name, email, time zone and the date it was created, never an id
+01:26 +801: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: Profile shows the account as served: name, email, time zone and the date it was created, never an id
+01:27 +802: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: Profile shows the account as served: name, email, time zone and the date it was created, never an id
+01:27 +803: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: Profile shows the account as served: name, email, time zone and the date it was created, never an id
+01:28 +804: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/quiz_list_screen_test.dart: the next page is asked for once, on scrolling, and appended
+01:28 +805: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/quiz_list_screen_test.dart: the next page is asked for once, on scrolling, and appended
+01:29 +806: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/quiz_screen_test.dart: before submitting, nothing reveals an answer, and submit waits for every question
+01:30 +807: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/quiz_screen_test.dart: before submitting, nothing reveals an answer, and submit waits for every question
+01:30 +808: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/quiz_screen_test.dart: before submitting, nothing reveals an answer, and submit waits for every question
+01:31 +809: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: editing sends only what changed, then returns to Profile showing the saved profile
+01:31 +810: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: editing sends only what changed, then returns to Profile showing the saved profile
+01:31 +811: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: editing sends only what changed, then returns to Profile showing the saved profile
+01:32 +812: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: editing sends only what changed, then returns to Profile showing the saved profile
+01:32 +813: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/register_screen_test.dart: problems show under their fields and nothing is sent
+01:32 +814: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/register_screen_test.dart: problems show under their fields and nothing is sent
+01:33 +815: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/register_screen_test.dart: problems show under their fields and nothing is sent
+01:33 +816: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/register_screen_test.dart: problems show under their fields and nothing is sent
+01:33 +817: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/quiz_screen_test.dart: a double tap on submit sends one request
+01:34 +818: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: deletion is two taps from Profile and names what is deleted before anything is sent (REQ-ACC-002)
+01:34 +819: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/register_screen_test.dart: a created account is signed in to with the same credentials, and the guard moves on to Articles
+01:34 +820: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/register_screen_test.dart: a created account is signed in to with the same credentials, and the guard moves on to Articles
+01:35 +821: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/register_screen_test.dart: a created account is signed in to with the same credentials, and the guard moves on to Articles
+01:35 +822: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_learn_screens_test.dart: a role shows its basis, powers, limits and its own scenarios
+01:35 +823: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_learn_screens_test.dart: a role shows its basis, powers, limits and its own scenarios
+01:36 +824: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_learn_screens_test.dart: a role shows its basis, powers, limits and its own scenarios
+01:36 +825: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_learn_screens_test.dart: a role shows its basis, powers, limits and its own scenarios
+01:36 +826: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_learn_screens_test.dart: a role shows its basis, powers, limits and its own scenarios
+01:37 +827: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_learn_screens_test.dart: a role shows its basis, powers, limits and its own scenarios
+01:37 +828: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_learn_screens_test.dart: a role shows its basis, powers, limits and its own scenarios
+01:37 +829: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:37 +830: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:38 +831: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:38 +832: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:38 +833: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:39 +834: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:39 +835: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:39 +836: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: a confirmed request sends the password once, shows the purge date, then ends the session here and clears every user's data
+01:39 +837: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_custom_decision_test.dart: no written decision unless the session offers it
+01:39 +838: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_custom_decision_test.dart: no written decision unless the session offers it
+01:40 +839: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_custom_decision_test.dart: no written decision unless the session offers it
+01:40 +840: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_custom_decision_test.dart: no written decision unless the session offers it
+01:40 +841: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/profile_screens_test.dart: the screen cannot be left while the request is in flight
+01:41 +842: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_custom_decision_test.dart: a written decision shows every clause and an explicit next step
+01:42 +843: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: a scenario runs to completion with sources, score and XP
+01:42 +844: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: a scenario runs to completion with sources, score and XP
+01:43 +845: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: a scenario runs to completion with sources, score and XP
+01:43 +846: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: a scenario runs to completion with sources, score and XP
+01:44 +847: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: a scenario runs to completion with sources, score and XP
+01:45 +848: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: a scenario runs to completion with sources, score and XP
+01:45 +849: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: a result shows the server status, questions and disclaimer
+01:45 +850: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: a result shows the server status, questions and disclaimer
+01:45 +851: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_accessibility_test.dart: the toggle shows and hides the password, says which it will do, and is exactly the 48 dp target
+01:46 +852: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: a lost answer is retried with the same key, not a new one
+01:46 +853: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: conditional is never shown as a bare status word
+01:46 +854: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_accessibility_test.dart: every control keeps the 48 dp target (REQ-A11Y-003)
+01:46 +855: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/role_play_screens_test.dart: no served scenario is the empty state
+01:46 +856: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: unknown is never shown as a bare status word
+01:46 +857: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: unknown is never shown as a bare status word
+01:46 +858: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: unknown is never shown as a bare status word
+01:46 +859: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: unknown is never shown as a bare status word
+01:46 +860: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a signed-out user sees the form (S10-D9)
+01:47 +861: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a signed-out user sees the form (S10-D9)
+01:47 +862: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a signed-out user sees the form (S10-D9)
+01:47 +863: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a signed-out user sees the form (S10-D9)
+01:47 +864: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a signed-out user sees the form (S10-D9)
+01:48 +865: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a signed-out user sees the form (S10-D9)
+01:48 +866: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a signed-out user sees the form (S10-D9)
+01:48 +867: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:48 +868: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:48 +869: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:48 +870: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:48 +871: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:48 +872: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:49 +873: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:49 +874: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/videos_screen_test.dart: a video shows duration, captions state, progress and its label
+01:49 +875: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a successful sign-in is stored, and the guard moves on to Articles
+01:49 +876: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: a citation opens the cited Article in the Learn reader
+01:50 +877: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: a citation opens the cited Article in the Learn reader
+01:50 +878: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: a citation opens the cited Article in the Learn reader
+01:50 +879: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: a citation opens the cited Article in the Learn reader
+01:50 +880: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/scenario_screens_test.dart: a citation opens the cited Article in the Learn reader
+01:50 +881: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: one retrying cannot fix offers "Use a different account", which clears the form and returns to email (S10-D10)
+01:51 +882: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: offline (S10-D6) shows the catalog message, word for word
+01:51 +883: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: deletion pending shows the catalog message, word for word
+01:51 +884: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: rate limited shows the catalog message, word for word
+01:51 +885: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: a sign-in discarded by a session change shows the internal error and stays here (S10-D10)
+01:51 +886: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: "next" on the email moves to the password, and "done" there signs in
+01:52 +887: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: leaving the screen cancels the sign-in in flight (REQ-FE-010)
+01:52 +888: C:/Users/Dell/OneDrive/Desktop/SEP_30/mobile/test/widget/sign_in_screen_test.dart: no error code reaches the screen, only its message (REQ-UIX-010; REQ-ERR-002)
+01:52 +889: All tests passed!
+exit 0
+== end 2026-11-01 14:23:15 IST

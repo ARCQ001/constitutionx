@@ -24,7 +24,7 @@ from scripts.part_iii.ledger import Checks as ArticleChecks
 from scripts.part_iii.ledger import LedgerEntry
 from scripts.part_iii.review import apply_reviews, plan_reviews
 from scripts.part_iii.source import EXPECTED_SHA256
-from scripts.part_v.artifact import whole_corpus, read_part_v_artifact
+from scripts.part_v.artifact import read_part_v_artifact, whole_corpus
 from scripts.part_v.load import apply_load as load_part_v
 from scripts.part_v.load import plan_load as plan_part_v
 from scripts.role_play import ledger as rp_ledger
