@@ -173,7 +173,27 @@ async def _articles(session, numbers: list[str]) -> list[Article]:  # type: igno
     return [found[n] for n in numbers]
 
 
-async def add(args: argparse.Namespace, database: Database, storage) -> int:  # type: ignore[no-untyped-def]
+async def _source(session, args: argparse.Namespace) -> ContentSource:  # type: ignore[no-untyped-def]
+    """One source row per (document, version): videos from the same source share it."""
+    source = await session.scalar(
+        select(ContentSource).where(
+            ContentSource.document == args.source_document, ContentSource.version == "1"
+        )
+    )
+    if source is None:
+        source = ContentSource(
+            authority=args.source_authority,
+            document=args.source_document,
+            version="1",
+            licence_note=args.licence_note,
+        )
+        session.add(source)
+        await session.flush()
+    return source  # type: ignore[no-any-return]
+
+
+def _checked_inputs(args: argparse.Namespace) -> Path:
+    """The video file, once the file, title, topic and language pass their checks."""
     source_file = Path(args.file)
     if not source_file.is_file() or source_file.suffix.lower() not in VIDEO_TYPES:
         raise Refused(f"the video file must exist and be one of {sorted(VIDEO_TYPES)}")
@@ -183,6 +203,11 @@ async def add(args: argparse.Namespace, database: Database, storage) -> int:  # 
         raise Refused("--topic must be lower-case words joined by hyphens, e.g. fundamental-rights")
     if args.language not in LANGUAGES:
         raise Refused(f"--language must be one of {sorted(LANGUAGES)}")
+    return source_file
+
+
+async def add(args: argparse.Namespace, database: Database, storage) -> int:  # type: ignore[no-untyped-def]
+    source_file = _checked_inputs(args)
     try:
         height, duration, _audio = hls.probe(source_file)
     except Exception as error:  # noqa: BLE001 — ffprobe failure, reported plainly
@@ -215,70 +240,68 @@ async def add(args: argparse.Namespace, database: Database, storage) -> int:  # 
     storage.put_file(master_key, source_file)
     caption_key = f"masters/{video_id}/v1/captions/{args.language}.vtt"
     storage.put_file(caption_key, Path(args.captions))
-    async with database.sessions() as session:
-        source = ContentSource(
-            authority=args.source_authority,
-            document=args.source_document,
-            version="1",
-            licence_note=args.licence_note,
-        )
-        session.add(source)
-        await session.flush()
-        session.add(
-            Video(
-                id=video_id,
-                title=args.title.strip(),
-                description=args.description.strip() or None,
-                topic=args.topic,
-                storage_provider=storage.provider,
-                storage_key=master_key,
-                hls_manifest_key=f"{prefix}/master.m3u8",
-                thumbnail_key=f"{prefix}/poster.jpg",
-                duration_seconds=max(1, round(duration)),
-                renditions=RenditionList(renditions=[]),
-                aspect_ratio=None,
-                size_bytes=source_file.stat().st_size,
-                checksum=digest,
-                default_language=args.language,
-                has_captions=True,
-                version="v1",
-                source_id=source.id,
-                processing_status=ProcessingStatus.UPLOADED,
-                verification_status=VerificationStatus.DRAFT,
-            )
-        )
-        await session.flush()
-        session.add(
-            VideoCaption(
-                video_id=video_id,
-                language=args.language,
-                format=CaptionFormat.VTT,
-                storage_key=caption_key,
-                is_auto_generated=False,
-                verification_status=VerificationStatus.DRAFT,
-            )
-        )
-        session.add(
-            VideoTranscript(
-                video_id=video_id,
-                language=args.language,
-                storage_key=None,
-                segments=TranscriptSegments.model_validate({"segments": segments}),
-                is_auto_generated=False,
-                verification_status=VerificationStatus.DRAFT,
-            )
-        )
-        for article in articles:
+    try:
+        async with database.sessions() as session:
+            source = await _source(session, args)
             session.add(
-                ContentRelation(
-                    from_type=ContentType.VIDEO,
-                    from_id=video_id,
-                    to_type=ContentType.ARTICLE,
-                    to_id=article.id,
-                    relation_type=RelationType.EXPLAINS,
+                Video(
+                    id=video_id,
+                    title=args.title.strip(),
+                    description=args.description.strip() or None,
+                    topic=args.topic,
+                    storage_provider=storage.provider,
+                    storage_key=master_key,
+                    hls_manifest_key=f"{prefix}/master.m3u8",
+                    thumbnail_key=f"{prefix}/poster.jpg",
+                    duration_seconds=max(1, round(duration)),
+                    renditions=RenditionList(renditions=[]),
+                    aspect_ratio=None,
+                    size_bytes=source_file.stat().st_size,
+                    checksum=digest,
+                    default_language=args.language,
+                    has_captions=True,
+                    version="v1",
+                    source_id=source.id,
+                    processing_status=ProcessingStatus.UPLOADED,
+                    verification_status=VerificationStatus.DRAFT,
                 )
             )
-        await session.commit()
+            await session.flush()
+            session.add(
+                VideoCaption(
+                    video_id=video_id,
+                    language=args.language,
+                    format=CaptionFormat.VTT,
+                    storage_key=caption_key,
+                    is_auto_generated=False,
+                    verification_status=VerificationStatus.DRAFT,
+                )
+            )
+            session.add(
+                VideoTranscript(
+                    video_id=video_id,
+                    language=args.language,
+                    storage_key=None,
+                    segments=TranscriptSegments.model_validate({"segments": segments}),
+                    is_auto_generated=False,
+                    verification_status=VerificationStatus.DRAFT,
+                )
+            )
+            for article in articles:
+                session.add(
+                    ContentRelation(
+                        from_type=ContentType.VIDEO,
+                        from_id=video_id,
+                        to_type=ContentType.ARTICLE,
+                        to_id=article.id,
+                        relation_type=RelationType.EXPLAINS,
+                    )
+                )
+            await session.commit()
+    except Exception:
+        # Nothing was recorded: remove the stored master and captions so no orphan stays.
+        storage.delete_prefix(f"masters/{video_id}/")
+        raise
     await _enqueue(video_id)
     say(f"added video {video_id} (draft); transcoding queued. Check with: status --id {video_id}")
     return 0
@@ -510,6 +533,10 @@ async def run(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Titles may be in Hindi; a Windows console's default code page cannot print them.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args = _arguments(argv)
     try:
         return asyncio.run(run(args))

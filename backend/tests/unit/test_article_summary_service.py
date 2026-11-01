@@ -142,6 +142,8 @@ def service(
 def test_clause_refs_are_top_level_numbers_in_order() -> None:
     assert clause_refs(TEXT_19) == ["(1)", "(2)", "(3)"]
     assert clause_refs("21. Protection of life.—No person shall ...") == []
+    # As the source prints Article 19(2): behind a footnote marker and an inserted-text bracket.
+    assert clause_refs("19. x.—(1) a\n[^4][(2) b\n(3) c") == ["(1)", "(2)", "(3)"]
 
 
 async def test_an_omitted_article_gets_its_status_and_no_model_call() -> None:
