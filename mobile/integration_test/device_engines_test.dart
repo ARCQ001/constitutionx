@@ -236,9 +236,10 @@ Future<void> _openScenarios(
 /// Types [query] into a library's search field and waits until [query] is listed.
 Future<void> _search(WidgetTester tester, String query) async {
   try {
+    // the served count: "53 available", or "1 of 53 shown" while an earlier query applies
     await _until(
       tester,
-      find.textContaining(' available'),
+      find.textContaining(RegExp(r'^\d+ (available|of \d+ shown)$')),
       timeout: const Duration(seconds: 45),
     );
   } on TestFailure {
@@ -248,6 +249,7 @@ Future<void> _search(WidgetTester tester, String query) async {
         .evaluate()
         .map((e) => (e.widget as Text).data)
         .whereType<String>()
+        .where((t) => RegExp(r'\d').hasMatch(t))
         .take(12)
         .join(' | ');
     throw TestFailure('no served count after 45 s; on screen: $shown');
@@ -534,12 +536,16 @@ Future<void> _openSession(WidgetTester tester, String title) async {
   await tester.tap(_item(title).first);
   await _waitFor(tester, () => _ready(tester) != null, 'the session to start');
   await _settle(tester);
-  if (!_completed(tester)) await _scrollTo(tester, find.text('The situation'));
+  if (!_completed(tester)) await _scrollTo(tester, _situationLabel);
 }
+
+/// The situation heading (shown in capitals since the 1 Nov restyle).
+Finder get _situationLabel =>
+    find.textContaining(RegExp(r'^the situation$', caseSensitive: false));
 
 /// Taps the first option of the current situation and waits until it is recorded.
 Future<void> _chooseFirst(WidgetTester tester, int stepsBefore) async {
-  final situation = find.text('The situation');
+  final situation = _situationLabel;
   await _scrollTo(tester, situation);
   final options = find.descendant(
     of: find.ancestor(of: situation, matching: find.byType(Column)).first,
