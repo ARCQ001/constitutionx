@@ -14,6 +14,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/components/app_card.dart';
 import '../../../shared/components/app_empty_state.dart';
 import '../../../shared/components/app_error_state.dart';
+import '../../../shared/components/app_library_filter.dart';
 import '../../../shared/components/app_list_tile.dart';
 import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/models/view_state.dart';
@@ -68,18 +69,7 @@ class _RolePlayListState extends ConsumerState<RolePlayListScreen> {
               ),
             ),
           ),
-          ViewSuccess(:final data) => ListView.builder(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            itemCount: data.length,
-            itemBuilder: (context, index) => Padding(
-              key: ValueKey<String>(data[index].id),
-              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-              child: RolePlayScenarioItem(
-                scenario: data[index],
-                onTap: () => context.push(AppRoutes.rolePlay(data[index].id)),
-              ),
-            ),
-          ),
+          ViewSuccess(:final data) => _RolePlayLibrary(scenarios: data),
           ViewEmpty() => AppEmptyState(
             icon: Icons.theater_comedy_outlined,
             title: 'No scenarios yet',
@@ -106,6 +96,74 @@ class _RolePlayListState extends ConsumerState<RolePlayListScreen> {
   }
 }
 
+/// The served scenarios with search and a role filter: the library holds dozens of
+/// scenarios across several roles.
+class _RolePlayLibrary extends StatefulWidget {
+  const _RolePlayLibrary({required this.scenarios});
+
+  final List<RolePlayScenario> scenarios;
+
+  @override
+  State<_RolePlayLibrary> createState() => _RolePlayLibraryState();
+}
+
+class _RolePlayLibraryState extends State<_RolePlayLibrary> {
+  String _query = '';
+  String? _role;
+
+  @override
+  Widget build(BuildContext context) {
+    final roles = {for (final s in widget.scenarios) s.roleName}.toList()
+      ..sort();
+    final shown = [
+      for (final s in widget.scenarios)
+        if ((_role == null || s.roleName == _role) &&
+            matchesQuery(_query, [s.title, s.roleName, s.description]))
+          s,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppLibraryFilter(
+          facets: roles,
+          selected: _role,
+          onFacet: (role) => setState(() => _role = role),
+          onQuery: (query) => setState(() => _query = query),
+          hint: 'Search scenarios, roles or topics',
+          shown: shown.length,
+          total: widget.scenarios.length,
+        ),
+        Expanded(
+          child: shown.isEmpty
+              ? const AppEmptyState(
+                  icon: Icons.search_off,
+                  title: 'No matching scenarios',
+                  message: 'Try another word or choose All roles.',
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    0,
+                    AppSpacing.md,
+                    AppSpacing.md,
+                  ),
+                  itemCount: shown.length,
+                  itemBuilder: (context, index) => Padding(
+                    key: ValueKey<String>(shown[index].id),
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                    child: RolePlayScenarioItem(
+                      scenario: shown[index],
+                      onTap: () =>
+                          context.push(AppRoutes.rolePlay(shown[index].id)),
+                    ),
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
 /// One scenario row, read as one sentence (REQ-A11Y-008).
 class RolePlayScenarioItem extends StatelessWidget {
   const RolePlayScenarioItem({required this.scenario, this.onTap, super.key});
@@ -122,8 +180,13 @@ class RolePlayScenarioItem extends StatelessWidget {
     return AppCard(
       padding: EdgeInsets.zero,
       child: AppListTile(
-        leading: const Icon(Icons.theater_comedy_outlined),
+        leading: CircleAvatar(
+          backgroundColor: facetTint(context, scenario.roleName),
+          foregroundColor: Theme.of(context).colorScheme.onSurface,
+          child: const Icon(Icons.theater_comedy_outlined, size: 20),
+        ),
         title: scenario.displayTitle,
+        subtitleMaxLines: 3,
         subtitle: subtitle,
         onTap: onTap,
         semanticLabel: '${scenario.displayTitle}, $subtitle',

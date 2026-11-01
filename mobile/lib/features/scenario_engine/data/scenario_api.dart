@@ -18,11 +18,27 @@ class ScenarioSummary {
     required this.id,
     required this.title,
     this.description,
+    this.category,
+    this.difficulty,
   });
 
   final String id;
   final String title;
   final String? description;
+
+  /// The served topic key, e.g. `arrest_and_detention`.
+  final String? category;
+
+  /// beginner | intermediate | advanced, when the scenario states one.
+  final String? difficulty;
+
+  /// The topic as words: `arrest_and_detention` → "Arrest and detention".
+  String? get topic {
+    final c = category;
+    if (c == null || c.isEmpty) return null;
+    final words = c.replaceAll('_', ' ');
+    return words[0].toUpperCase() + words.substring(1);
+  }
 }
 
 @immutable
@@ -177,6 +193,8 @@ class ScenarioApi {
             id: _s(_o(s)['id']),
             title: _sn(_o(s)['title']) ?? 'Scenario',
             description: _sn(_o(s)['description']),
+            category: _sn(_o(s)['category']),
+            difficulty: _sn(_o(s)['difficulty']),
           ),
       ],
     );

@@ -30,6 +30,8 @@ import 'package:constitutionx/main.dart' as app;
 import 'package:constitutionx/shared/components/app_button.dart';
 import 'package:constitutionx/shared/components/app_chip.dart';
 import 'package:constitutionx/shared/components/app_citation_list.dart';
+import 'package:constitutionx/shared/components/app_library_filter.dart';
+import 'package:constitutionx/shared/components/app_list_tile.dart';
 import 'package:constitutionx/shared/components/app_text_field.dart';
 import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:flutter/material.dart';
@@ -125,6 +127,22 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await _settle(tester);
 }
 
+/// Opens a library from its Home tile and confirms the library is showing: on a first
+/// visit "Continue learning" can grow while the tile is being scrolled to, moving the tile
+/// from under the tap, so a tap that did not open the library is made again.
+Future<void> _openLibrary(WidgetTester tester, String tile) async {
+  for (var attempt = 0; attempt < 3; attempt++) {
+    await _home(tester);
+    await _tapVisible(tester, find.text(tile));
+    final watch = Stopwatch()..start();
+    while (watch.elapsed < const Duration(seconds: 15)) {
+      if (find.byType(AppLibraryFilter).evaluate().isNotEmpty) return;
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+  throw TestFailure('the $tile library did not open from Home');
+}
+
 GoRouter _router(WidgetTester tester) =>
     GoRouter.of(tester.element(find.byType(Scaffold).first));
 
@@ -204,10 +222,39 @@ Future<String> _signInIfNeeded(WidgetTester tester) async {
   return 'signed in through the Sign in form (credentials file read once and deleted)';
 }
 
-Future<void> _openScenarios(WidgetTester tester) async {
-  await _home(tester);
-  await _tapVisible(tester, find.text('Real-life scenarios'));
-  await _until(tester, find.text(_arrestScenario));
+/// Opens the scenario library and narrows it with its search field to [title].
+Future<void> _openScenarios(
+  WidgetTester tester, [
+  String title = _arrestScenario,
+]) async {
+  await _openLibrary(tester, 'Real-life scenarios');
+  await _search(tester, title);
+}
+
+/// Types [query] into a library's search field and waits until [query] is listed.
+Future<void> _search(WidgetTester tester, String query) async {
+  await _until(
+    tester,
+    find.textContaining(' available'),
+    timeout: const Duration(seconds: 45),
+  );
+  _enter(tester, find.byType(TextField).first, query);
+  await tester.pump(const Duration(milliseconds: 300));
+  await _until(tester, _item(query));
+}
+
+/// A library row whose title contains [title] (not the search field showing the query).
+Finder _item(String title) => find.descendant(
+  of: find.byType(AppListTile),
+  matching: find.textContaining(title),
+);
+
+/// The served total the library shows: "53 available", or "1 of 53 shown" while searching.
+int _servedCount(WidgetTester tester) {
+  final label = find.textContaining(RegExp(r'^\d+ (available|of \d+ shown)$'));
+  _check(label.evaluate().isNotEmpty, 'no served count shown');
+  final words = (label.evaluate().first.widget as Text).data!.split(' ');
+  return int.parse(words.length == 2 ? words.first : words[2]);
 }
 
 void _enter(WidgetTester tester, Finder field, String text) {
@@ -219,17 +266,16 @@ void _enter(WidgetTester tester, Finder field, String text) {
 Finder get _explain => find.text('Explain the constitutional position');
 
 Future<String> _scenarioList(WidgetTester tester) async {
-  await _openScenarios(tester);
-  _check(
-    find.text(_pmScenario).evaluate().isNotEmpty,
-    'the PM scenario is not listed',
-  );
-  return 'both reviewed scenarios listed';
+  await _openScenarios(tester, _pmScenario);
+  final served = _servedCount(tester);
+  _check(served >= 50, 'only $served scenarios served');
+  await _search(tester, _arrestScenario);
+  return '$served scenarios served; search found the Article 22 and PM scenarios';
 }
 
 Future<String> _scenarioArticle22(WidgetTester tester) async {
   await _openScenarios(tester);
-  await tester.tap(find.text(_arrestScenario));
+  await tester.tap(_item(_arrestScenario).first);
   await _until(tester, find.text('Your situation'));
   await _settle(tester);
   _enter(tester, find.byType(TextField).first, _article22Input);
@@ -268,9 +314,48 @@ Future<String> _scenarioArticle22(WidgetTester tester) async {
       'second tap ignored while busy';
 }
 
+const _moneyBillScenario =
+    'Money Bill: where it starts and what the Council of States can do';
+const _moneyBillInput =
+    'Synthetic test case for an app check: a Money Bill was introduced first in '
+    'the Council of States, not the House of the People.';
+const _presidentRolePlay = "Bills on the President's desk";
+const _sarpanchRolePlay = 'Gram Sabha';
+
+/// A rule family added on 1 Nov (Article 109): the deterministic rules mark introducing a
+/// Money Bill in the Council of States as prohibited, and its citation opens that Article.
+Future<String> _scenarioNewFamily(WidgetTester tester) async {
+  await _openScenarios(tester, _moneyBillScenario);
+  await tester.tap(_item(_moneyBillScenario).first);
+  await _until(tester, find.text('Your situation'));
+  await _settle(tester);
+  _enter(tester, find.byType(TextField).first, _moneyBillInput);
+  await tester.pump();
+  final watch = Stopwatch()..start();
+  await _tapVisible(tester, _explain);
+  final chips = find.descendant(
+    of: find.byType(AppCitationList),
+    matching: find.byType(AppChip),
+  );
+  await _until(tester, chips, timeout: const Duration(seconds: 70));
+  final seconds = (watch.elapsedMilliseconds / 1000).toStringAsFixed(1);
+  final prohibited = find.textContaining('Prohibited').evaluate().length;
+  final cited = (chips.evaluate().first.widget as AppChip).label;
+  await _tapVisible(tester, chips.first);
+  final opened = await _citedArticle(tester);
+  _check(
+    cited.startsWith('Article $opened '),
+    'citation "$cited" opened Article $opened',
+  );
+  _router(tester).pop();
+  await _settle(tester);
+  return 'analysed in ${seconds}s; "Prohibited" shown $prohibited times; '
+      'citation "$cited" opened the reader on Article $opened with its text loaded';
+}
+
 Future<String> _scenarioPmClarification(WidgetTester tester) async {
-  await _openScenarios(tester);
-  await tester.tap(find.text(_pmScenario));
+  await _openScenarios(tester, _pmScenario);
+  await tester.tap(_item(_pmScenario).first);
   await _until(tester, find.text('Your situation'));
   await _settle(tester);
   _enter(tester, find.byType(TextField).first, _pmInput);
@@ -302,7 +387,7 @@ Future<String> _scenarioPmClarification(WidgetTester tester) async {
 
 Future<String> _scenarioOfflineRetry(WidgetTester tester) async {
   await _openScenarios(tester);
-  await tester.tap(find.text(_arrestScenario));
+  await tester.tap(_item(_arrestScenario).first);
   await _until(tester, find.text('Your situation'));
   await _settle(tester);
   _enter(tester, find.byType(TextField).first, _article22Input);
@@ -337,29 +422,28 @@ Future<String> _scenarioOfflineRetry(WidgetTester tester) async {
   return 'unreachable backend showed "$message"; the retry analysed the situation';
 }
 
-Future<void> _openRolePlay(WidgetTester tester) async {
-  await _home(tester);
-  await _tapVisible(tester, find.text('Role Play'));
-  await _until(tester, find.textContaining(_arrestRolePlay));
+Future<void> _openRolePlay(
+  WidgetTester tester, [
+  String title = _arrestRolePlay,
+]) async {
+  await _openLibrary(tester, 'Role Play');
+  await _search(tester, title);
 }
 
 Future<String> _rolePlayList(WidgetTester tester) async {
-  await _openRolePlay(tester);
-  _check(
-    find.textContaining(_pmRolePlay).evaluate().isNotEmpty,
-    'PM role play missing',
-  );
-  _check(
-    find.textContaining('Water from the village well').evaluate().isNotEmpty,
-    'well role play missing',
-  );
-  return 'three reviewed scenarios listed';
+  await _openRolePlay(tester, _pmRolePlay);
+  final served = _servedCount(tester);
+  _check(served >= 50, 'only $served role plays served');
+  for (final title in ['Water from the village well', _arrestRolePlay]) {
+    await _search(tester, title);
+  }
+  return '$served scenarios served; search found the arrest, well and PM scenarios';
 }
 
 Future<String> _roleProfiles(WidgetTester tester) async {
   await _openRolePlay(tester);
   await tester.tap(find.text('Learn the roles'));
-  await _until(tester, find.text('Prime Minister'));
+  await _scrollTo(tester, find.text('Prime Minister'));
   await tester.tap(find.text('Prime Minister'));
   await _until(tester, find.text('Constitutional basis'));
   await _scrollTo(tester, find.text('Powers and responsibilities'));
@@ -432,8 +516,8 @@ Future<void> _waitFor(
 }
 
 Future<void> _openSession(WidgetTester tester, String title) async {
-  await _openRolePlay(tester);
-  await tester.tap(find.textContaining(title).first);
+  await _openRolePlay(tester, title);
+  await tester.tap(_item(title).first);
   await _waitFor(tester, () => _ready(tester) != null, 'the session to start');
   await _settle(tester);
   if (!_completed(tester)) await _scrollTo(tester, find.text('The situation'));
@@ -551,6 +635,10 @@ void main() {
         'scenario_offline_retry',
         () => _scenarioOfflineRetry(tester),
       );
+      await _flow(
+        'scenario_new_family_money_bill',
+        () => _scenarioNewFamily(tester),
+      );
       await _flow('role_play_list', () => _rolePlayList(tester));
       await _flow('role_profiles', () => _roleProfiles(tester));
       await _flow('role_play_predefined', () => _rolePlayPredefined(tester));
@@ -558,6 +646,14 @@ void main() {
       await _flow(
         'role_play_pm_summary',
         () => _playToSummary(tester, _pmRolePlay),
+      );
+      await _flow(
+        'role_play_new_role_president',
+        () => _playToSummary(tester, _presidentRolePlay),
+      );
+      await _flow(
+        'role_play_new_role_sarpanch',
+        () => _playToSummary(tester, _sarpanchRolePlay),
       );
       File(_firstRunDone)
         ..createSync(recursive: true)

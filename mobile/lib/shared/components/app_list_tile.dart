@@ -24,6 +24,7 @@ class AppListTile extends StatelessWidget {
     this.trailing,
     this.onTap,
     this.semanticLabel,
+    this.subtitleMaxLines,
     super.key,
   });
 
@@ -36,6 +37,9 @@ class AppListTile extends StatelessWidget {
   /// Overrides what a screen reader announces, so a row reads as one sentence
   /// rather than a stream of fragments (REQ-A11Y-008).
   final String? semanticLabel;
+
+  /// Clamps a long subtitle in dense libraries; the full text stays on the detail screen.
+  final int? subtitleMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +89,10 @@ class AppListTile extends StatelessWidget {
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
                           subtitle!,
+                          maxLines: subtitleMaxLines,
+                          overflow: subtitleMaxLines == null
+                              ? null
+                              : TextOverflow.ellipsis,
                           style: AppTypography.bodySmall.copyWith(
                             color: colors.onSurfaceVariant,
                           ),

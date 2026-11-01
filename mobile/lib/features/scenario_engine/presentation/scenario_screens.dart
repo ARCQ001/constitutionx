@@ -21,6 +21,7 @@ import '../../../shared/components/app_card.dart';
 import '../../../shared/components/app_chip.dart';
 import '../../../shared/components/app_empty_state.dart';
 import '../../../shared/components/app_error_state.dart';
+import '../../../shared/components/app_library_filter.dart';
 import '../../../shared/components/app_list_tile.dart';
 import '../data/scenario_api.dart';
 import '../../constitution/presentation/learn_citations.dart';
@@ -60,27 +61,100 @@ class ScenarioListScreen extends ConsumerWidget {
                   actionLabel: 'Check again',
                   onAction: () => ref.invalidate(scenarioListProvider),
                 )
-              : ListView(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  children: [
-                    for (final s in items)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                        child: AppCard(
-                          padding: EdgeInsets.zero,
-                          child: AppListTile(
-                            leading: const Icon(Icons.gavel_outlined),
-                            title: s.title,
-                            subtitle: s.description ?? '',
-                            semanticLabel: s.title,
-                            onTap: () => context.push(AppRoutes.scenario(s.id)),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
+              : _ScenarioLibrary(items: items),
         ),
       ),
+    );
+  }
+}
+
+/// The served scenarios with search and a topic filter.
+class _ScenarioLibrary extends StatefulWidget {
+  const _ScenarioLibrary({required this.items});
+
+  final List<ScenarioSummary> items;
+
+  @override
+  State<_ScenarioLibrary> createState() => _ScenarioLibraryState();
+}
+
+class _ScenarioLibraryState extends State<_ScenarioLibrary> {
+  String _query = '';
+  String? _topic;
+
+  @override
+  Widget build(BuildContext context) {
+    final topics = {for (final s in widget.items) ?s.topic}.toList()..sort();
+    final shown = [
+      for (final s in widget.items)
+        if ((_topic == null || s.topic == _topic) &&
+            matchesQuery(_query, [s.title, s.description, s.topic]))
+          s,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppLibraryFilter(
+          facets: topics,
+          selected: _topic,
+          onFacet: (topic) => setState(() => _topic = topic),
+          onQuery: (query) => setState(() => _query = query),
+          hint: 'Search situations or topics',
+          shown: shown.length,
+          total: widget.items.length,
+        ),
+        Expanded(
+          child: shown.isEmpty
+              ? const AppEmptyState(
+                  icon: Icons.search_off,
+                  title: 'No matching scenarios',
+                  message: 'Try another word or choose All topics.',
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    0,
+                    AppSpacing.md,
+                    AppSpacing.md,
+                  ),
+                  itemCount: shown.length,
+                  itemBuilder: (context, index) {
+                    final s = shown[index];
+                    final label = [?s.topic, ?s.difficulty].join(' · ');
+                    return Padding(
+                      key: ValueKey<String>(s.id),
+                      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                      child: AppCard(
+                        padding: EdgeInsets.zero,
+                        child: AppListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: facetTint(
+                              context,
+                              s.topic ?? s.title,
+                            ),
+                            foregroundColor: Theme.of(
+                              context,
+                            ).colorScheme.onSurface,
+                            child: const Icon(Icons.gavel_outlined, size: 20),
+                          ),
+                          title: s.title,
+                          subtitleMaxLines: 3,
+                          subtitle: [
+                            if (label.isNotEmpty) label,
+                            ?s.description,
+                          ].join(' · '),
+                          semanticLabel: [
+                            s.title,
+                            if (label.isNotEmpty) label,
+                          ].join(', '),
+                          onTap: () => context.push(AppRoutes.scenario(s.id)),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 }
