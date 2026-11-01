@@ -44,6 +44,24 @@ sys.stderr.write(
     f"[demo target: database {db.database} port {db.port} (loopback); redis db 1 (loopback)]\n"
 )
 env = {**os.environ, **values}
+# Same-Wi-Fi (LAN) mode: start-demo.ps1 -Lan passes the laptop's LAN media address so signed
+# video URLs name an address the phone can reach. Only a private-network http address is
+# accepted; nothing else in .env.demo can be overridden from outside.
+lan_media = os.environ.get("CX_LAN_MEDIA_BASE_URL")
+if lan_media:
+    import ipaddress
+    import urllib.parse
+
+    parsed = urllib.parse.urlsplit(lan_media)
+    try:
+        private = ipaddress.ip_address(parsed.hostname or "").is_private
+    except ValueError:
+        private = False
+    if parsed.scheme != "http" or not private or parsed.path not in ("", "/"):
+        sys.stderr.write("run_with_demo_env refused: CX_LAN_MEDIA_BASE_URL is not a LAN address\n")
+        raise SystemExit(2)
+    env["MEDIA_CDN_BASE_URL"] = lan_media.rstrip("/")
+    sys.stderr.write(f"[LAN media base: {env['MEDIA_CDN_BASE_URL']}]\n")
 command = sys.argv[1:]
 command[0] = shutil.which(command[0]) or str(Path(command[0]).resolve())
 # the operator's own command line, run with the demo environment
