@@ -1,0 +1,3529 @@
+{
+ "format": 1,
+ "status": "agent-prepared under the owner's standing authorization of 1 Nov 2026; source-checked by the validator",
+ "scenarios": [
+  {
+   "scenario_key": "scn-citizenship-foreign-acquisition",
+   "origin": "ai_generated",
+   "title": "Indian citizen who takes another country's citizenship",
+   "description": "Describe a person who became, or was deemed, a citizen of India under the citizenship provisions in force at the commencement of the Constitution (Articles 5, 6 or 8) and who may since have taken the citizenship of another country. Only Articles 9 and 10 are evaluated. If the foreign citizenship was not acquired voluntarily (for example, it was conferred without the person's choice), Article 9 as written does not settle the question and this rule set cannot decide it: the result is 'unknown'. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "citizenship",
+   "difficulty": "beginner",
+   "initial_context": "Describe how the person became a citizen of India, whether they have since acquired the citizenship of another country, and whether that was their own choice.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "citizen_under_5_6_or_8",
+     "question": "Is the person's citizenship of India claimed under Article 5, 6 or 8 (citizenship at the commencement of the Constitution)?"
+    },
+    {
+     "key": "acquired_foreign_citizenship",
+     "question": "Has the person acquired the citizenship of a foreign State?"
+    },
+    {
+     "key": "acquisition_voluntary",
+     "question": "Did the person acquire that foreign citizenship voluntarily?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "foreign-voluntary-prohibited",
+     "action": "Treating the person as a citizen of India by virtue of Article 5, 6 or 8",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizen_under_5_6_or_8",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "acquired_foreign_citizenship",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "acquisition_voluntary",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "citizen_under_5_6_or_8",
+      "acquired_foreign_citizenship",
+      "acquisition_voluntary"
+     ],
+     "explanation": "Paraphrase: under Article 9, a person who has voluntarily acquired the citizenship of a foreign State is not a citizen of India by virtue of Article 5, and is not deemed one by virtue of Article 6 or 8.",
+     "quotes": [
+      "No person shall be a citizen of India by virtue of article 5, or be deemed to be a citizen of India by virtue of article 6 or article 8, if he has voluntarily acquired the citizenship of any foreign State"
+     ],
+     "references": [
+      {
+       "article_number": "9",
+       "clause": null,
+       "pdf_page": 36,
+       "printed_page": 5
+      }
+     ]
+    },
+    {
+     "rule_key": "continue-citizen-conditional",
+     "action": "The person continuing to be a citizen of India",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizen_under_5_6_or_8",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "acquired_foreign_citizenship",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "citizen_under_5_6_or_8",
+      "acquired_foreign_citizenship"
+     ],
+     "explanation": "Paraphrase: under Article 10, a person who is or is deemed to be a citizen under the provisions of Part II continues to be a citizen, but that continuance is subject to any law Parliament makes. No foreign citizenship was acquired, so Article 9 does not apply on these facts.",
+     "quotes": [
+      "shall, subject to the provisions of any law that may be made by Parliament, continue to be such citizen"
+     ],
+     "references": [
+      {
+       "article_number": "10",
+       "clause": null,
+       "pdf_page": 36,
+       "printed_page": 5
+      }
+     ],
+     "conditions_needed": [
+      "the continuance is subject to the provisions of any law made by Parliament (Article 10); Parliament's power over acquisition and termination of citizenship (Article 11) and any such law have not been evaluated"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-citizenship-at-commencement",
+   "origin": "ai_generated",
+   "title": "Citizenship at the commencement of the Constitution (domicile test)",
+   "description": "Describe a person living in India when the Constitution commenced (26 January 1950). Only Article 5 (domicile plus birth, parentage or five years' residence) and Article 7 (migration to Pakistan after 1 March 1947, and its proviso for return under a resettlement permit) are evaluated. Article 6, Article 8 and Article 9 are not evaluated here; the person's later citizenship under Parliament's law is not assessed. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "citizenship",
+   "difficulty": "intermediate",
+   "initial_context": "Describe where the person was domiciled at the commencement of the Constitution, where they and their parents were born, how long they had lived in India, and whether they migrated to Pakistan after 1 March 1947 (and came back under a permit).",
+   "version": "1",
+   "facts": [
+    {
+     "key": "domiciled_in_india",
+     "question": "Did the person have their domicile in the territory of India at the commencement of the Constitution?"
+    },
+    {
+     "key": "born_in_india",
+     "question": "Was the person born in the territory of India?"
+    },
+    {
+     "key": "parent_born_in_india",
+     "question": "Was either of the person's parents born in the territory of India?"
+    },
+    {
+     "key": "resident_five_years",
+     "question": "Had the person been ordinarily resident in the territory of India for at least five years immediately before the commencement?"
+    },
+    {
+     "key": "migrated_to_pakistan",
+     "question": "Did the person migrate from the territory of India to the territory now included in Pakistan after 1 March 1947?"
+    },
+    {
+     "key": "returned_under_permit",
+     "question": "Did the person return to the territory of India under a permit for resettlement or permanent return issued under a law?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "migrant-prohibited",
+     "action": "Deeming the person a citizen of India at the commencement under Article 5 or 6",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "migrated_to_pakistan",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "returned_under_permit",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "migrated_to_pakistan",
+      "returned_under_permit"
+     ],
+     "explanation": "Paraphrase: under Article 7, despite Articles 5 and 6, a person who migrated from India to the territory now in Pakistan after 1 March 1947 is not deemed a citizen of India (unless the proviso on return under a permit applies, which on these facts it does not).",
+     "quotes": [
+      "a person who has after the first day of March, 1947, migrated from the territory of India to the territory now included in Pakistan shall not be deemed to be a citizen of India"
+     ],
+     "references": [
+      {
+       "article_number": "7",
+       "clause": null,
+       "pdf_page": 35,
+       "printed_page": 4
+      }
+     ]
+    },
+    {
+     "rule_key": "returned-permit-conditional",
+     "action": "Treating the returned person as a citizen of India",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "migrated_to_pakistan",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "returned_under_permit",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "migrated_to_pakistan",
+      "returned_under_permit"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 7, the bar does not apply to a person who returned under a permit for resettlement or permanent return; such a person is treated, for clause (b) of Article 6, as having migrated to India after 19 July 1948. Whether the person meets Article 6 is not evaluated here.",
+     "quotes": [
+      "has returned to the territory of India under a permit for resettlement or permanent return issued by or under the authority of any law"
+     ],
+     "references": [
+      {
+       "article_number": "7",
+       "clause": "proviso",
+       "pdf_page": 36,
+       "printed_page": 5
+      }
+     ],
+     "conditions_needed": [
+      "the person must satisfy Article 6 as a migrant after 19 July 1948 (registration under Article 6(b)(ii)), which this rule set does not evaluate"
+     ]
+    },
+    {
+     "rule_key": "domicile-birth-permitted",
+     "action": "Treating the person as a citizen of India at the commencement (domicile and birth in India)",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "migrated_to_pakistan",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "domiciled_in_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "born_in_india",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "migrated_to_pakistan",
+      "domiciled_in_india",
+      "born_in_india"
+     ],
+     "explanation": "Paraphrase: under Article 5(a), a person domiciled in the territory of India at the commencement who was born in that territory was a citizen of India. Later events (such as Article 9) are not evaluated.",
+     "quotes": [
+      "every person who has his domicile in the territory of India",
+      "who was born in the territory of India"
+     ],
+     "references": [
+      {
+       "article_number": "5",
+       "clause": "(a)",
+       "pdf_page": 35,
+       "printed_page": 4
+      }
+     ]
+    },
+    {
+     "rule_key": "domicile-parent-permitted",
+     "action": "Treating the person as a citizen of India at the commencement (domicile and a parent born in India)",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "migrated_to_pakistan",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "domiciled_in_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "parent_born_in_india",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "migrated_to_pakistan",
+      "domiciled_in_india",
+      "parent_born_in_india"
+     ],
+     "explanation": "Paraphrase: under Article 5(b), a person domiciled in the territory of India at the commencement, either of whose parents was born in that territory, was a citizen of India.",
+     "quotes": [
+      "either of whose parents was born in the territory of India"
+     ],
+     "references": [
+      {
+       "article_number": "5",
+       "clause": "(b)",
+       "pdf_page": 35,
+       "printed_page": 4
+      }
+     ]
+    },
+    {
+     "rule_key": "domicile-residence-permitted",
+     "action": "Treating the person as a citizen of India at the commencement (domicile and five years' residence)",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "migrated_to_pakistan",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "domiciled_in_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "resident_five_years",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "migrated_to_pakistan",
+      "domiciled_in_india",
+      "resident_five_years"
+     ],
+     "explanation": "Paraphrase: under Article 5(c), a person domiciled in the territory of India at the commencement who had been ordinarily resident there for at least five years immediately before it was a citizen of India.",
+     "quotes": [
+      "who has been ordinarily resident in the territory of India for not less than five years immediately preceding such commencement"
+     ],
+     "references": [
+      {
+       "article_number": "5",
+       "clause": "(c)",
+       "pdf_page": 35,
+       "printed_page": 4
+      }
+     ]
+    },
+    {
+     "rule_key": "no-domicile-prohibited",
+     "action": "Treating the person as a citizen of India under Article 5",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "domiciled_in_india",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "domiciled_in_india"
+     ],
+     "explanation": "Paraphrase: Article 5 confers citizenship only on a person who had a domicile in the territory of India at the commencement; without that domicile Article 5 does not apply (Articles 6 and 8 are not evaluated here).",
+     "quotes": [
+      "every person who has his domicile in the territory of India"
+     ],
+     "references": [
+      {
+       "article_number": "5",
+       "clause": null,
+       "pdf_page": 35,
+       "printed_page": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-citizenship-indian-origin-abroad",
+   "origin": "ai_generated",
+   "title": "Person of Indian origin living abroad seeks registration",
+   "description": "Describe a person of Indian origin living outside India who wants to be treated as a citizen of India. Only Article 8 (registration by India's diplomatic or consular representative) and Article 9 (voluntary acquisition of a foreign citizenship) are evaluated. The Citizenship law made by Parliament is not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "citizenship",
+   "difficulty": "intermediate",
+   "initial_context": "Describe where the person, their parents and grandparents were born, where the person now lives, whether they applied to and were registered by India's embassy or consulate, and whether they have taken another country's citizenship.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "ancestry_born_in_india_1935",
+     "question": "Was the person, either parent, or any grandparent born in India as defined in the Government of India Act, 1935 (as originally enacted)?"
+    },
+    {
+     "key": "residing_outside_india",
+     "question": "Is the person ordinarily residing in a country outside India (as so defined)?"
+    },
+    {
+     "key": "registered_by_mission",
+     "question": "Has the person been registered as a citizen of India by India's diplomatic or consular representative in the country where they live, on their application?"
+    },
+    {
+     "key": "voluntary_foreign_citizenship",
+     "question": "Has the person voluntarily acquired the citizenship of a foreign State?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "foreign-citizen-prohibited",
+     "action": "Deeming the person a citizen of India by virtue of Article 8",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "voluntary_foreign_citizenship",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "voluntary_foreign_citizenship"
+     ],
+     "explanation": "Paraphrase: under Article 9, no person is deemed a citizen of India by virtue of Article 8 if they have voluntarily acquired the citizenship of a foreign State.",
+     "quotes": [
+      "be deemed to be a citizen of India by virtue of article 6 or article 8, if he has voluntarily acquired the citizenship of any foreign State"
+     ],
+     "references": [
+      {
+       "article_number": "9",
+       "clause": null,
+       "pdf_page": 36,
+       "printed_page": 5
+      }
+     ]
+    },
+    {
+     "rule_key": "registered-permitted",
+     "action": "Deeming the person a citizen of India under Article 8",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "ancestry_born_in_india_1935",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "residing_outside_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "registered_by_mission",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "voluntary_foreign_citizenship",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ancestry_born_in_india_1935",
+      "residing_outside_india",
+      "registered_by_mission",
+      "voluntary_foreign_citizenship"
+     ],
+     "explanation": "Paraphrase: under Article 8, a person of the stated Indian origin ordinarily residing abroad is deemed a citizen of India if registered as one by India's diplomatic or consular representative in the country of residence, on the person's application.",
+     "quotes": [
+      "shall be deemed to be a citizen of India if he has been registered as a citizen of India by the diplomatic or consular representative of India in the country where he is for the time being residing"
+     ],
+     "references": [
+      {
+       "article_number": "8",
+       "clause": null,
+       "pdf_page": 36,
+       "printed_page": 5
+      }
+     ]
+    },
+    {
+     "rule_key": "not-registered-conditional",
+     "action": "Deeming the person a citizen of India under Article 8",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "ancestry_born_in_india_1935",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "residing_outside_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "registered_by_mission",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "voluntary_foreign_citizenship",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ancestry_born_in_india_1935",
+      "residing_outside_india",
+      "registered_by_mission",
+      "voluntary_foreign_citizenship"
+     ],
+     "explanation": "Paraphrase: Article 8 works through registration. Without registration by India's diplomatic or consular representative, the person is not yet deemed a citizen under that Article.",
+     "quotes": [
+      "on an application made by him therefor to such diplomatic or consular representative"
+     ],
+     "references": [
+      {
+       "article_number": "8",
+       "clause": null,
+       "pdf_page": 36,
+       "printed_page": 5
+      }
+     ],
+     "conditions_needed": [
+      "an application by the person to India's diplomatic or consular representative and registration by that representative, in the prescribed form and manner (Article 8)"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-parliament-candidate-qualification",
+   "origin": "ai_generated",
+   "title": "Standing for Parliament and taking the seat",
+   "description": "Describe a person who wants to be chosen for a seat in the House of the People or the Council of States, and later take the seat. Only Article 84 (citizenship, oath before a person authorised by the Election Commission, minimum age) and Article 99 (oath before taking the seat) are evaluated. Disqualifications under Article 102 and qualifications prescribed by Parliament's law under Article 84(c) are not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "elections",
+   "difficulty": "beginner",
+   "initial_context": "Describe the candidate: which House the seat is in, whether they are a citizen of India, their age, and which oaths they have made and before whom.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "seat_in_council_of_states",
+     "question": "Is the seat in the Council of States (Rajya Sabha)? Answer no if it is in the House of the People (Lok Sabha)."
+    },
+    {
+     "key": "citizen_of_india",
+     "question": "Is the person a citizen of India?"
+    },
+    {
+     "key": "candidate_oath_before_ec_authorised",
+     "question": "Has the person made and subscribed the Third Schedule oath or affirmation before a person authorised by the Election Commission?"
+    },
+    {
+     "key": "age_at_least_25",
+     "question": "Is the person at least twenty-five years old?"
+    },
+    {
+     "key": "age_at_least_30",
+     "question": "Is the person at least thirty years old?"
+    },
+    {
+     "key": "taking_seat",
+     "question": "Is the question about the person, once chosen, taking their seat in the House?"
+    },
+    {
+     "key": "member_oath_before_president",
+     "question": "Has the person made and subscribed the Third Schedule oath or affirmation before the President or a person the President appointed for that purpose?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "non-citizen-prohibited",
+     "action": "Choosing the person to fill a seat in Parliament",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizen_of_india",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "citizen_of_india"
+     ],
+     "explanation": "Paraphrase: under Article 84(a), only a citizen of India is qualified to be chosen to fill a seat in Parliament.",
+     "quotes": [
+      "A person shall not be qualified to be chosen to fill a seat in Parliament unless he",
+      "is a citizen of India"
+     ],
+     "references": [
+      {
+       "article_number": "84",
+       "clause": "(a)",
+       "pdf_page": 70,
+       "printed_page": 39
+      }
+     ]
+    },
+    {
+     "rule_key": "no-candidate-oath-prohibited",
+     "action": "Choosing the person to fill a seat in Parliament",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "candidate_oath_before_ec_authorised",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "candidate_oath_before_ec_authorised"
+     ],
+     "explanation": "Paraphrase: under Article 84(a), the person must also make and subscribe, before a person authorised by the Election Commission, the oath or affirmation in the Third Schedule.",
+     "quotes": [
+      "makes and subscribes before some person authorised in that behalf by the Election Commission an oath or affirmation according to the form set out for the purpose in the Third Schedule"
+     ],
+     "references": [
+      {
+       "article_number": "84",
+       "clause": "(a)",
+       "pdf_page": 70,
+       "printed_page": 39
+      }
+     ]
+    },
+    {
+     "rule_key": "lok-sabha-age-prohibited",
+     "action": "Choosing the person to fill a seat in the House of the People",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "seat_in_council_of_states",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "age_at_least_25",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seat_in_council_of_states",
+      "age_at_least_25"
+     ],
+     "explanation": "Paraphrase: under Article 84(b), a person under twenty-five is not qualified for a seat in the House of the People.",
+     "quotes": [
+      "in the case of a seat in the House of the People, not less than twenty-five years of age"
+     ],
+     "references": [
+      {
+       "article_number": "84",
+       "clause": "(b)",
+       "pdf_page": 70,
+       "printed_page": 39
+      }
+     ]
+    },
+    {
+     "rule_key": "council-age-prohibited",
+     "action": "Choosing the person to fill a seat in the Council of States",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "seat_in_council_of_states",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "age_at_least_30",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seat_in_council_of_states",
+      "age_at_least_30"
+     ],
+     "explanation": "Paraphrase: under Article 84(b), a person under thirty is not qualified for a seat in the Council of States.",
+     "quotes": [
+      "in the case of a seat in the Council of States, not less than thirty years of age"
+     ],
+     "references": [
+      {
+       "article_number": "84",
+       "clause": "(b)",
+       "pdf_page": 70,
+       "printed_page": 39
+      }
+     ]
+    },
+    {
+     "rule_key": "lok-sabha-qualified-conditional",
+     "action": "Choosing the person to fill a seat in the House of the People",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "seat_in_council_of_states",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "citizen_of_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "candidate_oath_before_ec_authorised",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "age_at_least_25",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seat_in_council_of_states",
+      "citizen_of_india",
+      "candidate_oath_before_ec_authorised",
+      "age_at_least_25"
+     ],
+     "explanation": "Paraphrase: the person meets Article 84(a) and (b) for the House of the People. Article 84(c) adds any other qualifications prescribed by or under a law made by Parliament, which this rule set does not evaluate.",
+     "quotes": [
+      "possesses such other qualifications as may be prescribed in that behalf by or under any law made by Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "84",
+       "clause": "(c)",
+       "pdf_page": 70,
+       "printed_page": 39
+      }
+     ],
+     "conditions_needed": [
+      "any other qualifications prescribed by or under Parliament's law (Article 84(c)); no disqualification under Article 102 (not evaluated here)"
+     ]
+    },
+    {
+     "rule_key": "council-qualified-conditional",
+     "action": "Choosing the person to fill a seat in the Council of States",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "seat_in_council_of_states",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "citizen_of_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "candidate_oath_before_ec_authorised",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "age_at_least_30",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seat_in_council_of_states",
+      "citizen_of_india",
+      "candidate_oath_before_ec_authorised",
+      "age_at_least_30"
+     ],
+     "explanation": "Paraphrase: the person meets Article 84(a) and (b) for the Council of States. Article 84(c) adds any other qualifications prescribed by or under a law made by Parliament, which this rule set does not evaluate.",
+     "quotes": [
+      "possesses such other qualifications as may be prescribed in that behalf by or under any law made by Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "84",
+       "clause": "(c)",
+       "pdf_page": 70,
+       "printed_page": 39
+      }
+     ],
+     "conditions_needed": [
+      "any other qualifications prescribed by or under Parliament's law (Article 84(c)); no disqualification under Article 102 (not evaluated here)"
+     ]
+    },
+    {
+     "rule_key": "seat-without-oath-prohibited",
+     "action": "Taking the seat in the House",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "taking_seat",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "member_oath_before_president",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "taking_seat",
+      "member_oath_before_president"
+     ],
+     "explanation": "Paraphrase: under Article 99, every member must, before taking the seat, make and subscribe the Third Schedule oath or affirmation before the President or a person the President appoints. The candidate's oath under Article 84 is a different oath and does not replace it.",
+     "quotes": [
+      "shall, before taking his seat, make and subscribe before the President, or some person appointed in that behalf by him, an oath or affirmation"
+     ],
+     "references": [
+      {
+       "article_number": "99",
+       "clause": null,
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ]
+    },
+    {
+     "rule_key": "seat-with-oath-permitted",
+     "action": "Taking the seat in the House",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "taking_seat",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "member_oath_before_president",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "taking_seat",
+      "member_oath_before_president"
+     ],
+     "explanation": "Paraphrase: Article 99 requires the member's oath or affirmation before the President or the President's appointee before taking the seat; on these facts it has been made. No prohibition was found in the evaluated clauses; that is not a complete legal clearance.",
+     "quotes": [
+      "Every member of either House of Parliament shall, before taking his seat, make and subscribe"
+     ],
+     "references": [
+      {
+       "article_number": "99",
+       "clause": null,
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-parliament-disqualification",
+   "origin": "ai_generated",
+   "title": "Office of profit, insolvency and other disqualifications for an MP",
+   "description": "Describe a person who is, or wants to become, a member of either House of Parliament. Only Article 102(1)(a), (b), (c) and the Explanation (a Minister's office) and Article 102(2) (Tenth Schedule) are evaluated. Whether a particular office is 'of profit' or has been exempted is taken from your answers; citizenship (102(1)(d)) and disqualifications under Parliament's law (102(1)(e)) are not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "elections",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the person: any government post they hold (and whether Parliament's law exempts it, or whether it is a Minister's office), any court declaration about their mental soundness, any insolvency, and any Tenth Schedule disqualification.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "holds_government_office",
+     "question": "Does the person hold an office of profit under the Government of India or the Government of a State?"
+    },
+    {
+     "key": "office_is_minister",
+     "question": "Is that office only that of a Minister for the Union or for a State?"
+    },
+    {
+     "key": "office_exempted_by_law",
+     "question": "Has Parliament by law declared that office not to disqualify its holder?"
+    },
+    {
+     "key": "declared_unsound_mind",
+     "question": "Is the person of unsound mind and so declared by a competent court?"
+    },
+    {
+     "key": "undischarged_insolvent",
+     "question": "Is the person an undischarged insolvent?"
+    },
+    {
+     "key": "tenth_schedule_disqualified",
+     "question": "Is the person disqualified under the Tenth Schedule?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "office-profit-prohibited",
+     "action": "The person being chosen as, or being, a member of either House of Parliament",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "holds_government_office",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "office_is_minister",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "office_exempted_by_law",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "holds_government_office",
+      "office_is_minister",
+      "office_exempted_by_law"
+     ],
+     "explanation": "Paraphrase: under Article 102(1)(a), holding an office of profit under the Government of India or of a State disqualifies a person from being chosen as, and from being, a member, unless Parliament by law has declared that office not to disqualify.",
+     "quotes": [
+      "if he holds any office of profit under the Government of India or the Government of any State, other than an office declared by Parliament by law not to disqualify its holder"
+     ],
+     "references": [
+      {
+       "article_number": "102",
+       "clause": "(1)(a)",
+       "pdf_page": 77,
+       "printed_page": 46
+      }
+     ]
+    },
+    {
+     "rule_key": "minister-office-permitted",
+     "action": "Holding the office of Minister while being, or seeking to be, a member",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "holds_government_office",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "office_is_minister",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "holds_government_office",
+      "office_is_minister"
+     ],
+     "explanation": "Paraphrase: under the Explanation to Article 102(1), a person is not treated as holding an office of profit only because they are a Minister for the Union or a State. Other disqualifications in this rule set are assessed separately and still apply.",
+     "quotes": [
+      "a person shall not be deemed to hold an office of profit under the Government of India or the Government of any State by reason only that he is a Minister either for the Union or for such State"
+     ],
+     "references": [
+      {
+       "article_number": "102",
+       "clause": "Explanation",
+       "pdf_page": 77,
+       "printed_page": 46
+      }
+     ]
+    },
+    {
+     "rule_key": "unsound-mind-prohibited",
+     "action": "The person being chosen as, or being, a member of either House of Parliament",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "declared_unsound_mind",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "declared_unsound_mind"
+     ],
+     "explanation": "Paraphrase: under Article 102(1)(b), a person of unsound mind who stands so declared by a competent court is disqualified.",
+     "quotes": [
+      "if he is of unsound mind and stands so declared by a competent court"
+     ],
+     "references": [
+      {
+       "article_number": "102",
+       "clause": "(1)(b)",
+       "pdf_page": 77,
+       "printed_page": 46
+      }
+     ]
+    },
+    {
+     "rule_key": "insolvent-prohibited",
+     "action": "The person being chosen as, or being, a member of either House of Parliament",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "undischarged_insolvent",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "undischarged_insolvent"
+     ],
+     "explanation": "Paraphrase: under Article 102(1)(c), an undischarged insolvent is disqualified.",
+     "quotes": [
+      "if he is an undischarged insolvent"
+     ],
+     "references": [
+      {
+       "article_number": "102",
+       "clause": "(1)(c)",
+       "pdf_page": 77,
+       "printed_page": 46
+      }
+     ]
+    },
+    {
+     "rule_key": "tenth-schedule-prohibited",
+     "action": "The person being a member of either House of Parliament",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "tenth_schedule_disqualified",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "tenth_schedule_disqualified"
+     ],
+     "explanation": "Paraphrase: under Article 102(2), a person disqualified under the Tenth Schedule is disqualified for being a member. The Tenth Schedule itself is not evaluated.",
+     "quotes": [
+      "A person shall be disqualified for being a member of either House of Parliament if he is so disqualified under the Tenth Schedule"
+     ],
+     "references": [
+      {
+       "article_number": "102",
+       "clause": "(2)",
+       "pdf_page": 77,
+       "printed_page": 46
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-parliament-seat-vacation",
+   "origin": "ai_generated",
+   "title": "When an MP's seat falls vacant: resignation and absence",
+   "description": "Describe a member of Parliament who has offered to resign or has been absent from the House. Only Article 101(3)(b) and its proviso (resignation and its acceptance) and Article 101(4) and its proviso (sixty days' absence without permission) are evaluated. Vacancy on disqualification (101(3)(a)) and dual membership (101(1), (2)) are not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "intermediate",
+   "initial_context": "Describe what the member did: whether they wrote a resignation addressed to the Chairman or Speaker, whether the presiding officer accepted it or found it not voluntary or genuine, and how long they have been absent without the House's permission.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "written_resignation_to_presiding",
+     "question": "Did the member resign by writing under their hand addressed to the Chairman or the Speaker?"
+    },
+    {
+     "key": "presiding_found_not_genuine",
+     "question": "Is the Chairman or Speaker, after inquiry, satisfied that the resignation is not voluntary or genuine?"
+    },
+    {
+     "key": "resignation_accepted",
+     "question": "Has the Chairman or Speaker accepted the resignation?"
+    },
+    {
+     "key": "absent_sixty_days",
+     "question": "Has the member, without the House's permission, been absent from all its meetings for sixty days, not counting periods when the House was prorogued or adjourned for more than four consecutive days?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "accept-not-genuine-prohibited",
+     "action": "The Chairman or Speaker accepting the resignation",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "written_resignation_to_presiding",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "presiding_found_not_genuine",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "written_resignation_to_presiding",
+      "presiding_found_not_genuine"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 101(3), if the Chairman or Speaker is satisfied that the resignation is not voluntary or genuine, they must not accept it.",
+     "quotes": [
+      "is satisfied that such resignation is not voluntary or genuine, he shall not accept such resignation"
+     ],
+     "references": [
+      {
+       "article_number": "101",
+       "clause": "(3) proviso",
+       "pdf_page": 76,
+       "printed_page": 45
+      }
+     ]
+    },
+    {
+     "rule_key": "vacant-on-acceptance-permitted",
+     "action": "Treating the member's seat as vacant on resignation",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "written_resignation_to_presiding",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "presiding_found_not_genuine",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "resignation_accepted",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "written_resignation_to_presiding",
+      "presiding_found_not_genuine",
+      "resignation_accepted"
+     ],
+     "explanation": "Paraphrase: under Article 101(3)(b), the seat becomes vacant when the member resigns in writing to the Chairman or Speaker and the resignation is accepted.",
+     "quotes": [
+      "resigns his seat by writing under his hand addressed to the Chairman or the Speaker, as the case may be, and his resignation is accepted by the Chairman or the Speaker"
+     ],
+     "references": [
+      {
+       "article_number": "101",
+       "clause": "(3)(b)",
+       "pdf_page": 76,
+       "printed_page": 45
+      }
+     ]
+    },
+    {
+     "rule_key": "vacant-before-acceptance-conditional",
+     "action": "Treating the member's seat as vacant on resignation",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "written_resignation_to_presiding",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "presiding_found_not_genuine",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "resignation_accepted",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "written_resignation_to_presiding",
+      "presiding_found_not_genuine",
+      "resignation_accepted"
+     ],
+     "explanation": "Paraphrase: under Article 101(3)(b), a written resignation alone does not vacate the seat; the Chairman or Speaker must accept it.",
+     "quotes": [
+      "and his resignation is accepted by the Chairman or the Speaker, as the case may be"
+     ],
+     "references": [
+      {
+       "article_number": "101",
+       "clause": "(3)(b)",
+       "pdf_page": 76,
+       "printed_page": 45
+      }
+     ],
+     "conditions_needed": [
+      "acceptance of the resignation by the Chairman or the Speaker (Article 101(3)(b)), who must not accept it if satisfied it is not voluntary or genuine"
+     ]
+    },
+    {
+     "rule_key": "absence-declaration-conditional",
+     "action": "Declaring the member's seat vacant for absence",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "absent_sixty_days",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "absent_sixty_days"
+     ],
+     "explanation": "Paraphrase: under Article 101(4), when a member has been absent without permission from all meetings for sixty days (periods of prorogation or adjournment for more than four consecutive days not counted), the House may declare the seat vacant. The seat is not vacated automatically.",
+     "quotes": [
+      "If for a period of sixty days a member of either House of Parliament is without permission of the House absent from all meetings thereof, the House may declare his seat vacant"
+     ],
+     "references": [
+      {
+       "article_number": "101",
+       "clause": "(4)",
+       "pdf_page": 76,
+       "printed_page": 45
+      }
+     ],
+     "conditions_needed": [
+      "a declaration by the House itself (Article 101(4)); the House may, but need not, make it"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-parliament-sessions-gap",
+   "origin": "ai_generated",
+   "title": "Summoning Parliament: the six-month rule",
+   "description": "Describe a decision about calling a House of Parliament into session, proroguing it, or dissolving the House of the People. Only Article 85(1) (summoning; six months must not intervene between sessions) and Article 85(2) (prorogation, dissolution) are evaluated. How the President acts on ministerial advice (Article 74) is not evaluated here. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "beginner",
+   "initial_context": "Describe who is calling or ending the session, which House, and the date of the last sitting of the previous session compared with the first sitting appointed for the next.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "decision_summons_house",
+     "question": "Does the decision summon a House of Parliament to meet?"
+    },
+    {
+     "key": "by_president",
+     "question": "Is the decision made by the President?"
+    },
+    {
+     "key": "gap_over_six_months",
+     "question": "Would more than six months pass between the House's last sitting in its previous session and the first sitting appointed for the next session?"
+    },
+    {
+     "key": "decision_dissolves_lok_sabha",
+     "question": "Does the decision dissolve the House of the People?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "six-month-gap-prohibited",
+     "action": "Summoning the House with the first sitting more than six months after its last sitting",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "decision_summons_house",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "gap_over_six_months",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "decision_summons_house",
+      "gap_over_six_months"
+     ],
+     "explanation": "Paraphrase: under Article 85(1), six months must not intervene between a House's last sitting in one session and the date appointed for its first sitting in the next.",
+     "quotes": [
+      "six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session"
+     ],
+     "references": [
+      {
+       "article_number": "85",
+       "clause": "(1)",
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ]
+    },
+    {
+     "rule_key": "summon-by-president-permitted",
+     "action": "Summoning the House to meet at a time and place chosen",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "decision_summons_house",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "by_president",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "gap_over_six_months",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "decision_summons_house",
+      "by_president",
+      "gap_over_six_months"
+     ],
+     "explanation": "Paraphrase: under Article 85(1), the President summons each House to meet at such time and place as he thinks fit, within the six-month limit. No prohibition was found in the evaluated clause.",
+     "quotes": [
+      "The President shall from time to time summon each House of Parliament to meet at such time and place as he thinks fit"
+     ],
+     "references": [
+      {
+       "article_number": "85",
+       "clause": "(1)",
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ]
+    },
+    {
+     "rule_key": "dissolve-by-president-permitted",
+     "action": "Dissolving the House of the People",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "decision_dissolves_lok_sabha",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "by_president",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "decision_dissolves_lok_sabha",
+      "by_president"
+     ],
+     "explanation": "Paraphrase: under Article 85(2)(b), the President may dissolve the House of the People. Only the House of the People is mentioned; the Council of States is not dissolved under this clause. Ministerial advice (Article 74) is not evaluated.",
+     "quotes": [
+      "The President may from time to time",
+      "dissolve the House of the People"
+     ],
+     "references": [
+      {
+       "article_number": "85",
+       "clause": "(2)(b)",
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-house-voting-quorum",
+   "origin": "ai_generated",
+   "title": "Voting, the casting vote and quorum in a House of Parliament",
+   "description": "Describe a sitting of a House of Parliament where a question is put to the vote. Only Article 100(1) (majority of members present and voting; the presiding officer's casting vote), 100(2) (validity despite a non-entitled participant) and 100(3)-(4) (quorum of one-tenth until Parliament by law provides otherwise) are evaluated. If the Constitution provides a special majority for the question (for example, a constitutional amendment), Article 100(1)'s simple majority does not decide it and the result for that action is 'unknown'. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the sitting: how many members are present compared with the total, whether the question needs a special majority, how the votes fell, and what the presiding officer did.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "special_majority_required",
+     "question": "Does the Constitution provide a different majority for this question (for example, a constitutional amendment)?"
+    },
+    {
+     "key": "presiding_votes_first_instance",
+     "question": "Does the Speaker or Chairman (or person acting as such) vote in the first instance, along with the members?"
+    },
+    {
+     "key": "votes_equal",
+     "question": "Were the votes of the members present and voting equal?"
+    },
+    {
+     "key": "quorum_present",
+     "question": "Is at least one-tenth of the total number of members of the House present?"
+    },
+    {
+     "key": "non_entitled_person_voted",
+     "question": "Was it discovered afterwards that someone who was not entitled to sit or vote took part?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "presiding-first-vote-prohibited",
+     "action": "The presiding officer voting in the first instance",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "presiding_votes_first_instance",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "presiding_votes_first_instance"
+     ],
+     "explanation": "Paraphrase: under Article 100(1), the Chairman or Speaker (or person acting as such) does not vote in the first instance.",
+     "quotes": [
+      "shall not vote in the first instance"
+     ],
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ]
+    },
+    {
+     "rule_key": "casting-vote-permitted",
+     "action": "The presiding officer giving a casting vote",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "votes_equal",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "special_majority_required",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "votes_equal",
+      "special_majority_required"
+     ],
+     "explanation": "Paraphrase: under Article 100(1), the presiding officer has and exercises a casting vote when the votes are equal.",
+     "quotes": [
+      "shall have and exercise a casting vote in the case of an equality of votes"
+     ],
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ]
+    },
+    {
+     "rule_key": "simple-majority-permitted",
+     "action": "Deciding the question by a majority of members present and voting",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "special_majority_required",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "quorum_present",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "special_majority_required",
+      "quorum_present"
+     ],
+     "explanation": "Paraphrase: save as otherwise provided in the Constitution, questions are determined by a majority of the members present and voting, not counting the presiding officer.",
+     "quotes": [
+      "Save as otherwise provided in this Constitution, all questions at any sitting of either House or joint sitting of the Houses shall be determined by a majority of votes of the members present and voting"
+     ],
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ]
+    },
+    {
+     "rule_key": "no-quorum-proceed-prohibited",
+     "action": "Continuing the meeting without a quorum",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "quorum_present",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "quorum_present"
+     ],
+     "explanation": "Paraphrase: under Article 100(3), the quorum is one-tenth of the total membership until Parliament by law provides otherwise; under Article 100(4), when there is no quorum the presiding officer must adjourn the House or suspend the meeting until there is one. A quorum fixed by any law of Parliament is not evaluated.",
+     "quotes": [
+      "If at any time during a meeting of a House there is no quorum, it shall be the duty of the Chairman or Speaker, or person acting as such, either to adjourn the House or to suspend the meeting until there is a quorum"
+     ],
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(4)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ]
+    },
+    {
+     "rule_key": "invalidate-proceedings-prohibited",
+     "action": "Treating the proceedings as invalid only because a non-entitled person took part",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "non_entitled_person_voted",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "non_entitled_person_voted"
+     ],
+     "explanation": "Paraphrase: under Article 100(2), proceedings in Parliament are valid even if it is discovered later that a person not entitled to do so sat, voted or took part.",
+     "quotes": [
+      "any proceedings in Parliament shall be valid notwithstanding that it is discovered subsequently that some person who was not entitled so to do sat or voted or otherwise took part in the proceedings"
+     ],
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(2)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-parliamentary-privilege-speech",
+   "origin": "ai_generated",
+   "title": "Can an MP be sued for a speech in Parliament?",
+   "description": "Describe a court case (civil or criminal) brought over something said or done in connection with Parliament. Only Article 105(2) (immunity for anything said or any vote given in Parliament or a committee, and for publications by or under the authority of a House) and Article 105(4) (the same protection for non-members with a constitutional right to speak) are evaluated. Things said outside Parliament are not covered by these clauses and no rule decides them here: the result is 'unknown'. Other privileges under Article 105(3) are not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the case: who is being sued or prosecuted, what was said, published or voted, and where (on the floor of a House, in a committee, or outside Parliament).",
+   "version": "1",
+   "facts": [
+    {
+     "key": "court_proceeding_brought",
+     "question": "Has a proceeding been started, or is one proposed, in a court?"
+    },
+    {
+     "key": "about_speech_or_vote_in_parliament",
+     "question": "Is it about something said or a vote given in Parliament or one of its committees?"
+    },
+    {
+     "key": "defendant_member",
+     "question": "Is the person proceeded against a member of Parliament?"
+    },
+    {
+     "key": "defendant_has_right_to_speak",
+     "question": "If not a member, does the person have a right under the Constitution to speak and take part in the proceedings of a House or committee (for example, a Minister who is not yet a member, or the Attorney-General)?"
+    },
+    {
+     "key": "about_house_publication",
+     "question": "Is it about the publication of a report, paper, votes or proceedings by or under the authority of a House of Parliament?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "member-speech-prohibited",
+     "action": "Proceeding in court against the member for the speech or vote",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "court_proceeding_brought",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "about_speech_or_vote_in_parliament",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "defendant_member",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "court_proceeding_brought",
+      "about_speech_or_vote_in_parliament",
+      "defendant_member"
+     ],
+     "explanation": "Paraphrase: under Article 105(2), no member of Parliament is liable to any proceedings in any court for anything said or any vote given in Parliament or a committee.",
+     "quotes": [
+      "No member of Parliament shall be liable to any proceedings in any court in respect of anything said or any vote given by him in Parliament or any committee thereof"
+     ],
+     "references": [
+      {
+       "article_number": "105",
+       "clause": "(2)",
+       "pdf_page": 78,
+       "printed_page": 47
+      }
+     ]
+    },
+    {
+     "rule_key": "right-to-speak-prohibited",
+     "action": "Proceeding in court against the non-member for what they said in Parliament",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "court_proceeding_brought",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "about_speech_or_vote_in_parliament",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "defendant_member",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "defendant_has_right_to_speak",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "court_proceeding_brought",
+      "about_speech_or_vote_in_parliament",
+      "defendant_member",
+      "defendant_has_right_to_speak"
+     ],
+     "explanation": "Paraphrase: under Article 105(4), clauses (1) to (3) apply to persons who have a constitutional right to speak in and take part in proceedings of a House or committee as they apply to members.",
+     "quotes": [
+      "shall apply in relation to persons who by virtue of this Constitution have the right to speak in, and otherwise to take part in the proceedings of, a House of Parliament or any committee thereof as they apply in relation to members of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "105",
+       "clause": "(4)",
+       "pdf_page": 79,
+       "printed_page": 48
+      }
+     ]
+    },
+    {
+     "rule_key": "house-publication-prohibited",
+     "action": "Proceeding in court over the House-authorised publication",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "court_proceeding_brought",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "about_house_publication",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "court_proceeding_brought",
+      "about_house_publication"
+     ],
+     "explanation": "Paraphrase: under Article 105(2), no person is liable to proceedings in any court for the publication by or under the authority of either House of any report, paper, votes or proceedings.",
+     "quotes": [
+      "no person shall be so liable in respect of the publication by or under the authority of either House of Parliament of any report, paper, votes or proceedings"
+     ],
+     "references": [
+      {
+       "article_number": "105",
+       "clause": "(2)",
+       "pdf_page": 78,
+       "printed_page": 47
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-joint-sitting-deadlock",
+   "origin": "ai_generated",
+   "title": "Deadlock between the Houses: joint sitting",
+   "description": "Describe a Bill passed by one House of Parliament that the other House has rejected, amended in a way the first House will not accept, or not passed for over six months. Only Article 108(1) (when a joint sitting may be called, and the Money Bill exclusion), 108(2) (how the six months are counted) and 108(4) (the majority needed at a joint sitting) are evaluated. Ministerial advice to the President (Article 74) is not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "advanced",
+   "initial_context": "Describe the Bill: whether it is a Money Bill, what the other House did with it, and whether it has lapsed because the House of the People was dissolved.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "passed_one_house_transmitted",
+     "question": "Has the Bill been passed by one House and transmitted to the other?"
+    },
+    {
+     "key": "deadlock",
+     "question": "Has the other House rejected it, have the Houses finally disagreed on amendments, or have more than six months passed since the other House received it without passing it (not counting periods when that House was prorogued or adjourned for more than four consecutive days)?"
+    },
+    {
+     "key": "is_money_bill",
+     "question": "Is the Bill a Money Bill?"
+    },
+    {
+     "key": "lapsed_on_dissolution",
+     "question": "Has the Bill lapsed because the House of the People was dissolved?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "money-bill-joint-prohibited",
+     "action": "Calling a joint sitting on the Bill",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_money_bill"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 108(1), the joint sitting procedure does not apply to a Money Bill.",
+     "quotes": [
+      "Provided that nothing in this clause shall apply to a Money Bill"
+     ],
+     "references": [
+      {
+       "article_number": "108",
+       "clause": "(1) proviso",
+       "pdf_page": 80,
+       "printed_page": 49
+      }
+     ]
+    },
+    {
+     "rule_key": "lapsed-joint-prohibited",
+     "action": "Calling a joint sitting on the Bill",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "lapsed_on_dissolution",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "lapsed_on_dissolution"
+     ],
+     "explanation": "Paraphrase: under Article 108(1), the President may notify the intention to summon a joint sitting unless the Bill has lapsed by reason of a dissolution of the House of the People.",
+     "quotes": [
+      "unless the Bill has elapsed by reason of a dissolution of the House of the People"
+     ],
+     "references": [
+      {
+       "article_number": "108",
+       "clause": "(1)",
+       "pdf_page": 80,
+       "printed_page": 49
+      }
+     ]
+    },
+    {
+     "rule_key": "joint-sitting-conditional",
+     "action": "Calling a joint sitting on the Bill",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "passed_one_house_transmitted",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "deadlock",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "lapsed_on_dissolution",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "passed_one_house_transmitted",
+      "deadlock",
+      "is_money_bill",
+      "lapsed_on_dissolution"
+     ],
+     "explanation": "Paraphrase: under Article 108(1), in one of the three deadlock situations the President may notify the Houses of his intention to summon them to a joint sitting to deliberate and vote on the Bill.",
+     "quotes": [
+      "the President may",
+      "notify to the Houses by message if they are sitting or by public notification if they are not sitting, his intention to summon them to meet in a joint sitting for the purpose of deliberating and voting on the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "108",
+       "clause": "(1)",
+       "pdf_page": 80,
+       "printed_page": 49
+      }
+     ],
+     "conditions_needed": [
+      "notification by the President of the intention to summon a joint sitting (Article 108(1)); at the joint sitting the Bill must be passed by a majority of the total number of members of both Houses present and voting (Article 108(4))"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-money-bill-procedure",
+   "origin": "ai_generated",
+   "title": "Money Bill: where it starts and what the Council of States can do",
+   "description": "Describe a Money Bill in Parliament. Only Article 109(1) (not introduced in the Council of States), 109(2) (fourteen days for recommendations) and 109(4)-(5) (when it is deemed passed) are evaluated. Whether a Bill is a Money Bill (Article 110) is taken from your answer; the President's recommendation for financial Bills (Article 117) is not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the Money Bill: which House it was introduced in, when the Council of States received it, whether it returned the Bill within fourteen days, and what the House of the People did with any recommendations.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "is_money_bill",
+     "question": "Is the Bill a Money Bill?"
+    },
+    {
+     "key": "introduced_in_council_of_states",
+     "question": "Is the Bill being introduced in the Council of States (Rajya Sabha)?"
+    },
+    {
+     "key": "passed_by_lok_sabha_transmitted",
+     "question": "Has the House of the People passed the Bill and transmitted it to the Council of States for its recommendations?"
+    },
+    {
+     "key": "returned_within_14_days",
+     "question": "Did the Council of States return the Bill to the House of the People within fourteen days of receiving it?"
+    },
+    {
+     "key": "lok_sabha_rejected_recommendations",
+     "question": "Did the House of the People reject all of the Council of States' recommendations?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "council-introduction-prohibited",
+     "action": "Introducing the Money Bill in the Council of States",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "introduced_in_council_of_states",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_money_bill",
+      "introduced_in_council_of_states"
+     ],
+     "explanation": "Paraphrase: under Article 109(1), a Money Bill is not introduced in the Council of States.",
+     "quotes": [
+      "A Money Bill shall not be introduced in the Council of States"
+     ],
+     "references": [
+      {
+       "article_number": "109",
+       "clause": "(1)",
+       "pdf_page": 80,
+       "printed_page": 49
+      }
+     ]
+    },
+    {
+     "rule_key": "deemed-passed-14-days-permitted",
+     "action": "Treating the Money Bill as passed by both Houses in the form the House of the People passed it",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "passed_by_lok_sabha_transmitted",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "returned_within_14_days",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_money_bill",
+      "passed_by_lok_sabha_transmitted",
+      "returned_within_14_days"
+     ],
+     "explanation": "Paraphrase: under Article 109(5), if the Council of States does not return the Money Bill within fourteen days, it is deemed passed by both Houses at the end of that period in the form the House of the People passed it.",
+     "quotes": [
+      "is not returned to the House of the People within the said period of fourteen days, it shall be deemed to have been passed by both Houses at the expiration of the said period in the form in which it was passed by the House of the People"
+     ],
+     "references": [
+      {
+       "article_number": "109",
+       "clause": "(5)",
+       "pdf_page": 81,
+       "printed_page": 50
+      }
+     ]
+    },
+    {
+     "rule_key": "rejected-recommendations-permitted",
+     "action": "Treating the Money Bill as passed without the Council of States' amendments",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "passed_by_lok_sabha_transmitted",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "returned_within_14_days",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "lok_sabha_rejected_recommendations",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_money_bill",
+      "passed_by_lok_sabha_transmitted",
+      "returned_within_14_days",
+      "lok_sabha_rejected_recommendations"
+     ],
+     "explanation": "Paraphrase: under Article 109(4), if the House of the People accepts none of the Council of States' recommendations, the Money Bill is deemed passed by both Houses in the form the House of the People passed it.",
+     "quotes": [
+      "the Money Bill shall be deemed to have been passed by both Houses in the form in which it was passed by the House of the People without any of the amendments recommended by the Council of States"
+     ],
+     "references": [
+      {
+       "article_number": "109",
+       "clause": "(4)",
+       "pdf_page": 81,
+       "printed_page": 50
+      }
+     ]
+    },
+    {
+     "rule_key": "council-amends-conditional",
+     "action": "The Council of States changing the Money Bill",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "passed_by_lok_sabha_transmitted",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_money_bill",
+      "passed_by_lok_sabha_transmitted"
+     ],
+     "explanation": "Paraphrase: under Article 109(2), the Council of States returns the Money Bill with recommendations within fourteen days, and the House of the People may accept or reject all or any of them. The Council of States does not itself decide the final text.",
+     "quotes": [
+      "the House of the People may thereupon either accept or reject all or any of the recommendations of the Council of States"
+     ],
+     "references": [
+      {
+       "article_number": "109",
+       "clause": "(2)",
+       "pdf_page": 81,
+       "printed_page": 50
+      }
+     ],
+     "conditions_needed": [
+      "the Council of States can only make recommendations, returned within fourteen days; a change takes effect only if the House of the People accepts it (Article 109(2)-(3))"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-president-assent-bill",
+   "origin": "ai_generated",
+   "title": "The President and a Bill passed by Parliament",
+   "description": "Describe a Bill that has been passed by both Houses and presented to the President. Only Article 111 and its proviso are evaluated: assent or withholding assent, return of a non-Money Bill for reconsideration, and the bar on withholding assent after the Bill is passed again. Ministerial advice (Article 74), constitutional amendment Bills (Article 368) and State Bills are not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the Bill and what the President proposes to do with it: assent, withhold assent, or return it with a message; say whether it is a Money Bill and whether it has already been returned and passed again.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "passed_both_houses",
+     "question": "Has the Bill been passed by both Houses of Parliament and presented to the President?"
+    },
+    {
+     "key": "is_money_bill",
+     "question": "Is the Bill a Money Bill?"
+    },
+    {
+     "key": "proposes_return",
+     "question": "Does the President propose to return the Bill to the Houses with a message asking them to reconsider it?"
+    },
+    {
+     "key": "already_returned_and_repassed",
+     "question": "Was the Bill already returned for reconsideration and then passed again by the Houses (with or without amendment)?"
+    },
+    {
+     "key": "proposes_withhold",
+     "question": "Does the President propose to withhold assent?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "return-money-bill-prohibited",
+     "action": "Returning the Bill for reconsideration",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "passed_both_houses",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "proposes_return",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "passed_both_houses",
+      "proposes_return",
+      "is_money_bill"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 111, only a Bill that is not a Money Bill may be returned for reconsideration.",
+     "quotes": [
+      "return the Bill if it is not a Money Bill to the Houses with a message requesting that they will reconsider the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": "proviso",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ]
+    },
+    {
+     "rule_key": "withhold-after-repass-prohibited",
+     "action": "Withholding assent from the Bill",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "passed_both_houses",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "already_returned_and_repassed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "proposes_withhold",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "passed_both_houses",
+      "already_returned_and_repassed",
+      "proposes_withhold"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 111, once a returned Bill is passed again by the Houses and presented, the President shall not withhold assent.",
+     "quotes": [
+      "if the Bill is passed again by the Houses with or without amendment and presented to the President for assent, the President shall not withhold assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": "proviso",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ]
+    },
+    {
+     "rule_key": "return-once-permitted",
+     "action": "Returning the Bill for reconsideration",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "passed_both_houses",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "proposes_return",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "already_returned_and_repassed",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "passed_both_houses",
+      "proposes_return",
+      "is_money_bill",
+      "already_returned_and_repassed"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 111, the President may, as soon as possible after presentation, return a non-Money Bill with a message asking for reconsideration, and the Houses must reconsider it.",
+     "quotes": [
+      "the President may, as soon as possible after the presentation to him of a Bill for assent, return the Bill if it is not a Money Bill"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": "proviso",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ]
+    },
+    {
+     "rule_key": "withhold-first-time-permitted",
+     "action": "Withholding assent from the Bill",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "passed_both_houses",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "proposes_withhold",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "already_returned_and_repassed",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "passed_both_houses",
+      "proposes_withhold",
+      "already_returned_and_repassed"
+     ],
+     "explanation": "Paraphrase: under Article 111, the President declares either assent or that assent is withheld. On the evaluated clause alone, withholding is one of the declarations it names; ministerial advice and other provisions have not been evaluated, so this is not a complete legal clearance.",
+     "quotes": [
+      "the President shall declare either that he assents to the Bill, or that he withholds assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": null,
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-appropriation-withdrawal",
+   "origin": "ai_generated",
+   "title": "Spending from the Consolidated Fund of India",
+   "description": "Describe a proposal to spend money from the Consolidated Fund of India or to amend the Appropriation Bill. Only Article 113(3) (demands for grants need the President's recommendation), Article 114(2) (no amendment varying a grant) and Article 114(3) (no withdrawal except under an appropriation law) are evaluated. If the withdrawal relies on Article 115 (supplementary or excess grants) or Article 116 (votes on account, votes of credit, exceptional grants), Article 114(3) gives way to those Articles, which are not evaluated: the result is 'unknown'. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "public_finance",
+   "difficulty": "advanced",
+   "initial_context": "Describe the money: whether it is being withdrawn from the Consolidated Fund of India, whether an Appropriation Act covers it, whether it relies on a supplementary grant or vote on account, and any demand for grants or amendment proposed.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "withdrawal_from_consolidated_fund",
+     "question": "Is money being withdrawn from the Consolidated Fund of India?"
+    },
+    {
+     "key": "under_article_115_or_116",
+     "question": "Does the withdrawal rely on Article 115 or 116 (supplementary, additional or excess grants, a vote on account, a vote of credit or an exceptional grant)?"
+    },
+    {
+     "key": "appropriation_law_covers",
+     "question": "Is the withdrawal made under an appropriation made by law passed under Article 114?"
+    },
+    {
+     "key": "demand_for_grant_made",
+     "question": "Is a demand for a grant being made to the House of the People?"
+    },
+    {
+     "key": "president_recommended",
+     "question": "Has the President recommended that demand?"
+    },
+    {
+     "key": "amendment_varies_grant",
+     "question": "Is an amendment proposed to the Appropriation Bill that would vary the amount or alter the destination of a grant made, or vary the amount of charged expenditure?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "withdraw-without-law-prohibited",
+     "action": "Withdrawing the money from the Consolidated Fund of India",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "withdrawal_from_consolidated_fund",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "under_article_115_or_116",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "appropriation_law_covers",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "withdrawal_from_consolidated_fund",
+      "under_article_115_or_116",
+      "appropriation_law_covers"
+     ],
+     "explanation": "Paraphrase: under Article 114(3), subject to Articles 115 and 116, no money is withdrawn from the Consolidated Fund of India except under appropriation made by law passed under Article 114.",
+     "quotes": [
+      "no money shall be withdrawn from the Consolidated Fund of India except under appropriation made by law passed in accordance with the provisions of this article"
+     ],
+     "references": [
+      {
+       "article_number": "114",
+       "clause": "(3)",
+       "pdf_page": 84,
+       "printed_page": 53
+      }
+     ]
+    },
+    {
+     "rule_key": "withdraw-under-law-permitted",
+     "action": "Withdrawing the money from the Consolidated Fund of India",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "withdrawal_from_consolidated_fund",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "appropriation_law_covers",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "withdrawal_from_consolidated_fund",
+      "appropriation_law_covers"
+     ],
+     "explanation": "Paraphrase: Article 114(3) allows withdrawal under appropriation made by law passed under Article 114. No prohibition was found in the evaluated clauses; the amount and purpose limits of the Act itself are not evaluated.",
+     "quotes": [
+      "except under appropriation made by law passed in accordance with the provisions of this article"
+     ],
+     "references": [
+      {
+       "article_number": "114",
+       "clause": "(3)",
+       "pdf_page": 84,
+       "printed_page": 53
+      }
+     ]
+    },
+    {
+     "rule_key": "demand-without-recommendation-prohibited",
+     "action": "Making the demand for a grant",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "demand_for_grant_made",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "president_recommended",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "demand_for_grant_made",
+      "president_recommended"
+     ],
+     "explanation": "Paraphrase: under Article 113(3), no demand for a grant is made except on the recommendation of the President.",
+     "quotes": [
+      "No demand for a grant shall be made except on the recommendation of the President"
+     ],
+     "references": [
+      {
+       "article_number": "113",
+       "clause": "(3)",
+       "pdf_page": 84,
+       "printed_page": 53
+      }
+     ]
+    },
+    {
+     "rule_key": "varying-amendment-prohibited",
+     "action": "Proposing the amendment to the Appropriation Bill",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "amendment_varies_grant",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "amendment_varies_grant"
+     ],
+     "explanation": "Paraphrase: under Article 114(2), no amendment may be proposed to an Appropriation Bill in either House that would vary the amount or alter the destination of a grant made, or vary charged expenditure; the presiding officer decides finally whether an amendment is inadmissible.",
+     "quotes": [
+      "No amendment shall be proposed to any such Bill in either House of Parliament which will have the effect of varying the amount or altering the destination of any grant so made"
+     ],
+     "references": [
+      {
+       "article_number": "114",
+       "clause": "(2)",
+       "pdf_page": 84,
+       "printed_page": 53
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-president-ordinance-recess",
+   "origin": "ai_generated",
+   "title": "The President's power to make an Ordinance",
+   "description": "Describe a proposal for the President to make an Ordinance, or a question about an Ordinance already made. Only Article 123(1) (only when both Houses are not in session, and on satisfaction that immediate action is necessary), 123(2)(a) (laying before Parliament; ceasing six weeks after reassembly) and 123(3) (void where Parliament could not enact it) are evaluated. Ministerial advice (Article 74) and judicial review of the satisfaction are not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "legislature",
+   "difficulty": "intermediate",
+   "initial_context": "Describe whether both Houses of Parliament are in session, why immediate action is said to be needed, what the Ordinance provides, and, if Parliament has reassembled, how long ago.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "both_houses_in_session",
+     "question": "Are both Houses of Parliament in session?"
+    },
+    {
+     "key": "president_satisfied_immediate_action",
+     "question": "Is the President satisfied that circumstances exist which make immediate action necessary?"
+    },
+    {
+     "key": "within_parliament_competence",
+     "question": "Could Parliament, under the Constitution, enact what the Ordinance provides?"
+    },
+    {
+     "key": "six_weeks_after_reassembly",
+     "question": "Have six weeks passed since Parliament reassembled (from the later date if the Houses reassembled on different dates)?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "in-session-prohibited",
+     "action": "Promulgating the Ordinance",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "both_houses_in_session",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "both_houses_in_session"
+     ],
+     "explanation": "Paraphrase: under Article 123(1), the President may promulgate an Ordinance only at a time when both Houses of Parliament are not in session.",
+     "quotes": [
+      "If at any time, except when both Houses of Parliament are in session"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(1)",
+       "pdf_page": 87,
+       "printed_page": 56
+      }
+     ]
+    },
+    {
+     "rule_key": "beyond-competence-prohibited",
+     "action": "Making the provision by Ordinance",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "within_parliament_competence",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "within_parliament_competence"
+     ],
+     "explanation": "Paraphrase: under Article 123(3), an Ordinance is void to the extent it makes a provision Parliament would not be competent to enact.",
+     "quotes": [
+      "If and so far as an Ordinance under this article makes any provision which Parliament would not under this Constitution be competent to enact, it shall be void"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(3)",
+       "pdf_page": 88,
+       "printed_page": 57
+      }
+     ]
+    },
+    {
+     "rule_key": "recess-ordinance-conditional",
+     "action": "Promulgating the Ordinance",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "both_houses_in_session",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "president_satisfied_immediate_action",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "within_parliament_competence",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "both_houses_in_session",
+      "president_satisfied_immediate_action",
+      "within_parliament_competence"
+     ],
+     "explanation": "Paraphrase: under Article 123(1)-(2), when both Houses are not in session and the President is satisfied immediate action is necessary, an Ordinance may be promulgated with the same force as an Act of Parliament, but it is temporary.",
+     "quotes": [
+      "shall be laid before both Houses of Parliament and shall cease to operate at the expiration of six weeks from the reassembly of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2)",
+       "pdf_page": 87,
+       "printed_page": 56
+      }
+     ],
+     "conditions_needed": [
+      "laying the Ordinance before both Houses of Parliament (Article 123(2)(a)); it ceases six weeks after reassembly, or earlier if both Houses pass resolutions disapproving it"
+     ]
+    },
+    {
+     "rule_key": "no-satisfaction-prohibited",
+     "action": "Promulgating the Ordinance",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "president_satisfied_immediate_action",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "president_satisfied_immediate_action"
+     ],
+     "explanation": "Paraphrase: Article 123(1) allows an Ordinance only when the President is satisfied that circumstances render immediate action necessary.",
+     "quotes": [
+      "the President is satisfied that circumstances exist which render it necessary for him to take immediate action"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(1)",
+       "pdf_page": 87,
+       "printed_page": 56
+      }
+     ]
+    },
+    {
+     "rule_key": "after-six-weeks-prohibited",
+     "action": "Continuing to enforce the Ordinance",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "six_weeks_after_reassembly",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "six_weeks_after_reassembly"
+     ],
+     "explanation": "Paraphrase: under Article 123(2)(a), an Ordinance ceases to operate at the end of six weeks from Parliament's reassembly (whether it was replaced by an Act is not evaluated here).",
+     "quotes": [
+      "shall cease to operate at the expiration of six weeks from the reassembly of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2)(a)",
+       "pdf_page": 87,
+       "printed_page": 56
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-governor-assent-state-bill",
+   "origin": "ai_generated",
+   "title": "The Governor and a Bill passed by a State Legislature",
+   "description": "Describe a Bill passed by a State Legislature and presented to the Governor. Only Article 200 and its two provisos are evaluated: assent, withholding, reserving for the President, return of a non-Money Bill, the bar on withholding after the Bill is passed again, and compulsory reservation of a Bill endangering the position of the High Court. What happens after reservation (Article 201) and the Governor's discretion and advice (Article 163) are not evaluated. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "state_legislature",
+   "difficulty": "advanced",
+   "initial_context": "Describe the State Bill and what the Governor proposes: assent, withhold, reserve it for the President or return it; say whether it is a Money Bill, whether it has been returned and passed again, and whether, in the Governor's opinion, it would endanger the High Court's constitutional position.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "proposes_assent",
+     "question": "Does the Governor propose to assent to the Bill?"
+    },
+    {
+     "key": "derogates_high_court",
+     "question": "In the Governor's opinion, would the Bill, if it became law, so derogate from the powers of the High Court as to endanger its constitutional position?"
+    },
+    {
+     "key": "proposes_return",
+     "question": "Does the Governor propose to return the Bill with a message for reconsideration?"
+    },
+    {
+     "key": "is_money_bill",
+     "question": "Is the Bill a Money Bill?"
+    },
+    {
+     "key": "already_returned_and_repassed",
+     "question": "Was the Bill already returned and then passed again by the House or Houses?"
+    },
+    {
+     "key": "proposes_withhold",
+     "question": "Does the Governor propose to withhold assent?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "assent-high-court-prohibited",
+     "action": "Assenting to the Bill",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "proposes_assent",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "derogates_high_court",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "proposes_assent",
+      "derogates_high_court"
+     ],
+     "explanation": "Paraphrase: under the second proviso to Article 200, the Governor must not assent to, and must reserve for the President, a Bill that in the Governor's opinion would so derogate from the High Court's powers as to endanger its constitutional position.",
+     "quotes": [
+      "the Governor shall not assent to, but shall reserve for the consideration of the President, any Bill which in the opinion of the Governor would, if it became law, so derogate from the powers of the High Court as to endanger the position which that Court is by this Constitution designed to fill"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": "second proviso",
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ]
+    },
+    {
+     "rule_key": "return-money-bill-prohibited",
+     "action": "Returning the Bill for reconsideration",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "proposes_return",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "proposes_return",
+      "is_money_bill"
+     ],
+     "explanation": "Paraphrase: under the first proviso to Article 200, only a Bill that is not a Money Bill may be returned for reconsideration.",
+     "quotes": [
+      "return the Bill if it is not a Money Bill together with a message requesting that the House or Houses will reconsider the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": "first proviso",
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ]
+    },
+    {
+     "rule_key": "withhold-after-repass-prohibited",
+     "action": "Withholding assent from the Bill",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "already_returned_and_repassed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "proposes_withhold",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "already_returned_and_repassed",
+      "proposes_withhold"
+     ],
+     "explanation": "Paraphrase: under the first proviso to Article 200, once a returned Bill is passed again and presented, the Governor shall not withhold assent. (Reservation for the President is a different option, not evaluated in this rule.)",
+     "quotes": [
+      "if the Bill is passed again by the House or Houses with or without amendment and presented to the Governor for assent, the Governor shall not withhold assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": "first proviso",
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ]
+    },
+    {
+     "rule_key": "assent-permitted",
+     "action": "Assenting to the Bill",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "proposes_assent",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "derogates_high_court",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "proposes_assent",
+      "derogates_high_court"
+     ],
+     "explanation": "Paraphrase: under Article 200, the Governor declares assent, withholding of assent, or reservation for the President. No prohibition on assent was found in the evaluated clauses; other provisions requiring reservation or the President's assent have not been evaluated.",
+     "quotes": [
+      "it shall be presented to the Governor and the Governor shall declare either that he assents to the Bill or that he withholds assent therefrom or that he reserves the Bill for the consideration of the President"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ]
+    },
+    {
+     "rule_key": "return-once-permitted",
+     "action": "Returning the Bill for reconsideration",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "proposes_return",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_money_bill",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "already_returned_and_repassed",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "proposes_return",
+      "is_money_bill",
+      "already_returned_and_repassed"
+     ],
+     "explanation": "Paraphrase: under the first proviso to Article 200, the Governor may, as soon as possible after presentation, return a non-Money Bill with a message, and the House or Houses must reconsider it.",
+     "quotes": [
+      "the Governor may, as soon as possible after the presentation to him of the Bill for assent, return the Bill if it is not a Money Bill"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": "first proviso",
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-voter-registration-election-challenge",
+   "origin": "ai_generated",
+   "title": "Who can register to vote, and how an election is challenged",
+   "description": "Describe a person seeking to be registered as a voter for the House of the People or a State Legislative Assembly, or someone wanting to challenge an election result. Only Article 326 (adult suffrage: citizenship, age eighteen on the date the law fixes, and disqualification under the Constitution or law on the stated grounds) and Article 329(b) (an election is called in question only by an election petition) are evaluated. The Representation of the People Acts and the rules under them are not evaluated; whether a disqualification applies is taken from your answer. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "elections",
+   "difficulty": "beginner",
+   "initial_context": "Describe the would-be voter (citizenship, age on the qualifying date, any disqualification on the ground of non-residence, unsoundness of mind, crime or corrupt or illegal practice) or the challenge (which election, and whether it is brought as an election petition).",
+   "version": "1",
+   "facts": [
+    {
+     "key": "seeks_registration",
+     "question": "Is the question about registering a person as a voter for the House of the People or a State Legislative Assembly?"
+    },
+    {
+     "key": "citizen_of_india",
+     "question": "Is the person a citizen of India?"
+    },
+    {
+     "key": "age_18_on_qualifying_date",
+     "question": "Is the person at least eighteen years old on the date fixed by law for that purpose?"
+    },
+    {
+     "key": "disqualified_by_law",
+     "question": "Is the person disqualified under the Constitution or a law of the appropriate Legislature on the ground of non-residence, unsoundness of mind, crime or corrupt or illegal practice?"
+    },
+    {
+     "key": "challenges_election",
+     "question": "Is someone calling in question an election to Parliament or a State Legislature?"
+    },
+    {
+     "key": "by_election_petition",
+     "question": "Is the challenge brought by an election petition to the authority and in the manner provided by law?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "non-citizen-registration-prohibited",
+     "action": "Treating the person as entitled under Article 326 to be registered as a voter",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "seeks_registration",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "citizen_of_india",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seeks_registration",
+      "citizen_of_india"
+     ],
+     "explanation": "Paraphrase: under Article 326, the entitlement to be registered as a voter belongs to a person who is a citizen of India (with the other conditions met). Article 326 gives a non-citizen no such entitlement.",
+     "quotes": [
+      "every person who is a citizen of India"
+     ],
+     "references": [
+      {
+       "article_number": "326",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ]
+    },
+    {
+     "rule_key": "under-18-registration-prohibited",
+     "action": "Treating the person as entitled under Article 326 to be registered as a voter",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "seeks_registration",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "age_18_on_qualifying_date",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seeks_registration",
+      "age_18_on_qualifying_date"
+     ],
+     "explanation": "Paraphrase: under Article 326, the entitlement depends on being at least eighteen on the date fixed by or under the appropriate Legislature's law.",
+     "quotes": [
+      "who is not less than eighteen years of age on such date as may be fixed in that behalf by or under any law made by the appropriate Legislature"
+     ],
+     "references": [
+      {
+       "article_number": "326",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ]
+    },
+    {
+     "rule_key": "eligible-registration-permitted",
+     "action": "Treating the person as entitled under Article 326 to be registered as a voter",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "seeks_registration",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "citizen_of_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "age_18_on_qualifying_date",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "disqualified_by_law",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seeks_registration",
+      "citizen_of_india",
+      "age_18_on_qualifying_date",
+      "disqualified_by_law"
+     ],
+     "explanation": "Paraphrase: under Article 326, elections to the House of the People and State Legislative Assemblies are on the basis of adult suffrage, and a citizen aged eighteen or more who is not otherwise disqualified on the stated grounds is entitled to be registered as a voter.",
+     "quotes": [
+      "shall be entitled to be registered as a voter at any such election"
+     ],
+     "references": [
+      {
+       "article_number": "326",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ]
+    },
+    {
+     "rule_key": "disqualified-registration-prohibited",
+     "action": "Treating the person as entitled under Article 326 to be registered as a voter",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "seeks_registration",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "disqualified_by_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "seeks_registration",
+      "disqualified_by_law"
+     ],
+     "explanation": "Paraphrase: Article 326 excludes from the entitlement a person disqualified under the Constitution or the appropriate Legislature's law on the ground of non-residence, unsoundness of mind, crime or corrupt or illegal practice.",
+     "quotes": [
+      "is not otherwise disqualified under this Constitution or any law made by the appropriate Legislature on the ground of non-residence, unsoundness of mind, crime or corrupt or illegal practice"
+     ],
+     "references": [
+      {
+       "article_number": "326",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ]
+    },
+    {
+     "rule_key": "challenge-not-petition-prohibited",
+     "action": "Calling the election in question other than by an election petition",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "challenges_election",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "by_election_petition",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "challenges_election",
+      "by_election_petition"
+     ],
+     "explanation": "Paraphrase: under Article 329(b), no election to Parliament or a State Legislature is called in question except by an election petition presented to the authority and in the manner provided by law.",
+     "quotes": [
+      "no election to either House of Parliament or to the House or either House of the Legislature of a State shall be called in question except by an election petition"
+     ],
+     "references": [
+      {
+       "article_number": "329",
+       "clause": "(b)",
+       "pdf_page": 219,
+       "printed_page": 188
+      }
+     ]
+    },
+    {
+     "rule_key": "challenge-petition-conditional",
+     "action": "Calling the election in question by an election petition",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "challenges_election",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "by_election_petition",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "challenges_election",
+      "by_election_petition"
+     ],
+     "explanation": "Paraphrase: Article 329(b) permits an election to be called in question by an election petition, but the authority and manner are those provided by or under the appropriate Legislature's law, which is not evaluated here.",
+     "quotes": [
+      "presented to such authority and in such manner as may be provided for by or under any law made by the appropriate Legislature"
+     ],
+     "references": [
+      {
+       "article_number": "329",
+       "clause": "(b)",
+       "pdf_page": 219,
+       "printed_page": 188
+      }
+     ],
+     "conditions_needed": [
+      "presentation to the authority, and in the manner, provided by or under the appropriate Legislature's law (Article 329(b))"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-constitution-amendment-procedure",
+   "origin": "ai_generated",
+   "title": "Amending the Constitution: special majority and State ratification",
+   "description": "Describe a Bill to amend the Constitution. Only Article 368(2) (initiation by a Bill in either House; passage in each House by a majority of the total membership and two-thirds of members present and voting; ratification by at least half the State Legislatures for the matters listed in the proviso) is evaluated. Amendments made by a simple majority under other Articles (which Article 368 does not cover) and judicial limits on the amending power are not evaluated: if the change is not made under Article 368, the result is 'unknown'. A result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws (including any law Parliament has made) and rules have not been evaluated.",
+   "category": "constitutional_amendment",
+   "difficulty": "advanced",
+   "initial_context": "Describe the amendment Bill: where it was introduced, the vote in each House (total membership, members present and voting, votes in favour), and whether it changes any provision in the proviso to Article 368(2), such as the Seventh Schedule Lists or the representation of States in Parliament.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "amends_under_368",
+     "question": "Is the change being made as an amendment of the Constitution under Article 368?"
+    },
+    {
+     "key": "initiated_by_bill_in_parliament",
+     "question": "Was the amendment initiated by introducing a Bill for the purpose in either House of Parliament?"
+    },
+    {
+     "key": "special_majority_each_house",
+     "question": "Was the Bill passed in each House by a majority of that House's total membership and by at least two-thirds of the members present and voting?"
+    },
+    {
+     "key": "touches_proviso_matter",
+     "question": "Does the amendment change any matter listed in the proviso to Article 368(2) (for example Article 54, 55, 73, 162, 241 or 279A, the Lists in the Seventh Schedule, the representation of States in Parliament, or Article 368 itself)?"
+    },
+    {
+     "key": "ratified_by_half_states",
+     "question": "Before presentation to the President, have resolutions ratifying it been passed by the Legislatures of at least half of the States?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "not-by-bill-prohibited",
+     "action": "Amending the Constitution under Article 368",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "amends_under_368",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "initiated_by_bill_in_parliament",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "amends_under_368",
+      "initiated_by_bill_in_parliament"
+     ],
+     "explanation": "Paraphrase: under Article 368(2), an amendment may be initiated only by introducing a Bill for the purpose in either House of Parliament.",
+     "quotes": [
+      "An amendment of this Constitution may be initiated only by the introduction of a Bill for the purpose in either House of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "368",
+       "clause": "(2)",
+       "pdf_page": 259,
+       "printed_page": 228
+      }
+     ]
+    },
+    {
+     "rule_key": "no-special-majority-prohibited",
+     "action": "Presenting the amendment Bill to the President for assent",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "amends_under_368",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "special_majority_each_house",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "amends_under_368",
+      "special_majority_each_house"
+     ],
+     "explanation": "Paraphrase: under Article 368(2), the Bill goes to the President only after it is passed in each House by a majority of the total membership of that House and by at least two-thirds of the members present and voting.",
+     "quotes": [
+      "when the Bill is passed in each House by a majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting, it shall be presented to the President"
+     ],
+     "references": [
+      {
+       "article_number": "368",
+       "clause": "(2)",
+       "pdf_page": 259,
+       "printed_page": 228
+      }
+     ]
+    },
+    {
+     "rule_key": "unratified-proviso-prohibited",
+     "action": "Presenting the amendment Bill to the President for assent",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "amends_under_368",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "touches_proviso_matter",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "ratified_by_half_states",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "amends_under_368",
+      "touches_proviso_matter",
+      "ratified_by_half_states"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 368(2), an amendment changing a listed matter also requires ratification by the Legislatures of at least half of the States by resolutions passed before the Bill is presented to the President.",
+     "quotes": [
+      "the amendment shall also require to be ratified by the Legislatures of not less than one-half of the States",
+      "by resolutions to that effect passed by those Legislatures before the Bill making provision for such amendment is presented to the President for assent"
+     ],
+     "references": [
+      {
+       "article_number": "368",
+       "clause": "(2) proviso",
+       "pdf_page": 260,
+       "printed_page": 229
+      }
+     ]
+    },
+    {
+     "rule_key": "present-ordinary-matter-permitted",
+     "action": "Presenting the amendment Bill to the President for assent",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "amends_under_368",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "initiated_by_bill_in_parliament",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "special_majority_each_house",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "touches_proviso_matter",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "amends_under_368",
+      "initiated_by_bill_in_parliament",
+      "special_majority_each_house",
+      "touches_proviso_matter"
+     ],
+     "explanation": "Paraphrase: under Article 368(2), once passed by the special majority in each House, the Bill is presented to the President, who shall give assent, and the Constitution then stands amended. Judicial limits on the amending power are not evaluated.",
+     "quotes": [
+      "it shall be presented to the President who shall give his assent to the Bill and thereupon the Constitution shall stand amended in accordance with the terms of the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "368",
+       "clause": "(2)",
+       "pdf_page": 259,
+       "printed_page": 228
+      }
+     ]
+    },
+    {
+     "rule_key": "present-ratified-permitted",
+     "action": "Presenting the amendment Bill to the President for assent",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "amends_under_368",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "initiated_by_bill_in_parliament",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "special_majority_each_house",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "touches_proviso_matter",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "ratified_by_half_states",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "amends_under_368",
+      "initiated_by_bill_in_parliament",
+      "special_majority_each_house",
+      "touches_proviso_matter",
+      "ratified_by_half_states"
+     ],
+     "explanation": "Paraphrase: the Bill was passed by the special majority in each House and, since it changes a matter in the proviso to Article 368(2), ratified by at least half of the State Legislatures before presentation. No prohibition was found in the evaluated clause.",
+     "quotes": [
+      "the amendment shall also require to be ratified by the Legislatures of not less than one-half of the States"
+     ],
+     "references": [
+      {
+       "article_number": "368",
+       "clause": "(2) proviso",
+       "pdf_page": 260,
+       "printed_page": 229
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

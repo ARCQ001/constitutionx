@@ -24,6 +24,9 @@ from tests.unit.test_chroma_store import client, hash_embedding, settings
 from tests.unit.test_scenario_graph import ARRESTED, EXPLAINED, HOURS, ScriptedProvider, extraction
 
 CORPUS = read_corpus()
+# the Part III chunks this test was written for: with word-hash vectors (not meaning), more
+# Parts in the store would only change which chunk ranks first, not what the graphs do
+PART_III = [c for c in CORPUS.chunks.values() if c.part == "III"]
 SOURCE = uuid.uuid4()
 AUTH = "constitutionx-authoritative"
 A22 = next(
@@ -47,14 +50,14 @@ def indexed_store(tmp_path: Path) -> ChromaStore:
         Vector(
             c.chunk_id, hash_embedding(c.text), {"article": c.article or "", "page": c.page or 0}
         )
-        for c in CORPUS.chunks.values()
+        for c in PART_III
     ]
     asyncio.run(store.upsert(vectors, namespace=AUTH))
     return store
 
 
 def facts() -> Facts:
-    articles = frozenset(c.article for c in CORPUS.chunks.values() if c.article)
+    articles = frozenset(c.article for c in PART_III if c.article)
     return Facts(frozenset({SOURCE}), articles, frozenset())
 
 

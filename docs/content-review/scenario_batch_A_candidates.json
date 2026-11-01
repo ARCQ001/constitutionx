@@ -1,0 +1,2485 @@
+{
+ "format": 1,
+ "status": "agent-prepared under the owner's standing authorization of 1 Nov 2026; source-checked by the validator",
+ "scenarios": [
+  {
+   "scenario_key": "scn-equality-before-law",
+   "origin": "ai_generated",
+   "title": "Treated differently from others in the same position by a public authority",
+   "description": "Describe how a public authority treated a person compared with others. Only Article 14 is evaluated: a result says what Article 14 says on the facts you give, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Where the people treated differently are not in the same position, this limited rule set cannot settle the question on its own and says what must be shown.",
+   "category": "equality",
+   "difficulty": "beginner",
+   "initial_context": "Describe who treated the person differently (a government body, local authority or private person), where it happened, and whether the others who were treated better were in the same position.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "by_state",
+     "question": "Was the different treatment by the State (the Government, Parliament or a State legislature or government, or a local or other authority)?"
+    },
+    {
+     "key": "within_india",
+     "question": "Did it happen within the territory of India?"
+    },
+    {
+     "key": "same_position",
+     "question": "Were the people treated better in the same position as the person, in every way that matters to the decision?"
+    },
+    {
+     "key": "treated_differently",
+     "question": "Was the person treated differently from those others under the law or by the authority?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "unequal-same-position",
+     "action": "Applying the law to the person differently from others in the same position",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "by_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "within_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "treated_differently",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "same_position",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "by_state",
+      "within_india",
+      "treated_differently",
+      "same_position"
+     ],
+     "explanation": "Paraphrase: under Article 14, the State may not deny any person within India equality before the law or the equal protection of the laws; treating a person worse than others who are in the same position is what the Article guards against.",
+     "quotes": [
+      "The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India"
+     ],
+     "references": [
+      {
+       "article_number": "14",
+       "clause": null,
+       "pdf_page": 37,
+       "printed_page": 6
+      }
+     ]
+    },
+    {
+     "rule_key": "different-position",
+     "action": "Treating the person differently from others who are not in the same position",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "by_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "within_india",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "treated_differently",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "same_position",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "by_state",
+      "within_india",
+      "treated_differently",
+      "same_position"
+     ],
+     "explanation": "Paraphrase: Article 14 requires equality before the law and equal protection of the laws. Where the people compared are not in the same position, whether different treatment is consistent with Article 14 depends on why they are treated differently; this rule set does not decide that.",
+     "quotes": [
+      "equality before the law or the equal protection of the laws"
+     ],
+     "references": [
+      {
+       "article_number": "14",
+       "clause": null,
+       "pdf_page": 37,
+       "printed_page": 6
+      }
+     ],
+     "conditions_needed": [
+      "the difference in treatment rests on a real difference between the people's positions",
+      "that difference is connected to the purpose of the law or decision"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-access-public-places",
+   "origin": "ai_generated",
+   "title": "Turned away from a shop, restaurant or public well",
+   "description": "Describe a citizen being refused access to a shop, restaurant, hotel or place of entertainment, or the use of a well, tank, bathing ghat, road or place of public resort. Only Articles 15(2)(a), 15(2)(b) and 15(3) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Article 15(2) covers refusals on grounds only of religion, race, caste, sex or place of birth; refusals for other reasons are not evaluated.",
+   "category": "equality",
+   "difficulty": "beginner",
+   "initial_context": "Describe the place, who refused access, and the reason given. Say whether the place is State-funded or open to the general public and whether the restriction is a special provision for women or children.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "is_citizen",
+     "question": "Is the person refused a citizen of India?"
+    },
+    {
+     "key": "shop_restaurant_hotel_entertainment",
+     "question": "Is the place a shop, public restaurant, hotel or place of public entertainment?"
+    },
+    {
+     "key": "public_resort_state_funded_or_dedicated",
+     "question": "Is the place a well, tank, bathing ghat, road or place of public resort maintained wholly or partly out of State funds or dedicated to the use of the general public?"
+    },
+    {
+     "key": "protected_ground_only",
+     "question": "Was the refusal on grounds only of religion, race, caste, sex or place of birth?"
+    },
+    {
+     "key": "women_children_provision",
+     "question": "Is the restriction a special provision made by the State for women or children (for example a women-only space)?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "shop-access-prohibited",
+     "action": "Refusing the citizen access to the shop, restaurant, hotel or place of entertainment",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "shop_restaurant_hotel_entertainment",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "protected_ground_only",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "women_children_provision",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_citizen",
+      "shop_restaurant_hotel_entertainment",
+      "protected_ground_only",
+      "women_children_provision"
+     ],
+     "explanation": "Paraphrase: under Article 15(2)(a), no citizen may be subjected to any disability, restriction or condition in access to shops, public restaurants, hotels and places of public entertainment on grounds only of religion, race, caste, sex or place of birth. The clause is not limited to the State.",
+     "quotes": [
+      "No citizen shall, on grounds only of religion, race, caste, sex, place of birth or any of them, be subject to any disability, liability, restriction or condition with regard to",
+      "access to shops, public restaurants, hotels and places of public entertainment"
+     ],
+     "references": [
+      {
+       "article_number": "15",
+       "clause": "(2)(a)",
+       "pdf_page": 37,
+       "printed_page": 6
+      }
+     ]
+    },
+    {
+     "rule_key": "public-resort-prohibited",
+     "action": "Refusing the citizen the use of the well, tank, bathing ghat, road or place of public resort",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "public_resort_state_funded_or_dedicated",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "protected_ground_only",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "women_children_provision",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_citizen",
+      "public_resort_state_funded_or_dedicated",
+      "protected_ground_only",
+      "women_children_provision"
+     ],
+     "explanation": "Paraphrase: under Article 15(2)(b), no citizen may be restricted on those grounds alone in the use of wells, tanks, bathing ghats, roads and places of public resort that are State-funded in whole or part or dedicated to public use.",
+     "quotes": [
+      "the use of wells, tanks, bathing ghats, roads and places of public resort maintained wholly or partly out of State funds or dedicated to the use of the general public"
+     ],
+     "references": [
+      {
+       "article_number": "15",
+       "clause": "(2)(b)",
+       "pdf_page": 38,
+       "printed_page": 7
+      }
+     ]
+    },
+    {
+     "rule_key": "women-children-provision",
+     "action": "Applying a State special provision for women or children to the place",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "women_children_provision",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "women_children_provision"
+     ],
+     "explanation": "Paraphrase: under Article 15(3), nothing in Article 15 prevents the State from making a special provision for women and children, so the prohibitions in clause (2) are not applied to such a provision here.",
+     "quotes": [
+      "Nothing in this article shall prevent the State from making any special provision for women and children"
+     ],
+     "references": [
+      {
+       "article_number": "15",
+       "clause": "(3)",
+       "pdf_page": 38,
+       "printed_page": 7
+      }
+     ],
+     "conditions_needed": [
+      "the restriction is made by the State",
+      "it is a special provision for women or children"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-state-scheme-discrimination",
+   "origin": "ai_generated",
+   "title": "A government scheme that excludes people by caste or religion",
+   "description": "Describe a State scheme, rule or decision that treats citizens differently by religion, race, caste, sex or place of birth. Only Articles 15(1) and 15(4) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated.",
+   "category": "equality",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the scheme or decision, who made it, which group it favours or excludes, and whether it is a special provision for the advancement of socially and educationally backward classes, Scheduled Castes or Scheduled Tribes.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "by_state",
+     "question": "Was the scheme or decision made by the State (a government, legislature, or local or other authority)?"
+    },
+    {
+     "key": "affects_citizen",
+     "question": "Does it affect a citizen of India?"
+    },
+    {
+     "key": "protected_ground_only",
+     "question": "Does it treat people differently on grounds only of religion, race, caste, sex or place of birth?"
+    },
+    {
+     "key": "backward_class_provision",
+     "question": "Is it a special provision for the advancement of socially and educationally backward classes of citizens, or of the Scheduled Castes or Scheduled Tribes?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "state-discrimination-prohibited",
+     "action": "Applying the scheme to exclude the citizen",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "by_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "affects_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "protected_ground_only",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "backward_class_provision",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "by_state",
+      "affects_citizen",
+      "protected_ground_only",
+      "backward_class_provision"
+     ],
+     "explanation": "Paraphrase: under Article 15(1), the State may not discriminate against any citizen on grounds only of religion, race, caste, sex or place of birth.",
+     "quotes": [
+      "The State shall not discriminate against any citizen on grounds only of religion, race, caste, sex, place of birth or any of them"
+     ],
+     "references": [
+      {
+       "article_number": "15",
+       "clause": "(1)",
+       "pdf_page": 37,
+       "printed_page": 6
+      }
+     ]
+    },
+    {
+     "rule_key": "backward-class-provision",
+     "action": "Applying a special provision for the advancement of backward classes, Scheduled Castes or Scheduled Tribes",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "by_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "backward_class_provision",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "by_state",
+      "backward_class_provision"
+     ],
+     "explanation": "Paraphrase: under Article 15(4), nothing in Article 15 prevents the State from making a special provision for the advancement of socially and educationally backward classes of citizens or of the Scheduled Castes and Scheduled Tribes; clause (1) is therefore not applied to such a provision here.",
+     "quotes": [
+      "Nothing in this article or in clause (2) of article 29 shall prevent the State from making any special provision for the advancement of any socially and educationally backward classes of citizens or for the Scheduled Castes and the Scheduled Tribes"
+     ],
+     "references": [
+      {
+       "article_number": "15",
+       "clause": "(4)",
+       "pdf_page": 38,
+       "printed_page": 7
+      }
+     ],
+     "conditions_needed": [
+      "the provision is made by the State",
+      "its purpose is the advancement of socially and educationally backward classes, the Scheduled Castes or the Scheduled Tribes"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-government-job-eligibility",
+   "origin": "ai_generated",
+   "title": "Declared ineligible for a government job",
+   "description": "Describe a citizen being declared ineligible for, or discriminated against in, employment or an office under the State. Only Articles 16(2), 16(3), 16(4) and 16(5) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated.",
+   "category": "equality",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the post, who is recruiting, the reason the person was excluded, and whether a reservation, a residence requirement set by Parliament, or a religious-institution rule applies.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "state_post",
+     "question": "Is the post an employment or office under the State?"
+    },
+    {
+     "key": "is_citizen",
+     "question": "Is the person a citizen of India?"
+    },
+    {
+     "key": "listed_ground_only",
+     "question": "Was the person excluded on grounds only of religion, race, caste, sex, descent, place of birth or residence?"
+    },
+    {
+     "key": "backward_class_reservation",
+     "question": "Was the post reserved for a backward class of citizens under a State provision for reservation?"
+    },
+    {
+     "key": "parliament_residence_law",
+     "question": "Is the exclusion a residence requirement prescribed by a law made by Parliament for that class of posts?"
+    },
+    {
+     "key": "religious_institution_office",
+     "question": "Is the post an office connected with a religious or denominational institution, under a law requiring the holder to profess a particular religion?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "listed-ground-prohibited",
+     "action": "Treating the citizen as ineligible for the post",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_post",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "listed_ground_only",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "backward_class_reservation",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "parliament_residence_law",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "religious_institution_office",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_post",
+      "is_citizen",
+      "listed_ground_only",
+      "backward_class_reservation",
+      "parliament_residence_law",
+      "religious_institution_office"
+     ],
+     "explanation": "Paraphrase: under Article 16(2), no citizen may, on grounds only of religion, race, caste, sex, descent, place of birth or residence, be ineligible for, or discriminated against in, employment or office under the State.",
+     "quotes": [
+      "No citizen shall, on grounds only of religion, race, caste, sex, descent, place of birth, residence or any of them, be ineligible for, or discriminated against in respect of, any employment or office under the State"
+     ],
+     "references": [
+      {
+       "article_number": "16",
+       "clause": "(2)",
+       "pdf_page": 39,
+       "printed_page": 8
+      }
+     ]
+    },
+    {
+     "rule_key": "backward-reservation",
+     "action": "Reserving the post for a backward class of citizens",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_post",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "backward_class_reservation",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_post",
+      "backward_class_reservation"
+     ],
+     "explanation": "Paraphrase: under Article 16(4), the Article does not prevent the State from reserving appointments or posts for a backward class of citizens that, in the State's opinion, is not adequately represented in its services.",
+     "quotes": [
+      "Nothing in this article shall prevent the State from making any provision for the reservation of appointments or posts in favour of any backward class of citizens which, in the opinion of the State, is not adequately represented in the services under the State"
+     ],
+     "references": [
+      {
+       "article_number": "16",
+       "clause": "(4)",
+       "pdf_page": 39,
+       "printed_page": 8
+      }
+     ],
+     "conditions_needed": [
+      "the reservation is made by the State",
+      "in the State's opinion the backward class is not adequately represented in its services"
+     ]
+    },
+    {
+     "rule_key": "residence-law",
+     "action": "Requiring residence within the State or Union territory before appointment",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_post",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "parliament_residence_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_post",
+      "parliament_residence_law"
+     ],
+     "explanation": "Paraphrase: under Article 16(3), the Article does not prevent Parliament from making a law prescribing a residence requirement for a class of posts under a State or Union territory government or authority.",
+     "quotes": [
+      "Nothing in this article shall prevent Parliament from making any law prescribing, in regard to a class or classes of employment or appointment to an office"
+     ],
+     "references": [
+      {
+       "article_number": "16",
+       "clause": "(3)",
+       "pdf_page": 39,
+       "printed_page": 8
+      }
+     ],
+     "conditions_needed": [
+      "the requirement is prescribed by a law made by Parliament",
+      "it applies to that class of employment or office under a State or Union territory government or authority"
+     ]
+    },
+    {
+     "rule_key": "religious-office-law",
+     "action": "Requiring the office-holder of a religious institution to profess a particular religion",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_post",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "religious_institution_office",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_post",
+      "religious_institution_office"
+     ],
+     "explanation": "Paraphrase: under Article 16(5), the Article does not affect a law requiring the holder of an office connected with a religious or denominational institution to profess a particular religion or belong to a particular denomination.",
+     "quotes": [
+      "Nothing in this article shall affect the operation of any law which provides that the incumbent of an office in connection with the affairs of any religious or denominational institution"
+     ],
+     "references": [
+      {
+       "article_number": "16",
+       "clause": "(5)",
+       "pdf_page": 40,
+       "printed_page": 9
+      }
+     ],
+     "conditions_needed": [
+      "a law provides for the requirement",
+      "the office is connected with the affairs of a religious or denominational institution"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-untouchability",
+   "origin": "ai_generated",
+   "title": "Kept apart or barred because of caste-based 'untouchability'",
+   "description": "Describe a person being kept apart, barred or given separate treatment. Only Article 17 is evaluated: a result says what Article 17 says on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. The punishment itself is set by law, which this rule set does not evaluate.",
+   "category": "equality",
+   "difficulty": "beginner",
+   "initial_context": "Describe what was done (for example separate utensils, barred entry, refusal to share water), who did it, and why.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "practice_in_any_form",
+     "question": "Is someone practising 'untouchability' in any form against the person?"
+    },
+    {
+     "key": "disability_enforced",
+     "question": "Is a disability being enforced on the person (for example denial of entry, water, service or seating)?"
+    },
+    {
+     "key": "arises_from_untouchability",
+     "question": "Does that disability arise out of 'untouchability'?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "practice-forbidden",
+     "action": "Practising 'untouchability' against the person",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "practice_in_any_form",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "practice_in_any_form"
+     ],
+     "explanation": "Paraphrase: under Article 17, 'untouchability' is abolished and its practice in any form is forbidden. The Article is not limited to the State.",
+     "quotes": [
+      "is abolished and its practice in any form is forbidden"
+     ],
+     "references": [
+      {
+       "article_number": "17",
+       "clause": null,
+       "pdf_page": 40,
+       "printed_page": 9
+      }
+     ]
+    },
+    {
+     "rule_key": "enforcing-disability-offence",
+     "action": "Enforcing the disability on the person",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "disability_enforced",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "arises_from_untouchability",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "disability_enforced",
+      "arises_from_untouchability"
+     ],
+     "explanation": "Paraphrase: under Article 17, enforcing any disability arising out of 'untouchability' is an offence punishable in accordance with law.",
+     "quotes": [
+      "shall be an offence punishable in accordance with law"
+     ],
+     "references": [
+      {
+       "article_number": "17",
+       "clause": null,
+       "pdf_page": 40,
+       "printed_page": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-speech-restriction",
+   "origin": "ai_generated",
+   "title": "A post or speech taken down or banned by the authorities",
+   "description": "Describe the State restricting what a citizen says, writes or publishes. Only Articles 19(1)(a) and 19(2) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Whether a restriction is reasonable is for a court; this rule set states it as a condition.",
+   "category": "freedoms",
+   "difficulty": "intermediate",
+   "initial_context": "Describe what was said or published, who restricted it, and under what law and for what stated reason, if you know.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "is_citizen",
+     "question": "Is the speaker a citizen of India?"
+    },
+    {
+     "key": "state_restricts",
+     "question": "Is the State restricting the speech or expression?"
+    },
+    {
+     "key": "under_law",
+     "question": "Is the restriction imposed by or under a law?"
+    },
+    {
+     "key": "listed_interest",
+     "question": "Is the restriction in the interests of the sovereignty and integrity of India, the security of the State, friendly relations with foreign States, public order, decency or morality, or in relation to contempt of court, defamation or incitement to an offence?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "unsupported-restriction",
+     "action": "Restricting the citizen's speech",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_restricts",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": [
+       {
+        "fact": "under_law",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "listed_interest",
+        "op": "eq",
+        "value": false
+       }
+      ]
+     },
+     "required_facts": [
+      "is_citizen",
+      "state_restricts",
+      "under_law",
+      "listed_interest"
+     ],
+     "explanation": "Paraphrase: under Article 19(1)(a), all citizens have the right to freedom of speech and expression. Clause (2) saves only restrictions imposed by law in the listed interests; a restriction that is not by law, or not in one of those interests, finds no support there.",
+     "quotes": [
+      "All citizens shall have the right",
+      "to freedom of speech and expression"
+     ],
+     "references": [
+      {
+       "article_number": "19",
+       "clause": "(1)(a)",
+       "pdf_page": 40,
+       "printed_page": 9
+      }
+     ]
+    },
+    {
+     "rule_key": "reasonable-restriction",
+     "action": "Restricting the citizen's speech under a law in a listed interest",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_restricts",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "under_law",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "listed_interest",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_citizen",
+      "state_restricts",
+      "under_law",
+      "listed_interest"
+     ],
+     "explanation": "Paraphrase: under Article 19(2), the right to free speech does not prevent a law imposing reasonable restrictions in the listed interests, such as public order, decency or defamation.",
+     "quotes": [
+      "in so far as such law imposes reasonable restrictions on the exercise of the right conferred by the said sub-clause in the interests of"
+     ],
+     "references": [
+      {
+       "article_number": "19",
+       "clause": "(2)",
+       "pdf_page": 41,
+       "printed_page": 10
+      }
+     ],
+     "conditions_needed": [
+      "the restriction is imposed by a law",
+      "it serves one of the interests listed in Article 19(2)",
+      "the restriction is reasonable"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-peaceful-assembly",
+   "origin": "ai_generated",
+   "title": "A protest meeting banned or broken up",
+   "description": "Describe the State stopping a gathering of citizens. Only Articles 19(1)(b) and 19(3) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Article 19(1)(b) protects assembling peaceably and without arms; a gathering that is not peaceable or is armed is outside what this rule set evaluates.",
+   "category": "freedoms",
+   "difficulty": "beginner",
+   "initial_context": "Describe the gathering, whether it was peaceful and unarmed, who stopped it, and under what law and for what reason, if you know.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "citizens_assembling",
+     "question": "Were the people assembling citizens of India?"
+    },
+    {
+     "key": "peaceable_unarmed",
+     "question": "Was the gathering peaceable and without arms?"
+    },
+    {
+     "key": "state_restricts",
+     "question": "Did the State ban, restrict or disperse the gathering?"
+    },
+    {
+     "key": "law_public_order",
+     "question": "Was the restriction imposed by a law in the interests of the sovereignty and integrity of India or public order?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "ban-without-law",
+     "action": "Banning or dispersing the peaceable, unarmed gathering",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizens_assembling",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "peaceable_unarmed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_restricts",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "law_public_order",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "citizens_assembling",
+      "peaceable_unarmed",
+      "state_restricts",
+      "law_public_order"
+     ],
+     "explanation": "Paraphrase: under Article 19(1)(b), all citizens have the right to assemble peaceably and without arms; clause (3) saves only restrictions by law in the interests of sovereignty and integrity or public order.",
+     "quotes": [
+      "All citizens shall have the right",
+      "to assemble peaceably and without arms"
+     ],
+     "references": [
+      {
+       "article_number": "19",
+       "clause": "(1)(b)",
+       "pdf_page": 40,
+       "printed_page": 9
+      }
+     ]
+    },
+    {
+     "rule_key": "public-order-restriction",
+     "action": "Restricting the gathering under a public-order law",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizens_assembling",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "peaceable_unarmed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_restricts",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "law_public_order",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "citizens_assembling",
+      "peaceable_unarmed",
+      "state_restricts",
+      "law_public_order"
+     ],
+     "explanation": "Paraphrase: under Article 19(3), the right of assembly does not prevent a law imposing reasonable restrictions in the interests of the sovereignty and integrity of India or public order.",
+     "quotes": [
+      "public order, reasonable restrictions on the exercise of the right conferred by the said sub-clause"
+     ],
+     "references": [
+      {
+       "article_number": "19",
+       "clause": "(3)",
+       "pdf_page": 41,
+       "printed_page": 10
+      }
+     ],
+     "conditions_needed": [
+      "the restriction is imposed by a law",
+      "it is in the interests of the sovereignty and integrity of India or public order",
+      "the restriction is reasonable"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-profession-licence",
+   "origin": "ai_generated",
+   "title": "Stopped from practising a profession or running a business",
+   "description": "Describe the State stopping or limiting a citizen's profession, occupation, trade or business. Only Articles 19(1)(g) and 19(6) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated.",
+   "category": "freedoms",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the work, what the State did (refused a licence, banned the trade, required a qualification), and under what law, if you know.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "is_citizen",
+     "question": "Is the person a citizen of India?"
+    },
+    {
+     "key": "state_restricts",
+     "question": "Is the State restricting the person's profession, occupation, trade or business?"
+    },
+    {
+     "key": "qualification_law",
+     "question": "Is the restriction a law setting the professional or technical qualifications needed for that work?"
+    },
+    {
+     "key": "general_public_law",
+     "question": "Is the restriction imposed by a law in the interests of the general public?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "restriction-unsupported",
+     "action": "Stopping the citizen's work",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_restricts",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "qualification_law",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "general_public_law",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_citizen",
+      "state_restricts",
+      "qualification_law",
+      "general_public_law"
+     ],
+     "explanation": "Paraphrase: under Article 19(1)(g), all citizens have the right to practise any profession or carry on any occupation, trade or business; clause (6) saves only restrictions by law of the kinds it lists.",
+     "quotes": [
+      "All citizens shall have the right",
+      "to practise any profession, or to carry on any occupation, trade or business"
+     ],
+     "references": [
+      {
+       "article_number": "19",
+       "clause": "(1)(g)",
+       "pdf_page": 40,
+       "printed_page": 9
+      }
+     ]
+    },
+    {
+     "rule_key": "qualification-required",
+     "action": "Requiring a professional or technical qualification",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_restricts",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "qualification_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_citizen",
+      "state_restricts",
+      "qualification_law"
+     ],
+     "explanation": "Paraphrase: under Article 19(6), the right does not prevent a law relating to the professional or technical qualifications necessary for practising a profession or carrying on an occupation, trade or business.",
+     "quotes": [
+      "the professional or technical qualifications necessary for practising any profession or carrying on any occupation, trade or business"
+     ],
+     "references": [
+      {
+       "article_number": "19",
+       "clause": "(6)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ],
+     "conditions_needed": [
+      "a law sets the qualification",
+      "the qualification is necessary for that profession or work"
+     ]
+    },
+    {
+     "rule_key": "general-public-restriction",
+     "action": "Restricting the work under a law in the interests of the general public",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "is_citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_restricts",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "general_public_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "is_citizen",
+      "state_restricts",
+      "general_public_law"
+     ],
+     "explanation": "Paraphrase: under Article 19(6), the right does not prevent a law imposing reasonable restrictions on it in the interests of the general public.",
+     "quotes": [
+      "in the interests of the general public, reasonable restrictions on the exercise of the right conferred by the said sub-clause"
+     ],
+     "references": [
+      {
+       "article_number": "19",
+       "clause": "(6)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ],
+     "conditions_needed": [
+      "the restriction is imposed by a law",
+      "it is in the interests of the general public",
+      "the restriction is reasonable"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-retroactive-offence",
+   "origin": "ai_generated",
+   "title": "Charged under a law made after the act",
+   "description": "Describe a person charged or punished for something done before a law changed. Only Article 20(1) is evaluated: a result says what that clause says on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated.",
+   "category": "criminal_process",
+   "difficulty": "beginner",
+   "initial_context": "Describe what the person did and when, what the law said at that time, and what they are charged with or sentenced to now.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "faces_conviction_or_penalty",
+     "question": "Is the person being convicted of, or penalised for, an offence?"
+    },
+    {
+     "key": "offence_when_done",
+     "question": "Was the act an offence under the law in force when it was done?"
+    },
+    {
+     "key": "penalty_greater_than_then",
+     "question": "Is the penalty greater than the one that could have been imposed under the law in force when the act was done?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "no-law-then",
+     "action": "Convicting the person for the act",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "faces_conviction_or_penalty",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "offence_when_done",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "faces_conviction_or_penalty",
+      "offence_when_done"
+     ],
+     "explanation": "Paraphrase: under Article 20(1), no person may be convicted of an offence except for violating a law in force when the act was committed.",
+     "quotes": [
+      "No person shall be convicted of any offence except for violation of a law in force at the time of the commission of the Act charged as an offence"
+     ],
+     "references": [
+      {
+       "article_number": "20",
+       "clause": "(1)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    },
+    {
+     "rule_key": "greater-penalty",
+     "action": "Imposing the greater penalty",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "faces_conviction_or_penalty",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "offence_when_done",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "penalty_greater_than_then",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "faces_conviction_or_penalty",
+      "offence_when_done",
+      "penalty_greater_than_then"
+     ],
+     "explanation": "Paraphrase: under Article 20(1), no person may be subjected to a penalty greater than the one that could have been imposed under the law in force when the offence was committed.",
+     "quotes": [
+      "nor be subjected to a penalty greater than that which might have been inflicted under the law in force at the time of the commission of the offence"
+     ],
+     "references": [
+      {
+       "article_number": "20",
+       "clause": "(1)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    },
+    {
+     "rule_key": "law-in-force",
+     "action": "Convicting and penalising within the law in force at the time",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "faces_conviction_or_penalty",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "offence_when_done",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "penalty_greater_than_then",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "faces_conviction_or_penalty",
+      "offence_when_done",
+      "penalty_greater_than_then"
+     ],
+     "explanation": "Paraphrase: Article 20(1) bars convictions without a law in force at the time and penalties greater than that law allowed; neither applies on these facts. That is not a complete legal clearance.",
+     "quotes": [
+      "except for violation of a law in force at the time of the commission of the Act charged as an offence"
+     ],
+     "references": [
+      {
+       "article_number": "20",
+       "clause": "(1)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-double-jeopardy",
+   "origin": "ai_generated",
+   "title": "Prosecuted again for the same offence",
+   "description": "Describe a person facing a second prosecution. Only Article 20(2) is evaluated: a result says what that clause says on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Article 20(2) speaks of being prosecuted and punished; if the earlier case did not end in punishment, this rule set cannot determine the outcome.",
+   "category": "criminal_process",
+   "difficulty": "beginner",
+   "initial_context": "Describe the earlier case (charge and result) and the new case (charge and what is sought).",
+   "version": "1",
+   "facts": [
+    {
+     "key": "earlier_prosecuted_and_punished",
+     "question": "Was the person earlier prosecuted and punished?"
+    },
+    {
+     "key": "same_offence",
+     "question": "Is the new case for the same offence?"
+    },
+    {
+     "key": "new_prosecution_and_punishment",
+     "question": "Does the new case seek to prosecute and punish the person?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "second-punishment",
+     "action": "Prosecuting and punishing the person again",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "earlier_prosecuted_and_punished",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "same_offence",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "new_prosecution_and_punishment",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "earlier_prosecuted_and_punished",
+      "same_offence",
+      "new_prosecution_and_punishment"
+     ],
+     "explanation": "Paraphrase: under Article 20(2), no person may be prosecuted and punished for the same offence more than once.",
+     "quotes": [
+      "No person shall be prosecuted and punished for the same offence more than once"
+     ],
+     "references": [
+      {
+       "article_number": "20",
+       "clause": "(2)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    },
+    {
+     "rule_key": "different-offence",
+     "action": "Prosecuting the person for a different offence",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "earlier_prosecuted_and_punished",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "same_offence",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "new_prosecution_and_punishment",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "earlier_prosecuted_and_punished",
+      "same_offence",
+      "new_prosecution_and_punishment"
+     ],
+     "explanation": "Paraphrase: Article 20(2) bars a second prosecution and punishment for the same offence; on these facts the new case is for a different offence, so the clause does not bar it. That is not a complete legal clearance.",
+     "quotes": [
+      "for the same offence more than once"
+     ],
+     "references": [
+      {
+       "article_number": "20",
+       "clause": "(2)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-self-incrimination",
+   "origin": "ai_generated",
+   "title": "Forced to give evidence against yourself",
+   "description": "Describe an accused person being made to give evidence. Only Article 20(3) is evaluated: a result says what that clause says on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. What counts as being 'a witness' is a matter of interpretation this rule set does not settle.",
+   "category": "criminal_process",
+   "difficulty": "intermediate",
+   "initial_context": "Describe whether the person is accused of an offence, what they are asked to give or say, and whether they are being forced or are doing so voluntarily.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "accused_of_offence",
+     "question": "Is the person accused of an offence?"
+    },
+    {
+     "key": "compelled",
+     "question": "Is the person being compelled (forced or coerced) rather than acting voluntarily?"
+    },
+    {
+     "key": "evidence_against_self",
+     "question": "Would the statement or evidence be used against the person themselves?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "compelled-witness",
+     "action": "Compelling the accused to be a witness against themselves",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "accused_of_offence",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "compelled",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "evidence_against_self",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "accused_of_offence",
+      "compelled",
+      "evidence_against_self"
+     ],
+     "explanation": "Paraphrase: under Article 20(3), no person accused of an offence may be compelled to be a witness against himself or herself.",
+     "quotes": [
+      "No person accused of any offence shall be compelled to be a witness against himself"
+     ],
+     "references": [
+      {
+       "article_number": "20",
+       "clause": "(3)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    },
+    {
+     "rule_key": "voluntary-statement",
+     "action": "Recording a voluntary statement by the accused",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "accused_of_offence",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "compelled",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "accused_of_offence",
+      "compelled"
+     ],
+     "explanation": "Paraphrase: Article 20(3) is directed at compulsion; on these facts the accused is acting voluntarily, so the clause does not bar it. That is not a complete legal clearance.",
+     "quotes": [
+      "shall be compelled to be a witness against himself"
+     ],
+     "references": [
+      {
+       "article_number": "20",
+       "clause": "(3)",
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-right-to-education",
+   "origin": "ai_generated",
+   "title": "A child aged six to fourteen without a school place",
+   "description": "Describe a child's claim to schooling from the State. Only Article 21A is evaluated: a result says what that Article says on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Article 21A leaves the manner of providing education to a law made by the State; that law is not evaluated. Children outside the age of six to fourteen are not covered by this rule set.",
+   "category": "education",
+   "difficulty": "beginner",
+   "initial_context": "Describe the child's age, what education is being sought and from whom, and what the State has done.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "age_6_to_14",
+     "question": "Is the child aged between six and fourteen years?"
+    },
+    {
+     "key": "claim_against_state",
+     "question": "Is the claim for education to be provided by the State?"
+    },
+    {
+     "key": "state_refused_entirely",
+     "question": "Has the State refused to provide free and compulsory education to the child in any manner at all?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "refusal-prohibited",
+     "action": "Refusing the child free and compulsory education",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "age_6_to_14",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "claim_against_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_refused_entirely",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "age_6_to_14",
+      "claim_against_state",
+      "state_refused_entirely"
+     ],
+     "explanation": "Paraphrase: under Article 21A, the State must provide free and compulsory education to all children aged six to fourteen; a refusal to provide it in any manner is contrary to that duty.",
+     "quotes": [
+      "The State shall provide free and compulsory education to all children of the age of six to fourteen years"
+     ],
+     "references": [
+      {
+       "article_number": "21A",
+       "clause": null,
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ]
+    },
+    {
+     "rule_key": "manner-by-law",
+     "action": "Claiming a free school place in a particular manner",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "age_6_to_14",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "claim_against_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_refused_entirely",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "age_6_to_14",
+      "claim_against_state",
+      "state_refused_entirely"
+     ],
+     "explanation": "Paraphrase: under Article 21A, the State provides the education in such manner as it determines by law; whether a particular school or arrangement must be provided depends on that law.",
+     "quotes": [
+      "in such manner as the State may, by law, determine"
+     ],
+     "references": [
+      {
+       "article_number": "21A",
+       "clause": null,
+       "pdf_page": 42,
+       "printed_page": 11
+      }
+     ],
+     "conditions_needed": [
+      "the claim is made in the manner the State's law on free and compulsory education determines"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-forced-labour",
+   "origin": "ai_generated",
+   "title": "Made to work without pay or against your will",
+   "description": "Describe a person made to work, or trafficked. Only Articles 23(1) and 23(2) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated.",
+   "category": "exploitation",
+   "difficulty": "beginner",
+   "initial_context": "Describe who is making the person work, whether they are paid or free to leave, whether they were bought, sold or transported, and whether it is compulsory public service imposed by the State.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "trafficked",
+     "question": "Is the person being trafficked (bought, sold or moved for exploitation)?"
+    },
+    {
+     "key": "forced_labour",
+     "question": "Is the person being made to work as begar (work without pay) or in another form of forced labour?"
+    },
+    {
+     "key": "state_compulsory_service",
+     "question": "Is the work compulsory service imposed by the State for a public purpose?"
+    },
+    {
+     "key": "service_discrimination",
+     "question": "In imposing that service, does the State discriminate on grounds only of religion, race, caste or class?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "trafficking-prohibited",
+     "action": "Trafficking the person",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "trafficked",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "trafficked"
+     ],
+     "explanation": "Paraphrase: under Article 23(1), traffic in human beings is prohibited and any contravention is an offence punishable in accordance with law.",
+     "quotes": [
+      "Traffic in human beings",
+      "any contravention of this provision shall be an offence punishable in accordance with law"
+     ],
+     "references": [
+      {
+       "article_number": "23",
+       "clause": "(1)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ]
+    },
+    {
+     "rule_key": "forced-labour-prohibited",
+     "action": "Making the person do forced labour",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "forced_labour",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "state_compulsory_service",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "forced_labour",
+      "state_compulsory_service"
+     ],
+     "explanation": "Paraphrase: under Article 23(1), begar and other similar forms of forced labour are prohibited.",
+     "quotes": [
+      "other similar forms of forced labour are prohibited"
+     ],
+     "references": [
+      {
+       "article_number": "23",
+       "clause": "(1)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ]
+    },
+    {
+     "rule_key": "service-discrimination",
+     "action": "Imposing the compulsory service in a discriminatory way",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_compulsory_service",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "service_discrimination",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_compulsory_service",
+      "service_discrimination"
+     ],
+     "explanation": "Paraphrase: under Article 23(2), when the State imposes compulsory service for public purposes it may not discriminate on grounds only of religion, race, caste or class.",
+     "quotes": [
+      "in imposing such service the State shall not make any discrimination on grounds only of religion, race, caste or class or any of them"
+     ],
+     "references": [
+      {
+       "article_number": "23",
+       "clause": "(2)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ]
+    },
+    {
+     "rule_key": "compulsory-public-service",
+     "action": "Imposing compulsory service for a public purpose",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_compulsory_service",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "service_discrimination",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_compulsory_service",
+      "service_discrimination"
+     ],
+     "explanation": "Paraphrase: under Article 23(2), Article 23 does not prevent the State from imposing compulsory service for public purposes.",
+     "quotes": [
+      "Nothing in this article shall prevent the State from imposing compulsory service for public purposes"
+     ],
+     "references": [
+      {
+       "article_number": "23",
+       "clause": "(2)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ],
+     "conditions_needed": [
+      "the service is imposed by the State",
+      "it is for a public purpose"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-child-in-factory",
+   "origin": "ai_generated",
+   "title": "A child working in a factory or mine",
+   "description": "Describe a child's work. Only Article 24 is evaluated: a result says what that Article says on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Work that is not in a factory, mine or other hazardous employment is not evaluated here.",
+   "category": "exploitation",
+   "difficulty": "beginner",
+   "initial_context": "Describe the child's age and where and what work the child does.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "below_14",
+     "question": "Is the child below the age of fourteen years?"
+    },
+    {
+     "key": "factory_or_mine",
+     "question": "Is the child employed to work in a factory or mine?"
+    },
+    {
+     "key": "other_hazardous",
+     "question": "Is the child engaged in other hazardous employment?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "factory-mine-prohibited",
+     "action": "Employing the child in the factory or mine",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "below_14",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "factory_or_mine",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "below_14",
+      "factory_or_mine"
+     ],
+     "explanation": "Paraphrase: under Article 24, no child below fourteen may be employed to work in any factory or mine.",
+     "quotes": [
+      "No child below the age of fourteen years shall be employed to work in any factory or mine"
+     ],
+     "references": [
+      {
+       "article_number": "24",
+       "clause": null,
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ]
+    },
+    {
+     "rule_key": "hazardous-prohibited",
+     "action": "Engaging the child in the hazardous employment",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "below_14",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "other_hazardous",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "below_14",
+      "other_hazardous"
+     ],
+     "explanation": "Paraphrase: under Article 24, no child below fourteen may be engaged in any other hazardous employment.",
+     "quotes": [
+      "or engaged in any other hazardous employment"
+     ],
+     "references": [
+      {
+       "article_number": "24",
+       "clause": null,
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-religious-practice",
+   "origin": "ai_generated",
+   "title": "The State restricting a religious practice",
+   "description": "Describe the State restricting how a person professes, practises or propagates religion. Only Articles 25(1), 25(2)(a) and 25(2)(b) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated. Article 25(1) is also subject to the other provisions of Part III, which are not evaluated.",
+   "category": "religion",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the practice, what the State did, and the stated reason (public order, morality, health, regulating a secular activity, or social reform).",
+   "version": "1",
+   "facts": [
+    {
+     "key": "state_restricts_religion",
+     "question": "Is the State restricting how a person professes, practises or propagates religion?"
+    },
+    {
+     "key": "public_order_morality_health",
+     "question": "Is the restriction for public order, morality or health?"
+    },
+    {
+     "key": "secular_activity",
+     "question": "Does the restriction regulate an economic, financial, political or other secular activity associated with the religious practice?"
+    },
+    {
+     "key": "social_reform",
+     "question": "Is the restriction a law for social welfare and reform, or for throwing open Hindu religious institutions of a public character to all classes and sections of Hindus?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "no-supported-ground",
+     "action": "Restricting the religious practice",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_restricts_religion",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "public_order_morality_health",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "secular_activity",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "social_reform",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_restricts_religion",
+      "public_order_morality_health",
+      "secular_activity",
+      "social_reform"
+     ],
+     "explanation": "Paraphrase: under Article 25(1), all persons are equally entitled to freedom of conscience and the right freely to profess, practise and propagate religion. No ground in the evaluated clauses supports this restriction; the other provisions of Part III have not been evaluated.",
+     "quotes": [
+      "all persons are equally entitled to freedom of conscience and the right freely to profess, practice and propagate religion"
+     ],
+     "references": [
+      {
+       "article_number": "25",
+       "clause": "(1)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ]
+    },
+    {
+     "rule_key": "public-order-ground",
+     "action": "Restricting the practice for public order, morality or health",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_restricts_religion",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "public_order_morality_health",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_restricts_religion",
+      "public_order_morality_health"
+     ],
+     "explanation": "Paraphrase: under Article 25(1), the freedom is subject to public order, morality and health.",
+     "quotes": [
+      "Subject to public order, morality and health"
+     ],
+     "references": [
+      {
+       "article_number": "25",
+       "clause": "(1)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ],
+     "conditions_needed": [
+      "the restriction is in fact required by public order, morality or health"
+     ]
+    },
+    {
+     "rule_key": "secular-activity",
+     "action": "Regulating a secular activity associated with the practice",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_restricts_religion",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "secular_activity",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_restricts_religion",
+      "secular_activity"
+     ],
+     "explanation": "Paraphrase: under Article 25(2)(a), the Article does not prevent a law regulating or restricting economic, financial, political or other secular activity associated with religious practice.",
+     "quotes": [
+      "regulating or restricting any economic, financial, political or other secular activity which may be associated with religious practice"
+     ],
+     "references": [
+      {
+       "article_number": "25",
+       "clause": "(2)(a)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ],
+     "conditions_needed": [
+      "the regulation is made by an existing law or a law the State makes",
+      "the activity regulated is secular, though associated with religious practice"
+     ]
+    },
+    {
+     "rule_key": "social-reform",
+     "action": "Applying a social reform or temple-entry law",
+     "status": "conditional",
+     "priority": 80,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_restricts_religion",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "social_reform",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_restricts_religion",
+      "social_reform"
+     ],
+     "explanation": "Paraphrase: under Article 25(2)(b), the Article does not prevent a law providing for social welfare and reform, or for throwing open Hindu religious institutions of a public character to all classes and sections of Hindus.",
+     "quotes": [
+      "providing for social welfare and reform or the throwing open of Hindu religious institutions of a public character to all classes and sections of Hindus"
+     ],
+     "references": [
+      {
+       "article_number": "25",
+       "clause": "(2)(b)",
+       "pdf_page": 45,
+       "printed_page": 14
+      }
+     ],
+     "conditions_needed": [
+      "the measure is made by an existing law or a law the State makes",
+      "it provides for social welfare and reform, or opens a Hindu religious institution of a public character to all classes and sections of Hindus"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-religious-instruction-school",
+   "origin": "ai_generated",
+   "title": "Prayers or religious lessons at school",
+   "description": "Describe religious instruction or worship at an educational institution. Only Articles 28(1), 28(2) and 28(3) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated.",
+   "category": "religion",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the school (government-run, aided, recognised, or set up under an endowment or trust), what religious instruction or worship happens, and whether the student or, for a minor, the guardian agreed to take part.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "wholly_state_funded",
+     "question": "Is the institution wholly maintained out of State funds?"
+    },
+    {
+     "key": "endowment_requires_instruction",
+     "question": "Is it administered by the State but established under an endowment or trust that requires religious instruction to be imparted?"
+    },
+    {
+     "key": "provides_instruction",
+     "question": "Does the institution provide religious instruction?"
+    },
+    {
+     "key": "recognised_or_aided",
+     "question": "Is the institution recognised by the State or receiving aid out of State funds?"
+    },
+    {
+     "key": "student_required",
+     "question": "Is the student required to take part in the religious instruction or attend the religious worship?"
+    },
+    {
+     "key": "consent_given",
+     "question": "Has the student, or if the student is a minor the guardian, consented?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "state-school-instruction",
+     "action": "Providing religious instruction in the State-funded institution",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "wholly_state_funded",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "endowment_requires_instruction",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "provides_instruction",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "wholly_state_funded",
+      "endowment_requires_instruction",
+      "provides_instruction"
+     ],
+     "explanation": "Paraphrase: under Article 28(1), no religious instruction may be provided in an educational institution wholly maintained out of State funds.",
+     "quotes": [
+      "No religious instruction shall be provided in any educational institution wholly maintained out of State funds"
+     ],
+     "references": [
+      {
+       "article_number": "28",
+       "clause": "(1)",
+       "pdf_page": 46,
+       "printed_page": 15
+      }
+     ]
+    },
+    {
+     "rule_key": "endowment-exception",
+     "action": "Providing religious instruction required by the endowment or trust",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "endowment_requires_instruction",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "provides_instruction",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "endowment_requires_instruction",
+      "provides_instruction"
+     ],
+     "explanation": "Paraphrase: under Article 28(2), clause (1) does not apply to an institution administered by the State but established under an endowment or trust requiring religious instruction. Attendance is still governed by clause (3). That is not a complete legal clearance.",
+     "quotes": [
+      "Nothing in clause (1) shall apply to an educational institution which is administered by the State but has been established under any endowment or trust which requires that religious instruction shall be imparted in such institution"
+     ],
+     "references": [
+      {
+       "article_number": "28",
+       "clause": "(2)",
+       "pdf_page": 46,
+       "printed_page": 15
+      }
+     ]
+    },
+    {
+     "rule_key": "compelled-attendance",
+     "action": "Requiring the student to take part without consent",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "recognised_or_aided",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "student_required",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "consent_given",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "recognised_or_aided",
+      "student_required",
+      "consent_given"
+     ],
+     "explanation": "Paraphrase: under Article 28(3), no one attending a State-recognised or State-aided institution may be required to take part in religious instruction or attend religious worship there unless they, or their guardian if they are a minor, have consented.",
+     "quotes": [
+      "shall be required to take part in any religious instruction that may be imparted in such institution or to attend any religious worship"
+     ],
+     "references": [
+      {
+       "article_number": "28",
+       "clause": "(3)",
+       "pdf_page": 46,
+       "printed_page": 15
+      }
+     ]
+    },
+    {
+     "rule_key": "consented-attendance",
+     "action": "Having the student take part with consent",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "recognised_or_aided",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "student_required",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "consent_given",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "recognised_or_aided",
+      "student_required",
+      "consent_given"
+     ],
+     "explanation": "Paraphrase: Article 28(3) allows participation where the student or, for a minor, the guardian has consented. That is not a complete legal clearance; clause (1) is assessed separately.",
+     "quotes": [
+      "unless such person or, if such person is a minor, his guardian has given his consent thereto"
+     ],
+     "references": [
+      {
+       "article_number": "28",
+       "clause": "(3)",
+       "pdf_page": 46,
+       "printed_page": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-minority-institution",
+   "origin": "ai_generated",
+   "title": "A minority-run school: admission and State aid",
+   "description": "Describe admission to, or State aid for, an educational institution, including one run by a religious or linguistic minority. Only Articles 29(2), 30(1) and 30(2) are evaluated: a result says what those clauses say on the facts, not a complete legal verdict; other provisions, laws and court decisions have not been evaluated.",
+   "category": "education",
+   "difficulty": "advanced",
+   "initial_context": "Describe the institution (State-maintained, aided, or run by a minority), and either why a student was refused admission or why State aid was refused.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "state_or_aided_institution",
+     "question": "Is the institution maintained by the State or receiving aid out of State funds?"
+    },
+    {
+     "key": "admission_refused_listed_ground",
+     "question": "Was a citizen refused admission on grounds only of religion, race, caste or language?"
+    },
+    {
+     "key": "minority_established",
+     "question": "Was the institution established by a religious or linguistic minority, which administers it?"
+    },
+    {
+     "key": "aid_refused_for_minority_management",
+     "question": "Did the State refuse or reduce aid because the institution is managed by a minority?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "admission-refusal",
+     "action": "Refusing the citizen admission",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "state_or_aided_institution",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "admission_refused_listed_ground",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "state_or_aided_institution",
+      "admission_refused_listed_ground"
+     ],
+     "explanation": "Paraphrase: under Article 29(2), no citizen may be denied admission to an institution maintained by the State or receiving State aid on grounds only of religion, race, caste or language.",
+     "quotes": [
+      "No citizen shall be denied admission into any educational institution maintained by the State or receiving aid out of State funds on grounds only of religion, race, caste, language or any of them"
+     ],
+     "references": [
+      {
+       "article_number": "29",
+       "clause": "(2)",
+       "pdf_page": 46,
+       "printed_page": 15
+      }
+     ]
+    },
+    {
+     "rule_key": "aid-discrimination",
+     "action": "Refusing aid because of minority management",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "minority_established",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "aid_refused_for_minority_management",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "minority_established",
+      "aid_refused_for_minority_management"
+     ],
+     "explanation": "Paraphrase: under Article 30(2), the State, in granting aid to educational institutions, may not discriminate against one on the ground that it is managed by a religious or linguistic minority.",
+     "quotes": [
+      "The State shall not, in granting aid to educational institutions, discriminate against any educational institution on the ground that it is under the management of a minority, whether based on religion or language"
+     ],
+     "references": [
+      {
+       "article_number": "30",
+       "clause": "(2)",
+       "pdf_page": 47,
+       "printed_page": 16
+      }
+     ]
+    },
+    {
+     "rule_key": "minority-administers",
+     "action": "The minority establishing and administering the institution",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "minority_established",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "minority_established"
+     ],
+     "explanation": "Paraphrase: under Article 30(1), all minorities, religious or linguistic, have the right to establish and administer educational institutions of their choice. That is not a complete legal clearance; admission and aid are assessed separately.",
+     "quotes": [
+      "All minorities, whether based on religion or language, shall have the right to establish and administer educational institutions of their choice"
+     ],
+     "references": [
+      {
+       "article_number": "30",
+       "clause": "(1)",
+       "pdf_page": 46,
+       "printed_page": 15
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

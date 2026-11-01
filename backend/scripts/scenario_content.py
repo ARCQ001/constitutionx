@@ -30,7 +30,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from scripts.part_iii.artifact import Artifact, ArtifactError, ExtractedArticle
 from scripts.part_iii.db import session_scope
 from scripts.part_iii.source import EXPECTED_SHA256, PROCESSED_DIR
-from scripts.part_v.artifact import combined_corpus
+from scripts.part_v.artifact import whole_corpus
 from scripts.quiz.target import TargetError, resolve_target
 from scripts.role_play_content import clause_text
 from scripts.scenario.candidates import CandidateError, CandidateSet, Scenario, read_candidates
@@ -200,7 +200,7 @@ def main(argv: Sequence[str] | None = None, *, url: str | None = None) -> int:
     try:
         # Part III and the Part V (Chapter I) extraction: drafts may cite either. Fingerprints
         # are keyed by Article number, so a Part III draft's fingerprint is unchanged.
-        part_iii = combined_corpus()
+        part_iii = whole_corpus()
         candidates = (
             read_candidates(part_iii)
             if args.candidates is None

@@ -1,0 +1,1025 @@
+{
+ "format": 1,
+ "status": "agent-prepared under the owner's standing authorization of 1 Nov 2026; source-checked by the validator",
+ "profiles": [
+  {
+   "role_key": "role-speaker-lok-sabha",
+   "origin": "ai_generated",
+   "name": "Speaker of the Lok Sabha",
+   "description": "The presiding officer of the House of the People (Lok Sabha), chosen by the House from among its members. The Speaker presides, holds a casting vote, decides finally whether a Bill is a Money Bill and certifies it, and presides at joint sittings; the House, not the Speaker, chooses and can remove the Speaker.",
+   "constitutional_basis": "Articles 93 to 96 and 100 (Part V, Chapter II), with Articles 108, 110 and 118(4) on joint sittings and Money Bills.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Casting vote on a tie",
+     "description": "The Speaker (or person acting as Speaker) does not vote in the first instance, but has and exercises a casting vote when votes are equal.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "shall not vote in the first instance, but shall have and exercise a casting vote in the case of an equality of votes"
+     ]
+    },
+    {
+     "title": "Final decision on whether a Bill is a Money Bill",
+     "description": "If a question arises whether a Bill is a Money Bill, the Speaker's decision on it is final.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "110",
+       "clause": "(3)",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "quotes": [
+      "If any question arises whether a Bill is a Money Bill or not, the decision of the Speaker of the House of the People thereon shall be final."
+     ]
+    },
+    {
+     "title": "Signs the Money Bill certificate",
+     "description": "Every Money Bill, when sent to the Council of States and when presented to the President for assent, must carry the Speaker's signed certificate that it is a Money Bill.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "110",
+       "clause": "(4)",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "quotes": [
+      "the certificate of the Speaker of the House of the People signed by him that it is a Money Bill"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Adjourn or suspend when there is no quorum",
+     "description": "If at any time during a meeting there is no quorum, the Speaker (or person acting as such) must either adjourn the House or suspend the meeting until there is a quorum.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(4)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "it shall be the duty of the Chairman or Speaker, or person acting as such, either to adjourn the House or to suspend the meeting until there is a quorum"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Presides at a joint sitting",
+     "description": "At a joint sitting of the two Houses the Speaker presides (or, in the Speaker's absence, the person the joint-sitting rules determine). The person presiding decides finally which amendments are admissible under Article 108(4).",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "118",
+       "clause": "(4)",
+       "pdf_page": 86,
+       "printed_page": 55
+      },
+      {
+       "article_number": "108",
+       "clause": "(4), proviso",
+       "pdf_page": 80,
+       "printed_page": 49
+      }
+     ],
+     "quotes": [
+      "At a joint sitting of the two Houses the Speaker of the House of the People",
+      "the decision of the person presiding as to the amendments which are admissible under this clause shall be final"
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "No vote in the first instance",
+     "description": "Questions are decided by a majority of members present and voting other than the Speaker; the Speaker votes only to break a tie.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "other than the Speaker or person acting as Chairman or Speaker"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "May not preside over the resolution for the Speaker's own removal",
+     "description": "While a resolution to remove the Speaker is under consideration, the Speaker, though present, does not preside.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "96",
+       "clause": "(1)",
+       "pdf_page": 74,
+       "printed_page": 43
+      }
+     ],
+     "quotes": [
+      "shall not, though he is present, preside"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "No casting vote on the removal resolution",
+     "description": "During proceedings on the Speaker's removal, the Speaker may speak and vote in the first instance, but has no vote in the case of an equality of votes.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "96",
+       "clause": "(2)",
+       "pdf_page": 74,
+       "printed_page": 43
+      }
+     ],
+     "quotes": [
+      "be entitled to vote only in the first instance on such resolution or on any other matter during such proceedings but not in the case of an equality of votes"
+     ]
+    },
+    {
+     "title": "Vacates office on ceasing to be a member",
+     "description": "A Speaker who ceases to be a member of the House of the People vacates the office.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "94",
+       "clause": "(a)",
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "shall vacate his office if he ceases to be a member of the House of the People"
+     ]
+    },
+    {
+     "title": "Fines and fees alone do not make a Money Bill",
+     "description": "A Bill is not a Money Bill only because it provides for fines or other pecuniary penalties, or for licence fees or fees for services.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "110",
+       "clause": "(2)",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "quotes": [
+      "A Bill shall not be deemed to be a Money Bill by reason only that it provides for the imposition of fines or other pecuniary penalties"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Removal needs a resolution of the House",
+     "description": "The Speaker can be removed only by a resolution of the House passed by a majority of all the then members, moved after at least fourteen days' notice.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "94",
+       "clause": "(c)",
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "may be removed from his office by a resolution of the House of the People passed by a majority of all the then members of the House",
+      "at least fourteen days’ notice has been given of the intention to move the resolution"
+     ],
+     "requires": "a resolution of the House of the People passed by a majority of all its then members, after at least fourteen days' notice"
+    },
+    {
+     "title": "A joint sitting is the President's to notify and summon",
+     "description": "The Speaker presides at a joint sitting, but only the President notifies the intention to summon the Houses and summons them; the procedure does not apply to a Money Bill.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "108",
+       "clause": "(1)",
+       "pdf_page": 79,
+       "printed_page": 48
+      }
+     ],
+     "quotes": [
+      "notify to the Houses by message if they are sitting or by public notification if they are not sitting, his intention to summon them to meet in a joint sitting",
+      "Provided that nothing in this clause shall apply to a Money Bill."
+     ],
+     "requires": "the President's notification and summons under Article 108"
+    },
+    {
+     "title": "When both offices are vacant",
+     "description": "If the offices of Speaker and Deputy Speaker are both vacant, the Speaker's duties are performed by a member of the House whom the President appoints for the purpose.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "95",
+       "clause": "(1)",
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "by such member of the House of the People as the President may appoint for the purpose"
+     ],
+     "requires": "appointment by the President of a member of the House to perform the duties"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Speaker (individual office)",
+     "description": "Presides, gives the casting vote, decides and certifies Money Bills, keeps the quorum rule and presides at joint sittings.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "shall have and exercise a casting vote in the case of an equality of votes"
+     ]
+    },
+    {
+     "title": "The House of the People",
+     "description": "The House chooses the Speaker from among its members and can remove the Speaker by resolution.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "93",
+       "clause": null,
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "The House of the People shall, as soon as may be, choose two members of the House to be respectively Speaker and Deputy Speaker thereof"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "The President, not the Speaker, notifies and summons a joint sitting.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "108",
+       "clause": "(3)",
+       "pdf_page": 79,
+       "printed_page": 48
+      }
+     ],
+     "quotes": [
+      "the President may at any time after the date of his notification summon the Houses to meet in a joint sitting"
+     ]
+    }
+   ],
+   "not_covered": [
+    "Paragraph 6 of the Tenth Schedule (the Speaker deciding disqualification on ground of defection) is not available as a citable record in the committed extraction, so it is not summarised or used.",
+    "The Lok Sabha Rules of Procedure and conventions on the Speaker's conduct are not part of this source.",
+    "The Deputy Speaker's own role is described only where it replaces the Speaker (Articles 95 and 96)."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-chief-election-commissioner",
+   "origin": "ai_generated",
+   "name": "Chief Election Commissioner",
+   "description": "A member, and when other Election Commissioners are appointed the Chairman, of the Election Commission. Superintendence, direction and control of elections is vested in the Commission as a body, not in the Chief Election Commissioner alone; the CEC has a protected tenure and is the only person on whose recommendation another Election Commissioner can be removed.",
+   "constitutional_basis": "Article 324 (Part XV), read with Articles 325, 326, 327 and 329.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Chairs the Election Commission",
+     "description": "When any other Election Commissioner is appointed, the Chief Election Commissioner acts as Chairman of the Commission.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(3)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "When any other Election Commissioner is so appointed the Chief Election Commissioner shall act as the Chairman of the Election Commission."
+     ]
+    },
+    {
+     "title": "Recommendation needed to remove another Commissioner",
+     "description": "Another Election Commissioner or a Regional Commissioner cannot be removed except on the recommendation of the Chief Election Commissioner.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(5)",
+       "pdf_page": 218,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "any other Election Commissioner or a Regional Commissioner shall not be removed from office except on the recommendation of the Chief Election Commissioner"
+     ]
+    },
+    {
+     "title": "Can ask for staff",
+     "description": "When the Election Commission requests it, the President or the Governor of a State must make available the staff needed for the Commission's functions under clause (1).",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(6)",
+       "pdf_page": 218,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "shall, when so requested by the Election Commission, make available to the Election Commission or to a Regional Commissioner such staff as may be necessary"
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "One general roll; no exclusion on religion, race, caste or sex",
+     "description": "There is one general electoral roll for every territorial constituency, and no one is ineligible for it, or may claim a special roll, on grounds only of religion, race, caste or sex.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "325",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "There shall be one general electoral roll for every territorial constituency",
+      "on grounds only of religion, race, caste, sex or any of them"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Adult suffrage",
+     "description": "Elections to the House of the People and State Legislative Assemblies are on adult suffrage: a citizen aged at least eighteen on the date fixed by law, not otherwise disqualified on the grounds the Article lists, is entitled to be registered.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "326",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "shall be on the basis of adult suffrage",
+      "every person who is a citizen of India and who is not less than eighteen years of age"
+     ]
+    },
+    {
+     "title": "Elections challenged only by election petition",
+     "description": "No election to Parliament or a State Legislature may be called in question except by an election petition to the authority, and in the manner, provided by law.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "329",
+       "clause": "(b)",
+       "pdf_page": 219,
+       "printed_page": 188
+      }
+     ],
+     "quotes": [
+      "no election to either House of Parliament or to the House or either House of the Legislature of a State shall be called in question except by an election petition"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "The Commission's field is the elections named in Article 324(1)",
+     "description": "Article 324(1) vests in the Commission the rolls for, and conduct of, elections to Parliament, State Legislatures and the offices of President and Vice-President; other elections are not covered by that clause.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(1)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "all elections to Parliament and to the Legislature of every State and of elections to the offices of President and Vice-President held under this Constitution"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Appointment and number of Commissioners",
+     "description": "The President fixes the number of other Election Commissioners and appoints the CEC and the other Commissioners, subject to any law Parliament makes.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(2)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "such number of other Election Commissioners, if any, as the President may from time to time fix",
+      "subject to the provisions of any law made in that behalf by Parliament, be made by the President"
+     ],
+     "requires": "appointment by the President, subject to any law made by Parliament"
+    },
+    {
+     "title": "Regional Commissioners",
+     "description": "Before general elections the President may appoint Regional Commissioners, after consultation with the Election Commission.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(4)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "the President may also appoint after consultation with the Election Commission such Regional Commissioners as he may consider necessary"
+     ],
+     "requires": "appointment by the President after consulting the Election Commission"
+    },
+    {
+     "title": "Election law is Parliament's",
+     "description": "Parliament may by law provide for all matters relating to elections to Parliament and State Legislatures, including electoral rolls and delimitation.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "327",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "Parliament may from time to time by law make provision with respect to all matters relating to, or in connection with, elections"
+     ],
+     "requires": "a law made by Parliament"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Chief Election Commissioner (individual office)",
+     "description": "Removable only in like manner and on the like grounds as a Judge of the Supreme Court; conditions of service cannot be varied to the CEC's disadvantage after appointment.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(5)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "the Chief Election Commissioner shall not be removed from his office except in like manner and on the like grounds as a Judge of the Supreme Court"
+     ]
+    },
+    {
+     "title": "The Election Commission (the body)",
+     "description": "Superintendence, direction and control of rolls and elections is vested by the Constitution in the Commission, which consists of the CEC and any other Election Commissioners.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(1)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "shall be vested in a Commission (referred to in this Constitution as the Election Commission)"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Makes the appointments and, subject to Parliament's law, determines conditions of service by rule.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(5)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "the conditions of service and tenure of office of the Election Commissioners and the Regional Commissioners shall be such as the President may by rule determine"
+     ]
+    },
+    {
+     "title": "Parliament",
+     "description": "Makes the law on elections within the Constitution.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "327",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "including the preparation of electoral rolls, the delimitation of constituencies"
+     ]
+    }
+   ],
+   "not_covered": [
+    "Article 324 runs over PDF pages 217–218 but the extraction maps only page 217 to a reference page; every Article 324 reference therefore gives PDF page 217, where the Article begins.",
+    "The Representation of the People Acts and any law under Article 324(2) on appointments are not in this source.",
+    "Article 328 (State Legislatures' election laws) is not used."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-comptroller-auditor-general",
+   "origin": "ai_generated",
+   "name": "Comptroller and Auditor-General of India",
+   "description": "The constitutional auditor of the accounts of the Union and the States. The CAG audits and reports; the President and Governors lay the reports before the legislatures, Parliament prescribes the CAG's duties by law, and the President prescribes the form of accounts on the CAG's advice.",
+   "constitutional_basis": "Articles 148 to 151 (Part V, Chapter V).",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Duties and powers over accounts",
+     "description": "The CAG performs the duties and exercises the powers over the accounts of the Union, the States and any other authority or body that are prescribed by or under a law made by Parliament.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "149",
+       "clause": null,
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "shall perform such duties and exercise such powers in relation to the accounts of the Union and of the States and of any other authority or body as may be prescribed by or under any law made by Parliament"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Advises on the form of accounts",
+     "description": "The form in which Union and State accounts are kept is prescribed by the President on the CAG's advice.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "150",
+       "clause": null,
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "in such form as the President may, on the advice of the Comptroller and Auditor-General of India, prescribe"
+     ]
+    },
+    {
+     "title": "Submits audit reports",
+     "description": "Reports on Union accounts go to the President; reports on a State's accounts go to that State's Governor.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "151",
+       "clause": "(1), (2)",
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "shall be submitted to the President",
+      "shall be submitted to the Governor"
+     ],
+     "kind": "responsibility"
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "No further government office",
+     "description": "After ceasing to hold office the CAG is not eligible for further office under the Government of India or of any State.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(4)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall not be eligible for further office either under the Government of India or under the Government of any State after he has ceased to hold his office"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Salary and service rights protected",
+     "description": "The CAG's salary and rights to leave, pension and age of retirement cannot be varied to the CAG's disadvantage after appointment.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(3)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "neither the salary of a Comptroller and Auditor-General nor his rights in respect of leave of absence, pension or age of retirement shall be varied to his disadvantage after his appointment"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Removal only as for a Supreme Court Judge",
+     "description": "The CAG can be removed only in like manner and on the like grounds as a Judge of the Supreme Court.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall only be removed from office in like manner and on the like grounds as a Judge of the Supreme Court"
+     ]
+    },
+    {
+     "title": "Oath before entering office",
+     "description": "Before entering office the CAG must make and subscribe an oath or affirmation before the President or a person the President appoints.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(2)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "before he enters upon his office, make and subscribe before the President, or some person appointed in that behalf by him, an oath or affirmation"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Laying reports before the legislature",
+     "description": "The President causes Union audit reports to be laid before each House of Parliament; the Governor causes State reports to be laid before the State Legislature.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "151",
+       "clause": "(1)",
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "who shall cause them to be laid before each House of Parliament"
+     ],
+     "requires": "the President (Union reports) or the Governor (State reports) to cause them to be laid"
+    },
+    {
+     "title": "Prescribing the form of accounts",
+     "description": "The form of accounts is the President's to prescribe, on the CAG's advice.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "150",
+       "clause": null,
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "the President may, on the advice of the Comptroller and Auditor-General of India, prescribe"
+     ],
+     "requires": "prescription by the President on the CAG's advice"
+    },
+    {
+     "title": "Service rules for the Audit and Accounts Department",
+     "description": "Conditions of service in the Indian Audit and Accounts Department and the CAG's administrative powers are prescribed by rules the President makes after consulting the CAG, subject to the Constitution and Parliament's law.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(5)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall be such as may be prescribed by rules made by the President after consultation with the Comptroller and Auditor-General"
+     ],
+     "requires": "rules made by the President after consultation with the CAG"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The CAG (individual office)",
+     "description": "Audits, advises on the form of accounts and submits reports.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "There shall be a Comptroller and Auditor-General of India"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Appoints the CAG by warrant under hand and seal.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "who shall be appointed by the President by warrant under his hand and seal"
+     ]
+    },
+    {
+     "title": "Parliament",
+     "description": "Determines the CAG's salary and conditions of service by law, and prescribes the CAG's duties by law.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(3)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall be such as may be determined by Parliament by law"
+     ]
+    },
+    {
+     "title": "Charged on the Consolidated Fund",
+     "description": "The administrative expenses of the CAG's office, including salaries, allowances and pensions, are charged on the Consolidated Fund of India.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(6)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall be charged upon the Consolidated Fund of India"
+     ]
+    }
+   ],
+   "not_covered": [
+    "The Comptroller and Auditor-General's (Duties, Powers and Conditions of Service) Act and the Second and Third Schedules are not summarised.",
+    "What Parliament or a State Legislature does with an audit report after it is laid is not covered."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-attorney-general",
+   "origin": "ai_generated",
+   "name": "Attorney-General for India",
+   "description": "The Government of India's chief legal adviser, appointed by the President and holding office during the President's pleasure. The Attorney-General advises and performs legal duties referred or assigned by the President, has a right of audience in all courts in India, and may speak in Parliament but has no vote there by virtue of Article 88.",
+   "constitutional_basis": "Article 76 (Part V, Chapter I) and Article 88 (Part V, Chapter II).",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Advises the Government of India",
+     "description": "The Attorney-General's duty is to advise the Government of India on legal matters, and to perform other duties of a legal character, referred or assigned by the President, and to discharge functions conferred by the Constitution or any other law.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(2)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "It shall be the duty of the Attorney-General to give advice to the Government of India upon such legal matters"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Right of audience in all courts",
+     "description": "In performing those duties the Attorney-General has a right of audience in all courts in the territory of India.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(3)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "In the performance of his duties the Attorney-General shall have right of audience in all courts in the territory of India."
+     ]
+    },
+    {
+     "title": "May speak in Parliament",
+     "description": "The Attorney-General may speak in and take part in the proceedings of either House, any joint sitting, and any parliamentary committee of which the Attorney-General is named a member.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "shall have the right to speak in, and otherwise to take part in the proceedings of, either House, any joint sitting of the Houses, and any committee of Parliament of which he may be named a member"
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "No vote by virtue of Article 88",
+     "description": "The right to take part in Parliament does not carry a vote.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "but shall not by virtue of this article be entitled to vote"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Holds office during the President's pleasure",
+     "description": "Unlike the CAG or the Chief Election Commissioner, the Attorney-General has no protected tenure: the office is held during the President's pleasure.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(4)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "The Attorney-General shall hold office during the pleasure of the President"
+     ]
+    },
+    {
+     "title": "Committees only where named",
+     "description": "The Article 88 right in a committee extends only to a committee of which the Attorney-General is named a member.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "any committee of Parliament of which he may be named a member"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Appointment",
+     "description": "The President appoints as Attorney-General a person qualified to be appointed a Judge of the Supreme Court.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(1)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "The President shall appoint a person who is qualified to be appointed a Judge of the Supreme Court to be Attorney-General for India."
+     ],
+     "requires": "appointment by the President of a person qualified to be a Supreme Court Judge"
+    },
+    {
+     "title": "Matters to advise on are referred by the President",
+     "description": "The legal matters and other legal duties are those referred or assigned by the President.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(2)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "as may from time to time be referred or assigned to him by the President"
+     ],
+     "requires": "reference or assignment by the President"
+    },
+    {
+     "title": "Remuneration",
+     "description": "The Attorney-General receives the remuneration the President determines.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(4)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "shall receive such remuneration as the President may determine"
+     ],
+     "requires": "determination by the President"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Attorney-General (individual office)",
+     "description": "Advises, performs assigned legal duties, appears in courts and speaks in Parliament without a vote.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(3)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "shall have right of audience in all courts in the territory of India"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Appoints, refers matters, fixes remuneration and holds the pleasure on which the office depends.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(4)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "shall hold office during the pleasure of the President"
+     ]
+    },
+    {
+     "title": "Parliament's members",
+     "description": "Votes in the Houses are cast by members; the Attorney-General's Article 88 right excludes voting.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "shall not by virtue of this article be entitled to vote"
+     ]
+    }
+   ],
+   "not_covered": [
+    "Whether the Attorney-General may take private briefs is not set out in Article 76; terms of engagement beyond remuneration are not in this source.",
+    "The Solicitor-General and Additional Solicitors-General are not constitutional offices in this source and are not covered."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  }
+ ]
+}

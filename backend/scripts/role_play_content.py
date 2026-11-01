@@ -35,7 +35,7 @@ from typing import Any
 from scripts.part_iii.artifact import Artifact, ArtifactError, ExtractedArticle
 from scripts.part_iii.db import session_scope
 from scripts.part_iii.source import EXPECTED_SHA256, PROCESSED_DIR
-from scripts.part_v.artifact import combined_corpus
+from scripts.part_v.artifact import whole_corpus
 from scripts.quiz.target import TargetError, resolve_target
 from scripts.role_play.candidates import CandidateError, CandidateSet, Scenario, read_candidates
 from scripts.role_play.ledger import RolePlayLedgerError, read_ledger
@@ -177,7 +177,7 @@ def _profile_gate(candidates: CandidateSet, pending: Sequence[Any]) -> list[str]
         for e in pending
         if e.decision == "approved" and e.scenario_key in by_key
     }
-    profiles = read_profiles(combined_corpus())
+    profiles = read_profiles(whole_corpus())
     entries = profile_ledger.read_ledger()
     return profile_ledger.profile_problems(roles, entries, profiles)
 
@@ -230,7 +230,7 @@ def main(argv: Sequence[str] | None = None, *, url: str | None = None) -> int:
     try:
         # Part III and the Part V (Chapter I) extraction: drafts may cite either. Fingerprints
         # are keyed by Article number, so a Part III draft's fingerprint is unchanged.
-        part_iii = combined_corpus()
+        part_iii = whole_corpus()
         candidates = (
             read_candidates(part_iii)
             if args.candidates is None

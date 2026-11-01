@@ -79,12 +79,12 @@ async def _clear(database: SecretStr) -> None:
 
 
 async def _rules(database: SecretStr, source_id: uuid.UUID, reviewer: uuid.UUID) -> uuid.UUID:
-    from scripts.part_v.artifact import combined_corpus
+    from scripts.part_v.artifact import whole_corpus
     from scripts.role_play.store import Source
     from scripts.scenario.candidates import read_candidates
     from scripts.scenario.store import _rule_values, _scenario_values
 
-    pm = read_candidates(combined_corpus(), DOCS / "scenario_pm_candidates.json").scenarios[0]
+    pm = read_candidates(whole_corpus(), DOCS / "scenario_pm_candidates.json").scenarios[0]
     source = Source(source_id, "Fixture document", "Fixture authority", "fixture", date(2026, 5, 1))
     review = {
         "verification_status": VerificationStatus.VERIFIED,

@@ -17,6 +17,13 @@ Kinds: ``part_v`` (key = Article number, or ``all``), ``role_play``, ``scenario`
 index), ``constitution_text``, ``constitution_explanation``, ``constitution_layout`` (key = one
 record key or several, comma-separated: ``preamble,part:I,article:1``). Writing a ledger changes no
 database: applying it is the separate ``apply``/``deliver``/``review`` command.
+
+``--standing-authorization`` (owner instruction of 1 Nov 2026, quoted in
+``docs/content-review/owner-decisions.md``): for content the agent prepared within the agreed
+scope, the line names the agent's own account as the preparer (``--reviewer``), records that
+the automated source and functional checks passed, and says in its notes that the owner
+authorized publication in advance and did not review the item personally. It never names the
+owner as reviewer and never quotes the owner as approving the item.
 """
 
 from __future__ import annotations
@@ -33,6 +40,9 @@ from typing import Any
 from pydantic import BaseModel
 
 from scripts.part_iii.source import EXPECTED_SHA256, LEARN_LEDGER_PATH
+
+OWNER_EMAIL = "yadavarcq@gmail.com"
+STANDING_AUTHORIZATION_DATE = "2026-11-01"
 
 
 def _constitution_checks() -> dict[str, tuple[str, ...]]:
@@ -121,9 +131,9 @@ def _part_v(_kind: str, key: str, base: dict[str, Any], checks: dict[str, bool])
 
 
 def _candidate_kind(kind: str, key: str, base: dict[str, Any], checks: dict[str, bool]) -> Entries:
-    from scripts.part_v.artifact import combined_corpus
+    from scripts.part_v.artifact import whole_corpus
 
-    corpus = combined_corpus()
+    corpus = whole_corpus()
     docs = Path(__file__).resolve().parents[2] / "docs" / "content-review"
     spec: dict[str, tuple[str, str, str, str, list[str]]] = {
         "role_play": (
@@ -131,14 +141,14 @@ def _candidate_kind(kind: str, key: str, base: dict[str, Any], checks: dict[str,
             "scripts.role_play.candidates",
             "read_candidates",
             "scenario_key",
-            ["role_play_candidates.json", "role_play_pm_candidates.json"],
+            ["role_play_candidates.json", "role_play_pm_candidates.json", "role_play_batch_*"],
         ),
         "scenario": (
             "scripts.scenario.ledger",
             "scripts.scenario.candidates",
             "read_candidates",
             "scenario_key",
-            ["scenario_candidates.json", "scenario_pm_candidates.json"],
+            ["scenario_candidates.json", "scenario_pm_candidates.json", "scenario_batch_*"],
         ),
         "lesson": (
             "scripts.learn_lesson.ledger",
@@ -153,7 +163,13 @@ def _candidate_kind(kind: str, key: str, base: dict[str, Any], checks: dict[str,
     module: Any = importlib.import_module(candidates_name)
     read: Any = getattr(module, reader)
     model: Any = lg.LessonDecision if kind == "lesson" else lg.ScenarioDecision
-    sets = [read(corpus, docs / name) for name in files]
+    # agent-prepared batches (1 Nov 2026) sit beside the original files, one file per batch
+    paths = [
+        p
+        for name in files
+        for p in sorted(docs.glob(f"{name}_candidates.json" if name.endswith("*") else name))
+    ]
+    sets = [read(corpus, path) for path in paths]
     # one ledger serves every candidate file of the kind, so it is checked against all of them
     every = (
         sets[0]
@@ -163,24 +179,28 @@ def _candidate_kind(kind: str, key: str, base: dict[str, Any], checks: dict[str,
             file_sha256="+".join(s.file_sha256 for s in sets),
         )
     )
-    found = every.by_key().get(key)
-    if found is None:
-        raise RefusedError(f"no {kind} candidate {key}")
-    entry: BaseModel = model(
-        **{keyfield: key},
-        review_sha256=found.review_sha256,
-        checks=lg.Checks(**checks),
-        **base,
-    )
-    return [entry], lg.LEDGER_PATH, lambda es, now: lg.ledger_problems(es, every, now)
+    entries: list[BaseModel] = []
+    for one in [k.strip() for k in key.split(",") if k.strip()]:
+        found = every.by_key().get(one)
+        if found is None:
+            raise RefusedError(f"no {kind} candidate {one}")
+        entries.append(
+            model(
+                **{keyfield: one},
+                review_sha256=found.review_sha256,
+                checks=lg.Checks(**checks),
+                **base,
+            )
+        )
+    return entries, lg.LEDGER_PATH, lambda es, now: lg.ledger_problems(es, every, now)
 
 
 def _role_profile(_kind: str, key: str, base: dict[str, Any], checks: dict[str, bool]) -> Entries:
-    from scripts.part_v.artifact import combined_corpus
+    from scripts.part_v.artifact import whole_corpus
     from scripts.role_profile import ledger as pl
     from scripts.role_profile.candidates import read_profiles
 
-    profiles = read_profiles(combined_corpus())
+    profiles = read_profiles(whole_corpus())
     found_profile = profiles.by_key().get(key)
     if found_profile is None:
         raise RefusedError(f"no role profile {key}")
@@ -321,13 +341,39 @@ def _entries(kind: str, key: str, base: dict[str, Any], checks: dict[str, bool])
     return KINDS[kind](kind, key, base, checks)
 
 
+def _check_mode(args: argparse.Namespace) -> None:
+    if args.standing_authorization == bool(args.quote):
+        raise RefusedError("give the owner's --quote, or --standing-authorization, not both")
+    if args.standing_authorization and args.reviewer == OWNER_EMAIL:
+        raise RefusedError("agent-prepared content names the agent's account, not the owner")
+
+
+def _notes(args: argparse.Namespace, now: datetime) -> str:
+    if args.standing_authorization:
+        return (
+            "Agent-prepared and source-checked (validator passed; agent checks recorded: "
+            f"{', '.join(args.confirmed) or 'none'}); published under the owner's standing "
+            f"authorization of {STANDING_AUTHORIZATION_DATE} (owner-decisions.md). "
+            "Not reviewed personally by the owner."
+        )
+    return (
+        "Recorded by the coding agent from the owner's chat message of "
+        f'{now:%Y-%m-%d}: "{args.quote}"'
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("kind", choices=sorted(CHECKS))
     parser.add_argument("key")
     parser.add_argument("decision", choices=["approved", "rejected", "changes_requested"])
     parser.add_argument("--reviewer", required=True, help="the owner's reviewer email")
-    parser.add_argument("--quote", required=True, help="the owner's words, verbatim")
+    parser.add_argument("--quote", help="the owner's words, verbatim")
+    parser.add_argument(
+        "--standing-authorization",
+        action="store_true",
+        help="agent-prepared content published under the owner's 1 Nov 2026 authorization",
+    )
     parser.add_argument("--confirmed", nargs="*", default=[], help="checks the owner confirmed")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -337,6 +383,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if unknown:
             raise RefusedError(f"not a check for {args.kind}: {unknown}")
+        _check_mode(args)
         if args.decision == "approved" and set(args.confirmed) != set(names):
             raise RefusedError(f"an approval needs the owner to confirm every check: {list(names)}")
         no_changes = (
@@ -353,10 +400,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "reviewer_email": args.reviewer,
             "reviewed_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "decision": args.decision,
-            "notes": (
-                "Recorded by the coding agent from the owner's chat message of "
-                f'{now:%Y-%m-%d}: "{args.quote}"'
-            ),
+            "notes": _notes(args, now),
         }
         entries, path, problems_of = _entries(args.kind, args.key, base, checks)
         existing: list[BaseModel] = []

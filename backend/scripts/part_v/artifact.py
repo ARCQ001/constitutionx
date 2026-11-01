@@ -11,9 +11,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
-from scripts.part_iii.artifact import Artifact, ArtifactError, _article, read_artifact
+from scripts.part_iii.artifact import (
+    Artifact,
+    ArtifactError,
+    ExtractedArticle,
+    _article,
+    read_artifact,
+)
 from scripts.part_iii.grammar import record_problems
 from scripts.part_iii.source import EXPECTED_SHA256, MANIFEST_NAME, PROCESSED_DIR
 from scripts.part_v.extract import EXPECTED_NUMBERS, MANIFEST_KEY, OUTPUT_NAME
@@ -47,3 +54,43 @@ def combined_corpus(directory: Path = PROCESSED_DIR) -> Artifact:
         raise ArtifactError("an Article number appears in both Parts")
     joined = hashlib.sha256(f"{part_iii.jsonl_sha256}:{part_v.jsonl_sha256}".encode()).hexdigest()
     return Artifact(part_iii.articles + part_v.articles, EXPECTED_SHA256, joined)
+
+
+def _words(official_text: str) -> str:
+    """The printed words of a whole-Constitution record: footnote markers, the notes after
+    ``---``, editorial insertion brackets and italic underscores removed, so a quote is
+    checked against the words themselves."""
+    body = official_text.split("\n---\n", 1)[0]
+    body = re.sub(r"\[\^\d+\]", "", body)
+    return body.replace("[", "").replace("]", "").replace("_", "")
+
+
+def whole_corpus(directory: Path = PROCESSED_DIR) -> Artifact:
+    """Every approved Article (owner approvals of 31 Oct 2026). Part III and Part V (Chapter I)
+    records are exactly those of ``combined_corpus``, so fingerprints of content citing them do
+    not change; every other Article comes from the approved whole-Constitution corpus."""
+    from scripts.constitution.load import read_corpus
+
+    base = combined_corpus(directory)
+    known = {a.number for a in base.articles}
+    corpus = read_corpus(directory)
+    extra: list[ExtractedArticle] = []
+    for record in corpus.records:
+        if record["kind"] != "article" or record["number"] in known:
+            continue
+        pdf = record["source_pages"]["pdf"]
+        printed = sorted(record["source_pages"].get("printed_on_page", {}).values())
+        extra.append(
+            ExtractedArticle(
+                number=record["number"],
+                title=record.get("title") or "",
+                official_text=_words(record["official_text"]),
+                omitted=record.get("legal_status") == "omitted",
+                printed_pages=(printed[0], printed[-1]) if printed else (pdf[0] - 31, pdf[1] - 31),
+                pdf_pages=(pdf[0], pdf[1]),
+                text_sha256=record["text_sha256"],
+            )
+        )
+    texts = ":".join(a.text_sha256 for a in extra)
+    joined = hashlib.sha256(f"{base.jsonl_sha256}:{texts}".encode()).hexdigest()
+    return Artifact(base.articles + tuple(extra), EXPECTED_SHA256, joined)

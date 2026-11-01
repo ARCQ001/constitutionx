@@ -1,0 +1,1016 @@
+{
+ "format": 1,
+ "status": "agent-prepared under the owner's standing authorization of 1 Nov 2026; source-checked by the validator",
+ "profiles": [
+  {
+   "role_key": "role-president-of-india",
+   "origin": "ai_generated",
+   "name": "President of India",
+   "description": "The Head of the Union, in whom the executive power of the Union is vested. Most of the President's functions are exercised in accordance with the advice of the Council of Ministers headed by the Prime Minister; this profile keeps the office, the Council of Ministers and Parliament apart.",
+   "constitutional_basis": "Articles 52, 53 and 74 of the Constitution (Part V, Chapter I), read with Articles 72, 75, 85, 111, 123, 352 and 361.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Executive power of the Union is vested in the President",
+     "description": "The executive power of the Union is vested in the President and is exercised directly or through subordinate officers, in accordance with the Constitution.",
+     "holder": "individual_office",
+     "quotes": [
+      "The executive power of the Union shall be vested in the President and shall be exercised by him either directly or through officers subordinate to him in accordance with this Constitution."
+     ],
+     "references": [
+      {
+       "article_number": "53",
+       "clause": "(1)",
+       "pdf_page": 57,
+       "printed_page": 26
+      }
+     ]
+    },
+    {
+     "title": "Declares assent to Bills, withholds it, or returns a Bill once",
+     "description": "A Bill passed by both Houses is presented to the President, who declares assent or that assent is withheld. A Bill that is not a Money Bill may be returned as soon as possible with a message asking the Houses to reconsider it. Under Article 74(1) the President acts in accordance with the Council of Ministers' advice in exercising these functions.",
+     "holder": "president",
+     "quotes": [
+      "the President shall declare either that he assents to the Bill, or that he withholds assent therefrom",
+      "return the Bill if it is not a Money Bill to the Houses with a message requesting that they will reconsider the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": null,
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ]
+    },
+    {
+     "title": "Promulgates Ordinances when Parliament is not in session",
+     "description": "Except when both Houses are in session, the President may promulgate an Ordinance if satisfied that circumstances make immediate action necessary. The satisfaction is exercised in accordance with the Council of Ministers' advice (Article 74(1)).",
+     "holder": "president",
+     "quotes": [
+      "except when both Houses of Parliament are in session, the President is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(1)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ]
+    },
+    {
+     "title": "Grants pardons and suspends, remits or commutes sentences in the listed cases",
+     "description": "The President may grant pardons and other relief in cases of Court Martial sentences, offences against laws on matters to which the Union's executive power extends, and all death sentences. The power is exercised in accordance with the Council of Ministers' advice (Article 74(1)).",
+     "holder": "president",
+     "quotes": [
+      "The President shall have the power to grant pardons, reprieves, respites or remissions of punishment",
+      "in all cases where the sentence is a sentence of death"
+     ],
+     "references": [
+      {
+       "article_number": "72",
+       "clause": "(1)",
+       "pdf_page": 63,
+       "printed_page": 32,
+       "pdf_page_end": 64,
+       "printed_page_end": 33
+      }
+     ]
+    },
+    {
+     "title": "Summons and prorogues the Houses and dissolves the House of the People",
+     "description": "The President summons each House to meet, prorogues the Houses or either House, and may dissolve the House of the People, acting in accordance with the Council of Ministers' advice (Article 74(1)).",
+     "holder": "president",
+     "quotes": [
+      "The President shall from time to time summon each House of Parliament to meet at such time and place as he thinks fit",
+      "dissolve the House of the People"
+     ],
+     "references": [
+      {
+       "article_number": "85",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ]
+    },
+    {
+     "title": "Appoints the Prime Minister, and the other Ministers on the Prime Minister's advice",
+     "description": "The Prime Minister is appointed by the President; the other Ministers are appointed by the President on the Prime Minister's advice.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Prime Minister shall be appointed by the President and the other Ministers shall be appointed by the President on the advice of the Prime Minister"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "Acts in accordance with the Council of Ministers' advice; one reconsideration",
+     "description": "In exercising functions the President acts in accordance with the advice of the Council of Ministers. The President may require the Council to reconsider its advice, and then acts in accordance with the advice given after reconsideration.",
+     "holder": "constitution",
+     "quotes": [
+      "who shall, in the exercise of his functions, act in accordance with such advice",
+      "the President shall act in accordance with the advice tendered after such reconsideration"
+     ],
+     "references": [
+      {
+       "article_number": "74",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "No Proclamation of Emergency without the Union Cabinet's written decision",
+     "description": "The President may not issue, or vary, a Proclamation of Emergency unless the Union Cabinet's decision that it may be issued has been communicated to the President in writing.",
+     "holder": "constitution",
+     "quotes": [
+      "The President shall not issue a Proclamation under clause (1) or a Proclamation varying such Proclamation unless the decision of the Union Cabinet (that is to say, the Council consisting of the Prime Minister and other Ministers of Cabinet rank appointed under article 75) that such a Proclamation may be issued has been communicated to him in writing"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(3)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A returned Bill passed again cannot have assent withheld",
+     "description": "If a returned Bill is passed again by the Houses, with or without amendment, and presented for assent, the President shall not withhold assent. A Money Bill cannot be returned at all.",
+     "holder": "constitution",
+     "quotes": [
+      "if the Bill is passed again by the Houses with or without amendment and presented to the President for assent, the President shall not withhold assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": null,
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Ordinances are temporary and cannot go beyond Parliament's competence",
+     "description": "An Ordinance ceases to operate six weeks after Parliament reassembles (sooner if both Houses pass disapproving resolutions), and is void so far as it makes a provision Parliament could not enact.",
+     "holder": "constitution",
+     "quotes": [
+      "shall cease to operate at the expiration of six weeks from the reassembly of Parliament",
+      "If and so far as an Ordinance under this article makes any provision which Parliament would not under this Constitution be competent to enact, it shall be void"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2), (3)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ]
+    },
+    {
+     "title": "Six months may not pass between sessions",
+     "description": "When summoning the Houses, six months shall not intervene between the last sitting in one session and the first sitting in the next.",
+     "holder": "constitution",
+     "quotes": [
+      "but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session"
+     ],
+     "references": [
+      {
+       "article_number": "85",
+       "clause": "(1)",
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Issuing a Proclamation of Emergency",
+     "description": "The Proclamation needs the Union Cabinet's decision in writing first; it must then be laid before each House and ceases after one month unless both Houses approve it by resolution.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "unless the decision of the Union Cabinet (that is to say, the Council consisting of the Prime Minister and other Ministers of Cabinet rank appointed under article 75) that such a Proclamation may be issued has been communicated to him in writing"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(3)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ],
+     "requires": "the Union Cabinet's decision, communicated to the President in writing"
+    },
+    {
+     "title": "Keeping a Proclamation of Emergency in force",
+     "description": "Every Proclamation is laid before each House and ceases to operate after one month unless approved by resolutions of both Houses.",
+     "holder": "parliament",
+     "quotes": [
+      "Every Proclamation issued under this article shall be laid before each House of Parliament and shall, except where it is a Proclamation revoking a previous Proclamation, cease to operate at the expiration of one month unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(4)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ],
+     "requires": "approval by resolutions of both Houses of Parliament within one month"
+    },
+    {
+     "title": "An Ordinance continuing after Parliament reassembles",
+     "description": "Every Ordinance is laid before both Houses; it ceases six weeks after reassembly, or earlier on disapproving resolutions of both Houses. Lasting law needs an Act of Parliament.",
+     "holder": "parliament",
+     "quotes": [
+      "shall be laid before both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ],
+     "requires": "laying before both Houses; continuing law needs an Act of Parliament"
+    },
+    {
+     "title": "A Bill the President returns",
+     "description": "When the President returns a Bill, the Houses reconsider it; the outcome then depends on whether they pass it again.",
+     "holder": "parliament",
+     "quotes": [
+      "the Houses shall reconsider the Bill accordingly"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": null,
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "requires": "reconsideration by both Houses of Parliament"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The President (individual office)",
+     "description": "Holds the Union's executive power and is not answerable to any court for the exercise of the powers and duties of the office (with the provisos in Article 361).",
+     "holder": "individual_office",
+     "quotes": [
+      "shall not be answerable to any court for the exercise and performance of the powers and duties of his office"
+     ],
+     "references": [
+      {
+       "article_number": "361",
+       "clause": "(1)",
+       "pdf_page": 250,
+       "printed_page": 219
+      }
+     ]
+    },
+    {
+     "title": "The Council of Ministers (collective)",
+     "description": "Aids and advises the President; whether, and what, advice was tendered may not be inquired into in any court.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "There shall be a Council of Ministers with the Prime Minister at the head to aid and advise the President",
+      "The question whether any, and if so what, advice was tendered by Ministers to the President shall not be inquired into in any court"
+     ],
+     "references": [
+      {
+       "article_number": "74",
+       "clause": null,
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "Parliament",
+     "description": "Reconsiders returned Bills, can end an Ordinance by disapproving resolutions of both Houses, and decides whether a Proclamation of Emergency continues.",
+     "holder": "parliament",
+     "quotes": [
+      "resolutions disapproving it are passed by both Houses"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "Election, term, impeachment and removal of the President (Articles 54 to 62)",
+    "Financial emergency and Proclamations under Article 356 (other than as the Governor profile describes)",
+    "Court decisions and conventions on how the President acts on advice",
+    "The President's powers in respect of Union territories and Scheduled Areas"
+   ],
+   "source_note": "Quotes are checked verbatim against the cited Articles in the approved extraction (The Constitution of India [As on 1st May, 2026]). Where an Article runs over more than one page the reference gives the Article's whole page range, because the approved PDF is not in the repository and the page of each clause was not checked visually. For Article 352 the extraction records a single reference page, so its clauses cite the Article's first PDF page."
+  },
+  {
+   "role_key": "role-governor-of-a-state",
+   "origin": "ai_generated",
+   "name": "Governor of a State",
+   "description": "The head of a State, appointed by the President, in whom the executive power of the State is vested. The Governor acts with the aid and advice of the State Council of Ministers headed by the Chief Minister, except where the Constitution requires action in the Governor's discretion.",
+   "constitutional_basis": "Articles 153, 154, 155, 156 and 163 of the Constitution (Part VI, Chapter II), read with Articles 161, 164, 174, 200, 201, 213 and 356.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Executive power of the State is vested in the Governor",
+     "description": "The executive power of the State is vested in the Governor and is exercised directly or through subordinate officers, in accordance with the Constitution.",
+     "holder": "individual_office",
+     "quotes": [
+      "The executive power of the State shall be vested in the Governor and shall be exercised by him either directly or through officers subordinate to him in accordance with this Constitution."
+     ],
+     "references": [
+      {
+       "article_number": "154",
+       "clause": "(1)",
+       "pdf_page": 101,
+       "printed_page": 70
+      }
+     ]
+    },
+    {
+     "title": "Assents to, withholds assent from, returns or reserves State Bills",
+     "description": "A Bill passed by the State Legislature is presented to the Governor, who declares assent, withholds assent, or reserves it for the President's consideration. A Bill that is not a Money Bill may be returned once with a message.",
+     "holder": "individual_office",
+     "quotes": [
+      "the Governor shall declare either that he assents to the Bill or that he withholds assent therefrom or that he reserves the Bill for the consideration of the President",
+      "return the Bill if it is not a Money Bill together with a message requesting that the House or Houses will reconsider the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ]
+    },
+    {
+     "title": "Promulgates Ordinances when the Legislature is not in session",
+     "description": "Except when the Legislative Assembly (and any Legislative Council) is in session, the Governor may promulgate an Ordinance if satisfied that immediate action is necessary.",
+     "holder": "individual_office",
+     "quotes": [
+      "the Governor is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances as the circumstances appear to him to require"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ]
+    },
+    {
+     "title": "Appoints the Chief Minister, and the other Ministers on the Chief Minister's advice",
+     "description": "The Chief Minister is appointed by the Governor; the other Ministers are appointed by the Governor on the Chief Minister's advice, and hold office during the Governor's pleasure.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Chief Minister shall be appointed by the Governor and the other Ministers shall be appointed by the Governor on the advice of the Chief Minister"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "Summons and prorogues the Legislature and dissolves the Legislative Assembly",
+     "description": "The Governor summons the House or Houses, prorogues them, and may dissolve the Legislative Assembly.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit",
+      "dissolve the Legislative Assembly"
+     ],
+     "references": [
+      {
+       "article_number": "174",
+       "clause": null,
+       "pdf_page": 111,
+       "printed_page": 80
+      }
+     ]
+    },
+    {
+     "title": "Grants pardons for offences against State laws",
+     "description": "The Governor may grant pardons and suspend, remit or commute sentences for offences against laws on matters to which the State's executive power extends.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Governor of a State shall have the power to grant pardons, reprieves, respites or remissions of punishment or to suspend, remit or commute the sentence of any person convicted of any offence against any law relating to a matter to which the executive power of the State extends"
+     ],
+     "references": [
+      {
+       "article_number": "161",
+       "clause": null,
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "May report to the President on the State's constitutional machinery",
+     "description": "Article 356(1) lets the President act on a report from the Governor (or otherwise). Sending a report is the Governor's part; the satisfaction and any Proclamation are the President's.",
+     "holder": "individual_office",
+     "quotes": [
+      "on receipt of a report from the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(1)",
+       "pdf_page": 242,
+       "printed_page": 211,
+       "pdf_page_end": 245,
+       "printed_page_end": 214
+      }
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "Acts on the Council of Ministers' aid and advice, save where discretion is required",
+     "description": "The Council of Ministers aids and advises the Governor in exercising functions, except in so far as the Constitution requires the Governor to act in discretion. Disagreeing with advice is not, by itself, such a requirement.",
+     "holder": "constitution",
+     "quotes": [
+      "to aid and advise the Governor in the exercise of his functions, except in so far as he is by or under this Constitution required to exercise his functions or any of them in his discretion"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "Must reserve a Bill that would endanger the High Court's position",
+     "description": "The Governor shall not assent to, but shall reserve for the President, a Bill that in the Governor's opinion would so derogate from the High Court's powers as to endanger its constitutional position.",
+     "holder": "constitution",
+     "quotes": [
+      "the Governor shall not assent to, but shall reserve for the consideration of the President, any Bill which in the opinion of the Governor would, if it became law, so derogate from the powers of the High Court as to endanger the position which that Court is by this Constitution designed to fill"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A returned Bill passed again cannot have assent withheld",
+     "description": "If a Bill the Governor returned is passed again, with or without amendment, the Governor shall not withhold assent.",
+     "holder": "constitution",
+     "quotes": [
+      "if the Bill is passed again by the House or Houses with or without amendment and presented to the Governor for assent, the Governor shall not withhold assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Certain Ordinances need the President's instructions",
+     "description": "The Governor shall not, without the President's instructions, promulgate an Ordinance whose provisions would in a Bill have needed the President's previous sanction, or reservation, or the President's assent to be valid.",
+     "holder": "constitution",
+     "quotes": [
+      "the Governor shall not, without instructions from the President, promulgate any such Ordinance if"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Ordinances lapse six weeks after the Legislature reassembles",
+     "description": "Every Ordinance is laid before the Legislature and ceases six weeks after it reassembles, or earlier on a disapproving resolution.",
+     "holder": "constitution",
+     "quotes": [
+      "shall cease to operate at the expiration of six weeks from the reassembly of the Legislature"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(2)",
+       "pdf_page": 129,
+       "printed_page": 98,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ]
+    },
+    {
+     "title": "Holds office during the President's pleasure",
+     "description": "The Governor holds office during the pleasure of the President.",
+     "holder": "president",
+     "quotes": [
+      "The Governor shall hold office during the pleasure of the President."
+     ],
+     "references": [
+      {
+       "article_number": "156",
+       "clause": "(1)",
+       "pdf_page": 101,
+       "printed_page": 70
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "A Bill reserved for the President",
+     "description": "Once reserved, the President declares assent or withholds it; for a non-Money Bill the President may direct the Governor to return it, and if re-passed it goes again to the President.",
+     "holder": "president",
+     "quotes": [
+      "When a Bill is reserved by a Governor for the consideration of the President, the President shall declare either that he assents to the Bill or that he withholds assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "201",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91,
+       "pdf_page_end": 123,
+       "printed_page_end": 92
+      }
+     ],
+     "requires": "the President's assent or withholding of assent"
+    },
+    {
+     "title": "An Ordinance needing the President's instructions",
+     "description": "Where Article 213(1)(a) to (c) applies, the Governor may promulgate only on the President's instructions.",
+     "holder": "president",
+     "quotes": [
+      "without instructions from the President"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ],
+     "requires": "instructions from the President"
+    },
+    {
+     "title": "A Proclamation under Article 356",
+     "description": "Only the President, if satisfied that the State's government cannot be carried on in accordance with the Constitution, may issue the Proclamation; it ceases after two months unless both Houses of Parliament approve it.",
+     "holder": "president",
+     "quotes": [
+      "the President may by Proclamation",
+      "cease to operate at the expiration of two months unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(1), (3)",
+       "pdf_page": 242,
+       "printed_page": 211,
+       "pdf_page_end": 245,
+       "printed_page_end": 214
+      }
+     ],
+     "requires": "the President's satisfaction and Proclamation; approval by both Houses of Parliament within two months"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Governor (individual office)",
+     "description": "Where a question arises whether a matter is one for the Governor's discretion, the Governor's decision is final, and the validity of the act cannot be questioned on that ground.",
+     "holder": "individual_office",
+     "quotes": [
+      "the decision of the Governor in his discretion shall be final"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(2)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "The State Council of Ministers (collective)",
+     "description": "Aids and advises the Governor, with the Chief Minister at its head; the advice tendered may not be inquired into in any court.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "There shall be a Council of Ministers with the Chief Minister at the head to aid and advise the Governor",
+      "advice was tendered by Ministers to the Governor shall not be inquired into in any court"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": null,
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Appoints the Governor by warrant under hand and seal, and decides on Bills the Governor reserves.",
+     "holder": "president",
+     "quotes": [
+      "The Governor of a State shall be appointed by the President by warrant under his hand and seal."
+     ],
+     "references": [
+      {
+       "article_number": "155",
+       "clause": null,
+       "pdf_page": 101,
+       "printed_page": 70
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "Qualifications, oath, conditions of office and emoluments of the Governor (Articles 157 to 159)",
+    "Special responsibilities of Governors of particular States (for example Article 371 and its variants)",
+    "Scheduled Areas and the Fifth and Sixth Schedules",
+    "Court decisions and conventions on the scope of the Governor's discretion"
+   ],
+   "source_note": "Quotes are checked verbatim against the cited Articles in the approved extraction (The Constitution of India [As on 1st May, 2026]). Where an Article runs over more than one page the reference gives the Article's whole page range, because the approved PDF is not in the repository and the page of each clause was not checked visually."
+  },
+  {
+   "role_key": "role-chief-minister-of-a-state",
+   "origin": "ai_generated",
+   "name": "Chief Minister of a State",
+   "description": "Heads the State Council of Ministers, which aids and advises the Governor. Appointments, Ordinances, assent and executive action in the Governor's name belong to the Governor; collective responsibility to the Legislative Assembly belongs to the Council of Ministers; this profile keeps them apart.",
+   "constitutional_basis": "Articles 163, 164 and 167 of the Constitution (Part VI, Chapter II), read with Articles 166, 174, 200 and 213.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Heads the State Council of Ministers",
+     "description": "The Constitution provides for a Council of Ministers with the Chief Minister at its head, to aid and advise the Governor.",
+     "holder": "individual_office",
+     "quotes": [
+      "There shall be a Council of Ministers with the Chief Minister at the head to aid and advise the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "Advises the Governor on appointing the other Ministers",
+     "description": "The other Ministers are appointed by the Governor on the Chief Minister's advice.",
+     "holder": "individual_office",
+     "quotes": [
+      "the other Ministers shall be appointed by the Governor on the advice of the Chief Minister"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "Must communicate the Council's decisions to the Governor",
+     "description": "It is the Chief Minister's duty to communicate to the Governor all decisions of the Council of Ministers on the State's administration and proposals for legislation.",
+     "holder": "individual_office",
+     "quotes": [
+      "to communicate to the Governor of the State all decisions of the Council of Ministers relating to the administration of the affairs of the State and proposals for legislation;"
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": "(a)",
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Must furnish information the Governor calls for",
+     "description": "It is the Chief Minister's duty to furnish information on the State's administration and proposals for legislation that the Governor calls for.",
+     "holder": "individual_office",
+     "quotes": [
+      "to furnish such information relating to the administration of the affairs of the State and proposals for legislation as the Governor may call for"
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": "(b)",
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Must submit a Minister's own decision to the Council if the Governor requires",
+     "description": "If the Governor so requires, the Chief Minister must submit for the Council's consideration a matter a Minister decided that the Council has not considered.",
+     "holder": "individual_office",
+     "quotes": [
+      "if the Governor so requires, to submit for the consideration of the Council of Ministers any matter on which a decision has been taken by a Minister but which has not been considered by the Council."
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": "(c)",
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ],
+     "kind": "responsibility"
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "The Council of Ministers may not exceed fifteen per cent of the Legislative Assembly",
+     "description": "The total number of Ministers, including the Chief Minister, may not exceed fifteen per cent of the total membership of the State's Legislative Assembly.",
+     "holder": "constitution",
+     "quotes": [
+      "The total number of Ministers, including the Chief Minister, in the Council of Ministers in a State shall not exceed fifteen per cent. of the total number of members of the Legislative Assembly of that State"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1A)",
+       "pdf_page": 104,
+       "printed_page": 73,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "No fewer than twelve Ministers",
+     "description": "The number of Ministers, including the Chief Minister, shall not be less than twelve.",
+     "holder": "constitution",
+     "quotes": [
+      "the number of Ministers, including the Chief Minister in a State shall not be less than twelve"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1A)",
+       "pdf_page": 104,
+       "printed_page": 73,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "A member disqualified under the Tenth Schedule cannot be appointed a Minister for that period",
+     "description": "A legislator disqualified under paragraph 2 of the Tenth Schedule is also disqualified from appointment as a Minister until the end of the term or until declared elected again, whichever is earlier.",
+     "holder": "constitution",
+     "quotes": [
+      "shall also be disqualified to be appointed as a Minister under clause (1)"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1B)",
+       "pdf_page": 104,
+       "printed_page": 73,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A Minister not a member of the Legislature for six consecutive months ceases to be a Minister",
+     "description": "A non-member may be appointed, but ceases to be a Minister at the end of six consecutive months without membership of the State Legislature.",
+     "holder": "constitution",
+     "quotes": [
+      "A Minister who for any period of six consecutive months is not a member of the Legislature of the State shall at the expiration of that period cease to be a Minister."
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(4)",
+       "pdf_page": 105,
+       "printed_page": 74,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "Ministers hold office during the Governor's pleasure",
+     "description": "The Ministers, the Chief Minister included, hold office during the pleasure of the Governor.",
+     "holder": "constitution",
+     "quotes": [
+      "the Ministers shall hold office during the pleasure of the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Appointing a Minister (the Governor's act)",
+     "description": "The Chief Minister advises; the appointment is the Governor's, and before a Minister enters office the Governor administers the oaths of office and secrecy.",
+     "holder": "constitution",
+     "quotes": [
+      "Before a Minister enters upon his office, the Governor shall administer to him the oaths of office and of secrecy"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1), (3)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ],
+     "requires": "appointment by the Governor on the Chief Minister's advice, and the oaths administered by the Governor"
+    },
+    {
+     "title": "Making an Ordinance (the Governor's act)",
+     "description": "An Ordinance is promulgated by the Governor while the Legislature is not in session; some need the President's instructions.",
+     "holder": "constitution",
+     "quotes": [
+      "the Governor is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ],
+     "requires": "promulgation by the Governor (and, in the Article 213(1)(a) to (c) cases, the President's instructions)"
+    },
+    {
+     "title": "A Bill becoming law (the Governor's act)",
+     "description": "A Bill passed by the Legislature becomes law only through the Governor's assent, or the President's if the Governor reserves it.",
+     "holder": "constitution",
+     "quotes": [
+      "it shall be presented to the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ],
+     "requires": "the Governor's assent, or the President's assent if the Bill is reserved"
+    },
+    {
+     "title": "Executive action of the State Government",
+     "description": "All executive action of the State Government is expressed to be taken in the Governor's name; business is allocated among Ministers under rules the Governor makes.",
+     "holder": "constitution",
+     "quotes": [
+      "All executive action of the Government of a State shall be expressed to be taken in the name of the Governor."
+     ],
+     "references": [
+      {
+       "article_number": "166",
+       "clause": "(1)",
+       "pdf_page": 105,
+       "printed_page": 74,
+       "pdf_page_end": 106,
+       "printed_page_end": 75
+      }
+     ],
+     "requires": "action expressed in the Governor's name, under the Governor's business rules"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Chief Minister (individual office)",
+     "description": "Heads the Council of Ministers, advises on appointing the other Ministers, and owes the Governor the duties in Article 167. The Chief Minister is appointed by the Governor.",
+     "holder": "individual_office",
+     "quotes": [
+      "It shall be the duty of the Chief Minister of each State"
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": null,
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ]
+    },
+    {
+     "title": "The State Council of Ministers (collective)",
+     "description": "Is collectively responsible to the Legislative Assembly of the State.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "The Council of Ministers shall be collectively responsible to the Legislative Assembly of the State."
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(2)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "The Governor",
+     "description": "Appoints the Chief Minister and the other Ministers, summons the Legislature, and holds the State's executive power.",
+     "holder": "constitution",
+     "quotes": [
+      "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit"
+     ],
+     "references": [
+      {
+       "article_number": "174",
+       "clause": "(1)",
+       "pdf_page": 111,
+       "printed_page": 80
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "Conventions and court decisions on the Chief Minister's selection and on floor tests",
+    "The Minister in charge of tribal welfare in the States named in Article 164(1)",
+    "Ministers' salaries (Article 164(5)) and the Third Schedule oath forms",
+    "The Governor's business rules, which are not part of this source"
+   ],
+   "source_note": "Quotes are checked verbatim against the cited Articles in the approved extraction (The Constitution of India [As on 1st May, 2026]). Where an Article runs over more than one page the reference gives the Article's whole page range, because the approved PDF is not in the repository and the page of each clause was not checked visually. The profile vocabulary has no separate holder value for the Governor; items that belong to the Governor are marked 'constitution' (an act the Constitution assigns to another office) and name the Governor in their title and description, so the Chief Minister is never credited with them."
+  }
+ ]
+}

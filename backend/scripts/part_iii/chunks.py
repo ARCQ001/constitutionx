@@ -130,11 +130,18 @@ def article_chunks(
     return chunks
 
 
-def build_chunks(part_iii: Artifact, part_v: Sequence[ExtractedArticle] = ()) -> list[Chunk]:
-    """Part III's chunks, then those of the given Part V (Chapter I) Articles."""
-    return [c for article in part_iii.articles for c in article_chunks(article)] + [
-        c for article in part_v for c in article_chunks(article, part="V", chapter="I")
-    ]
+def build_chunks(
+    part_iii: Artifact,
+    part_v: Sequence[ExtractedArticle] = (),
+    others: Sequence[tuple[ExtractedArticle, str, str | None]] = (),
+) -> list[Chunk]:
+    """Part III's chunks, then those of the given Part V (Chapter I) Articles, then any other
+    approved Articles with their own Part and Chapter."""
+    return (
+        [c for article in part_iii.articles for c in article_chunks(article)]
+        + [c for article in part_v for c in article_chunks(article, part="V", chapter="I")]
+        + [c for article, part, chapter in others for c in article_chunks(article, part, chapter)]
+    )
 
 
 def chunks_jsonl(chunks: list[Chunk]) -> bytes:

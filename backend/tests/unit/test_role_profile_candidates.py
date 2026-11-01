@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from scripts.part_iii.artifact import ArtifactError
-from scripts.part_v.artifact import combined_corpus, read_part_v_artifact
+from scripts.part_v.artifact import whole_corpus, read_part_v_artifact
 from scripts.part_v.extract import EXPECTED_NUMBERS, OUTPUT_NAME
 from scripts.role_play.candidates import read_candidates as read_role_play
 from scripts.role_profile.candidates import (
@@ -24,7 +24,7 @@ from scripts.role_profile.candidates import (
 from scripts.scenario.candidates import read_candidates as read_scenarios
 
 DOCS = Path(__file__).resolve().parents[3] / "docs" / "content-review"
-CORPUS = combined_corpus()
+CORPUS = whole_corpus()
 COMMITTED: dict[str, Any] = json.loads(CANDIDATES_PATH.read_text(encoding="utf-8"))
 
 

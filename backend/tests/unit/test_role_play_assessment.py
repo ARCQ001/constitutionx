@@ -25,7 +25,7 @@ from app.ai.graphs.scenario import (
 from app.domain.rules.engine import Fact, Predicate, RequiredFact, Rule, evaluate
 from app.schemas.jsonb.scenario import Fact as ResultFact
 from app.services.role_play_assessment import LABELS, NOTICE, Situation, assess_written
-from scripts.part_v.artifact import combined_corpus
+from scripts.part_v.artifact import whole_corpus
 from scripts.role_play.candidates import read_candidates as read_role_play
 from scripts.role_play.store import _state
 from scripts.scenario.candidates import read_candidates
@@ -33,8 +33,8 @@ from tests.ai_fakes import FakeStore
 from tests.unit.test_scenario_graph import CORPUS, ScriptedProvider
 
 DOCS = Path(__file__).resolve().parents[3] / "docs" / "content-review"
-PM = read_candidates(combined_corpus(), DOCS / "scenario_pm_candidates.json").scenarios[0].scenario
-RP = read_role_play(combined_corpus(), DOCS / "role_play_pm_candidates.json").scenarios[0].scenario
+PM = read_candidates(whole_corpus(), DOCS / "scenario_pm_candidates.json").scenarios[0].scenario
+RP = read_role_play(whole_corpus(), DOCS / "role_play_pm_candidates.json").scenarios[0].scenario
 # As production reads them: candidate -> stored node state -> Situation.
 SITUATIONS = {n.key: Situation.from_state(_state(n)) for n in RP.nodes}
 SOURCE = uuid.uuid4()

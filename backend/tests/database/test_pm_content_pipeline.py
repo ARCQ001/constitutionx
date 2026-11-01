@@ -24,7 +24,7 @@ from scripts.part_iii.ledger import Checks as ArticleChecks
 from scripts.part_iii.ledger import LedgerEntry
 from scripts.part_iii.review import apply_reviews, plan_reviews
 from scripts.part_iii.source import EXPECTED_SHA256
-from scripts.part_v.artifact import combined_corpus, read_part_v_artifact
+from scripts.part_v.artifact import whole_corpus, read_part_v_artifact
 from scripts.part_v.load import apply_load as load_part_v
 from scripts.part_v.load import plan_load as plan_part_v
 from scripts.role_play import ledger as rp_ledger
@@ -38,7 +38,7 @@ from tests.database.test_part_iii_load import REVIEWER
 from tests.database.test_quiz_tools import reviewer, verify_articles
 
 DOCS = Path(__file__).resolve().parents[3] / "docs" / "content-review"
-CORPUS = combined_corpus()
+CORPUS = whole_corpus()
 PART_V = read_part_v_artifact()
 ROLE_PLAY = read_role_play(CORPUS, DOCS / "role_play_pm_candidates.json")
 SCENARIO = read_scenarios(CORPUS, DOCS / "scenario_pm_candidates.json")

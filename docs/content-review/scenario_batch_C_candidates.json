@@ -1,0 +1,3883 @@
+{
+ "format": 1,
+ "status": "agent-prepared under the owner's standing authorization of 1 Nov 2026; source-checked by the validator",
+ "scenarios": [
+  {
+   "scenario_key": "scn-president-eligibility",
+   "origin": "ai_generated",
+   "title": "Can this person stand for election as President?",
+   "description": "Describe a would-be presidential candidate. The Rule Engine checks only the eligibility conditions of Article 58(1) and the office-of-profit bar of Article 58(2) with its Explanation; a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated. Whether the person is qualified for election to the House of the People depends on Article 84 and the law, which are not evaluated here, and the election itself (nomination, electoral college, voting) is outside this rule set.",
+   "category": "union_executive",
+   "difficulty": "beginner",
+   "initial_context": "Describe the person who wants to stand: their citizenship, age, whether they are qualified to be elected to the House of the People, and any government or public office they now hold.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "citizen",
+     "question": "Is the person a citizen of India?"
+    },
+    {
+     "key": "age_35_completed",
+     "question": "Has the person completed the age of thirty-five years?"
+    },
+    {
+     "key": "qualified_for_house_of_people",
+     "question": "Is the person qualified for election as a member of the House of the People?"
+    },
+    {
+     "key": "holds_office_of_profit",
+     "question": "Does the person hold an office of profit under the Government of India, a State Government, or a local or other authority controlled by either?"
+    },
+    {
+     "key": "office_is_exempt",
+     "question": "Is that office only that of President, Vice-President, Governor of a State, or a Minister of the Union or a State?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "not-citizen",
+     "action": "Standing for election as President",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizen",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "citizen"
+     ],
+     "explanation": "Paraphrase: under Article 58(1)(a), only a citizen of India is eligible for election as President.",
+     "quotes": [
+      "No person shall be eligible for election as President unless he—",
+      "(a) is a citizen of India,"
+     ],
+     "references": [
+      {
+       "article_number": "58",
+       "clause": "(1)(a)",
+       "pdf_page": 59,
+       "printed_page": 28
+      }
+     ]
+    },
+    {
+     "rule_key": "under-35",
+     "action": "Standing for election as President",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "age_35_completed",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "age_35_completed"
+     ],
+     "explanation": "Paraphrase: under Article 58(1)(b), a person who has not completed thirty-five years of age is not eligible for election as President.",
+     "quotes": [
+      "No person shall be eligible for election as President unless he—",
+      "(b) has completed the age of thirty-five years"
+     ],
+     "references": [
+      {
+       "article_number": "58",
+       "clause": "(1)(b)",
+       "pdf_page": 59,
+       "printed_page": 28
+      }
+     ]
+    },
+    {
+     "rule_key": "not-qualified-for-house",
+     "action": "Standing for election as President",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "qualified_for_house_of_people",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "qualified_for_house_of_people"
+     ],
+     "explanation": "Paraphrase: under Article 58(1)(c), a candidate for President must be qualified for election as a member of the House of the People.",
+     "quotes": [
+      "No person shall be eligible for election as President unless he—",
+      "(c) is qualified for election as a member of the House of the People."
+     ],
+     "references": [
+      {
+       "article_number": "58",
+       "clause": "(1)(c)",
+       "pdf_page": 59,
+       "printed_page": 28
+      }
+     ]
+    },
+    {
+     "rule_key": "office-of-profit",
+     "action": "Standing for election as President",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "holds_office_of_profit",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "office_is_exempt",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "holds_office_of_profit",
+      "office_is_exempt"
+     ],
+     "explanation": "Paraphrase: under Article 58(2), a person holding an office of profit under the Union or a State Government, or under a local or other authority they control, is not eligible. Compliant alternative: give up that office before the election.",
+     "quotes": [
+      "A person shall not be eligible for election as President if he holds any office of profit under the Government of India or the Government of any State or under any local or other authority subject to the control of any of the said Governments."
+     ],
+     "references": [
+      {
+       "article_number": "58",
+       "clause": "(2)",
+       "pdf_page": 59,
+       "printed_page": 28
+      }
+     ]
+    },
+    {
+     "rule_key": "eligible-under-58",
+     "action": "Standing for election as President",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizen",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "age_35_completed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "qualified_for_house_of_people",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": [
+       {
+        "fact": "holds_office_of_profit",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "office_is_exempt",
+        "op": "eq",
+        "value": true
+       }
+      ]
+     },
+     "required_facts": [
+      "citizen",
+      "age_35_completed",
+      "qualified_for_house_of_people"
+     ],
+     "explanation": "Paraphrase: the person meets the three conditions of Article 58(1), and either holds no office of profit or holds only an office the Explanation to Article 58 says is not to be treated as one. No ineligibility was found in the evaluated clauses; that is not a complete clearance, and the election itself is not assessed.",
+     "quotes": [
+      "No person shall be eligible for election as President unless he—",
+      "a person shall not be deemed to hold any office of profit by reason only that he is the President or Vice-President of the Union or the Governor *** of any State or is a Minister either for the Union or for any State."
+     ],
+     "references": [
+      {
+       "article_number": "58",
+       "clause": "(1)",
+       "pdf_page": 59,
+       "printed_page": 28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-president-impeachment",
+   "origin": "ai_generated",
+   "title": "Impeaching the President: charge, investigation and removal",
+   "description": "Describe an attempt to impeach the President. Only Article 61(1)–(4) is evaluated: the ground, the notice and two-thirds vote needed to prefer the charge in one House, the investigation by the other House, and the resolution that removes the President. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "union_executive",
+   "difficulty": "intermediate",
+   "initial_context": "Describe what the House that started the process did (the ground, the notice and who signed it, the vote) and what the other House did afterwards.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "ground_violation_of_constitution",
+     "question": "Is the charge that the President violated the Constitution?"
+    },
+    {
+     "key": "notice_14_days_one_fourth",
+     "question": "Was the resolution moved after at least fourteen days' written notice signed by at least one-fourth of the total members of that House?"
+    },
+    {
+     "key": "passed_two_thirds_total",
+     "question": "Did the House pass the resolution preferring the charge by at least two-thirds of its total membership?"
+    },
+    {
+     "key": "other_house_investigated",
+     "question": "Has the other House investigated the charge or caused it to be investigated?"
+    },
+    {
+     "key": "president_allowed_to_appear",
+     "question": "Was the President allowed to appear and be represented at the investigation?"
+    },
+    {
+     "key": "sustained_two_thirds_total",
+     "question": "Has the investigating House passed, by at least two-thirds of its total membership, a resolution declaring the charge sustained?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "charge-wrong-ground",
+     "action": "Preferring an impeachment charge against the President",
+     "status": "prohibited",
+     "priority": 40,
+     "condition": {
+      "all": [
+       {
+        "fact": "ground_violation_of_constitution",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ground_violation_of_constitution"
+     ],
+     "explanation": "Paraphrase: Article 61(1) provides impeachment of the President for violation of the Constitution; a charge on any other ground is not an Article 61 charge.",
+     "quotes": [
+      "When a President is to be impeached for violation of the Constitution, the charge shall be preferred by either House of Parliament."
+     ],
+     "references": [
+      {
+       "article_number": "61",
+       "clause": "(1)",
+       "pdf_page": 60,
+       "printed_page": 29
+      }
+     ]
+    },
+    {
+     "rule_key": "charge-procedure-missing",
+     "action": "Preferring an impeachment charge against the President",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [],
+      "any": [
+       {
+        "fact": "notice_14_days_one_fourth",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "passed_two_thirds_total",
+        "op": "eq",
+        "value": false
+       }
+      ]
+     },
+     "required_facts": [],
+     "explanation": "Paraphrase: under Article 61(2), no charge may be preferred unless the resolution was moved after fourteen days' written notice signed by at least one-fourth of the House's total members and passed by at least two-thirds of its total membership.",
+     "quotes": [
+      "the proposal to prefer such charge is contained in a resolution which has been moved after at least fourteen days' notice in writing signed by not less than one-fourth of the total number of members of the House has been given of their intention to move the resolution",
+      "such resolution has been passed by a majority of not less than two-thirds of the total membership of the House."
+     ],
+     "references": [
+      {
+       "article_number": "61",
+       "clause": "(2)",
+       "pdf_page": 60,
+       "printed_page": 29
+      }
+     ]
+    },
+    {
+     "rule_key": "charge-preferred",
+     "action": "Preferring an impeachment charge against the President",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "ground_violation_of_constitution",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "notice_14_days_one_fourth",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "passed_two_thirds_total",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ground_violation_of_constitution",
+      "notice_14_days_one_fourth",
+      "passed_two_thirds_total"
+     ],
+     "explanation": "Paraphrase: with the ground, the notice and the two-thirds vote that Article 61(2) requires, the charge is preferred; under Article 61(3) the other House must then investigate it.",
+     "quotes": [
+      "the proposal to prefer such charge is contained in a resolution which has been moved after at least fourteen days' notice in writing signed by not less than one-fourth of the total number of members of the House has been given of their intention to move the resolution",
+      "such resolution has been passed by a majority of not less than two-thirds of the total membership of the House."
+     ],
+     "references": [
+      {
+       "article_number": "61",
+       "clause": "(2)",
+       "pdf_page": 60,
+       "printed_page": 29
+      }
+     ]
+    },
+    {
+     "rule_key": "removal-without-investigation",
+     "action": "Removing the President from office",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [],
+      "any": [
+       {
+        "fact": "other_house_investigated",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "president_allowed_to_appear",
+        "op": "eq",
+        "value": false
+       }
+      ]
+     },
+     "required_facts": [],
+     "explanation": "Paraphrase: under Article 61(3), the House that did not prefer the charge must investigate it (or cause it to be investigated), and the President has the right to appear and be represented. Removal without that investigation is not the Article 61 procedure.",
+     "quotes": [
+      "the other House shall investigate the charge or cause the charge to be investigated and the President shall have the right to appear and to be represented at such investigation."
+     ],
+     "references": [
+      {
+       "article_number": "61",
+       "clause": "(3)",
+       "pdf_page": 60,
+       "printed_page": 29
+      }
+     ]
+    },
+    {
+     "rule_key": "removal-not-sustained",
+     "action": "Removing the President from office",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "sustained_two_thirds_total",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "sustained_two_thirds_total"
+     ],
+     "explanation": "Paraphrase: under Article 61(4), removal follows only from a resolution of the investigating House, passed by at least two-thirds of its total membership, declaring the charge sustained.",
+     "quotes": [
+      "If as a result of the investigation a resolution is passed by a majority of not less than two-thirds of the total membership of the House by which the charge was investigated or caused to be investigated, declaring that the charge preferred against the President has been sustained, such resolution shall have the effect of removing the President from his office as from the date on which the resolution is so passed."
+     ],
+     "references": [
+      {
+       "article_number": "61",
+       "clause": "(4)",
+       "pdf_page": 60,
+       "printed_page": 29
+      }
+     ]
+    },
+    {
+     "rule_key": "removal-effective",
+     "action": "Removing the President from office",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "ground_violation_of_constitution",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "notice_14_days_one_fourth",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "passed_two_thirds_total",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "other_house_investigated",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "president_allowed_to_appear",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "sustained_two_thirds_total",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ground_violation_of_constitution",
+      "notice_14_days_one_fourth",
+      "passed_two_thirds_total",
+      "other_house_investigated",
+      "president_allowed_to_appear",
+      "sustained_two_thirds_total"
+     ],
+     "explanation": "Paraphrase: when every step of Article 61 is met, the sustaining resolution removes the President from office from the date it is passed.",
+     "quotes": [
+      "If as a result of the investigation a resolution is passed by a majority of not less than two-thirds of the total membership of the House by which the charge was investigated or caused to be investigated, declaring that the charge preferred against the President has been sustained, such resolution shall have the effect of removing the President from his office as from the date on which the resolution is so passed."
+     ],
+     "references": [
+      {
+       "article_number": "61",
+       "clause": "(4)",
+       "pdf_page": 60,
+       "printed_page": 29
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-pardon-power-72",
+   "origin": "ai_generated",
+   "title": "A mercy petition: does the President's pardon power reach this case?",
+   "description": "Describe a convicted person seeking mercy. Only Article 72(1) and 72(3) are evaluated: whether the case falls in one of the three classes where the President's power applies, and that a Governor's power over death sentences under a law in force is unaffected. If the person is not convicted, or the case is none of the three classes, the result is 'unknown': the Governor's own power under Article 161 and the way the power is exercised (including advice) are not evaluated here. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "union_executive",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the conviction: which court or tribunal passed the sentence, what kind of law the offence is under, and what the sentence is.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "convicted",
+     "question": "Has the person been convicted of an offence?"
+    },
+    {
+     "key": "court_martial_sentence",
+     "question": "Was the punishment or sentence imposed by a Court Martial?"
+    },
+    {
+     "key": "union_matter_offence",
+     "question": "Is the offence against a law on a matter to which the executive power of the Union extends?"
+    },
+    {
+     "key": "death_sentence",
+     "question": "Is the sentence a sentence of death?"
+    },
+    {
+     "key": "governor_acting_under_law",
+     "question": "Is the request made to the Governor of a State, under a law in force that gives the Governor power over death sentences?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "president-power-applies",
+     "action": "The President granting a pardon or suspending, remitting or commuting the sentence",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "convicted",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": [
+       {
+        "fact": "court_martial_sentence",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "union_matter_offence",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "death_sentence",
+        "op": "eq",
+        "value": true
+       }
+      ]
+     },
+     "required_facts": [
+      "convicted"
+     ],
+     "explanation": "Paraphrase: Article 72(1) gives the President power to pardon, reprieve, respite or remit punishment, or to suspend, remit or commute the sentence, of a convicted person in Court Martial cases, in cases of offences against laws on Union matters, and in all death-sentence cases. The case falls in at least one class; how the power is exercised is not evaluated here.",
+     "quotes": [
+      "The President shall have the power to grant pardons, reprieves, respites or remissions of punishment or to suspend, remit or commute the sentence of any person convicted of any offence—",
+      "in all cases where the punishment or sentence is by a Court Martial;",
+      "in all cases where the punishment or sentence is for an offence against any law relating to a matter to which the executive power of the Union extends;",
+      "in all cases where the sentence is a sentence of death."
+     ],
+     "references": [
+      {
+       "article_number": "72",
+       "clause": "(1)",
+       "pdf_page": 63,
+       "printed_page": 32
+      }
+     ]
+    },
+    {
+     "rule_key": "governor-death-sentence",
+     "action": "The Governor suspending, remitting or commuting a death sentence",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "death_sentence",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "governor_acting_under_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "death_sentence",
+      "governor_acting_under_law"
+     ],
+     "explanation": "Paraphrase: Article 72(3) says the President's power over death sentences does not affect a Governor's power to suspend, remit or commute a death sentence exercisable under a law in force. The Governor's power therefore depends on that law (and on Article 161, which is not evaluated here).",
+     "quotes": [
+      "Nothing in sub-clause (c) of clause (1) shall affect the power to suspend, remit or commute a sentence of death exercisable by the Governor *** of a State under any law for the time being in force."
+     ],
+     "references": [
+      {
+       "article_number": "72",
+       "clause": "(3)",
+       "pdf_page": 64,
+       "printed_page": 33
+      }
+     ],
+     "conditions_needed": [
+      "a law for the time being in force under which the Governor may suspend, remit or commute the death sentence (Article 72(3))"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-attorney-general-76",
+   "origin": "ai_generated",
+   "title": "Appointing, hearing and replacing the Attorney-General",
+   "description": "Describe an appointment to, an appearance by, or a change of the Attorney-General for India. Only Article 76(1), 76(3) and 76(4) are evaluated: who appoints, the qualification required, the right of audience, and tenure during the President's pleasure. Whether the person meets the Supreme Court qualifications is a fact you supply (Article 124(3) is not evaluated here). a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "union_executive",
+   "difficulty": "beginner",
+   "initial_context": "Describe who is appointing or removing the Attorney-General, the person's legal background, and the court in which they want to appear.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "appointment_by_president",
+     "question": "Is the appointment made by the President?"
+    },
+    {
+     "key": "qualified_as_sc_judge",
+     "question": "Is the person qualified to be appointed a Judge of the Supreme Court?"
+    },
+    {
+     "key": "appearing_in_court_in_india",
+     "question": "Does the Attorney-General want to appear, in the performance of their duties, in a court in the territory of India?"
+    },
+    {
+     "key": "tenure_ended_by_president",
+     "question": "Is the Attorney-General's tenure being ended by the President?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "not-qualified",
+     "action": "Appointing the person as Attorney-General for India",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "qualified_as_sc_judge",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "qualified_as_sc_judge"
+     ],
+     "explanation": "Paraphrase: under Article 76(1), the Attorney-General must be a person qualified to be appointed a Judge of the Supreme Court.",
+     "quotes": [
+      "The President shall appoint a person who is qualified to be appointed a Judge of the Supreme Court to be Attorney-General for India."
+     ],
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(1)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    },
+    {
+     "rule_key": "not-by-president",
+     "action": "Appointing the person as Attorney-General for India",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "appointment_by_president",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "appointment_by_president"
+     ],
+     "explanation": "Paraphrase: Article 76(1) places the appointment with the President; an appointment by any other authority is not an Article 76 appointment.",
+     "quotes": [
+      "The President shall appoint a person who is qualified to be appointed a Judge of the Supreme Court to be Attorney-General for India."
+     ],
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(1)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    },
+    {
+     "rule_key": "appointment-ok",
+     "action": "Appointing the person as Attorney-General for India",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "appointment_by_president",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "qualified_as_sc_judge",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "appointment_by_president",
+      "qualified_as_sc_judge"
+     ],
+     "explanation": "Paraphrase: a qualified person appointed by the President meets Article 76(1); no prohibition was found in the evaluated clauses.",
+     "quotes": [
+      "The President shall appoint a person who is qualified to be appointed a Judge of the Supreme Court to be Attorney-General for India."
+     ],
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(1)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    },
+    {
+     "rule_key": "right-of-audience",
+     "action": "The Attorney-General appearing in a court in India in the performance of duties",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "appearing_in_court_in_india",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "appearing_in_court_in_india"
+     ],
+     "explanation": "Paraphrase: under Article 76(3), in performing their duties the Attorney-General has a right of audience in all courts in India.",
+     "quotes": [
+      "In the performance of his duties the Attorney-General shall have right of audience in all courts in the territory of India."
+     ],
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(3)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    },
+    {
+     "rule_key": "pleasure-tenure",
+     "action": "Ending the Attorney-General's tenure",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "tenure_ended_by_president",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "tenure_ended_by_president"
+     ],
+     "explanation": "Paraphrase: under Article 76(4), the Attorney-General holds office during the President's pleasure, so the Constitution fixes no term the President must wait out.",
+     "quotes": [
+      "The Attorney-General shall hold office during the pleasure of the President"
+     ],
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(4)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-sc-judge-removal-124",
+   "origin": "ai_generated",
+   "title": "Removing a Supreme Court Judge",
+   "description": "Describe a move to remove a Judge of the Supreme Court. Only Article 124(4) is evaluated: the ground, the address by each House with the two majorities, presentation in the same session, and the President's order. The investigation procedure Parliament lays down by law under Article 124(5) is not evaluated. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "judiciary",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the ground for removal, how each House of Parliament voted on the address, when it was presented, and what the President has done.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "ground_proved",
+     "question": "Is the ground proved misbehaviour or incapacity of the Judge?"
+    },
+    {
+     "key": "each_house_majority_total",
+     "question": "Was the address supported in each House by a majority of that House's total membership?"
+    },
+    {
+     "key": "each_house_two_thirds_present",
+     "question": "Was the address supported in each House by at least two-thirds of the members present and voting?"
+    },
+    {
+     "key": "presented_same_session",
+     "question": "Were the addresses presented to the President in the same session?"
+    },
+    {
+     "key": "president_order",
+     "question": "Has the President passed an order removing the Judge?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "ground-not-proved",
+     "action": "Removing the Supreme Court Judge from office",
+     "status": "prohibited",
+     "priority": 40,
+     "condition": {
+      "all": [
+       {
+        "fact": "ground_proved",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ground_proved"
+     ],
+     "explanation": "Paraphrase: Article 124(4) permits removal only on the ground of proved misbehaviour or incapacity.",
+     "quotes": [
+      "A Judge of the Supreme Court shall not be removed from his office except by an order of the President passed after an address by each House of Parliament supported by a majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting has been presented to the President in the same session for such removal on the ground of proved misbehaviour or incapacity."
+     ],
+     "references": [
+      {
+       "article_number": "124",
+       "clause": "(4)",
+       "pdf_page": 89,
+       "printed_page": 58
+      }
+     ]
+    },
+    {
+     "rule_key": "address-defective",
+     "action": "Removing the Supreme Court Judge from office",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [],
+      "any": [
+       {
+        "fact": "each_house_majority_total",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "each_house_two_thirds_present",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "presented_same_session",
+        "op": "eq",
+        "value": false
+       }
+      ]
+     },
+     "required_facts": [],
+     "explanation": "Paraphrase: under Article 124(4), each House's address must have both majorities (of total membership and of two-thirds present and voting) and be presented to the President in the same session.",
+     "quotes": [
+      "A Judge of the Supreme Court shall not be removed from his office except by an order of the President passed after an address by each House of Parliament supported by a majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting has been presented to the President in the same session for such removal on the ground of proved misbehaviour or incapacity."
+     ],
+     "references": [
+      {
+       "article_number": "124",
+       "clause": "(4)",
+       "pdf_page": 89,
+       "printed_page": 58
+      }
+     ]
+    },
+    {
+     "rule_key": "no-presidential-order",
+     "action": "Removing the Supreme Court Judge from office",
+     "status": "prohibited",
+     "priority": 60,
+     "condition": {
+      "all": [
+       {
+        "fact": "president_order",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "president_order"
+     ],
+     "explanation": "Paraphrase: under Article 124(4), a Judge is removed only by an order of the President; the addresses alone do not remove the Judge.",
+     "quotes": [
+      "A Judge of the Supreme Court shall not be removed from his office except by an order of the President passed after an address by each House of Parliament supported by a majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting has been presented to the President in the same session for such removal on the ground of proved misbehaviour or incapacity."
+     ],
+     "references": [
+      {
+       "article_number": "124",
+       "clause": "(4)",
+       "pdf_page": 89,
+       "printed_page": 58
+      }
+     ]
+    },
+    {
+     "rule_key": "removal-complete",
+     "action": "Removing the Supreme Court Judge from office",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "ground_proved",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "each_house_majority_total",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "each_house_two_thirds_present",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "presented_same_session",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "president_order",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ground_proved",
+      "each_house_majority_total",
+      "each_house_two_thirds_present",
+      "presented_same_session",
+      "president_order"
+     ],
+     "explanation": "Paraphrase: every element Article 124(4) requires is present; no obstacle to removal was found in that clause.",
+     "quotes": [
+      "A Judge of the Supreme Court shall not be removed from his office except by an order of the President passed after an address by each House of Parliament supported by a majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting has been presented to the President in the same session for such removal on the ground of proved misbehaviour or incapacity."
+     ],
+     "references": [
+      {
+       "article_number": "124",
+       "clause": "(4)",
+       "pdf_page": 89,
+       "printed_page": 58
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-hc-judge-qualification-217",
+   "origin": "ai_generated",
+   "title": "High Court Judge: who qualifies, and until what age",
+   "description": "Describe a proposed High Court appointment or a sitting Judge nearing retirement. Only Article 217(1) (appointment by warrant and the retirement age) and 217(2) (citizenship and ten years' judicial office or advocacy) are evaluated; the recommendation procedure and the Explanation's rules for counting periods are not evaluated. If the Judge is an additional or acting Judge, the tenure rule is in Article 224, which is not evaluated, and the tenure result is 'unknown'. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "judiciary",
+   "difficulty": "beginner",
+   "initial_context": "Describe the person: citizenship, years in judicial office or as an advocate of a High Court, and, for a sitting Judge, their age and whether they are permanent, additional or acting.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "citizen",
+     "question": "Is the person a citizen of India?"
+    },
+    {
+     "key": "judicial_office_10_years",
+     "question": "Has the person held judicial office in India for at least ten years?"
+    },
+    {
+     "key": "hc_advocate_10_years",
+     "question": "Has the person been an advocate of a High Court (or of two or more in succession) for at least ten years?"
+    },
+    {
+     "key": "additional_or_acting",
+     "question": "Is the Judge an additional or acting Judge?"
+    },
+    {
+     "key": "reached_62",
+     "question": "Has the Judge attained the age of sixty-two years?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "not-citizen",
+     "action": "Appointing the person as a Judge of a High Court",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizen",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "citizen"
+     ],
+     "explanation": "Paraphrase: under Article 217(2), only a citizen of India is qualified for appointment as a High Court Judge.",
+     "quotes": [
+      "A person shall not be qualified for appointment as a Judge of a High Court unless he is a citizen of India and—"
+     ],
+     "references": [
+      {
+       "article_number": "217",
+       "clause": "(2)",
+       "pdf_page": 131,
+       "printed_page": 100
+      }
+     ]
+    },
+    {
+     "rule_key": "no-ten-years",
+     "action": "Appointing the person as a Judge of a High Court",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "judicial_office_10_years",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "hc_advocate_10_years",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "judicial_office_10_years",
+      "hc_advocate_10_years"
+     ],
+     "explanation": "Paraphrase: under Article 217(2), the person must have held judicial office in India for at least ten years or been a High Court advocate for at least ten years; neither is met.",
+     "quotes": [
+      "A person shall not be qualified for appointment as a Judge of a High Court unless he is a citizen of India and—",
+      "has for at least ten years held a judicial office in the territory of India; or",
+      "has for at least ten years been an advocate of a High Court"
+     ],
+     "references": [
+      {
+       "article_number": "217",
+       "clause": "(2)",
+       "pdf_page": 131,
+       "printed_page": 100
+      }
+     ]
+    },
+    {
+     "rule_key": "qualified",
+     "action": "Appointing the person as a Judge of a High Court",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "citizen",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": [
+       {
+        "fact": "judicial_office_10_years",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "hc_advocate_10_years",
+        "op": "eq",
+        "value": true
+       }
+      ]
+     },
+     "required_facts": [
+      "citizen"
+     ],
+     "explanation": "Paraphrase: the person meets the qualifications in Article 217(2). The appointment itself is made by the President by warrant under hand and seal (Article 217(1)); the recommendation procedure is not evaluated here.",
+     "quotes": [
+      "A person shall not be qualified for appointment as a Judge of a High Court unless he is a citizen of India and—",
+      "Every Judge of a High Court shall be appointed by the President by warrant under his hand and seal"
+     ],
+     "references": [
+      {
+       "article_number": "217",
+       "clause": "(2)",
+       "pdf_page": 131,
+       "printed_page": 100
+      }
+     ],
+     "conditions_needed": [
+      "appointment by the President by warrant under his hand and seal (Article 217(1)), through the recommendation procedure, which this rule set does not evaluate"
+     ]
+    },
+    {
+     "rule_key": "beyond-62",
+     "action": "The Judge continuing in office",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "additional_or_acting",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "reached_62",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "additional_or_acting",
+      "reached_62"
+     ],
+     "explanation": "Paraphrase: under Article 217(1), a High Court Judge other than an additional or acting Judge holds office until attaining the age of sixty-two years.",
+     "quotes": [
+      "in the case of an additional or acting Judge, as provided in article 224, and in any other case, until he attains the age of sixty-two years"
+     ],
+     "references": [
+      {
+       "article_number": "217",
+       "clause": "(1)",
+       "pdf_page": 130,
+       "printed_page": 99
+      }
+     ]
+    },
+    {
+     "rule_key": "before-62",
+     "action": "The Judge continuing in office",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "additional_or_acting",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "reached_62",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "additional_or_acting",
+      "reached_62"
+     ],
+     "explanation": "Paraphrase: a permanent Judge under sixty-two is within the tenure in Article 217(1); resignation and removal under its proviso are not assessed here.",
+     "quotes": [
+      "in the case of an additional or acting Judge, as provided in article 224, and in any other case, until he attains the age of sixty-two years"
+     ],
+     "references": [
+      {
+       "article_number": "217",
+       "clause": "(1)",
+       "pdf_page": 130,
+       "printed_page": 99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-cag-independence-148",
+   "origin": "ai_generated",
+   "title": "Protecting the Comptroller and Auditor-General's independence",
+   "description": "Describe something proposed about the Comptroller and Auditor-General of India: removal, a change in service conditions, entering office, or a government post after retirement. Only Article 148(1)–(4) is evaluated. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "constitutional_bodies",
+   "difficulty": "intermediate",
+   "initial_context": "Describe what is proposed for the Comptroller and Auditor-General (or a former one) and by whom.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "removal_proposed",
+     "question": "Is the Comptroller and Auditor-General being removed from office?"
+    },
+    {
+     "key": "removal_like_sc_judge",
+     "question": "Is the removal in the manner and on the grounds that apply to a Judge of the Supreme Court?"
+    },
+    {
+     "key": "conditions_varied_to_disadvantage",
+     "question": "Does the proposal vary the salary, or the rights to leave, pension or retirement age, to the Comptroller and Auditor-General's disadvantage after appointment?"
+    },
+    {
+     "key": "entering_office",
+     "question": "Is the person about to enter upon the office of Comptroller and Auditor-General?"
+    },
+    {
+     "key": "oath_made_before_president",
+     "question": "Has the person made and subscribed the oath or affirmation before the President, or someone the President appointed for it?"
+    },
+    {
+     "key": "former_cag_offered_government_office",
+     "question": "Is a former Comptroller and Auditor-General being given a further office under the Government of India or of a State?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "removal-other-manner",
+     "action": "Removing the Comptroller and Auditor-General",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "removal_proposed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "removal_like_sc_judge",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "removal_proposed",
+      "removal_like_sc_judge"
+     ],
+     "explanation": "Paraphrase: under Article 148(1), the Comptroller and Auditor-General may be removed only in like manner and on like grounds as a Supreme Court Judge.",
+     "quotes": [
+      "shall only be removed from office in like manner and on the like grounds as a Judge of the Supreme Court."
+     ],
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ]
+    },
+    {
+     "rule_key": "removal-sc-manner",
+     "action": "Removing the Comptroller and Auditor-General",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "removal_proposed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "removal_like_sc_judge",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "removal_proposed",
+      "removal_like_sc_judge"
+     ],
+     "explanation": "Paraphrase: a removal in the same manner and on the same grounds as a Supreme Court Judge is the route Article 148(1) allows; whether those steps were in fact completed is not evaluated here.",
+     "quotes": [
+      "shall only be removed from office in like manner and on the like grounds as a Judge of the Supreme Court."
+     ],
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ]
+    },
+    {
+     "rule_key": "conditions-disadvantage",
+     "action": "Varying the service conditions after appointment",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "conditions_varied_to_disadvantage",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "conditions_varied_to_disadvantage"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 148(3), neither the salary nor the rights to leave, pension or retirement age may be varied to the Comptroller and Auditor-General's disadvantage after appointment.",
+     "quotes": [
+      "neither the salary of a Comptroller and Auditor-General nor his rights in respect of leave of absence, pension or age of retirement shall be varied to his disadvantage after his appointment."
+     ],
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(3)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ]
+    },
+    {
+     "rule_key": "office-without-oath",
+     "action": "Entering upon the office",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "entering_office",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "oath_made_before_president",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "entering_office",
+      "oath_made_before_president"
+     ],
+     "explanation": "Paraphrase: under Article 148(2), the Comptroller and Auditor-General must make and subscribe the oath or affirmation before the President (or a person the President appoints) before entering office.",
+     "quotes": [
+      "Every person appointed to be the Comptroller and Auditor-General of India shall, before he enters upon his office, make and subscribe before the President, or some person appointed in that behalf by him, an oath or affirmation according to the form set out for the purpose in the Third Schedule."
+     ],
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(2)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ]
+    },
+    {
+     "rule_key": "office-with-oath",
+     "action": "Entering upon the office",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "entering_office",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "oath_made_before_president",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "entering_office",
+      "oath_made_before_president"
+     ],
+     "explanation": "Paraphrase: with the oath or affirmation made as Article 148(2) requires, no obstacle to entering office was found in the evaluated clauses.",
+     "quotes": [
+      "Every person appointed to be the Comptroller and Auditor-General of India shall, before he enters upon his office, make and subscribe before the President, or some person appointed in that behalf by him, an oath or affirmation according to the form set out for the purpose in the Third Schedule."
+     ],
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(2)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ]
+    },
+    {
+     "rule_key": "further-office",
+     "action": "Giving a former Comptroller and Auditor-General a government office",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "former_cag_offered_government_office",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "former_cag_offered_government_office"
+     ],
+     "explanation": "Paraphrase: under Article 148(4), after ceasing to hold office the Comptroller and Auditor-General is not eligible for further office under the Government of India or of any State.",
+     "quotes": [
+      "The Comptroller and Auditor-General shall not be eligible for further office either under the Government of India or under the Government of any State after he has ceased to hold his office."
+     ],
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(4)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-governor-aid-advice-163",
+   "origin": "ai_generated",
+   "title": "Governor: aid and advice, discretion, and the courts",
+   "description": "Describe a function a State Governor is exercising. Only Article 163(1)–(3) is evaluated: the Council of Ministers' role to aid and advise except where the Constitution requires the Governor to act in discretion, the finality of the Governor's decision on whether a matter is discretionary, and the bar on courts inquiring into the advice tendered. Which functions are discretionary is set by other provisions, which are not evaluated: you say whether this one is. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "state_executive",
+   "difficulty": "intermediate",
+   "initial_context": "Describe what the Governor is doing, whether the Constitution requires it to be done in the Governor's discretion, and whether anyone has disputed that or asked a court to look at the Ministers' advice.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "function_required_in_discretion",
+     "question": "Does the Constitution (by or under its provisions) require the Governor to exercise this function in his discretion?"
+    },
+    {
+     "key": "question_whether_discretionary",
+     "question": "Has a question arisen whether this matter is one in which the Governor must act in his discretion?"
+    },
+    {
+     "key": "court_asked_about_advice",
+     "question": "Is a court being asked to inquire whether, or what, advice the Ministers gave the Governor?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "with-aid-and-advice",
+     "action": "The Governor exercising the function",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "function_required_in_discretion",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "function_required_in_discretion"
+     ],
+     "explanation": "Paraphrase: under Article 163(1), the Council of Ministers headed by the Chief Minister exists to aid and advise the Governor in the exercise of functions that the Constitution does not require to be exercised in discretion.",
+     "quotes": [
+      "There shall be a Council of Ministers with the Chief Minister at the head to aid and advise the Governor in the exercise of his functions, except in so far as he is by or under this Constitution required to exercise his functions or any of them in his discretion."
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ],
+     "conditions_needed": [
+      "the aid and advice of the Council of Ministers with the Chief Minister at the head (Article 163(1))"
+     ]
+    },
+    {
+     "rule_key": "in-discretion",
+     "action": "The Governor exercising the function",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "function_required_in_discretion",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "function_required_in_discretion"
+     ],
+     "explanation": "Paraphrase: Article 163(1) excepts from the aid-and-advice arrangement the functions the Constitution requires the Governor to exercise in discretion.",
+     "quotes": [
+      "There shall be a Council of Ministers with the Chief Minister at the head to aid and advise the Governor in the exercise of his functions, except in so far as he is by or under this Constitution required to exercise his functions or any of them in his discretion."
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "rule_key": "governor-decides-question",
+     "action": "Deciding whether the matter is discretionary",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "question_whether_discretionary",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "question_whether_discretionary"
+     ],
+     "explanation": "Paraphrase: under Article 163(2), if a question arises whether a matter is one where the Governor must act in discretion, the Governor's decision in discretion is final.",
+     "quotes": [
+      "If any question arises whether any matter is or is not a matter as respects which the Governor is by or under this Constitution required to act in his discretion, the decision of the Governor in his discretion shall be final"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(2)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "rule_key": "court-inquiry",
+     "action": "A court inquiring into the advice the Ministers gave",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "court_asked_about_advice",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "court_asked_about_advice"
+     ],
+     "explanation": "Paraphrase: under Article 163(3), no court may inquire whether any advice, and if so what advice, was tendered by Ministers to the Governor.",
+     "quotes": [
+      "The question whether any, and if so what, advice was tendered by Ministers to the Governor shall not be inquired into in any court."
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(3)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-state-ministers-164",
+   "origin": "ai_generated",
+   "title": "Chief Minister forming a State Council of Ministers",
+   "description": "Describe a proposed appointment to a State Council of Ministers. Only Article 164(1), (1A), (1B) and (4) are evaluated: appointment by the Governor on the Chief Minister's advice, the fifteen per cent ceiling and the minimum of twelve, the Tenth Schedule disqualification, and the six-month membership rule. The transitional proviso to clause (1A) and the oath under clause (3) are not evaluated. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "state_executive",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the person to be made a Minister, how the appointment is being made, and how large the Council of Ministers would be afterwards compared with the Legislative Assembly.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "by_governor_on_cm_advice",
+     "question": "Is the Governor making the appointment on the Chief Minister's advice?"
+    },
+    {
+     "key": "disqualified_tenth_schedule",
+     "question": "Is the person disqualified under paragraph 2 of the Tenth Schedule for the current period?"
+    },
+    {
+     "key": "member_of_state_legislature",
+     "question": "Is the person a member of the State Legislature?"
+    },
+    {
+     "key": "exceeds_fifteen_percent",
+     "question": "Would the total number of Ministers, including the Chief Minister, exceed fifteen per cent of the total members of the Legislative Assembly?"
+    },
+    {
+     "key": "below_twelve",
+     "question": "Would the total number of Ministers, including the Chief Minister, be fewer than twelve?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "disqualified",
+     "action": "Appointing the person as a State Minister",
+     "status": "prohibited",
+     "priority": 40,
+     "condition": {
+      "all": [
+       {
+        "fact": "disqualified_tenth_schedule",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "disqualified_tenth_schedule"
+     ],
+     "explanation": "Paraphrase: under Article 164(1B), a legislator disqualified under paragraph 2 of the Tenth Schedule is also disqualified from appointment as a Minister for the period the clause sets.",
+     "quotes": [
+      "shall also be disqualified to be appointed as a Minister under clause (1)"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1B)",
+       "pdf_page": 104,
+       "printed_page": 73
+      }
+     ]
+    },
+    {
+     "rule_key": "not-on-advice",
+     "action": "Appointing the person as a State Minister",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "by_governor_on_cm_advice",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "by_governor_on_cm_advice"
+     ],
+     "explanation": "Paraphrase: under Article 164(1), Ministers other than the Chief Minister are appointed by the Governor on the Chief Minister's advice; any other route is not that procedure.",
+     "quotes": [
+      "the other Ministers shall be appointed by the Governor on the advice of the Chief Minister"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "rule_key": "member-appointed",
+     "action": "Appointing the person as a State Minister",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "by_governor_on_cm_advice",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "disqualified_tenth_schedule",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "member_of_state_legislature",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "by_governor_on_cm_advice",
+      "disqualified_tenth_schedule",
+      "member_of_state_legislature"
+     ],
+     "explanation": "Paraphrase: an appointment by the Governor on the Chief Minister's advice of a legislator who is not disqualified meets Article 164(1); no prohibition was found in the evaluated clauses.",
+     "quotes": [
+      "the other Ministers shall be appointed by the Governor on the advice of the Chief Minister"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "rule_key": "non-member-appointed",
+     "action": "Appointing the person as a State Minister",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "by_governor_on_cm_advice",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "disqualified_tenth_schedule",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "member_of_state_legislature",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "by_governor_on_cm_advice",
+      "disqualified_tenth_schedule",
+      "member_of_state_legislature"
+     ],
+     "explanation": "Paraphrase: a person outside the State Legislature may be appointed, but under Article 164(4) a Minister who is not a member for six consecutive months ceases to be a Minister at the end of that period.",
+     "quotes": [
+      "A Minister who for any period of six consecutive months is not a member of the Legislature of the State shall at the expiration of that period cease to be a Minister."
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(4)",
+       "pdf_page": 105,
+       "printed_page": 74
+      }
+     ],
+     "conditions_needed": [
+      "becoming a member of the State Legislature within six consecutive months of being a Minister (Article 164(4))"
+     ]
+    },
+    {
+     "rule_key": "over-ceiling",
+     "action": "Setting the size of the State Council of Ministers",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "exceeds_fifteen_percent",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "exceeds_fifteen_percent"
+     ],
+     "explanation": "Paraphrase: under Article 164(1A), the total number of Ministers including the Chief Minister may not exceed fifteen per cent of the Legislative Assembly's total membership.",
+     "quotes": [
+      "The total number of Ministers, including the Chief Minister, in the Council of Ministers in a State shall not exceed fifteen per cent. of the total number of members of the Legislative Assembly of that State"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1A)",
+       "pdf_page": 104,
+       "printed_page": 73
+      }
+     ]
+    },
+    {
+     "rule_key": "under-minimum",
+     "action": "Setting the size of the State Council of Ministers",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "below_twelve",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "below_twelve"
+     ],
+     "explanation": "Paraphrase: under the first proviso to Article 164(1A), a State's Council of Ministers, including the Chief Minister, may not have fewer than twelve Ministers.",
+     "quotes": [
+      "Provided that the number of Ministers, including the Chief Minister in a State shall not be less than twelve"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1A)",
+       "pdf_page": 104,
+       "printed_page": 73
+      }
+     ]
+    },
+    {
+     "rule_key": "size-within-limits",
+     "action": "Setting the size of the State Council of Ministers",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "exceeds_fifteen_percent",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "below_twelve",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "exceeds_fifteen_percent",
+      "below_twelve"
+     ],
+     "explanation": "Paraphrase: the proposed size is within the fifteen per cent ceiling and at or above the minimum of twelve in Article 164(1A).",
+     "quotes": [
+      "The total number of Ministers, including the Chief Minister, in the Council of Ministers in a State shall not exceed fifteen per cent. of the total number of members of the Legislative Assembly of that State",
+      "Provided that the number of Ministers, including the Chief Minister in a State shall not be less than twelve"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1A)",
+       "pdf_page": 104,
+       "printed_page": 73
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-panchayat-reservation-243d",
+   "origin": "ai_generated",
+   "title": "Reserving seats in a Panchayat",
+   "description": "Describe a seat-reservation plan for a Panchayat. Only Article 243D(1), (2), (3) and (6) are evaluated: proportional reservation for Scheduled Castes and Scheduled Tribes, the one-third shares for women, and backward-class reservation by State law. Reservation of Chairpersons' offices (clause (4)) and the time limit (clause (5)) are not evaluated. If the Panchayat is in an area where Part IX does not apply (Article 243M), this rule set does not apply and the result is 'unknown'. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "local_government",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the Panchayat's directly elected seats and how many are reserved for Scheduled Castes, Scheduled Tribes, women and backward classes, and under what authority.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "part_ix_excluded_area",
+     "question": "Is the Panchayat in an area to which Part IX does not apply under Article 243M (for example a Scheduled Area)?"
+    },
+    {
+     "key": "sc_st_proportional",
+     "question": "Are the seats reserved for Scheduled Castes and for Scheduled Tribes, as nearly as may be, in proportion to their share of the Panchayat area's population?"
+    },
+    {
+     "key": "sc_st_women_one_third",
+     "question": "Are at least one-third of the seats reserved for Scheduled Castes and Scheduled Tribes reserved for women of those groups?"
+    },
+    {
+     "key": "women_one_third_overall",
+     "question": "Are at least one-third of all directly elected seats (counting those reserved for SC and ST women) reserved for women?"
+    },
+    {
+     "key": "bc_reservation_proposed",
+     "question": "Does the plan reserve seats for backward classes of citizens?"
+    },
+    {
+     "key": "bc_by_state_law",
+     "question": "Is the backward-class reservation made by a provision of the State Legislature?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "sc-st-not-proportional",
+     "action": "Adopting the Panchayat seat-reservation plan",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "sc_st_proportional",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "sc_st_proportional"
+     ],
+     "explanation": "Paraphrase: under Article 243D(1), seats must be reserved for Scheduled Castes and Scheduled Tribes in every Panchayat, as nearly as may be in proportion to their share of the area's population.",
+     "quotes": [
+      "the number of seats so reserved shall bear, as nearly as may be, the same proportion to the total number of seats to be filled by direct election in that Panchayat as the population of the Scheduled Castes in that Panchayat area or of the Scheduled Tribes in that Panchayat area bears to the total population of that area"
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(1)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "rule_key": "sc-st-women-short",
+     "action": "Adopting the Panchayat seat-reservation plan",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "sc_st_women_one_third",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "sc_st_women_one_third"
+     ],
+     "explanation": "Paraphrase: under Article 243D(2), at least one-third of the seats reserved for Scheduled Castes and Scheduled Tribes must be reserved for women of those groups.",
+     "quotes": [
+      "Not less than one-third of the total number of seats reserved under clause (1) shall be reserved for women belonging to the Scheduled Castes or, as the case may be, the Scheduled Tribes."
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(2)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "rule_key": "women-short",
+     "action": "Adopting the Panchayat seat-reservation plan",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "women_one_third_overall",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "women_one_third_overall"
+     ],
+     "explanation": "Paraphrase: under Article 243D(3), at least one-third of all directly elected seats in every Panchayat, counting those for SC and ST women, must be reserved for women.",
+     "quotes": [
+      "Not less than one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election in every Panchayat shall be reserved for women"
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(3)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "rule_key": "plan-meets-243d",
+     "action": "Adopting the Panchayat seat-reservation plan",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "sc_st_proportional",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "sc_st_women_one_third",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "women_one_third_overall",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "sc_st_proportional",
+      "sc_st_women_one_third",
+      "women_one_third_overall"
+     ],
+     "explanation": "Paraphrase: the plan meets the reservations required by Article 243D(1)–(3); rotation and the Chairperson reservations are not assessed.",
+     "quotes": [
+      "the number of seats so reserved shall bear, as nearly as may be, the same proportion to the total number of seats to be filled by direct election in that Panchayat as the population of the Scheduled Castes in that Panchayat area or of the Scheduled Tribes in that Panchayat area bears to the total population of that area",
+      "Not less than one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election in every Panchayat shall be reserved for women"
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(1)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "rule_key": "bc-by-state-law",
+     "action": "Reserving Panchayat seats for backward classes",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "bc_reservation_proposed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "bc_by_state_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "bc_reservation_proposed",
+      "bc_by_state_law"
+     ],
+     "explanation": "Paraphrase: Article 243D(6) leaves the State Legislature free to make provision for reserving Panchayat seats for backward classes; the provision's own validity is not evaluated here.",
+     "quotes": [
+      "Nothing in this Part shall prevent the Legislature of a State from making any provision for reservation of seats in any Panchayat or offices of Chairpersons in the Panchayats at any level in favour of backward class of citizens."
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(6)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "rule_key": "bc-without-state-law",
+     "action": "Reserving Panchayat seats for backward classes",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "bc_reservation_proposed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "bc_by_state_law",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "bc_reservation_proposed",
+      "bc_by_state_law"
+     ],
+     "explanation": "Paraphrase: Article 243D(6) speaks of backward-class reservation as a provision the State Legislature makes; without such a provision, the clause gives no basis.",
+     "quotes": [
+      "Nothing in this Part shall prevent the Legislature of a State from making any provision for reservation of seats in any Panchayat or offices of Chairpersons in the Panchayats at any level in favour of backward class of citizens."
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(6)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ],
+     "conditions_needed": [
+      "a provision made by the Legislature of the State for the backward-class reservation (Article 243D(6))"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-panchayat-term-243e",
+   "origin": "ai_generated",
+   "title": "Panchayat term, early dissolution and the six-month election",
+   "description": "Describe a Panchayat whose term is ending or which has been dissolved. Only Article 243E(1), (2) and (3) are evaluated: the five-year term, the bar on dissolving a functioning Panchayat by amending a law, and the six-month deadline for an election after dissolution with its proviso. If the Panchayat is in an area where Part IX does not apply (Article 243M), the result is 'unknown'. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "local_government",
+   "difficulty": "intermediate",
+   "initial_context": "Describe when the Panchayat first met, whether and how it was dissolved, and when an election to replace it is planned.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "part_ix_excluded_area",
+     "question": "Is the Panchayat in an area to which Part IX does not apply under Article 243M?"
+    },
+    {
+     "key": "five_years_completed",
+     "question": "Have five years passed since the date appointed for the Panchayat's first meeting?"
+    },
+    {
+     "key": "dissolved_by_amending_law",
+     "question": "Is a functioning Panchayat being dissolved before its five years end because a law was amended?"
+    },
+    {
+     "key": "dissolved_early",
+     "question": "Was the Panchayat dissolved before its five years ended?"
+    },
+    {
+     "key": "election_within_six_months",
+     "question": "Will the election to constitute the new Panchayat be completed within six months of the dissolution?"
+    },
+    {
+     "key": "remainder_under_six_months",
+     "question": "Was less than six months of the dissolved Panchayat's term left at the time of dissolution?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "beyond-five-years",
+     "action": "The Panchayat continuing in office",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "five_years_completed",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "five_years_completed"
+     ],
+     "explanation": "Paraphrase: under Article 243E(1), a Panchayat continues for five years from the date appointed for its first meeting and no longer.",
+     "quotes": [
+      "Every Panchayat, unless sooner dissolved under any law for the time being in force, shall continue for five years from the date appointed for its first meeting and no longer."
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(1)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    },
+    {
+     "rule_key": "within-five-years",
+     "action": "The Panchayat continuing in office",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "five_years_completed",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "dissolved_early",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "five_years_completed",
+      "dissolved_early"
+     ],
+     "explanation": "Paraphrase: a Panchayat that has not been dissolved continues within its five-year term under Article 243E(1).",
+     "quotes": [
+      "Every Panchayat, unless sooner dissolved under any law for the time being in force, shall continue for five years from the date appointed for its first meeting and no longer."
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(1)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    },
+    {
+     "rule_key": "dissolved-by-amendment",
+     "action": "Dissolving the Panchayat through an amended law",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "dissolved_by_amending_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "dissolved_by_amending_law"
+     ],
+     "explanation": "Paraphrase: under Article 243E(2), amending a law cannot cause a functioning Panchayat to be dissolved before its five-year duration ends.",
+     "quotes": [
+      "No amendment of any law for the time being in force shall have the effect of causing dissolution of a Panchayat at any level, which is functioning immediately before such amendment, till the expiration of its duration specified in clause (1)."
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(2)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    },
+    {
+     "rule_key": "late-election",
+     "action": "Timing the election after dissolution",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "dissolved_early",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "election_within_six_months",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "remainder_under_six_months",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "dissolved_early",
+      "election_within_six_months",
+      "remainder_under_six_months"
+     ],
+     "explanation": "Paraphrase: under Article 243E(3)(b), the election to constitute the Panchayat must be completed within six months of its dissolution. Compliant alternative: complete the election within that period.",
+     "quotes": [
+      "An election to constitute a Panchayat shall be completed—",
+      "before the expiration of a period of six months from the date of its dissolution:"
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(3)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    },
+    {
+     "rule_key": "timely-election",
+     "action": "Timing the election after dissolution",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "dissolved_early",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "election_within_six_months",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "dissolved_early",
+      "election_within_six_months"
+     ],
+     "explanation": "Paraphrase: completing the election within six months of dissolution meets Article 243E(3)(b); the new Panchayat serves only the rest of the old term (Article 243E(4)).",
+     "quotes": [
+      "An election to constitute a Panchayat shall be completed—",
+      "before the expiration of a period of six months from the date of its dissolution:"
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(3)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    },
+    {
+     "rule_key": "short-remainder",
+     "action": "Timing the election after dissolution",
+     "status": "permitted",
+     "priority": 90,
+     "condition": {
+      "all": [
+       {
+        "fact": "part_ix_excluded_area",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "dissolved_early",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "remainder_under_six_months",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "part_ix_excluded_area",
+      "dissolved_early",
+      "remainder_under_six_months"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 243E(3), if less than six months of the dissolved Panchayat's term remained, no election is needed to constitute a Panchayat for that period.",
+     "quotes": [
+      "where the remainder of the period for which the dissolved Panchayat would have continued is less than six months, it shall not be necessary to hold any election under this clause for constituting the Panchayat for such period."
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(3)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-state-election-commission-243k",
+   "origin": "ai_generated",
+   "title": "The State Election Commissioner and Panchayat elections",
+   "description": "Describe something done about a State Election Commission. Only Article 243K(1), the proviso to 243K(2), and 243K(3) are evaluated: appointment by the Governor and control of Panchayat elections, protection against removal and adverse changes to service conditions, and the duty to provide staff on request. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "local_government",
+   "difficulty": "intermediate",
+   "initial_context": "Describe who appointed the State Election Commissioner, any move to remove the Commissioner or change their service conditions, and whether the Commission has asked for staff.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "appointed_by_governor",
+     "question": "Was (or will) the State Election Commissioner be appointed by the Governor?"
+    },
+    {
+     "key": "removal_proposed",
+     "question": "Is the State Election Commissioner being removed from office?"
+    },
+    {
+     "key": "removal_like_hc_judge",
+     "question": "Is the removal in the manner and on the grounds that apply to a Judge of a High Court?"
+    },
+    {
+     "key": "conditions_varied_to_disadvantage",
+     "question": "Are the Commissioner's conditions of service being varied to their disadvantage after appointment?"
+    },
+    {
+     "key": "staff_requested",
+     "question": "Has the State Election Commission asked the Governor for staff it needs for its functions?"
+    },
+    {
+     "key": "staff_provided",
+     "question": "Is the necessary staff being made available?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "appointment-not-by-governor",
+     "action": "Appointing the State Election Commissioner",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "appointed_by_governor",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "appointed_by_governor"
+     ],
+     "explanation": "Paraphrase: under Article 243K(1), the State Election Commissioner is appointed by the Governor.",
+     "quotes": [
+      "The superintendence, direction and control of the preparation of electoral rolls for, and the conduct of, all elections to the Panchayats shall be vested in a State Election Commission consisting of a State Election Commissioner to be appointed by the Governor."
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(1)",
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    },
+    {
+     "rule_key": "appointment-by-governor",
+     "action": "Appointing the State Election Commissioner",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "appointed_by_governor",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "appointed_by_governor"
+     ],
+     "explanation": "Paraphrase: an appointment by the Governor follows Article 243K(1); service conditions and tenure are then set by rule subject to State law (Article 243K(2)), which is not evaluated.",
+     "quotes": [
+      "The superintendence, direction and control of the preparation of electoral rolls for, and the conduct of, all elections to the Panchayats shall be vested in a State Election Commission consisting of a State Election Commissioner to be appointed by the Governor."
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(1)",
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    },
+    {
+     "rule_key": "removal-other-manner",
+     "action": "Removing the State Election Commissioner",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "removal_proposed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "removal_like_hc_judge",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "removal_proposed",
+      "removal_like_hc_judge"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 243K(2), the State Election Commissioner may be removed only in like manner and on like grounds as a High Court Judge.",
+     "quotes": [
+      "the State Election Commissioner shall not be removed from his office except in like manner and on the like grounds as a Judge of a High Court"
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(2)",
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    },
+    {
+     "rule_key": "removal-hc-manner",
+     "action": "Removing the State Election Commissioner",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "removal_proposed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "removal_like_hc_judge",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "removal_proposed",
+      "removal_like_hc_judge"
+     ],
+     "explanation": "Paraphrase: removal in the same manner and on the same grounds as a High Court Judge is the route Article 243K(2) allows; whether those steps were completed is not evaluated here.",
+     "quotes": [
+      "the State Election Commissioner shall not be removed from his office except in like manner and on the like grounds as a Judge of a High Court"
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(2)",
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    },
+    {
+     "rule_key": "conditions-disadvantage",
+     "action": "Changing the Commissioner's service conditions",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "conditions_varied_to_disadvantage",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "conditions_varied_to_disadvantage"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 243K(2), the Commissioner's conditions of service may not be varied to their disadvantage after appointment.",
+     "quotes": [
+      "the conditions of service of the State Election Commissioner shall not be varied to his disadvantage after his appointment."
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(2)",
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    },
+    {
+     "rule_key": "staff-refused",
+     "action": "Responding to the Commission's request for staff",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "staff_requested",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "staff_provided",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "staff_requested",
+      "staff_provided"
+     ],
+     "explanation": "Paraphrase: under Article 243K(3), the Governor must, on the Commission's request, make available the staff necessary for its functions. Compliant alternative: provide the staff.",
+     "quotes": [
+      "The Governor of a State shall, when so requested by the State Election Commission, make available to the State Election Commission such staff as may be necessary"
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(3)",
+       "pdf_page": 156,
+       "printed_page": 125
+      }
+     ]
+    },
+    {
+     "rule_key": "staff-provided",
+     "action": "Responding to the Commission's request for staff",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "staff_requested",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "staff_provided",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "staff_requested",
+      "staff_provided"
+     ],
+     "explanation": "Paraphrase: providing the necessary staff on request meets the Governor's duty in Article 243K(3).",
+     "quotes": [
+      "The Governor of a State shall, when so requested by the State Election Commission, make available to the State Election Commission such staff as may be necessary"
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(3)",
+       "pdf_page": 156,
+       "printed_page": 125
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-property-300a",
+   "origin": "ai_generated",
+   "title": "Land taken without a law behind it",
+   "description": "Describe a government action that takes away someone's property. Only Article 300A is evaluated: whether the deprivation is by authority of law. Whether the law itself is valid, whether compensation is payable, and any procedure under the law are not evaluated. If nothing is being taken by a government or public authority (for example a private dispute), or what is taken is not the person's property, the result is 'unknown'. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "rights_outside_part_iii",
+   "difficulty": "beginner",
+   "initial_context": "Describe what property was taken or is about to be taken, by which authority, and what law or order it relies on.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "deprived_by_state",
+     "question": "Is a government or public authority depriving the person of something?"
+    },
+    {
+     "key": "is_persons_property",
+     "question": "Is what is being taken the person's property (something they own or hold a property right in)?"
+    },
+    {
+     "key": "authority_of_law",
+     "question": "Is the deprivation authorised by a law (an Act or validly made subordinate legislation), not only an executive order or instruction?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "no-law",
+     "action": "Depriving the person of property",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "deprived_by_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_persons_property",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "authority_of_law",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "deprived_by_state",
+      "is_persons_property",
+      "authority_of_law"
+     ],
+     "explanation": "Paraphrase: under Article 300A, no person may be deprived of property except by authority of law; an executive order with no law behind it does not meet that requirement.",
+     "quotes": [
+      "No person shall be deprived of his property save by authority of law."
+     ],
+     "references": [
+      {
+       "article_number": "300A",
+       "clause": null,
+       "pdf_page": 201,
+       "printed_page": 170
+      }
+     ]
+    },
+    {
+     "rule_key": "by-law",
+     "action": "Depriving the person of property",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "deprived_by_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "is_persons_property",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "authority_of_law",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "deprived_by_state",
+      "is_persons_property",
+      "authority_of_law"
+     ],
+     "explanation": "Paraphrase: Article 300A allows deprivation of property by authority of law; whether that law is valid and its procedure followed is not decided by this rule set.",
+     "quotes": [
+      "No person shall be deprived of his property save by authority of law."
+     ],
+     "references": [
+      {
+       "article_number": "300A",
+       "clause": null,
+       "pdf_page": 201,
+       "printed_page": 170
+      }
+     ],
+     "conditions_needed": [
+      "deprivation carried out under, and in accordance with, the law that authorises it (Article 300A)"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-civil-servant-dismissal-311",
+   "origin": "ai_generated",
+   "title": "Dismissing a government servant: who may do it, and after what inquiry",
+   "description": "Describe the dismissal or removal of a person in a civil service or civil post under the Union or a State. Only Article 311(1) and 311(2) with its second proviso are evaluated: the bar on dismissal by an authority subordinate to the appointing authority, the inquiry requirement, and the three situations in which it does not apply. If the person is not in a civil service or civil post under the Union or a State, this rule set does not apply and the result is 'unknown'. Service rules and the fairness of the inquiry itself are not evaluated. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "civil_services",
+   "difficulty": "intermediate",
+   "initial_context": "Describe the employee's post, who appointed them, who is dismissing them, and whether an inquiry was held (or why not).",
+   "version": "1",
+   "facts": [
+    {
+     "key": "civil_servant_union_or_state",
+     "question": "Is the person a member of a civil service of the Union, an all-India service or a State civil service, or holder of a civil post under the Union or a State?"
+    },
+    {
+     "key": "subordinate_authority",
+     "question": "Is the authority dismissing or removing the person subordinate to the authority that appointed them?"
+    },
+    {
+     "key": "inquiry_held",
+     "question": "Was an inquiry held in which the person was told the charges and given a reasonable opportunity to be heard on them?"
+    },
+    {
+     "key": "conviction_ground",
+     "question": "Is the dismissal or removal on the ground of conduct that led to the person's conviction on a criminal charge?"
+    },
+    {
+     "key": "impracticable_recorded",
+     "question": "Has the empowered authority recorded in writing its reason for being satisfied that an inquiry is not reasonably practicable?"
+    },
+    {
+     "key": "security_of_state",
+     "question": "Is the President or Governor satisfied that holding the inquiry is not expedient in the interest of the security of the State?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "subordinate-authority",
+     "action": "Dismissing or removing the civil servant",
+     "status": "prohibited",
+     "priority": 40,
+     "condition": {
+      "all": [
+       {
+        "fact": "civil_servant_union_or_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "subordinate_authority",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "civil_servant_union_or_state",
+      "subordinate_authority"
+     ],
+     "explanation": "Paraphrase: under Article 311(1), such a person may not be dismissed or removed by an authority subordinate to the one that appointed them. The provisos to clause (2) do not lift this bar.",
+     "quotes": [
+      "shall be dismissed or removed by an authority subordinate to that by which he was appointed."
+     ],
+     "references": [
+      {
+       "article_number": "311",
+       "clause": "(1)",
+       "pdf_page": 205,
+       "printed_page": 174
+      }
+     ]
+    },
+    {
+     "rule_key": "no-inquiry",
+     "action": "Dismissing or removing the civil servant",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "civil_servant_union_or_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "inquiry_held",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "conviction_ground",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "impracticable_recorded",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "security_of_state",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "civil_servant_union_or_state",
+      "inquiry_held",
+      "conviction_ground",
+      "impracticable_recorded",
+      "security_of_state"
+     ],
+     "explanation": "Paraphrase: under Article 311(2), dismissal or removal requires an inquiry in which the person is told the charges and given a reasonable opportunity to be heard; none of the situations in which the clause does not apply is present.",
+     "quotes": [
+      "No such person as aforesaid shall be dismissed or removed or reduced in rank except after an inquiry in which he has been informed of the charges against him and given a reasonable opportunity of being heard in respect of those charges"
+     ],
+     "references": [
+      {
+       "article_number": "311",
+       "clause": "(2)",
+       "pdf_page": 205,
+       "printed_page": 174
+      }
+     ]
+    },
+    {
+     "rule_key": "after-inquiry",
+     "action": "Dismissing or removing the civil servant",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "civil_servant_union_or_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "subordinate_authority",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "inquiry_held",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "civil_servant_union_or_state",
+      "subordinate_authority",
+      "inquiry_held"
+     ],
+     "explanation": "Paraphrase: dismissal by the appointing authority (or one not subordinate to it) after the inquiry Article 311(2) describes meets the evaluated clauses; that is not a ruling on the merits.",
+     "quotes": [
+      "No such person as aforesaid shall be dismissed or removed or reduced in rank except after an inquiry in which he has been informed of the charges against him and given a reasonable opportunity of being heard in respect of those charges"
+     ],
+     "references": [
+      {
+       "article_number": "311",
+       "clause": "(2)",
+       "pdf_page": 205,
+       "printed_page": 174
+      }
+     ]
+    },
+    {
+     "rule_key": "proviso-applies",
+     "action": "Dismissing or removing the civil servant",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "civil_servant_union_or_state",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "subordinate_authority",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": [
+       {
+        "fact": "conviction_ground",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "impracticable_recorded",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "security_of_state",
+        "op": "eq",
+        "value": true
+       }
+      ]
+     },
+     "required_facts": [
+      "civil_servant_union_or_state",
+      "subordinate_authority"
+     ],
+     "explanation": "Paraphrase: under the second proviso to Article 311(2), the inquiry requirement does not apply when the ground is conduct leading to a criminal conviction, when the empowered authority records in writing why an inquiry is not reasonably practicable, or when the President or Governor is satisfied that it is not expedient for the security of the State.",
+     "quotes": [
+      "where a person is dismissed or removed or reduced in rank on the ground of conduct which has led to his conviction on a criminal charge; or",
+      "where the authority empowered to dismiss or remove a person or to reduce him in rank is satisfied that for some reason, to be recorded by that authority in writing, it is not reasonably practicable to hold such inquiry; or",
+      "where the President or the Governor, as the case may be, is satisfied that in the interest of the security of the State it is not expedient to hold such inquiry."
+     ],
+     "references": [
+      {
+       "article_number": "311",
+       "clause": "(2)",
+       "pdf_page": 205,
+       "printed_page": 174
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-psc-member-removal-317",
+   "origin": "ai_generated",
+   "title": "Removing or suspending a Public Service Commission member",
+   "description": "Describe a move to remove or suspend the Chairman or a member of a Union, Joint or State Public Service Commission. Only Article 317(1)–(3) is evaluated: removal for misbehaviour after a Supreme Court inquiry on the President's reference, suspension pending that reference, and removal by the President's order on the grounds in clause (3). a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "constitutional_bodies",
+   "difficulty": "advanced",
+   "initial_context": "Describe who is acting (President or Governor), the ground for removal, and whether the matter has been referred to the Supreme Court and with what result.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "order_by_president",
+     "question": "Is the removal by an order of the President?"
+    },
+    {
+     "key": "clause3_ground",
+     "question": "Has the member been adjudged insolvent, taken paid employment outside the duties of the office during the term, or been found by the President unfit to continue because of infirmity of mind or body?"
+    },
+    {
+     "key": "sc_reported_removal",
+     "question": "Has the Supreme Court, on the President's reference, inquired and reported that the member ought to be removed for misbehaviour?"
+    },
+    {
+     "key": "suspension_proposed",
+     "question": "Is the member being suspended by the President (Union or Joint Commission) or the Governor (State Commission)?"
+    },
+    {
+     "key": "reference_made_to_sc",
+     "question": "Has a reference about the member been made to the Supreme Court under Article 317(1)?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "not-presidential-order",
+     "action": "Removing the Public Service Commission member",
+     "status": "prohibited",
+     "priority": 40,
+     "condition": {
+      "all": [
+       {
+        "fact": "order_by_president",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "order_by_president"
+     ],
+     "explanation": "Paraphrase: under Article 317(1) and (3), a Public Service Commission member is removed only by order of the President, including a member of a State Commission.",
+     "quotes": [
+      "the Chairman or any other member of a Public Service Commission shall only be removed from his office by order of the President on the ground of misbehaviour after the Supreme Court, on reference being made to it by the President, has, on inquiry held in accordance with the procedure prescribed in that behalf under article 145, reported that the Chairman or such other member, as the case may be, ought on any such ground to be removed."
+     ],
+     "references": [
+      {
+       "article_number": "317",
+       "clause": "(1)",
+       "pdf_page": 210,
+       "printed_page": 179
+      }
+     ]
+    },
+    {
+     "rule_key": "misbehaviour-without-sc",
+     "action": "Removing the Public Service Commission member",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "order_by_president",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "clause3_ground",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "sc_reported_removal",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "order_by_president",
+      "clause3_ground",
+      "sc_reported_removal"
+     ],
+     "explanation": "Paraphrase: under Article 317(1), removal for misbehaviour requires a Supreme Court report, after inquiry on the President's reference, that the member ought to be removed; none of the clause (3) grounds applies.",
+     "quotes": [
+      "the Chairman or any other member of a Public Service Commission shall only be removed from his office by order of the President on the ground of misbehaviour after the Supreme Court, on reference being made to it by the President, has, on inquiry held in accordance with the procedure prescribed in that behalf under article 145, reported that the Chairman or such other member, as the case may be, ought on any such ground to be removed."
+     ],
+     "references": [
+      {
+       "article_number": "317",
+       "clause": "(1)",
+       "pdf_page": 210,
+       "printed_page": 179
+      }
+     ]
+    },
+    {
+     "rule_key": "misbehaviour-after-sc",
+     "action": "Removing the Public Service Commission member",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "order_by_president",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "sc_reported_removal",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "order_by_president",
+      "sc_reported_removal"
+     ],
+     "explanation": "Paraphrase: an order of the President after the Supreme Court has reported that the member ought to be removed for misbehaviour follows Article 317(1).",
+     "quotes": [
+      "the Chairman or any other member of a Public Service Commission shall only be removed from his office by order of the President on the ground of misbehaviour after the Supreme Court, on reference being made to it by the President, has, on inquiry held in accordance with the procedure prescribed in that behalf under article 145, reported that the Chairman or such other member, as the case may be, ought on any such ground to be removed."
+     ],
+     "references": [
+      {
+       "article_number": "317",
+       "clause": "(1)",
+       "pdf_page": 210,
+       "printed_page": 179
+      }
+     ]
+    },
+    {
+     "rule_key": "clause3-removal",
+     "action": "Removing the Public Service Commission member",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "order_by_president",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "clause3_ground",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "order_by_president",
+      "clause3_ground"
+     ],
+     "explanation": "Paraphrase: Article 317(3) lets the President remove a member by order, without a Supreme Court reference, for insolvency, paid outside employment during the term, or infirmity of mind or body in the President's opinion.",
+     "quotes": [
+      "Notwithstanding anything in clause (1), the President may by order remove from office the Chairman or any other member of a Public Service Commission if the Chairman or such other member, as the case may be,—",
+      "is adjudged an insolvent; or",
+      "engages during his term of office in any paid employment outside the duties of his office; or",
+      "is, in the opinion of the President, unfit to continue in office by reason of infirmity of mind or body."
+     ],
+     "references": [
+      {
+       "article_number": "317",
+       "clause": "(3)",
+       "pdf_page": 210,
+       "printed_page": 179
+      }
+     ]
+    },
+    {
+     "rule_key": "suspension-pending-reference",
+     "action": "Suspending the member",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "suspension_proposed",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "reference_made_to_sc",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "suspension_proposed",
+      "reference_made_to_sc"
+     ],
+     "explanation": "Paraphrase: under Article 317(2), the President (Union or Joint Commission) or the Governor (State Commission) may suspend a member about whom a reference has been made to the Supreme Court, until the President passes orders on its report.",
+     "quotes": [
+      "in the case of a State Commission, may suspend from office the Chairman or any other member of the Commission in respect of whom a reference has been made to the Supreme Court under clause (1)"
+     ],
+     "references": [
+      {
+       "article_number": "317",
+       "clause": "(2)",
+       "pdf_page": 210,
+       "printed_page": 179
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-national-emergency-352",
+   "origin": "ai_generated",
+   "title": "Proclaiming a national emergency",
+   "description": "Describe a proposed or issued Proclamation of Emergency. Only Article 352(1), (3), (4), (6) and (7) are evaluated: the grounds (war, external aggression or armed rebellion, or imminent danger of them), the Union Cabinet's decision communicated in writing, approval by both Houses within one month by special majority, and revocation on the House of the People's disapproval. If the threat is none of those grounds, the result is 'unknown': no other emergency power is evaluated. If the House of the People is dissolved, the provisos to clause (4) apply and this rule set does not decide the one-month question ('unknown'). Six-monthly continuance (clause (5)) is not evaluated. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "emergency",
+   "difficulty": "advanced",
+   "initial_context": "Describe the threat, how the decision reached the President, and what each House of Parliament has done since the Proclamation.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "ground_war_aggression_rebellion",
+     "question": "Is the threat to the security of India (or part of it) from war, external aggression or armed rebellion, or imminent danger of them?"
+    },
+    {
+     "key": "cabinet_decision_in_writing",
+     "question": "Has the Union Cabinet's decision that the Proclamation may be issued been communicated to the President in writing?"
+    },
+    {
+     "key": "house_of_people_dissolved",
+     "question": "Is the House of the People dissolved, or was it dissolved during the one-month period?"
+    },
+    {
+     "key": "approved_within_one_month",
+     "question": "Have both Houses approved the Proclamation by resolution within one month of its issue?"
+    },
+    {
+     "key": "special_majority",
+     "question": "Was each House's approving resolution passed by a majority of its total membership and two-thirds of members present and voting?"
+    },
+    {
+     "key": "lok_sabha_disapproved",
+     "question": "Has the House of the People passed a resolution disapproving the Proclamation (or its continuance)?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "no-cabinet-writing",
+     "action": "Issuing a Proclamation of Emergency",
+     "status": "prohibited",
+     "priority": 40,
+     "condition": {
+      "all": [
+       {
+        "fact": "cabinet_decision_in_writing",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "cabinet_decision_in_writing"
+     ],
+     "explanation": "Paraphrase: under Article 352(3), the President may not issue (or vary) a Proclamation of Emergency unless the Union Cabinet's decision that it may be issued has been communicated to the President in writing. This applies whatever the grounds.",
+     "quotes": [
+      "The President shall not issue a Proclamation under clause (1) or a Proclamation varying such Proclamation unless the decision of the Union Cabinet (that is to say, the Council consisting of the Prime Minister and other Ministers of Cabinet rank appointed under article 75) that such a Proclamation may be issued has been communicated to him in writing."
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(3)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ]
+    },
+    {
+     "rule_key": "issue-on-ground",
+     "action": "Issuing a Proclamation of Emergency",
+     "status": "conditional",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "ground_war_aggression_rebellion",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "cabinet_decision_in_writing",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "ground_war_aggression_rebellion",
+      "cabinet_decision_in_writing"
+     ],
+     "explanation": "Paraphrase: under Article 352(1), the President, if satisfied that a grave emergency threatens the security of India by war, external aggression or armed rebellion, may proclaim an emergency; the Cabinet's written decision required by clause (3) has been communicated. The Proclamation must then be approved by Parliament.",
+     "quotes": [
+      "If the President is satisfied that a grave emergency exists whereby the security of India or of any part of the territory thereof is threatened, whether by war or external aggression or armed rebellion, he may, by Proclamation, make a declaration to that effect"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(1)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ],
+     "conditions_needed": [
+      "laying before each House of Parliament and approval by resolutions of both Houses within one month (Article 352(4))",
+      "each resolution passed by a majority of the House's total membership and two-thirds of members present and voting (Article 352(6))"
+     ]
+    },
+    {
+     "rule_key": "lapsed-not-approved",
+     "action": "Keeping the Proclamation in force beyond one month",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "house_of_people_dissolved",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "approved_within_one_month",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "house_of_people_dissolved",
+      "approved_within_one_month"
+     ],
+     "explanation": "Paraphrase: under Article 352(4), a Proclamation ceases to operate after one month unless both Houses of Parliament have approved it by resolution before then.",
+     "quotes": [
+      "Every Proclamation issued under this article shall be laid before each House of Parliament and shall, except where it is a Proclamation revoking a previous Proclamation, cease to operate at the expiration of one month unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(4)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ]
+    },
+    {
+     "rule_key": "approved-without-special-majority",
+     "action": "Keeping the Proclamation in force beyond one month",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "house_of_people_dissolved",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "approved_within_one_month",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "special_majority",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "house_of_people_dissolved",
+      "approved_within_one_month",
+      "special_majority"
+     ],
+     "explanation": "Paraphrase: under Article 352(6), an approving resolution counts only if passed by a majority of the House's total membership and two-thirds of members present and voting.",
+     "quotes": [
+      "a resolution may be passed by either House of Parliament only by a majority of the total membership of that House and by a majority of not less than two-thirds of the Members of that House present and voting."
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(6)",
+       "pdf_page": 240,
+       "printed_page": 208
+      }
+     ]
+    },
+    {
+     "rule_key": "approved-in-time",
+     "action": "Keeping the Proclamation in force beyond one month",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "house_of_people_dissolved",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "approved_within_one_month",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "special_majority",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "house_of_people_dissolved",
+      "approved_within_one_month",
+      "special_majority"
+     ],
+     "explanation": "Paraphrase: approval by both Houses within one month by the special majority satisfies Article 352(4) and (6); the six-month limit in clause (5) is not evaluated here.",
+     "quotes": [
+      "Every Proclamation issued under this article shall be laid before each House of Parliament and shall, except where it is a Proclamation revoking a previous Proclamation, cease to operate at the expiration of one month unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(4)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ]
+    },
+    {
+     "rule_key": "must-revoke",
+     "action": "Keeping the Proclamation in force after the House of the People disapproves it",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "lok_sabha_disapproved",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "lok_sabha_disapproved"
+     ],
+     "explanation": "Paraphrase: under Article 352(7), the President must revoke the Proclamation if the House of the People passes a resolution disapproving it or its continuance.",
+     "quotes": [
+      "the President shall revoke a Proclamation issued under clause (1) or a Proclamation varying such Proclamation if the House of the People passes a resolution disapproving"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(7)",
+       "pdf_page": 240,
+       "printed_page": 208
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scenario_key": "scn-presidents-rule-356",
+   "origin": "ai_generated",
+   "title": "President's Rule in a State: limits and extensions",
+   "description": "Describe a Proclamation under Article 356 in a State. Only the proviso to Article 356(1), clause (3), the three-year cap in clause (4) and clause (5) are evaluated: no assumption of High Court powers, approval by Parliament within two months, the conditions for continuing beyond one year, and the three-year maximum. Whether the President's satisfaction is justified is not evaluated. If the House of the People is dissolved (clause (3) proviso) the two-month result is 'unknown'; the special provisos for the Punjab Proclamation of 11 May 1987 are outside this rule set. a result says what those clauses say on the facts you give, not a complete legal verdict; other provisions, laws and rules have not been evaluated.",
+   "category": "emergency",
+   "difficulty": "advanced",
+   "initial_context": "Describe what the Proclamation does, how Parliament has dealt with it, how long it has been in force, and whether a national emergency and an Election Commission certificate exist.",
+   "version": "1",
+   "facts": [
+    {
+     "key": "punjab_1987_proclamation",
+     "question": "Is this the Proclamation issued on 11 May 1987 for the State of Punjab?"
+    },
+    {
+     "key": "assumes_high_court_powers",
+     "question": "Does the Proclamation assume any High Court power or suspend any constitutional provision relating to High Courts?"
+    },
+    {
+     "key": "house_of_people_dissolved",
+     "question": "Is the House of the People dissolved, or was it dissolved during the two-month period?"
+    },
+    {
+     "key": "approved_within_two_months",
+     "question": "Have both Houses of Parliament approved the Proclamation by resolution within two months?"
+    },
+    {
+     "key": "national_emergency_in_operation",
+     "question": "Will a Proclamation of Emergency be in operation in the whole of India or in the whole or part of the State when the continuance resolution is passed?"
+    },
+    {
+     "key": "ec_certifies_election_difficulty",
+     "question": "Has the Election Commission certified that continuance is necessary because of difficulties in holding general elections to the State Legislative Assembly?"
+    },
+    {
+     "key": "beyond_three_years",
+     "question": "Would the continuance keep the Proclamation in force for more than three years in total?"
+    }
+   ],
+   "rules": [
+    {
+     "rule_key": "high-court-powers",
+     "action": "Assuming High Court powers under the Proclamation",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "assumes_high_court_powers",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "assumes_high_court_powers"
+     ],
+     "explanation": "Paraphrase: under the proviso to Article 356(1), the President may not assume any power of a High Court or suspend any provision of the Constitution relating to High Courts.",
+     "quotes": [
+      "nothing in this clause shall authorise the President to assume to himself any of the powers vested in or exercisable by a High Court, or to suspend in whole or in part the operation of any provision of this Constitution relating to High Courts."
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(1)",
+       "pdf_page": 243,
+       "printed_page": 212
+      }
+     ]
+    },
+    {
+     "rule_key": "not-approved-two-months",
+     "action": "Keeping the Proclamation in force beyond two months",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "house_of_people_dissolved",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "approved_within_two_months",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "house_of_people_dissolved",
+      "approved_within_two_months"
+     ],
+     "explanation": "Paraphrase: under Article 356(3), a Proclamation ceases to operate after two months unless both Houses of Parliament approve it by resolution before then.",
+     "quotes": [
+      "Every Proclamation under this article shall be laid before each House of Parliament and shall, except where it is a Proclamation revoking a previous Proclamation, cease to operate at the expiration of two months unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(3)",
+       "pdf_page": 243,
+       "printed_page": 212
+      }
+     ]
+    },
+    {
+     "rule_key": "approved-two-months",
+     "action": "Keeping the Proclamation in force beyond two months",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "house_of_people_dissolved",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "approved_within_two_months",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "house_of_people_dissolved",
+      "approved_within_two_months"
+     ],
+     "explanation": "Paraphrase: approval by both Houses within two months satisfies Article 356(3); the approved Proclamation then lasts six months from issue unless continued (clause (4)).",
+     "quotes": [
+      "Every Proclamation under this article shall be laid before each House of Parliament and shall, except where it is a Proclamation revoking a previous Proclamation, cease to operate at the expiration of two months unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(3)",
+       "pdf_page": 243,
+       "printed_page": 212
+      }
+     ]
+    },
+    {
+     "rule_key": "over-three-years",
+     "action": "Passing a resolution continuing President's Rule beyond one year",
+     "status": "prohibited",
+     "priority": 40,
+     "condition": {
+      "all": [
+       {
+        "fact": "punjab_1987_proclamation",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "beyond_three_years",
+        "op": "eq",
+        "value": true
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "punjab_1987_proclamation",
+      "beyond_three_years"
+     ],
+     "explanation": "Paraphrase: under the first proviso to Article 356(4), no such Proclamation may in any case remain in force for more than three years.",
+     "quotes": [
+      "but no such Proclamation shall in any case remain in force for more than three years"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(4)",
+       "pdf_page": 244,
+       "printed_page": 213
+      }
+     ]
+    },
+    {
+     "rule_key": "beyond-year-conditions-missing",
+     "action": "Passing a resolution continuing President's Rule beyond one year",
+     "status": "prohibited",
+     "priority": 50,
+     "condition": {
+      "all": [
+       {
+        "fact": "punjab_1987_proclamation",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": [
+       {
+        "fact": "national_emergency_in_operation",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "ec_certifies_election_difficulty",
+        "op": "eq",
+        "value": false
+       }
+      ]
+     },
+     "required_facts": [
+      "punjab_1987_proclamation"
+     ],
+     "explanation": "Paraphrase: under Article 356(5), neither House may pass a resolution continuing the Proclamation beyond one year from its issue unless a Proclamation of Emergency is in operation and the Election Commission certifies that continuance is necessary because of difficulties in holding State elections; both conditions are required.",
+     "quotes": [
+      "a resolution with respect to the continuance in force of a Proclamation approved under clause (3) for any period beyond the expiration of one year from the date of issue of such Proclamation shall not be passed by either House of Parliament unless—",
+      "a Proclamation of Emergency is in operation, in the whole of India or, as the case may be, in the whole or any part of the State, at the time of the passing of such resolution, and",
+      "the Election Commission certifies that the continuance in force of the Proclamation approved under clause (3) during the period specified in such resolution is necessary on account of difficulties in holding general elections to the Legislative Assembly of the State concerned"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(5)",
+       "pdf_page": 245,
+       "printed_page": 214
+      }
+     ]
+    },
+    {
+     "rule_key": "beyond-year-conditions-met",
+     "action": "Passing a resolution continuing President's Rule beyond one year",
+     "status": "permitted",
+     "priority": 100,
+     "condition": {
+      "all": [
+       {
+        "fact": "punjab_1987_proclamation",
+        "op": "eq",
+        "value": false
+       },
+       {
+        "fact": "national_emergency_in_operation",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "ec_certifies_election_difficulty",
+        "op": "eq",
+        "value": true
+       },
+       {
+        "fact": "beyond_three_years",
+        "op": "eq",
+        "value": false
+       }
+      ],
+      "any": []
+     },
+     "required_facts": [
+      "punjab_1987_proclamation",
+      "national_emergency_in_operation",
+      "ec_certifies_election_difficulty",
+      "beyond_three_years"
+     ],
+     "explanation": "Paraphrase: with a Proclamation of Emergency in operation and the Election Commission's certificate, Article 356(5) does not bar a continuance resolution, and the continuance stays within the three-year cap of clause (4).",
+     "quotes": [
+      "a Proclamation of Emergency is in operation, in the whole of India or, as the case may be, in the whole or any part of the State, at the time of the passing of such resolution, and",
+      "the Election Commission certifies that the continuance in force of the Proclamation approved under clause (3) during the period specified in such resolution is necessary on account of difficulties in holding general elections to the Legislative Assembly of the State concerned"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(5)",
+       "pdf_page": 245,
+       "printed_page": 214
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

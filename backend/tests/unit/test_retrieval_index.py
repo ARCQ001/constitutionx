@@ -28,17 +28,31 @@ def test_part_iii_chunks_and_ids_are_unchanged_by_part_v() -> None:
     combined = index.indexed_chunks()
 
     assert combined[: len(part_iii_only)] == part_iii_only
-    assert {c.part for c in combined[len(part_iii_only) :]} == {"V"}
+    with_part_v = build_chunks(read_artifact(), index.part_v_articles())
+    assert combined[: len(with_part_v)] == with_part_v
 
 
 def test_part_v_chunks_carry_their_part_chapter_and_path() -> None:
-    part_v = [c for c in index.indexed_chunks() if c.part == "V"]
+    part_iii_count = len(build_chunks(read_artifact()))
+    part_v = build_chunks(read_artifact(), index.part_v_articles())[part_iii_count:]
 
     assert sorted({c.article for c in part_v}, key=int) == list(index.PART_V_INDEXED)
     assert {c.chapter for c in part_v} == {"I"}
     assert all(c.structural_path == f"Part V/Article {c.article}" for c in part_v)
     part_iii_ids = {c.chunk_id for c in build_chunks(read_artifact())}
     assert not part_iii_ids & {c.chunk_id for c in part_v}
+
+
+def test_cited_articles_are_indexed_under_their_own_part() -> None:
+    from scripts.constitution.load import read_corpus
+
+    parts = {r["number"]: r.get("part") for r in read_corpus().records if r["kind"] == "article"}
+    known = {c.chunk_id for c in build_chunks(read_artifact(), index.part_v_articles())}
+    cited = [c for c in index.indexed_chunks() if c.chunk_id not in known]
+
+    assert {c.article for c in cited} == set(index.CITED_INDEXED)
+    assert all(c.part == parts[c.article] for c in cited)
+    assert all(c.structural_path == f"Part {c.part}/Article {c.article}" for c in cited)
 
 
 def test_the_committed_chunk_file_holds_exactly_these_chunks() -> None:

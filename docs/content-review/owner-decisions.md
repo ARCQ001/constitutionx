@@ -47,6 +47,18 @@ You decide in chat; I record your exact decision through the established tooling
 - **Local checkpoint commits.** "I authorize local checkpoint commits for the completed project work, including the intentional review ledgers." No push.
   - Done: a checkpoint (`e770861`), then each fix as its own commit. Secrets, environment files, keystores, database backups and vector-store data are excluded.
 
+## Standing authorization, 1 Nov 2026, midday (your words, quoted from the chat)
+
+- "I explicitly remove the requirement to ask me for separate approval of each new content item within this agreed scope." You authorized acquiring official public sources, extraction and source checks, generating explanations, scenarios, role profiles and rules, correcting defects, and "publish content automatically when the applicable source and functional checks pass". You also said: "Describe new publication truthfully as owner-authorized, agent-prepared and source-checked. Do not claim I personally reviewed pages, impersonate a reviewer, invent approval history, or silently turn off validation."
+- How it is recorded:
+  - Content published under this authorization goes through the same ledgers and validators as before.
+  - Each ledger line names the agent's own account (`content-agent@constitutionx.test`, registered on the demo for this purpose) and lists the automated checks that passed. Its notes say "Agent-prepared and source-checked … published under the owner's standing authorization of 2026-11-01 … Not reviewed personally by the owner." (`record_owner_decision.py --standing-authorization`).
+  - The tool refuses to put the owner's email on such a line. Earlier lines and their history are unchanged.
+- Applied on 1 Nov:
+  - Demo backup first: `constitutionx_demo_pre_acts_content_20261101_1214.dump`, SHA-256 `2bc879a80ec0459997ee811b320860045b336212454de9f21e8e6552b7d810e4`.
+  - The 106 Acts were loaded as drafts, and **103 published** (a second apply changes nothing).
+  - Acts 15, 72 and 75 stay unpublished: the official copy leaves marks undecidable and no clearer official copy was found.
+
 ## Pending content decisions (each separate)
 
 - [x] **A.** Part V Articles 52, 53, 74–78 (31 Oct, in the Learn batch)

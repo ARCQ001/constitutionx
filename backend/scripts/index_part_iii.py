@@ -73,8 +73,37 @@ def part_v_articles() -> list[ExtractedArticle]:
     return articles
 
 
+# Owner's standing authorization of 1 Nov 2026 (midday): the approved Articles cited by the
+# agent-prepared Scenario Engine and Role Play content of that day join retrieval.
+CITED_INDEXED = (
+    "5", "7", "8", "9", "10", "58", "61", "72", "84", "85", "88", "93", "94", "95", "96",
+    "99", "100", "101", "102", "105", "108", "109", "110", "111", "113", "114", "118", "123",
+    "124", "148", "149", "150", "151", "154", "155", "156", "161", "163", "164", "166", "167",
+    "174", "200", "201", "213", "215", "216", "217", "223", "226", "227", "228", "229", "235",
+    "243A", "243C", "243D", "243E", "243F", "243G", "243H", "243J", "243K", "243Q", "243R",
+    "243S", "243T", "243U", "243W", "243X", "243Z", "243ZA", "300A", "311", "317", "324",
+    "325", "326", "327", "329", "352", "356", "361", "368",
+)  # fmt: skip
+
+
+def cited_articles() -> list[tuple[ExtractedArticle, str, str | None]]:
+    """The authorized Articles outside Part III and Part V (Chapter I), each with its Part and
+    Chapter, checked against its approved record (its printed words)."""
+    from scripts.part_v.artifact import _words, whole_corpus
+
+    by_number = whole_corpus().by_number()
+    records = {r["key"]: r for r in read_corpus().records}
+    out = []
+    for number in CITED_INDEXED:
+        article, record = by_number[number], records[f"article:{number}"]
+        if article.omitted or article.official_text != _words(record["official_text"]):
+            raise ArtifactError(f"Article {number} differs from its approved record")
+        out.append((article, str(record.get("part") or ""), record.get("chapter")))
+    return out
+
+
 def indexed_chunks() -> list[Chunk]:
-    return build_chunks(read_artifact(), part_v_articles())
+    return build_chunks(read_artifact(), part_v_articles(), cited_articles())
 
 
 def text_sha256(chunk: Chunk) -> str:
