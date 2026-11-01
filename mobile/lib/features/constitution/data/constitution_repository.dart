@@ -16,6 +16,7 @@ import 'package:dio/dio.dart';
 
 import '../../../core/errors/app_error.dart';
 import '../../../core/network/api_error_mapper.dart';
+import '../domain/article_summary.dart';
 import '../domain/constitution.dart';
 import 'constitution_api.dart';
 import 'constitution_store.dart';
@@ -199,6 +200,19 @@ class ConstitutionRepository {
     await _store.saveAll(documents, edition: edition);
     _edition = edition;
     return _store.countArticles();
+  }
+
+  /// Asks the server for an AI summary; never read from or saved to the device.
+  Future<ArticleSummary> summary(
+    String articleId,
+    SummaryLanguage language,
+  ) async {
+    try {
+      final json = await _api.summary(articleId, language.code);
+      return _decode(() => ArticleSummary.fromJson(json));
+    } on DioException catch (error) {
+      throw appErrorFor(error) ?? const ConstitutionRequestCancelled();
+    }
   }
 
   Future<int> offlineArticleCount() => _store.countArticles();

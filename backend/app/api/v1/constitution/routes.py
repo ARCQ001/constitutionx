@@ -4,7 +4,8 @@ Thin, per §7.2, in the order of the other content reads: ``CurrentPrincipal`` f
 without a valid session is a 401 whatever else is wrong), then validation (a 400 never counts
 against the limit), then the §9.6 limit, then the service. Reads share the "Content reads"
 limit; bookmark writes use the "Progress writes" limit. Only served content leaves the service,
-and no route calls an AI model: reading, navigation and search work without Gemini quota.
+and only ``POST .../summary`` calls an AI model, on the user's tap: reading, navigation and
+search work without Gemini quota.
 
 Responses keep ``Cache-Control: no-store`` (REQ-SEC-011): the app's offline copy is its own
 cache, labelled with the edition, not an HTTP cache.
@@ -16,13 +17,18 @@ import uuid
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Path, Query, Request, Response, status
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.ai.runtime import AiRuntime
+from app.api.v1.ai_teacher.dependencies import get_ai_runtime, get_settings_state
 from app.api.v1.auth.dependencies import CurrentPrincipal
 from app.api.v1.responses import error_responses
-from app.core.deps import get_db_session, get_rate_limiter
+from app.core.config import Settings
+from app.core.deps import get_db_session, get_rate_limiter, get_redis
 from app.core.pagination import reject_unexpected_params
 from app.core.rate_limit import RateLimiter
+from app.core.redis import RedisClient
 from app.db.models.enums import ContentType
 from app.repositories.constitution_repo import ConstitutionRepository
 from app.schemas.constitution import (
@@ -36,6 +42,7 @@ from app.schemas.constitution import (
     UnitExplanationOut,
 )
 from app.schemas.envelope import Envelope
+from app.services.article_summary_service import ArticleSummary, ArticleSummaryService, Language
 from app.services.constitution_service import ConstitutionService
 
 router = APIRouter(tags=["constitution"])
@@ -236,3 +243,40 @@ async def delete_bookmark(
     await limiter.check_progress_write(principal.user_id)
     await service.remove_bookmark(principal.user_id, ContentType(content_type), content_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+class SummaryRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    language: Language = "en"
+
+
+def get_article_summary_service(
+    service: Service,
+    settings: Annotated[Settings, Depends(get_settings_state)],
+    redis: Annotated[RedisClient, Depends(get_redis)],
+    runtime: Annotated[AiRuntime | None, Depends(get_ai_runtime)],
+    limiter: Limiter,
+) -> ArticleSummaryService:
+    return ArticleSummaryService(service, settings, redis, runtime, limiter)
+
+
+@router.post(
+    "/constitution/articles/{id}/summary",
+    response_model=Envelope[ArticleSummary],
+    responses=error_responses(400, 401, 404, 429, 503, 504),
+    summary="Summarize with AI: an explanation of the Article, generated on request",
+)
+async def summarize_article(
+    principal: CurrentPrincipal,
+    article_id: ItemId,
+    body: SummaryRequest,
+    limiter: Limiter,
+    summaries: Annotated[ArticleSummaryService, Depends(get_article_summary_service)],
+) -> Envelope[ArticleSummary]:
+    """200 with the summary (``cached`` when it was generated before). Only this route calls
+    the model, and only when the user asks; a cached summary costs no model call. The per-user
+    AI limit is checked only before a model call; 429 when it, or the daily ceiling, is reached.
+    """
+    await limiter.check_content_read(principal.user_id)
+    return Envelope(data=await summaries.summarize(principal.user_id, article_id, body.language))

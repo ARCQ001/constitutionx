@@ -49,6 +49,7 @@ class ConstitutionStore {
   final DateTime Function() _clock;
 
   static const textScaleKey = 'reader.text_scale';
+  static const summaryLanguageKey = 'reader.summary_language';
 
   Future<void> save(String key, Json json, {required String edition}) => _db
       .into(_db.cachedContent)
@@ -166,5 +167,18 @@ class ConstitutionStore {
           key: textScaleKey,
           value: scale.toStringAsFixed(2),
         ),
+      );
+
+  Future<String?> summaryLanguage() async {
+    final row = await (_db.select(
+      _db.localSettings,
+    )..where((r) => r.key.equals(summaryLanguageKey))).getSingleOrNull();
+    return row?.value;
+  }
+
+  Future<void> setSummaryLanguage(String language) => _db
+      .into(_db.localSettings)
+      .insertOnConflictUpdate(
+        LocalSettingsCompanion.insert(key: summaryLanguageKey, value: language),
       );
 }

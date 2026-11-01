@@ -1,9 +1,9 @@
 /// The whole-Constitution endpoints over HTTP — ADR 0019 (proposed).
 ///
 /// Requests and the envelopes' `data`, nothing more. The app's one API client
-/// adds the request id and bearer, with refresh-once on a 401 (ADR 0011). No
-/// call here reaches an AI model: reading, navigation and search work without
-/// Gemini quota.
+/// adds the request id and bearer, with refresh-once on a 401 (ADR 0011). Only
+/// [summary] reaches an AI model, and only on the user's tap: reading,
+/// navigation and search work without Gemini quota.
 library;
 
 import 'package:dio/dio.dart';
@@ -53,6 +53,19 @@ class ConstitutionApi {
     '/constitution/units/${Uri.encodeComponent(unitId)}/explanation',
     cancel: cancel,
   );
+
+  /// "Summarize with AI": generated on the server from the canonical Article.
+  Future<Json> summary(String articleId, String language) async {
+    final response = await _dio.post<Object?>(
+      '/constitution/articles/${Uri.encodeComponent(articleId)}/summary',
+      data: {'language': language},
+      // A first summary is one model call; the server caps it at its own timeout.
+      options: Options(receiveTimeout: const Duration(seconds: 60)),
+    );
+    final body = response.data;
+    if (body is Json && body['data'] is Json) return body['data'] as Json;
+    throw const FormatException('not an envelope with an object');
+  }
 
   Future<Json> search(String query, {CancelToken? cancel}) =>
       _data('/constitution/search', query: {'q': query}, cancel: cancel);

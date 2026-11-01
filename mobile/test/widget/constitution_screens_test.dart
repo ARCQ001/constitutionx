@@ -256,4 +256,153 @@ void main() {
       );
     },
   );
+
+  group('Summarize with AI', () {
+    Map<String, Object?> summary({
+      String language = 'en',
+      bool cached = false,
+    }) => {
+      'article_id': 'a-21',
+      'article_number': '21',
+      'language': language,
+      'label': language == 'en'
+          ? 'AI-generated summary — not the official text'
+          : 'AI-generated explanation in your language — not an official '
+                'translation',
+      'omitted': false,
+      'meaning': 'Fixture meaning of Article 21.',
+      'concerns': 'Every person.',
+      'conditions': <String>[],
+      'exceptions': ['Only by a procedure established by law.'],
+      'clauses': [
+        {'ref': '(1)', 'summary': 'Fixture clause summary.'},
+      ],
+      'unsummarised_clauses': ['(2)'],
+      'example': 'Suppose a person is detained ...',
+      'source_notices': ['Checked against the printed page: fixture'],
+      'text_sha256': 'abc',
+      'model': 'fake',
+      'generated_at': '2026-11-02T00:00:00+00:00',
+      'cached': cached,
+    };
+
+    testWidgets(
+      'nothing is generated until the tap; the summary is labelled, keeps '
+      'its own section, lists uncovered clauses and is not asked for twice',
+      (tester) async {
+        final app = await _start(
+          tester,
+          location: AppRoutes.constitutionArticle('a-21'),
+        );
+        var calls = 0;
+        app.api.on('POST', '/constitution/articles/a-21/summary', (request) {
+          calls++;
+          return json(200, ok(summary()));
+        });
+        expect(find.text('AI SUMMARY'), findsOneWidget);
+        expect(calls, 0);
+        await tester.tap(find.text('Summarize with AI'));
+        await tester.pumpAndSettle();
+        expect(calls, 1);
+        expect(
+          find.text('AI-generated summary — not the official text'),
+          findsOneWidget,
+        );
+        expect(find.text('Fixture meaning of Article 21.'), findsOneWidget);
+        expect(
+          find.textContaining('Clauses (2) were not covered'),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Hypothetical example (not a real case)'),
+          findsWidgets,
+        );
+        expect(
+          find.text('From the source notes (not generated)'),
+          findsOneWidget,
+        );
+        expect(find.text('OFFICIAL TEXT'), findsOneWidget);
+        expect(find.text('Summarize with AI'), findsNothing);
+
+        // Leaving and coming back shows it again with no new request.
+        appRouter(tester).go(AppRoutes.constitution);
+        await tester.pumpAndSettle();
+        appRouter(tester).go(AppRoutes.constitutionArticle('a-21'));
+        await tester.pumpAndSettle();
+        expect(find.text('Fixture meaning of Article 21.'), findsOneWidget);
+        expect(calls, 1);
+      },
+    );
+
+    testWidgets('choosing Hinglish asks for a Hinglish summary', (
+      tester,
+    ) async {
+      final app = await _start(
+        tester,
+        location: AppRoutes.constitutionArticle('a-21'),
+      );
+      Object? sent;
+      app.api.on('POST', '/constitution/articles/a-21/summary', (request) {
+        sent = request.data;
+        return json(200, ok(summary(language: 'hinglish', cached: true)));
+      });
+      await tester.tap(find.text('Hinglish'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Summarize with AI'));
+      await tester.pumpAndSettle();
+      expect(sent, {'language': 'hinglish'});
+      expect(
+        find.textContaining('not an official translation'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('saved earlier'), findsOneWidget);
+    });
+
+    for (final (status, code, words) in [
+      (429, 'RATE_LIMITED', 'limit has been reached'),
+      (503, 'UPSTREAM_UNAVAILABLE', 'unavailable right now'),
+      (504, 'AI_UPSTREAM_TIMEOUT', 'took too long'),
+    ]) {
+      testWidgets('$code says so and offers a retry', (tester) async {
+        final app = await _start(
+          tester,
+          location: AppRoutes.constitutionArticle('a-21'),
+        );
+        app.api.on(
+          'POST',
+          '/constitution/articles/a-21/summary',
+          (_) => json(status, envelope(code)),
+        );
+        await tester.tap(find.text('Summarize with AI'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining(words), findsOneWidget);
+        expect(
+          find.textContaining('official text above is complete'),
+          findsWidgets,
+        );
+        app.api.on(
+          'POST',
+          '/constitution/articles/a-21/summary',
+          (_) => json(200, ok(summary())),
+        );
+        await tester.tap(find.text('Try again'));
+        await tester.pumpAndSettle();
+        expect(find.text('Fixture meaning of Article 21.'), findsOneWidget);
+      });
+    }
+
+    testWidgets('offline says a summary needs a connection', (tester) async {
+      final app = await _start(
+        tester,
+        location: AppRoutes.constitutionArticle('a-21'),
+      );
+      app.api.on('POST', '/constitution/articles/a-21/summary', offline);
+      await tester.tap(find.text('Summarize with AI'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining("You're offline, so a summary"),
+        findsOneWidget,
+      );
+    });
+  });
 }

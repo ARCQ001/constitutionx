@@ -21,6 +21,7 @@ abstract final class AppTheme {
     final colors = scheme.toMaterialScheme();
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppTypography.sans,
       colorScheme: colors,
       scaffoldBackgroundColor: scheme.background,
       textTheme: AppTypography.textTheme(scheme.onSurface),
@@ -47,19 +48,17 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          side: BorderSide(
-            color: scheme.outline.withValues(alpha: AppOpacity.divider),
-          ),
+          side: BorderSide(color: scheme.hairline),
         ),
       ),
-      // Pill-shaped choice chips: navy filled when selected (gold in dark
+      // Pill-shaped choice chips: navy filled when selected (pale navy in dark
       // mode), ivory with a soft border otherwise. The checkmark and the
       // selected semantics mark the state, not colour alone.
       chipTheme: ChipThemeData(
         color: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
               ? scheme.primary
-              : scheme.surface,
+              : scheme.surfaceVariant,
         ),
         checkmarkColor: scheme.onPrimary,
         labelStyle: AppTypography.labelMedium.copyWith(
@@ -72,9 +71,7 @@ abstract final class AppTheme {
         side: WidgetStateBorderSide.resolveWith(
           (states) => states.contains(WidgetState.selected)
               ? BorderSide(color: scheme.primary)
-              : BorderSide(
-                  color: scheme.outline.withValues(alpha: AppOpacity.border),
-                ),
+              : BorderSide(color: scheme.hairline),
         ),
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
@@ -100,17 +97,19 @@ abstract final class AppTheme {
           textStyle: const WidgetStatePropertyAll(AppTypography.labelLarge),
         ),
       ),
-      // Raw Material buttons follow the same language as AppButton: the gold
-      // pill for the main action, navy outline/text for the rest.
+      // Raw Material buttons follow the same language as AppButton: the navy
+      // "sovereign" action, navy outline/text for the rest.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: scheme.secondary,
-          foregroundColor: scheme.onSecondary,
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
           minimumSize: const Size(
             AppTouchTarget.minimum,
             AppTouchTarget.minimum,
           ),
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
           textStyle: AppTypography.labelLarge,
         ),
       ),
@@ -122,7 +121,9 @@ abstract final class AppTheme {
             AppTouchTarget.minimum,
           ),
           side: BorderSide(color: scheme.outline),
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
           textStyle: AppTypography.labelLarge,
         ),
       ),

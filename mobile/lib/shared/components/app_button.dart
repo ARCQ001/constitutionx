@@ -108,10 +108,10 @@ class AppButton extends StatelessWidget {
         opacity: _isDimmed ? AppOpacity.disabled : 1,
         child: Material(
           color: background,
-          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           child: InkWell(
             onTap: _isEnabled ? onPressed : null,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             splashColor: foreground.withValues(alpha: AppOpacity.pressed),
             highlightColor: foreground.withValues(alpha: AppOpacity.hover),
             child: Container(
@@ -125,7 +125,7 @@ class AppButton extends StatelessWidget {
               ),
               decoration: variant == AppButtonVariant.secondary
                   ? BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       border: Border.all(color: colors.outline),
                     )
                   : null,
@@ -141,8 +141,8 @@ class AppButton extends StatelessWidget {
   }
 
   (Color, Color) _palette(AppColorScheme colors) => switch (variant) {
-    // The main call to action is the muted gold accent with navy text.
-    AppButtonVariant.primary => (colors.secondary, colors.onSecondary),
+    // The main call to action is the Ashoka navy "sovereign" action.
+    AppButtonVariant.primary => (colors.primary, colors.onPrimary),
     AppButtonVariant.secondary => (Colors.transparent, colors.primary),
     AppButtonVariant.tertiary => (Colors.transparent, colors.primary),
     AppButtonVariant.destructive => (colors.error, colors.onError),
@@ -176,7 +176,7 @@ class AppIconButton extends StatelessWidget {
       onTap: onPressed,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: Container(
           constraints: const BoxConstraints(
             minHeight: AppTouchTarget.minimum,

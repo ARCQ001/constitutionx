@@ -56,6 +56,12 @@ List<_Pair> _textPairs(AppColorScheme s) => [
   ('onSuccess on success', s.onSuccess, s.success),
   ('onWarning on warning', s.onWarning, s.warning),
   ('onInfo on info', s.onInfo, s.info),
+  // Saffron ink is used for labels on cards and the page.
+  ('secondary on surface', s.secondary, s.surface),
+  ('secondary on background', s.secondary, s.background),
+  ('warning on surface', s.warning, s.surface),
+  ('onHero on hero', s.onHero, s.hero),
+  ('heroAccent on hero', s.heroAccent, s.hero),
 ];
 
 /// Pairs carrying meaningful non-text marks — 3:1 floor.

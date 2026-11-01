@@ -7,7 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from scripts.video_ingest import Refused, parse_vtt, transcript_segments
+from scripts.video_ingest import (
+    AGENT_NOTES,
+    OWNER_EMAIL,
+    Refused,
+    _arguments,
+    _publishable,
+    parse_vtt,
+    transcript_segments,
+)
 
 SAMPLE = Path(__file__).parents[3] / "docs" / "operator" / "video-sample"
 
@@ -50,3 +58,12 @@ def test_a_transcript_segment_without_text_is_refused(tmp_path: Path) -> None:
     bad.write_text(json.dumps([{"start": 0, "end": 1, "text": " "}]), encoding="utf-8")
     with pytest.raises(Refused):
         transcript_segments(parse_vtt("WEBVTT\n\n00:00.000 --> 00:01.000\nx\n"), bad)
+
+
+async def test_agent_checked_publication_never_names_the_owner() -> None:
+    args = _arguments(
+        ["publish", "--id", "x", "--reviewer", OWNER_EMAIL, "--confirm", "--standing-authorization"]
+    )
+    with pytest.raises(Refused, match="agent's account"):
+        await _publishable(None, args)
+    assert "Not reviewed personally by the owner" in AGENT_NOTES

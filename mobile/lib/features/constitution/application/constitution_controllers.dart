@@ -19,6 +19,7 @@ import '../../../shared/models/view_state.dart';
 import '../data/constitution_api.dart';
 import '../data/constitution_repository.dart';
 import '../data/constitution_store.dart';
+import '../domain/article_summary.dart';
 import '../domain/constitution.dart';
 
 final constitutionStoreProvider = Provider<ConstitutionStore>(
@@ -377,6 +378,97 @@ class OfflineCopy extends Notifier<ViewState<int>> {
       if (ref.mounted) state = next;
     } on ConstitutionRequestCancelled {
       // disposed
+    }
+  }
+}
+
+// --- "Summarize with AI" ---------------------------------------------------------------
+
+/// The language a summary is written in, chosen on the device.
+final summaryLanguageProvider =
+    NotifierProvider<SummaryLanguageSetting, SummaryLanguage>(
+      SummaryLanguageSetting.new,
+    );
+
+class SummaryLanguageSetting extends Notifier<SummaryLanguage> {
+  @override
+  SummaryLanguage build() {
+    unawaited(_restore());
+    return SummaryLanguage.english;
+  }
+
+  Future<void> _restore() async {
+    final saved = await ref.read(constitutionStoreProvider).summaryLanguage();
+    if (ref.mounted && saved != null) state = SummaryLanguage.fromCode(saved);
+  }
+
+  Future<void> choose(SummaryLanguage language) async {
+    state = language;
+    await ref.read(constitutionStoreProvider).setSummaryLanguage(language.code);
+  }
+}
+
+sealed class SummaryState {
+  const SummaryState();
+}
+
+/// Nothing asked yet: no AI call is made until the user taps.
+class SummaryIdle extends SummaryState {
+  const SummaryIdle();
+}
+
+class SummaryLoading extends SummaryState {
+  const SummaryLoading(this.language);
+
+  final SummaryLanguage language;
+}
+
+class SummaryReady extends SummaryState {
+  const SummaryReady(this.summary);
+
+  final ArticleSummary summary;
+}
+
+class SummaryFailed extends SummaryState {
+  const SummaryFailed(this.error, this.language);
+
+  final AppError error;
+  final SummaryLanguage language;
+}
+
+/// One Article's summary. Kept while the app runs, so leaving and reopening
+/// the Article shows it again without a second request; a tap while one is
+/// being generated is ignored (the server also generates each one only once).
+final articleSummaryProvider =
+    NotifierProvider.family<ArticleSummaryController, SummaryState, String>(
+      ArticleSummaryController.new,
+    );
+
+class ArticleSummaryController extends Notifier<SummaryState> {
+  ArticleSummaryController(this.articleId);
+
+  final String articleId;
+
+  @override
+  SummaryState build() => const SummaryIdle();
+
+  Future<void> generate(SummaryLanguage language) async {
+    if (state is SummaryLoading) return;
+    if (state case SummaryReady(
+      :final summary,
+    ) when summary.language == language) {
+      return;
+    }
+    state = SummaryLoading(language);
+    try {
+      final summary = await ref
+          .read(constitutionRepositoryProvider)
+          .summary(articleId, language);
+      if (ref.mounted) state = SummaryReady(summary);
+    } on AppError catch (error) {
+      if (ref.mounted) state = SummaryFailed(error, language);
+    } on ConstitutionRequestCancelled {
+      if (ref.mounted) state = const SummaryIdle();
     }
   }
 }

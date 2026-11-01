@@ -12,7 +12,9 @@
 ///    hypothetical example labelled; or a plain statement that none is
 ///    reviewed yet (for an omitted Article, that none is written). Never mixed
 ///    into the official text.
-/// 4. Provisions the text mentions, the progress panel (completing is an
+/// 4. **AI summary** — only after the reader taps "Summarize with AI";
+///    labelled as generated, never mixed with the two above.
+/// 5. Provisions the text mentions, the progress panel (completing is an
 ///    explicit action; opening records nothing but "started"), and the
 ///    previous and next Articles in printed order.
 ///
@@ -39,6 +41,7 @@ import '../../progress/presentation/progress_panel.dart';
 import '../application/constitution_controllers.dart';
 import '../data/constitution_repository.dart';
 import '../domain/constitution.dart';
+import 'ai_summary_section.dart';
 import 'constitution_text_view.dart';
 import 'constitution_widgets.dart';
 import 'reading_chrome.dart';
@@ -248,6 +251,8 @@ class _ReaderBody extends ConsumerWidget {
         _SourceSection(article: article),
         const SizedBox(height: AppSpacing.lg),
         _ExplanationSection(article: article),
+        const SizedBox(height: AppSpacing.lg),
+        AiSummarySection(article: article),
         if (article.related.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           const AppSectionHeader(

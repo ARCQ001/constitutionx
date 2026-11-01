@@ -124,7 +124,7 @@ class RolePlayStepCard extends StatelessWidget {
   }
 }
 
-/// The consequence of a choice, set apart on a quiet panel with a gold edge.
+/// The consequence of a choice, set apart on a quiet panel with a saffron edge.
 class _Consequence extends StatelessWidget {
   const _Consequence({required this.text});
 

@@ -46,11 +46,7 @@ class AppNavBar extends StatelessWidget {
     final colors = AppColors.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(
-            color: colors.outline.withValues(alpha: AppOpacity.divider),
-          ),
-        ),
+        border: Border(top: BorderSide(color: colors.hairline)),
       ),
       child: NavigationBar(
         selectedIndex: selectedIndex,
@@ -58,8 +54,8 @@ class AppNavBar extends StatelessWidget {
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
         elevation: AppElevation.none,
-        // A thin gold underline beneath the selected icon instead of a filled
-        // pill. It is a secondary cue: the filled icon, the bolder label and
+        // A thin saffron underline beneath the selected icon instead of a
+        // filled pill. It is a secondary cue: the filled icon, the bolder label and
         // the semantic selected flag carry the state (REQ-A11Y-006).
         indicatorColor: Colors.transparent,
         indicatorShape: UnderlineInputBorder(
@@ -70,7 +66,7 @@ class AppNavBar extends StatelessWidget {
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
               ? AppTypography.labelMedium.copyWith(
-                  color: colors.onSurface,
+                  color: colors.secondary,
                   fontWeight: FontWeight.w700,
                 )
               : AppTypography.labelMedium.copyWith(
@@ -83,7 +79,7 @@ class AppNavBar extends StatelessWidget {
               icon: Icon(destination.icon, color: colors.onSurfaceVariant),
               selectedIcon: Icon(
                 destination.selectedIcon,
-                color: colors.primary,
+                color: colors.secondary,
               ),
               label: destination.label,
             ),

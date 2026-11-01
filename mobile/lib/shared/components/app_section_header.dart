@@ -50,7 +50,7 @@ class AppSectionHeader extends StatelessWidget {
                     ),
                   ),
                 ),
-                // A short gold rule under the serif title, as an editorial
+                // A short saffron rule under the serif title, as an editorial
                 // accent. Decorative only.
                 const SizedBox(height: AppSpacing.xxs),
                 ExcludeSemantics(

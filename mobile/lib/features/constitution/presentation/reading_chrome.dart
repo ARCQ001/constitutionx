@@ -1,7 +1,7 @@
 /// The Constitution screens' shared look — Learn, ADR 0019.
 ///
-/// A warm paper background with white rounded cards and soft borders in the
-/// light theme (the app's own colours in the dark theme), a circular back
+/// The Samvidhan parchment page with white rounded cards and warm hairline
+/// borders (navy surfaces in the dark theme), from the theme tokens; a circular back
 /// control, and one card shape for every list and reader, so the hub, the
 /// section lists, a Part's contents and the readers read as one library.
 library;
@@ -9,6 +9,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 
 /// The paper, card and border colours of the reading screens.
 class ReadingPalette {
@@ -16,19 +17,12 @@ class ReadingPalette {
 
   factory ReadingPalette.of(BuildContext context) {
     final colors = AppColors.of(context);
-    return Theme.of(context).brightness == Brightness.dark
-        ? ReadingPalette._(
-            colors.background,
-            colors.surface,
-            colors.outline.withValues(alpha: 0.5),
-            colors.onSurface,
-          )
-        : const ReadingPalette._(
-            Color(0xFFFBF6EE),
-            Color(0xFFFFFFFF),
-            Color(0xFFEADFC8),
-            Color(0xFF1E2430),
-          );
+    return ReadingPalette._(
+      colors.background,
+      colors.surface,
+      colors.hairline,
+      colors.onSurface,
+    );
   }
 
   final Color paper;
@@ -111,7 +105,7 @@ class ReadingCard extends StatelessWidget {
     return Material(
       color: palette.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         side: BorderSide(color: palette.border),
       ),
       clipBehavior: Clip.antiAlias,

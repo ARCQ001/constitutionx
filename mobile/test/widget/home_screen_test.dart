@@ -60,6 +60,14 @@ Future<(FakeProgressServer, AppDatabase)> _home(
 }
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
+  // Home is a lazy list: a card below the fold is built once scrolled to.
+  if (finder.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      finder,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
@@ -108,7 +116,13 @@ void main() {
 
     expect(find.bySemanticsLabel('0 XP earned'), findsOneWidget);
     expect(find.text('Continue learning'), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('Explore'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Continue learning'), findsNothing);
   });
 
   testWidgets(
@@ -205,6 +219,11 @@ void main() {
       width: 320,
     );
 
+    await tester.scrollUntilVisible(
+      find.text('Continue learning'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Continue learning'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

@@ -29,8 +29,11 @@ transcode again (the worker removes any partial package first; a ready video is 
 ``publish`` is the owner's act: it needs a processed (``ready``) video with captions and a
 transcript in its language, and an active app account as the reviewer. It marks the video, its
 captions and its transcript verified and records ``submitted`` and ``approved`` in
-``content_review``. Only then is the video served (REQ-VID-003/004). Synthetic fixtures are
-refused. Development (local) only. Exit status: 0 done; 1 refused or a problem.
+``content_review``. Only then is the video served (REQ-VID-003/004). With
+``--standing-authorization`` the reviewer is the agent's own account (never the owner's) and the
+review notes say the video was agent-checked and not reviewed personally by the owner.
+Synthetic fixtures are refused. Development (local) only.
+Exit status: 0 done; 1 refused or a problem.
 """
 
 # ruff: noqa: ASYNC240 — a single-user operator command; it reads the operator's own local files
@@ -73,6 +76,13 @@ from app.workers.queue import JobQueue
 
 VIDEO_TYPES = {".mp4", ".mov", ".mkv", ".m4v", ".webm"}
 LANGUAGES = {"en", "hi"}
+#: The owner's account is never named for agent-checked publication (owner-decisions.md).
+OWNER_EMAIL = "yadavarcq@gmail.com"
+AGENT_NOTES = (
+    "Agent-checked with scripts/video_ingest.py publish --standing-authorization: playback, "
+    "captions and transcript checked by the coding agent; published under the owner's standing "
+    "authorization of 2026-11-01 (owner-decisions.md). Not reviewed personally by the owner."
+)
 TOPIC = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 STAMP = re.compile(r"(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})")
 
@@ -362,6 +372,8 @@ async def poster(args: argparse.Namespace, database: Database, storage) -> int: 
 
 
 async def _publishable(session, args: argparse.Namespace) -> tuple[Video, User]:  # type: ignore[no-untyped-def]
+    if args.standing_authorization and args.reviewer == OWNER_EMAIL:
+        raise Refused("agent-checked publication names the agent's account, not the owner")
     video = await _video(session, args.id)
     if video.topic == FIXTURE_TOPIC:
         raise Refused("a synthetic fixture is never published")
@@ -404,6 +416,10 @@ async def publish(args: argparse.Namespace, database: Database) -> int:
             say("already published; nothing changed")
             return 0
         now = datetime.now(UTC)
+        notes = (
+            AGENT_NOTES if args.standing_authorization
+            else "Published by the owner with scripts/video_ingest.py publish"
+        )  # fmt: skip
         targets: list[tuple[ContentType, Video | VideoCaption | VideoTranscript]] = [
             (ContentType.VIDEO, video),
             *((ContentType.VIDEO_CAPTION, c) for c in caps),
@@ -422,7 +438,7 @@ async def publish(args: argparse.Namespace, database: Database) -> int:
                         content_id=row.id,
                         reviewer_id=reviewer.id,
                         action=step,
-                        notes="Published by the owner with scripts/video_ingest.py publish",
+                        notes=notes,
                     )
                 )
         await session.commit()
@@ -463,6 +479,11 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     pub.add_argument("--id", required=True)
     pub.add_argument("--reviewer", required=True)
     pub.add_argument("--confirm", action="store_true")
+    pub.add_argument(
+        "--standing-authorization",
+        action="store_true",
+        help="agent-checked publication under the owner's 1 Nov 2026 authorization",
+    )
     return parser.parse_args(argv)
 
 

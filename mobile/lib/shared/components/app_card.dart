@@ -38,9 +38,7 @@ class AppCard extends StatelessWidget {
         shadowColor: colors.onSurface.withValues(alpha: AppOpacity.hover),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          side: BorderSide(
-            color: colors.outline.withValues(alpha: AppOpacity.divider),
-          ),
+          side: BorderSide(color: colors.hairline),
         ),
         clipBehavior: Clip.antiAlias,
         child: onTap == null

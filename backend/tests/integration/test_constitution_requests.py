@@ -104,6 +104,7 @@ async def test_the_routes_are_documented(signed_in: AsyncClient) -> None:
         "/api/v1/constitution/units/{id}",
         "/api/v1/constitution/articles/{id}",
         "/api/v1/constitution/articles/{id}/explanation",
+        "/api/v1/constitution/articles/{id}/summary",
         "/api/v1/constitution/search",
         "/api/v1/constitution/offline",
         "/api/v1/bookmarks",

@@ -32,7 +32,7 @@ class AppChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    // A selected chip is a filled navy pill (gold in dark mode), as in a
+    // A selected chip is a filled navy pill (pale navy in dark mode), as in a
     // segmented control; the semantic selected flag carries the state too.
     final (foreground, background) = selected
         ? (colors.onPrimary, colors.primary)

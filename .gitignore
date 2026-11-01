@@ -92,3 +92,6 @@ backend/data/tessdata/
 # Isolated live-check Chroma store (real Gemini vectors of public Part III text)
 backend/data/chroma-live-eval/
 backend/data/media/
+
+# Operator-supplied source videos (large media stays out of Git)
+/docs/local-video-input/

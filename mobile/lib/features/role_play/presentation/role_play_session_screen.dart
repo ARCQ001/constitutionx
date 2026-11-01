@@ -252,7 +252,7 @@ class _Completed extends StatelessWidget {
     final onHero = colors.onHero;
     final muted = onHero.withValues(alpha: 0.85);
     // The summary is the session's closing card: the navy hero surface with
-    // gold accents, so it reads apart from the decision cards above it.
+    // saffron accents, so it reads apart from the decision cards above it.
     return Semantics(
       container: true,
       label:
@@ -270,7 +270,9 @@ class _Completed extends StatelessWidget {
             ExcludeSemantics(
               child: Text(
                 'SUMMARY',
-                style: AppTypography.overline.copyWith(color: colors.secondary),
+                style: AppTypography.overline.copyWith(
+                  color: colors.heroAccent,
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.xxs),
@@ -295,13 +297,13 @@ class _Completed extends StatelessWidget {
                       vertical: AppSpacing.xxs,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.secondary,
+                      color: colors.heroAccent,
                       borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                     child: Text(
                       '+$xp XP',
                       style: AppTypography.labelLarge.copyWith(
-                        color: colors.onSecondary,
+                        color: colors.hero,
                       ),
                     ),
                   ),
