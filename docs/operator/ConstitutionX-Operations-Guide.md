@@ -52,7 +52,22 @@ Configuration file: `backend\.env.demo` (isko kabhi share mat karo). Isme yeh va
 
 ## A. Abhi kya-kya kaam karta hai (coverage) aur limitations
 
-SECTION_A_COVERAGE
+| Module | Abhi kya hai (1 Nov, demo par served) |
+|---|---|
+| Learn | Poora Constitution: 624 entries (506 Articles), 498 explanations, 11 structured layouts. Sab 506 Articles sahi Part ke neeche; 34 omitted Articles "Omitted" ke saath dikhte hain. Official text, source notes aur explanation alag-alag. |
+| Amendment Acts | 103 Acts published (486 sections), poora searchable text — koi Act sirf image ke roop mein count nahi hua. **Acts 15, 72 aur 75 held** hain: official copy mein kuch punctuation marks (full stop ya comma) saaf nahi hain aur behtar official copy nahi mili. |
+| Real-life scenarios | 53 cases (rights, citizenship, chunav aur legislative process, Union/State institutions, local government, emergency). Rules deterministic hain; AI sirf facts nikalta aur explain karta hai. |
+| Role Play | 54 scenarios, 13 roles (11 ke source-cited profiles: Prime Minister, President, Governor, Chief Minister, Speaker, Chief Election Commissioner, CAG, Attorney-General, Sarpanch, Municipal Chairperson, High Court Chief Justice). |
+| AI Teacher / Documents | Sources ke saath jawab; internet + Gemini quota chahiye. |
+| Quizzes, Videos, Profile | Chalte hain; videos ke liye media server (launcher start karta hai). |
+
+**Known limitations:**
+- Sarpanch aur Municipal Chairperson ko Constitution mein lagbhag koi personal power nahi milti; unki asli powers State laws se aati hain jo sources mein nahi hain — isliye unke scenarios limits par focus karte hain.
+- Article 320(3) ka source text adhoora hai (koi case use cite nahi karta); Tenth Schedule paragraph 6 source data mein nahi hai; Articles 124, 217, 222 ke text mein NJAC wala wording hai (naye content ne us par bharosa nahi kiya).
+- Prime Minister coverage: Articles 74, 75, 77, 78, 85, 88, 123, 352, 356 ke scenarios; har PM power cover nahi hai, aur powers sahi holder (President/Council/Parliament) ko di gayi hain.
+- Physical phone par Wi-Fi verification abhi pending hai (POCO connect hone par).
+- Yeh local development build hai (profile, debug key) — Play Store release nahi.
+
 
 ---
 
