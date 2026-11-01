@@ -188,7 +188,7 @@ Zaroori baatein:
 
 ## E. Doosre phone par APK install / update (user)
 
-APK: `APK_FILENAME` (laptop par `C:\Users\Dell\Downloads\` mein). Ise USB/Drive/WhatsApp-file se phone par bhejo — sirf apne bharose ke source se.
+APK: `ConstitutionX-normal-2026-11-01-4f23cee5.apk` (laptop par `C:\Users\Dell\Downloads\` mein). Ise USB/Drive/WhatsApp-file se phone par bhejo — sirf apne bharose ke source se.
 
 - Android **7.0 ya naya** chahiye (minSdk 24, target 36).
 - Phone par file kholo → "Install unknown apps" permission maange to us app (Files/Chrome) ke liye **Allow from this source** on karo → Install.
@@ -316,4 +316,38 @@ Decision ledger mein sirf `scripts\record_owner_decision.py` likhta hai (`--stan
 
 ## I. Final APK aur verification results
 
-SECTION_I_RESULTS
+**APK:** `C:\Users\Dell\Downloads\ConstitutionX-normal-2026-11-01-4f23cee5.apk`
+- SHA-256 `4f23cee5311d655537c88802fb07b880aa582c55fd7e1c770474182299fdafa3`
+- `com.constitutionx.app`, version 1.0.0 (1), Android 7.0+ (minSdk 24)
+- Profile (local development) build, `APP_ENV=development`; Android debug key, certificate SHA-256 `e73d5afe73824795693d4e4391d75eb926c9e73ddae504850231cfe73f516faf` (POCO par installed app jaisa hi — update par data bana rehta hai). Play Store release **nahi**.
+- Source: app code commit `3834a91` (guide/tests ke baad HEAD `895a3dc`, app code same).
+
+**Screenshots (asli app, emulator, 1 Nov):**
+
+![Home](screens/home.png) ![Server address saved](screens/server-dialog-saved.png)
+![Profile: Wi-Fi server](screens/profile-server-lan.png) ![Scenario library over Wi-Fi](screens/scenario-library-lan.png)
+![Role Play library over Wi-Fi](screens/role-play-library-lan.png) ![Video resume over Wi-Fi](screens/video-resume-lan.png)
+![Article reader](screens/article-reader.png) ![Dark mode, 1.5x text](screens/dark-large-text.png)
+
+**Pass / fail / pending:**
+
+| Check | Result | Evidence type |
+|---|---|---|
+| Scenario list: loading → results (koi "No scenarios yet" flash nahi) | Pass — 5 second ki empty screen reproduce nahi hui; spinner ke baad seedha 53 | Emulator (timed screenshots) |
+| Dono list-flow emulator tests | Pass — kaaran harness tha (ek visit mein do search; "1 of 53 shown" ko galat padh raha tha), app nahi | Emulator |
+| Written decision: draft, request key aur jawab card hatne par bhi bache; retry same key | Pass | Unit test + emulator |
+| Back from Real-life scenarios → Home | Pass (pehle app band ho jata tha) | Emulator |
+| Engines harness | Pass — 13/13 + restart 2/2 | Emulator |
+| Learn harness (restyle ke baad) | Pass — 32/32 + restart 7/7 | Emulator |
+| Wi-Fi: API, login, Learn, scenarios, role play, video (HLS, seek/resume, captions, transcript) bina adb reverse | Pass | Emulator app + LAN API client (laptop) |
+| Server links mein 127.0.0.1/localhost nahi (LAN mode) | Pass | LAN API client |
+| Naya user: register → login → use → logout → login | Pass (registration: email, password 12–128, display name optional) | LAN API client |
+| Do accounts ka isolation (bookmarks, role play session, AI threads/documents, doosre ka ID → 404) | Pass | LAN API client |
+| Video tool: add, refusals, idempotency, transcode, poster, publish-guard | Pass; publish success path live data par nahi chalaya (synthetic clip publish nahi ki) | Laptop |
+| Dark mode + 1.5x text | Pass (screenshot) | Emulator |
+| Backend gate (format, lint, types, 3,587 tests) | Pass | Laptop |
+| Flutter gate (format, analyze, 894 tests) | Pass | Laptop |
+| **Physical phone par Wi-Fi (USB hata ke)** | **Pending** — POCO connect hone par | — |
+| Firewall rules + network Private | **Pending — aapka admin step** (`lan-firewall.ps1`) | — |
+| Amendment Acts 15, 72, 75 | Held (source punctuation unsettled) | — |
+| App icon / splash abhi Flutter ka default logo | Open polish item | Emulator |
