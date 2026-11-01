@@ -1,4 +1,4 @@
-# Owner decisions (20, 28 and 31 Oct 2026)
+# Owner decisions (20, 28 and 31 Oct, 1 Nov 2026)
 
 You decide in chat; I record your exact decision through the established tooling (`scripts/record_owner_decision.py`), against full fingerprints resolved from the local validators. The review batch (`packets/review-batch-2026-10-19.html`, revision 2) gives the reply for each.
 
@@ -39,6 +39,14 @@ You decide in chat; I record your exact decision through the established tooling
   - the 50 existing tables identical (1,942 rows); the 3 new tables empty; 2 enum values added.
   - No Act is loaded or served.
 
+## Decided by you on 1 Nov 2026 (your words, quoted from the chat)
+
+- **Part V in retrieval.** "I authorize indexing the approved public texts of Articles 52, 53 and 74–78 using the existing Gemini free tier and local Chroma configuration." and "This adds already approved sources to retrieval; it does not approve new legal content."
+  - Indexed (commit `0d363bf`): 7 Part V chunks added to the 33 Part III chunks (40 in all). Each Article's text is checked against the approved extraction before it is chunked; re-running embeds only chunks whose text changed. The retrieval threshold is unchanged.
+  - Checked with a bounded set of relevant, missing-information and uncovered questions (`learn/gates/2026-10-31/pm_retrieval_check.json`). The Rule Engine still decides outcomes.
+- **Local checkpoint commits.** "I authorize local checkpoint commits for the completed project work, including the intentional review ledgers." No push.
+  - Done: a checkpoint (`e770861`), then each fix as its own commit. Secrets, environment files, keystores, database backups and vector-store data are excluded.
+
 ## Pending content decisions (each separate)
 
 - [x] **A.** Part V Articles 52, 53, 74–78 (31 Oct, in the Learn batch)
@@ -50,7 +58,7 @@ You decide in chat; I record your exact decision through the established tooling
 - [ ] **E.** Lesson revision 3 `0e6d9a97…`
 - [ ] **F.** Grouping record, module 3, revision 4
 - [x] **G.** Role Play arrest `81effc12…` and well `e79270d5…` (31 Oct)
-- [ ] **Amendment Acts.** `amendment-acts-batch-2026-10-31.md`: 98 Acts ready for a decision, 8 held (OCR not yet compared with the page images). Recording needs an Acts review ledger, not built yet.
+- [ ] **Amendment Acts.** `amendment-acts-batch-2026-11-01.md` (supersedes the 31 Oct batch): 103 Acts ready for a decision, 3 held (Acts 15, 72 and 75, each only for marks the scan leaves ambiguous). Every OCR page has now been compared with its image. The Acts review ledger and apply step are built and tested: a decision is recorded with `record_owner_decision.py amendment_act <numbers> …`, bound to each Act's decision fingerprint.
 
 ## Pending other decisions
 

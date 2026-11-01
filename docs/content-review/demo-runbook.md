@@ -36,8 +36,9 @@ Required configuration (names only; values in the git-ignored `backend/.env`, te
 Services: PostgreSQL 18 (an **isolated demo database**, never the test database
 `constitutionx_v3_test`, whose test fixtures downgrade it to base, rebuild it and empty
 its tables) and Redis (WSL, ADR 0011 K5;
-application logical database 0 — a separate demo database number is safer). Keep an
-Ubuntu window open: WSL stops when idle.
+application logical database 0 — a separate demo database number is safer). The launcher keeps
+WSL running for the whole session (a keepalive with no expiry) and starts the Redis service if
+it is not active, so no Ubuntu window needs to stay open.
 
 **Do not run `alembic upgrade head` on the demo database.** Migration 0014 was approved by the
 owner and applied to the demo by explicit revision on 31 Oct; the demo is at the code's head
@@ -48,9 +49,14 @@ internet for the Gemini free tier:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\start-demo.ps1
-# starts WSL (Redis), Chroma on 127.0.0.1:8001, the backend on 127.0.0.1:8000 with
-# backend/.env.demo (constitutionx_demo, Redis db 1), then adb reverse to the POCO and a readiness check
+# 1/5 WSL keepalive and the Redis service; 2/5 Chroma on 127.0.0.1:8001; 3/5 the backend on
+# 127.0.0.1:8000 with backend/.env.demo (constitutionx_demo, Redis db 1), never migrating;
+# 4/5 waits until /api/v1/health/ready reports database, cache and vector store up (on failure
+# it prints each dependency's check); 5/5 adb reverse tcp:8000 to the POCO when it is connected
 ```
+
+Rerunning it is safe: a running keepalive, Chroma or backend is left as it is, and nothing is
+reset (data and AI quotas untouched). Close the Chroma and backend windows to stop them.
 
 Bind to `127.0.0.1` only. A physical device reaches it through `adb reverse` (below),
 which forwards a port over USB and exposes nothing on the network.
@@ -75,6 +81,16 @@ which forwards a port over USB and exposes nothing on the network.
    writes `data/processed/reviews/quiz_questions.jsonl`: `python -m scripts.apply_quiz_reviews
    --check`, `--database-url-env DEMO_DATABASE_URL --dry-run`, then the write run. Until a
    quiz is approved and published that way, the Quizzes tab correctly shows "No quizzes yet".
+
+8. Amendment Acts (migration 0014; nothing is served until the owner decides). The owner's
+   decisions are recorded with `python scripts/record_owner_decision.py amendment_act
+   <act numbers> approved|rejected …`, each bound to the Act's decision fingerprint in the
+   current batch (`docs/content-review/amendment-acts-batch-*.md`). Then load the Acts as drafts
+   with `python -m scripts.amendments.load --database-url <demo url> --extraction
+   data/processed/amendment_acts.jsonl`, and apply the decisions with `python -m
+   scripts.amendments.review check` (no database), `apply --database-url-env DEMO_DATABASE_URL
+   --dry-run`, then `apply --database-url-env DEMO_DATABASE_URL --expect-database
+   constitutionx_demo`. A second apply changes nothing.
 
 Steps 2–6 read `DATABASE_URL`; point it at the demo database only. The quiz commands never
 fall back to it: they read the variable named by `--database-url-env`, and a write run must

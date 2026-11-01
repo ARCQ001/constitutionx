@@ -160,7 +160,7 @@ Last updated: 28 Oct 2026 (evening).
 
 - [x] 28 Oct, emulator only (Pixel 4 AVD, separate install, isolated backend on 127.0.0.1:8001, synthetic account). Not phone evidence.
 - [x] 31 Oct, emulator (fresh Pixel 4 AVD boot, demo backend, synthetic account), see `gates/2026-10-31/README.md`. Engines: 10/10 and 2/2 flows. Learn: 26/31 and 4/6; 18/18 texts hash-identical to the approved extraction (3 read offline); Part V Articles and all 11 layouts passed. Not phone evidence.
-- [ ] Learn emulator steps still failing: offline read of Article 4 (after the save-for-offline step timed out), save for offline reading, timed scrolling, Part I contents scroll; two stale harness checks (hub tile count, "Continue learning").
+- [x] 1 Nov, emulator (demo backend, synthetic account), see `gates/2026-11-01/README.md`. **Learn: 32/32 and 7/7; 25/25 texts hash-identical**, including offline reading before and after a restart. **Engines: 10/10 and 2/2**, with citations proven to open the cited Article. The 31 Oct failures were in the harness (diagnosed and fixed). The one app defect found, a stale keep-alive connection treated as "offline", is fixed in `4f15d99`. Not phone evidence.
 - [ ] Phone check through the demo backend, data-preserving install (POCO, serial 49MVGYPN5PVSSK8P). Content is published; the phone is connected later.
 
 ## 10. Gates
@@ -170,6 +170,7 @@ Last updated: 28 Oct 2026 (evening).
   - Flutter: format clean, `flutter analyze` clean, 866 tests passed.
   - An earlier run in the same session also had 8 errors in `test_content_lists.py`: the machine was suspended for about 3 hours mid-test, so its token expired. All 60 tests in that file pass on re-run.
 
+- [x] 1 Nov, final candidate `3442e93`, one complete run each with nothing else running ([gates/2026-11-01/](gates/2026-11-01/README.md)): backend ruff and format clean, mypy clean (501 files), pytest **3,580 passed, 0 failed**; Flutter format and analyze clean, **889 tests passed**.
 - [x] Baseline kept in [gates/2026-10-28/](gates/2026-10-28/README.md): full logs, junit, 3,504 backend test ids, 867 Flutter test names.
 - [x] 28 Oct evening, final candidate, one complete run each:
   - backend: ruff and format clean; mypy clean (484 files, tests included); pytest **3,504 passed, 0 failed** (18m25s, totals line written).
