@@ -40,6 +40,8 @@ class AppColorScheme {
     required this.onWarning,
     required this.info,
     required this.onInfo,
+    required this.hero,
+    required this.onHero,
     required this.brightness,
   });
 
@@ -64,23 +66,29 @@ class AppColorScheme {
   final Color onWarning;
   final Color info;
   final Color onInfo;
+
+  /// The navy "hero" surface used for the one main continue action on a
+  /// screen, with its foreground. The gold [secondary] reads on it at > 5:1.
+  final Color hero;
+  final Color onHero;
   final Brightness brightness;
 
-  /// Light mode.
+  /// Light mode — warm cream page, ivory cards, deep navy primary and a
+  /// muted gold accent (`secondary`) for the main call to action.
   static const AppColorScheme light = AppColorScheme(
-    primary: Color(0xFF11485F),
+    primary: Color(0xFF13264A),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFD3E9F3),
-    onPrimaryContainer: Color(0xFF08313F),
-    secondary: Color(0xFF6B3F00),
-    onSecondary: Color(0xFFFFFFFF),
-    background: Color(0xFFFAF7F0),
-    onBackground: Color(0xFF15181B),
-    surface: Color(0xFFFFFFFF),
-    onSurface: Color(0xFF15181B),
-    surfaceVariant: Color(0xFFF1ECE3),
-    onSurfaceVariant: Color(0xFF43484D),
-    outline: Color(0xFF6E7377),
+    primaryContainer: Color(0xFFE4E8F1),
+    onPrimaryContainer: Color(0xFF0E1C38),
+    secondary: Color(0xFFC9A55A),
+    onSecondary: Color(0xFF13264A),
+    background: Color(0xFFF8F4EC),
+    onBackground: Color(0xFF1A1F2B),
+    surface: Color(0xFFFFFCF6),
+    onSurface: Color(0xFF1A1F2B),
+    surfaceVariant: Color(0xFFF1EADC),
+    onSurfaceVariant: Color(0xFF4A4E58),
+    outline: Color(0xFF7A7466),
     error: Color(0xFFA4131B),
     onError: Color(0xFFFFFFFF),
     success: Color(0xFF0F5C39),
@@ -89,24 +97,26 @@ class AppColorScheme {
     onWarning: Color(0xFFFFFFFF),
     info: Color(0xFF0B4F7A),
     onInfo: Color(0xFFFFFFFF),
+    hero: Color(0xFF13264A),
+    onHero: Color(0xFFFFFFFF),
     brightness: Brightness.light,
   );
 
-  /// Dark mode.
+  /// Dark mode — deep navy surfaces, cream text and the gold accent.
   static const AppColorScheme dark = AppColorScheme(
-    primary: Color(0xFF8ECCE8),
-    onPrimary: Color(0xFF00323F),
-    primaryContainer: Color(0xFF12495C),
-    onPrimaryContainer: Color(0xFFCDE8F5),
-    secondary: Color(0xFFF2BE6E),
-    onSecondary: Color(0xFF412C00),
-    background: Color(0xFF0F1417),
-    onBackground: Color(0xFFE3E6E8),
-    surface: Color(0xFF161C20),
-    onSurface: Color(0xFFE3E6E8),
-    surfaceVariant: Color(0xFF232A2F),
-    onSurfaceVariant: Color(0xFFC0C6CB),
-    outline: Color(0xFF8A9096),
+    primary: Color(0xFFE0C384),
+    onPrimary: Color(0xFF13264A),
+    primaryContainer: Color(0xFF24375E),
+    onPrimaryContainer: Color(0xFFF1E6CC),
+    secondary: Color(0xFFC9A55A),
+    onSecondary: Color(0xFF13264A),
+    background: Color(0xFF0B1426),
+    onBackground: Color(0xFFF3EDE0),
+    surface: Color(0xFF15233F),
+    onSurface: Color(0xFFF3EDE0),
+    surfaceVariant: Color(0xFF1F3052),
+    onSurfaceVariant: Color(0xFFD2CAB8),
+    outline: Color(0xFF8E95A6),
     error: Color(0xFFFFB4AA),
     onError: Color(0xFF551009),
     success: Color(0xFF7ED9A9),
@@ -115,6 +125,8 @@ class AppColorScheme {
     onWarning: Color(0xFF422C00),
     info: Color(0xFF97CDF0),
     onInfo: Color(0xFF00344F),
+    hero: Color(0xFF24375E),
+    onHero: Color(0xFFF3EDE0),
     brightness: Brightness.dark,
   );
 

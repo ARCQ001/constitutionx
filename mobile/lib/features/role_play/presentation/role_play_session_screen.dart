@@ -145,20 +145,31 @@ class _Notice extends StatelessWidget {
       container: true,
       label: text,
       child: ExcludeSemantics(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.info_outline, size: 18, color: colors.info),
-            const SizedBox(width: AppSpacing.xs),
-            Expanded(
-              child: Text(
-                text,
-                style: AppTypography.bodySmall.copyWith(
-                  color: colors.onSurfaceVariant,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.sm),
+          decoration: BoxDecoration(
+            color: colors.surfaceVariant,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.info_outline,
+                size: AppIconSize.sm,
+                color: colors.info,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  text,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -185,14 +196,14 @@ class _Situation extends StatelessWidget {
         children: [
           Semantics(
             header: true,
+            label: 'The situation',
+            excludeSemantics: true,
             child: Text(
-              'The situation',
-              style: AppTypography.labelMedium.copyWith(
-                color: colors.onSurfaceVariant,
-              ),
+              'THE SITUATION',
+              style: AppTypography.overline.copyWith(color: colors.primary),
             ),
           ),
-          const SizedBox(height: AppSpacing.xxs),
+          const SizedBox(height: AppSpacing.xs),
           Text(
             node.situation ?? '',
             style: AppTypography.bodyLarge.copyWith(color: colors.onSurface),
@@ -238,56 +249,102 @@ class _Completed extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return AppCard(
-      semanticLabel:
+    final onHero = colors.onHero;
+    final muted = onHero.withValues(alpha: 0.85);
+    // The summary is the session's closing card: the navy hero surface with
+    // gold accents, so it reads apart from the decision cards above it.
+    return Semantics(
+      container: true,
+      label:
           'Scenario complete. Session score ${session.score}.'
           '${xp > 0 ? ' $xp XP earned.' : ''}',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Scenario complete',
-            style: AppTypography.titleLarge.copyWith(color: colors.onSurface),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Session score: ${session.score}',
-            style: AppTypography.titleMedium.copyWith(color: colors.primary),
-          ),
-          if (xp > 0) ...[
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        decoration: BoxDecoration(
+          color: colors.hero,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(
+              child: Text(
+                'SUMMARY',
+                style: AppTypography.overline.copyWith(color: colors.secondary),
+              ),
+            ),
             const SizedBox(height: AppSpacing.xxs),
             Text(
-              '+$xp XP',
-              style: AppTypography.labelLarge.copyWith(color: colors.success),
+              'Scenario complete',
+              style: AppTypography.headlineMedium.copyWith(color: onHero),
             ),
-          ],
-          if (session.summary case final summary?) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'Session score: ${session.score}',
+                  style: AppTypography.titleMedium.copyWith(color: onHero),
+                ),
+                if (xp > 0)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                      vertical: AppSpacing.xxs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.secondary,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Text(
+                      '+$xp XP',
+                      style: AppTypography.labelLarge.copyWith(
+                        color: colors.onSecondary,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            if (session.summary case final summary?) ...[
+              const SizedBox(height: AppSpacing.md),
+              Divider(height: 1, color: onHero.withValues(alpha: 0.24)),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                'Educational points: ${summary.educationalPoints}',
+                style: AppTypography.labelLarge.copyWith(color: onHero),
+              ),
+              if (summary.writtenByVerdict.isNotEmpty)
+                Text(
+                  'Written decisions assessed: '
+                  '${summary.writtenByVerdict.values.fold(0, (a, b) => a + b)}',
+                  style: AppTypography.bodyMedium.copyWith(color: muted),
+                ),
+              if (summary.learned.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  'What you learned',
+                  style: AppTypography.titleMedium.copyWith(color: onHero),
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                for (final line in summary.learned)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
+                    child: Text(
+                      '• $line',
+                      style: AppTypography.bodySmall.copyWith(color: muted),
+                    ),
+                  ),
+              ],
+            ],
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Educational points: ${summary.educationalPoints}',
-              style: AppTypography.labelLarge,
+              session.scoreMeaning,
+              style: AppTypography.bodySmall.copyWith(color: muted),
             ),
-            if (summary.writtenByVerdict.isNotEmpty)
-              Text(
-                'Written decisions assessed: '
-                '${summary.writtenByVerdict.values.fold(0, (a, b) => a + b)}',
-                style: AppTypography.bodyMedium,
-              ),
-            if (summary.learned.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text('What you learned', style: AppTypography.labelLarge),
-              for (final line in summary.learned)
-                Text('• $line', style: AppTypography.bodySmall),
-            ],
           ],
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            session.scoreMeaning,
-            style: AppTypography.bodySmall.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

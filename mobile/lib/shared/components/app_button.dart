@@ -108,10 +108,10 @@ class AppButton extends StatelessWidget {
         opacity: _isDimmed ? AppOpacity.disabled : 1,
         child: Material(
           color: background,
-          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           child: InkWell(
             onTap: _isEnabled ? onPressed : null,
-            borderRadius: BorderRadius.circular(AppRadius.md),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             splashColor: foreground.withValues(alpha: AppOpacity.pressed),
             highlightColor: foreground.withValues(alpha: AppOpacity.hover),
             child: Container(
@@ -125,7 +125,7 @@ class AppButton extends StatelessWidget {
               ),
               decoration: variant == AppButtonVariant.secondary
                   ? BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                       border: Border.all(color: colors.outline),
                     )
                   : null,
@@ -141,7 +141,8 @@ class AppButton extends StatelessWidget {
   }
 
   (Color, Color) _palette(AppColorScheme colors) => switch (variant) {
-    AppButtonVariant.primary => (colors.primary, colors.onPrimary),
+    // The main call to action is the muted gold accent with navy text.
+    AppButtonVariant.primary => (colors.secondary, colors.onSecondary),
     AppButtonVariant.secondary => (Colors.transparent, colors.primary),
     AppButtonVariant.tertiary => (Colors.transparent, colors.primary),
     AppButtonVariant.destructive => (colors.error, colors.onError),

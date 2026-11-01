@@ -14,7 +14,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../shared/components/app_card.dart';
 import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_list_tile.dart';
@@ -194,19 +196,29 @@ class _ContinueSection extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const AppSectionHeader(title: 'Continue learning'),
-          for (final item in items)
+          for (final (index, item) in items.indexed)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-              child: AppCard(
-                padding: EdgeInsets.zero,
-                child: AppListTile(
-                  title: item.title,
-                  subtitle: item.eyebrow,
-                  semanticLabel:
-                      '${item.eyebrow ?? ''}, ${item.title}, in progress',
-                  onTap: () => _open(context, item.key),
-                ),
-              ),
+              // The most recent item leads as the navy hero card with its
+              // gold "Continue" pill; the rest follow as quiet rows.
+              child: index == 0
+                  ? _ContinueHero(
+                      eyebrow: item.eyebrow,
+                      title: item.title,
+                      semanticLabel:
+                          '${item.eyebrow ?? ''}, ${item.title}, in progress',
+                      onTap: () => _open(context, item.key),
+                    )
+                  : AppCard(
+                      padding: EdgeInsets.zero,
+                      child: AppListTile(
+                        title: item.title,
+                        subtitle: item.eyebrow,
+                        semanticLabel:
+                            '${item.eyebrow ?? ''}, ${item.title}, in progress',
+                        onTap: () => _open(context, item.key),
+                      ),
+                    ),
             ),
         ],
       ),
@@ -221,6 +233,101 @@ class _ContinueSection extends ConsumerWidget {
         ),
         ProgressContent.quiz => context.go(AppRoutes.quiz(key.id)),
       };
+}
+
+/// The main continue action: a navy card with a serif title and a gold pill.
+///
+/// The whole card is the touch target (well over 48 dp) and one semantic
+/// button; the pill is its visible call to action.
+class _ContinueHero extends StatelessWidget {
+  const _ContinueHero({
+    required this.eyebrow,
+    required this.title,
+    required this.semanticLabel,
+    required this.onTap,
+  });
+
+  final String? eyebrow;
+  final String title;
+  final String semanticLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Material(
+        color: colors.hero,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          splashColor: colors.onHero.withValues(alpha: AppOpacity.pressed),
+          highlightColor: colors.onHero.withValues(alpha: AppOpacity.hover),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (eyebrow case final eyebrow?) ...[
+                  Text(
+                    eyebrow.toUpperCase(),
+                    style: AppTypography.overline.copyWith(
+                      color: colors.secondary,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                ],
+                Text(
+                  title,
+                  style: AppTypography.headlineMedium.copyWith(
+                    color: colors.onHero,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Container(
+                  constraints: const BoxConstraints(
+                    minHeight: AppTouchTarget.minimum,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.sm,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.secondary,
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          'Continue',
+                          style: AppTypography.labelLarge.copyWith(
+                            color: colors.onSecondary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Icon(
+                        Icons.arrow_forward,
+                        size: AppIconSize.sm,
+                        color: colors.onSecondary,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _Destinations extends StatelessWidget {
@@ -276,12 +383,13 @@ class _Destinations extends StatelessWidget {
             child: AppCard(
               padding: EdgeInsets.zero,
               child: AppListTile(
-                leading: Icon(icon),
+                leading: _DestinationIcon(icon: icon),
                 title: title,
                 subtitle: subtitle,
                 semanticLabel: '$title, $subtitle',
                 onTap: () =>
                     route == AppRoutes.rolePlayList ||
+                        route == AppRoutes.scenarios ||
                         route == AppRoutes.aiTeacher ||
                         route == AppRoutes.videos
                     ? context.push(route)
@@ -290,6 +398,26 @@ class _Destinations extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A destination glyph on a soft rounded tile, in the accent colour.
+class _DestinationIcon extends StatelessWidget {
+  const _DestinationIcon({required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.xs),
+      decoration: BoxDecoration(
+        color: colors.surfaceVariant,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      child: Icon(icon, color: colors.primary),
     );
   }
 }

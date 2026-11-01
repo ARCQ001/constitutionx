@@ -72,7 +72,15 @@ class AppListTile extends StatelessWidget {
             child: Row(
               children: [
                 if (leading != null) ...[
-                  leading!,
+                  // Leading glyphs take the accent colour unless the caller
+                  // chose one, like the outlined icons of the reference look.
+                  IconTheme.merge(
+                    data: IconThemeData(
+                      color: colors.primary,
+                      size: AppIconSize.md,
+                    ),
+                    child: leading!,
+                  ),
                   const SizedBox(width: AppSpacing.sm),
                 ],
                 Expanded(

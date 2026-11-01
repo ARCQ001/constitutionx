@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/components/app_card.dart';
@@ -177,7 +178,7 @@ class _RoleBody extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         ..._understand(role),
         const SizedBox(height: AppSpacing.xs),
-        Text(_limitsNote, style: AppTypography.bodySmall),
+        _Note(text: _limitsNote),
         if (scenarios.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.md),
           const AppSectionHeader(title: 'Practise this role'),
@@ -261,6 +262,7 @@ class _Authorities extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -284,19 +286,40 @@ class _Authorities extends StatelessWidget {
                   ],
                   const SizedBox(height: AppSpacing.xxs),
                   Text(item.description, style: AppTypography.bodyMedium),
-                  if (item.requires case final requires?)
-                    Text(
-                      'Requires: $requires',
-                      style: AppTypography.bodyMedium,
+                  if (item.requires case final requires?) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ExcludeSemantics(
+                          child: Icon(
+                            Icons.how_to_reg_outlined,
+                            size: AppIconSize.sm,
+                            color: colors.warning,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Expanded(
+                          child: Text(
+                            'Requires: $requires',
+                            style: AppTypography.bodyMedium,
+                          ),
+                        ),
+                      ],
                     ),
+                  ],
                   if (item.articleRefs.isNotEmpty) ...[
-                    const SizedBox(height: AppSpacing.xxs),
+                    const SizedBox(height: AppSpacing.xs),
                     Wrap(
-                      spacing: AppSpacing.xxs,
-                      runSpacing: AppSpacing.xxs,
+                      spacing: AppSpacing.xs,
+                      runSpacing: AppSpacing.xs,
                       children: [
                         for (final ref in item.articleRefs)
-                          AppChip(label: 'Article $ref'),
+                          AppChip(
+                            label: 'Article $ref',
+                            icon: Icons.menu_book_outlined,
+                            tone: AppChipTone.primary,
+                          ),
                       ],
                     ),
                   ],
@@ -305,6 +328,46 @@ class _Authorities extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A quiet note panel, set apart from the role's own record.
+class _Note extends StatelessWidget {
+  const _Note({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: colors.surfaceVariant,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: Icon(
+              Icons.info_outline,
+              size: AppIconSize.sm,
+              color: colors.info,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              text,
+              style: AppTypography.bodySmall.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -16,11 +16,12 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/components/app_button.dart';
 import '../../../shared/components/app_card.dart';
-import '../../../shared/components/app_chip.dart';
+import '../../../shared/components/app_status_badge.dart';
 import '../../../shared/components/app_text_field.dart';
 import '../application/custom_decision_controller.dart';
 import '../domain/role_play_assessment.dart';
 import '../../constitution/presentation/learn_citations.dart';
+import 'role_play_step_card.dart';
 
 class CustomDecisionCard extends ConsumerStatefulWidget {
   const CustomDecisionCard({
@@ -37,7 +38,12 @@ class CustomDecisionCard extends ConsumerStatefulWidget {
 }
 
 class _CustomDecisionState extends ConsumerState<CustomDecisionCard> {
-  final _text = TextEditingController();
+  late final CustomDecisionController _decision = ref.read(
+    customDecisionProvider((widget.sessionId, widget.scenarioId)).notifier,
+  );
+  late final TextEditingController _text = TextEditingController(
+    text: _decision.draft,
+  )..addListener(() => _decision.updateDraft(_text.text));
 
   @override
   void dispose() {
@@ -110,20 +116,6 @@ class _CustomDecisionState extends ConsumerState<CustomDecisionCard> {
   }
 }
 
-AppChipTone _tone(DecisionVerdict verdict) => switch (verdict) {
-  DecisionVerdict.allowed => AppChipTone.success,
-  DecisionVerdict.notAllowed => AppChipTone.danger,
-  DecisionVerdict.conditionsRequired => AppChipTone.warning,
-  DecisionVerdict.cannotDetermine => AppChipTone.neutral,
-};
-
-AppChipTone _clauseTone(ClauseResult result) => switch (result) {
-  ClauseResult.allowed => AppChipTone.success,
-  ClauseResult.notAllowed => AppChipTone.danger,
-  ClauseResult.conditionsRequired => AppChipTone.warning,
-  ClauseResult.unresolved => AppChipTone.neutral,
-};
-
 /// The whole assessment: the overall verdict, every clause, what was used and
 /// what was not, what it shows about the role, and the explicit next step.
 class AssessmentView extends StatelessWidget {
@@ -140,8 +132,8 @@ class AssessmentView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppChip(label: a.label, tone: _tone(a.verdict)),
-        const SizedBox(height: AppSpacing.xxs),
+        AppStatusBadge(label: a.label, kind: verdictKindOf(a.verdict)),
+        const SizedBox(height: AppSpacing.xs),
         Text(a.summary, style: AppTypography.bodyMedium),
         if (a.situationFacts.isNotEmpty)
           _List(
@@ -217,14 +209,21 @@ class _ClauseView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = clause;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
+    final colors = AppColors.of(context);
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: AppSpacing.sm),
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: colors.surfaceVariant,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('${c.clause} · ${c.action}', style: AppTypography.labelLarge),
           const SizedBox(height: AppSpacing.xxs),
-          AppChip(label: c.result.label, tone: _clauseTone(c.result)),
+          AppStatusBadge(label: c.result.label, kind: clauseKindOf(c.result)),
           const SizedBox(height: AppSpacing.xxs),
           Text('Why: ${c.why}', style: AppTypography.bodyMedium),
           if (c.conditions.isNotEmpty)

@@ -41,6 +41,128 @@ abstract final class AppTheme {
           color: scheme.onBackground,
         ),
       ),
+      cardTheme: CardThemeData(
+        color: scheme.surface,
+        elevation: AppElevation.none,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          side: BorderSide(
+            color: scheme.outline.withValues(alpha: AppOpacity.divider),
+          ),
+        ),
+      ),
+      // Pill-shaped choice chips: navy filled when selected (gold in dark
+      // mode), ivory with a soft border otherwise. The checkmark and the
+      // selected semantics mark the state, not colour alone.
+      chipTheme: ChipThemeData(
+        color: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.primary
+              : scheme.surface,
+        ),
+        checkmarkColor: scheme.onPrimary,
+        labelStyle: AppTypography.labelMedium.copyWith(
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.onPrimary
+                : scheme.onSurfaceVariant,
+          ),
+        ),
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? BorderSide(color: scheme.primary)
+              : BorderSide(
+                  color: scheme.outline.withValues(alpha: AppOpacity.border),
+                ),
+        ),
+        shape: const StadiumBorder(),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.primary
+                : scheme.surface,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.onPrimary
+                : scheme.onSurfaceVariant,
+          ),
+          side: WidgetStatePropertyAll(
+            BorderSide(
+              color: scheme.outline.withValues(alpha: AppOpacity.border),
+            ),
+          ),
+          textStyle: const WidgetStatePropertyAll(AppTypography.labelLarge),
+        ),
+      ),
+      // Raw Material buttons follow the same language as AppButton: the gold
+      // pill for the main action, navy outline/text for the rest.
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: scheme.secondary,
+          foregroundColor: scheme.onSecondary,
+          minimumSize: const Size(
+            AppTouchTarget.minimum,
+            AppTouchTarget.minimum,
+          ),
+          shape: const StadiumBorder(),
+          textStyle: AppTypography.labelLarge,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          minimumSize: const Size(
+            AppTouchTarget.minimum,
+            AppTouchTarget.minimum,
+          ),
+          side: BorderSide(color: scheme.outline),
+          shape: const StadiumBorder(),
+          textStyle: AppTypography.labelLarge,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: scheme.primary,
+          minimumSize: const Size(
+            AppTouchTarget.minimum,
+            AppTouchTarget.minimum,
+          ),
+          textStyle: AppTypography.labelLarge,
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.surfaceVariant,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+        ),
+        titleTextStyle: AppTypography.titleLarge.copyWith(
+          color: scheme.onSurface,
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadius.xl),
+          ),
+        ),
+      ),
       dividerTheme: DividerThemeData(
         color: scheme.outline.withValues(alpha: AppOpacity.divider),
         space: AppSpacing.md,

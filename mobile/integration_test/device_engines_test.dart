@@ -24,7 +24,9 @@ import 'dart:math' as math;
 import 'package:constitutionx/core/routing/app_router.dart';
 import 'package:constitutionx/features/constitution/application/constitution_controllers.dart';
 import 'package:constitutionx/features/constitution/presentation/reader_screen.dart';
+import 'package:constitutionx/features/role_play/application/custom_decision_controller.dart';
 import 'package:constitutionx/features/role_play/application/role_play_controllers.dart';
+import 'package:constitutionx/features/role_play/presentation/custom_decision_card.dart';
 import 'package:constitutionx/features/role_play/presentation/role_play_session_screen.dart';
 import 'package:constitutionx/main.dart' as app;
 import 'package:constitutionx/shared/components/app_button.dart';
@@ -233,11 +235,23 @@ Future<void> _openScenarios(
 
 /// Types [query] into a library's search field and waits until [query] is listed.
 Future<void> _search(WidgetTester tester, String query) async {
-  await _until(
-    tester,
-    find.textContaining(' available'),
-    timeout: const Duration(seconds: 45),
-  );
+  try {
+    await _until(
+      tester,
+      find.textContaining(' available'),
+      timeout: const Duration(seconds: 45),
+    );
+  } on TestFailure {
+    // name what the library shows instead of its served count
+    final shown = find
+        .byType(Text)
+        .evaluate()
+        .map((e) => (e.widget as Text).data)
+        .whereType<String>()
+        .take(12)
+        .join(' | ');
+    throw TestFailure('no served count after 45 s; on screen: $shown');
+  }
   _enter(tester, find.byType(TextField).first, query);
   await tester.pump(const Duration(milliseconds: 300));
   await _until(tester, _item(query));
@@ -582,7 +596,23 @@ Future<String> _rolePlayWritten(WidgetTester tester) async {
           r'^(Allowed|Not allowed|Conditions|Cannot determine)',
         ).hasMatch(w.data ?? ''),
   );
-  await _until(tester, verdict, timeout: const Duration(seconds: 70));
+  try {
+    await _until(tester, verdict, timeout: const Duration(seconds: 70));
+  } on TestFailure {
+    // say what the card shows instead of a verdict: an error, or still sending
+    final card = find.byType(CustomDecisionCard).evaluate();
+    final state = card.isEmpty
+        ? 'card not built'
+        : ProviderScope.containerOf(card.first)
+              .read(
+                customDecisionProvider((
+                  (card.first.widget as CustomDecisionCard).sessionId,
+                  (card.first.widget as CustomDecisionCard).scenarioId,
+                )),
+              )
+              .toString();
+    throw TestFailure('no verdict after 70 s; the decision card holds $state');
+  }
   final text = (verdict.evaluate().first.widget as Text).data;
   return 'assessed in ${(watch.elapsedMilliseconds / 1000).toStringAsFixed(1)}s: "$text"';
 }

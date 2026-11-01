@@ -7,6 +7,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 
 /// A restrained pastel tint for a facet (a role or a topic), stable for its name and
@@ -89,19 +90,32 @@ class _AppLibraryFilterState extends State<AppLibraryFilter> {
               prefixIcon: const Icon(Icons.search),
               isDense: true,
               filled: true,
-              fillColor: colors.surfaceVariant,
+              fillColor: colors.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(24),
-                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderSide: BorderSide(
+                  color: colors.outline.withValues(alpha: AppOpacity.border),
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderSide: BorderSide(
+                  color: colors.outline.withValues(alpha: AppOpacity.border),
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderSide: BorderSide(color: colors.primary, width: 2),
               ),
             ),
           ),
         ),
-        SizedBox(
-          height: 48,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        // Sized by its chips, not a fixed height, so the row grows with the
+        // text scale instead of clipping (REQ-A11Y-005).
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: Row(
             children: [
               for (final facet in [null, ...facets])
                 Padding(
@@ -109,9 +123,6 @@ class _AppLibraryFilterState extends State<AppLibraryFilter> {
                   child: ChoiceChip(
                     label: Text(facet ?? 'All'),
                     selected: selected == facet,
-                    selectedColor: facet == null
-                        ? colors.primaryContainer
-                        : facetTint(context, facet),
                     onSelected: (_) => onFacet(facet),
                   ),
                 ),

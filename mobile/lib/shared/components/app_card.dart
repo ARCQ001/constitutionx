@@ -30,11 +30,18 @@ class AppCard extends StatelessWidget {
       container: true,
       label: semanticLabel,
       button: onTap != null,
+      // Ivory card with a soft hairline border and a faint warm shadow, so it
+      // separates from the cream page without heavy depth.
       child: Material(
         color: colors.surface,
         elevation: AppElevation.raised,
         shadowColor: colors.onSurface.withValues(alpha: AppOpacity.hover),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          side: BorderSide(
+            color: colors.outline.withValues(alpha: AppOpacity.divider),
+          ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: onTap == null
             ? content

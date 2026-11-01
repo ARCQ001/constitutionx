@@ -32,10 +32,12 @@ import 'features/profile/application/profile_controller.dart';
 import 'features/progress/application/progress_controller.dart';
 import 'features/quiz/application/quiz_list_controller.dart';
 import 'features/quiz/application/quiz_session_controller.dart';
+import 'core/config/server_address.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final overrides = await bootstrap(config: AppConfig.fromEnvironment());
+  final config = await withSavedServer(AppConfig.fromEnvironment());
+  final overrides = await bootstrap(config: config);
   runApp(
     // The single ProviderScope for the app — REQ-FE-002.
     ProviderScope(overrides: overrides, child: const ConstitutionXApp()),

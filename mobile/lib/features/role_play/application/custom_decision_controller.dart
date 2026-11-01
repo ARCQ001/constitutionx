@@ -59,13 +59,33 @@ class CustomDecisionController extends Notifier<CustomDecisionState> {
 
   String? _key;
   String? _keyText;
+  bool _kept = false;
+
+  /// The text being written. Kept here, not in the card: the card lives in a lazy list
+  /// and is rebuilt when scrolled back, which must not lose the text or an answer.
+  String draft = '';
 
   @override
   CustomDecisionState build() => const CustomDecisionIdle();
 
+  /// From the first keystroke or submission on, the decision outlives its card for the
+  /// rest of the session, so a scroll or a rebuild during a request cannot drop the
+  /// typed text, the request key or the server's answer.
+  void _keepAlive() {
+    if (_kept) return;
+    _kept = true;
+    ref.keepAlive();
+  }
+
+  void updateDraft(String text) {
+    if (text.isNotEmpty) _keepAlive();
+    draft = text;
+  }
+
   Future<void> submit(String raw) async {
     final text = raw.trim();
     if (text.isEmpty || state is CustomDecisionSending) return;
+    _keepAlive();
     if (_key == null || _keyText != text) {
       _key = ref.read(rolePlayKeyProvider)();
       _keyText = text;

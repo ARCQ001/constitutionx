@@ -12,8 +12,14 @@ library;
 import 'package:flutter/material.dart';
 
 abstract final class AppTypography {
+  /// Headings use the platform serif (Noto Serif on Android, a Times face on
+  /// iOS) for an editorial, constitutional feel; body and labels stay in the
+  /// default sans for reading comfort. No font asset is bundled.
+  static const String serif = 'serif';
+
   /// Line heights are multipliers, per REQ-UIX-011's >= 1.4 floor for body.
   static const TextStyle displayLarge = TextStyle(
+    fontFamily: serif,
     fontSize: 34,
     height: 1.24,
     fontWeight: FontWeight.w700,
@@ -21,6 +27,7 @@ abstract final class AppTypography {
   );
 
   static const TextStyle headlineLarge = TextStyle(
+    fontFamily: serif,
     fontSize: 28,
     height: 1.29,
     fontWeight: FontWeight.w700,
@@ -28,18 +35,21 @@ abstract final class AppTypography {
   );
 
   static const TextStyle headlineMedium = TextStyle(
+    fontFamily: serif,
     fontSize: 24,
     height: 1.33,
     fontWeight: FontWeight.w600,
   );
 
   static const TextStyle titleLarge = TextStyle(
+    fontFamily: serif,
     fontSize: 20,
     height: 1.40,
     fontWeight: FontWeight.w600,
   );
 
   static const TextStyle titleMedium = TextStyle(
+    fontFamily: serif,
     fontSize: 17,
     height: 1.41,
     fontWeight: FontWeight.w600,
@@ -85,6 +95,15 @@ abstract final class AppTypography {
     height: 1.40,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.4,
+  );
+
+  /// Small uppercase, letter-spaced section label ("CONTINUE LEARNING").
+  /// Callers pass the text already in upper case; it is metadata, not prose.
+  static const TextStyle overline = TextStyle(
+    fontSize: 12,
+    height: 1.40,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.6,
   );
 
   /// Assembles the Material text theme from the scale above.

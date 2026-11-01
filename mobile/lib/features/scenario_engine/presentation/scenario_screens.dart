@@ -19,6 +19,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/components/app_card.dart';
 import '../../../shared/components/app_chip.dart';
+import '../../../shared/components/app_status_badge.dart';
 import '../../../shared/components/app_empty_state.dart';
 import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_library_filter.dart';
@@ -272,11 +273,11 @@ class _ResultView extends StatelessWidget {
 
   final ScenarioAnalysis result;
 
-  static AppChipTone tone(String status) => switch (status) {
-    'permitted' => AppChipTone.success,
-    'prohibited' => AppChipTone.danger,
-    'conditional' => AppChipTone.warning,
-    _ => AppChipTone.neutral,
+  static AppStatusKind kind(String status) => switch (status) {
+    'permitted' => AppStatusKind.permitted,
+    'prohibited' => AppStatusKind.prohibited,
+    'conditional' => AppStatusKind.conditional,
+    _ => AppStatusKind.unknown,
   };
 
   /// What a status means, in words that cannot be read as permission: "conditional" is
@@ -372,13 +373,14 @@ class _ResultView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.xs),
             child: AppCard(
+              padding: const EdgeInsets.all(AppSpacing.md + AppSpacing.xxs),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(o.title, style: AppTypography.titleMedium),
-                  const SizedBox(height: AppSpacing.xxs),
-                  AppChip(label: optionLabel(o), tone: tone(o.status)),
-                  const SizedBox(height: AppSpacing.xxs),
+                  const SizedBox(height: AppSpacing.xs),
+                  AppStatusBadge(label: optionLabel(o), kind: kind(o.status)),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(o.description, style: AppTypography.bodyMedium),
                   if (o.undeterminedReason == 'outside_rule_set')
                     Text(
@@ -396,21 +398,26 @@ class _ResultView extends StatelessWidget {
                         color: colors.onSurfaceVariant,
                       ),
                     ),
-                  const SizedBox(height: AppSpacing.xs),
+                  const Divider(height: AppSpacing.lg),
                   LearnCitationList(citations: o.citations),
                 ],
               ),
             ),
           ),
         for (final (article, why, citations) in result.provisions)
-          AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Article $article', style: AppTypography.titleMedium),
-                Text(why, style: AppTypography.bodyMedium),
-                LearnCitationList(citations: citations),
-              ],
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+            child: AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Article $article', style: AppTypography.titleMedium),
+                  const SizedBox(height: AppSpacing.xxs),
+                  Text(why, style: AppTypography.bodyMedium),
+                  const SizedBox(height: AppSpacing.xs),
+                  LearnCitationList(citations: citations),
+                ],
+              ),
             ),
           ),
         if (result.questions.isNotEmpty) ...[

@@ -32,6 +32,7 @@ import '../../../shared/components/app_text_field.dart';
 import '../../../shared/models/view_state.dart';
 import '../application/sign_in_controller.dart';
 import 'account_switch_guard.dart';
+import '../../settings/presentation/server_address_tile.dart';
 
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({super.key});
@@ -190,6 +191,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       onPressed: busy ? null : _createAccount,
                       isFullWidth: true,
                     ),
+                    const SizedBox(height: AppSpacing.lg),
+                    const ServerAddressTile(),
                   ],
                 ),
               ),

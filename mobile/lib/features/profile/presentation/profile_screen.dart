@@ -36,6 +36,7 @@ import '../../../shared/models/view_state.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/account.dart';
 import '../application/profile_controller.dart';
+import '../../settings/presentation/server_address_tile.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -224,6 +225,8 @@ class _ProfileBody extends StatelessWidget {
           isLoading: exporting,
           isFullWidth: true,
         ),
+        const SizedBox(height: AppSpacing.xs),
+        const ServerAddressTile(),
         const SizedBox(height: AppSpacing.xs),
         AppButton(
           label: 'Sign out',
