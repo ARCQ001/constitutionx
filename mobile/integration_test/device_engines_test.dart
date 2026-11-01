@@ -22,6 +22,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:constitutionx/core/routing/app_router.dart';
+import 'package:constitutionx/features/constitution/application/constitution_controllers.dart';
 import 'package:constitutionx/features/constitution/presentation/reader_screen.dart';
 import 'package:constitutionx/features/role_play/application/role_play_controllers.dart';
 import 'package:constitutionx/features/role_play/presentation/role_play_session_screen.dart';
@@ -30,6 +31,7 @@ import 'package:constitutionx/shared/components/app_button.dart';
 import 'package:constitutionx/shared/components/app_chip.dart';
 import 'package:constitutionx/shared/components/app_citation_list.dart';
 import 'package:constitutionx/shared/components/app_text_field.dart';
+import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -252,17 +254,18 @@ Future<String> _scenarioArticle22(WidgetTester tester) async {
     'no Article 22 citation: $labels',
   );
   final results = find.textContaining('Article 22').evaluate().length;
+  final cited = (chips.evaluate().first.widget as AppChip).label;
   await _tapVisible(tester, chips.first);
-  await _until(
-    tester,
-    find.byType(ReaderScreen),
-    timeout: const Duration(seconds: 30),
+  final opened = await _citedArticle(tester);
+  _check(
+    cited.startsWith('Article $opened '),
+    'citation "$cited" opened Article $opened',
   );
-  final reader = find.textContaining('Article 22').evaluate().isNotEmpty;
   _router(tester).pop();
   await _settle(tester);
   return 'analysed in ${seconds}s; citations $labels; Article 22 shown $results times; '
-      'citation opened the reader (Article 22 visible: $reader); second tap ignored while busy';
+      'citation "$cited" opened the reader on Article $opened with its text loaded; '
+      'second tap ignored while busy';
 }
 
 Future<String> _scenarioPmClarification(WidgetTester tester) async {
@@ -382,6 +385,32 @@ RolePlayReady? _ready(WidgetTester tester) {
   return state is RolePlayReady ? state : null;
 }
 
+/// The Article shown by the reader a citation opened, once its text has loaded. Read from
+/// the reader's controller, so it does not depend on where the reader's list is scrolled.
+Future<String> _citedArticle(WidgetTester tester) async {
+  final screen = find.byType(ReaderScreen);
+  await _until(tester, screen, timeout: const Duration(seconds: 30));
+  final id = tester.widget<ReaderScreen>(screen.first).articleId;
+  final container = ProviderScope.containerOf(tester.element(screen.first));
+  final watch = Stopwatch()..start();
+  while (watch.elapsed < const Duration(seconds: 30)) {
+    await tester.pump(const Duration(milliseconds: 100));
+    switch (container.read(readingControllerProvider(id))) {
+      case ViewSuccess(:final data):
+        final article = data.value;
+        _check(
+          article.officialText?.isNotEmpty ?? false,
+          'Article ${article.number} has no text',
+        );
+        return article.number;
+      case ViewError(:final message):
+        throw TestFailure('the cited reader shows an error: "$message"');
+      default:
+    }
+  }
+  throw TestFailure('the cited reader did not load in 30 s');
+}
+
 int _steps(WidgetTester tester) => _ready(tester)?.session.steps.length ?? 0;
 
 bool _completed(WidgetTester tester) =>
@@ -439,15 +468,15 @@ Future<String> _rolePlayPredefined(WidgetTester tester) async {
   await _until(tester, chips);
   final label = (chips.evaluate().first.widget as AppChip).label;
   await _tapVisible(tester, chips.first);
-  await _until(
-    tester,
-    find.byType(ReaderScreen),
-    timeout: const Duration(seconds: 30),
+  final opened = await _citedArticle(tester);
+  _check(
+    label.startsWith('Article $opened '),
+    'citation "$label" opened Article $opened',
   );
   _router(tester).pop();
   await _settle(tester);
-  return 'decision ${before + 1} recorded with citation "$label", opened in the reader; '
-      'session left active for the restart run';
+  return 'decision ${before + 1} recorded with citation "$label", which opened the reader '
+      'on Article $opened with its text loaded; session left active for the restart run';
 }
 
 Future<String> _rolePlayWritten(WidgetTester tester) async {
