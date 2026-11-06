@@ -82,3 +82,19 @@ backend/data/source_documents/*
 # ---------------------------------------------------------------- misc
 node_modules/
 *.log
+
+# Local Chroma store (ADR 0017): generated vectors, never committed.
+backend/data/chroma/
+
+# Local OCR models (Tesseract): downloaded, never committed.
+backend/data/tessdata/
+
+# Isolated live-check Chroma store (real Gemini vectors of public Part III text)
+backend/data/chroma-live-eval/
+backend/data/media/
+
+# Operator-supplied source videos (large media stays out of Git)
+/docs/local-video-input/
+
+# ---------------------------------------------------------------- personal
+research_paper/

@@ -143,7 +143,9 @@ def _provenance(entry: LedgerEntry) -> str:
     )
 
 
-async def apply_reviews(session: AsyncSession, plan: ReviewPlan) -> int:
+async def apply_reviews(
+    session: AsyncSession, plan: ReviewPlan, ledger_name: str = "Part III"
+) -> int:
     """Apply every pending decision in the caller's transaction; how many were applied."""
     if plan.problems:
         raise ReviewError(plan.report())
@@ -158,7 +160,7 @@ async def apply_reviews(session: AsyncSession, plan: ReviewPlan) -> int:
                     **common,
                     reviewer_id=decision.reviewer_id,
                     action=ReviewAction.SUBMITTED,
-                    notes=f"Submitted from the Part III review ledger {entry.tag}",
+                    notes=f"Submitted from the {ledger_name} review ledger {entry.tag}",
                     created_at=entry.reviewed,
                 ),
                 ContentReview(

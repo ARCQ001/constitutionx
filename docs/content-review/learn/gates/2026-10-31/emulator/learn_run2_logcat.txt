@@ -1,0 +1,7 @@
+CX_STEP session after restart: passed: a session was already stored: no Sign in form
+CX_STEP outline: failed: hub tiles on screen: [Constitution, Schedules, Appendices]
+CX_STEP saved copy after restart: passed: "16 Articles saved on this device for offline reading." without saving again
+CX_STEP bookmark after restart: passed: article:4 still listed in Bookmarks and shown bookmarked in the reader
+CX_STEP bookmark added by this run removed again: passed: article:4 removed; bookmarks made before the run were never touched
+CX_STEP continue reading after restart: failed: Timed out waiting for Found 0 widgets with text "Continue reading": []
+CX_REPORT {"run":"restart","flows":6,"failed":2,"flutter_errors":[]}

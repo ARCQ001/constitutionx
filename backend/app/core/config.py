@@ -81,19 +81,66 @@ class Settings(BaseSettings):
     jwt_refresh_ttl_seconds: int = Field(le=2_592_000)  # REQ-SEC-003: ≤ 30 days
     identifier_hash_secret: SecretStr  # keys the REQ-OBS-003 HMAC (spec v3.2)
 
-    # --- Phase 11/12: Gemini (backend only, REQ-FE-008) -----------------
-    gemini_api_key: str | None = None
-    gemini_model: str | None = None
-    gemini_temperature: float | None = None
-    gemini_max_output_tokens: int | None = None
-    gemini_timeout_seconds: int | None = None
+    # --- Phase 11/12: Gemini (backend only, REQ-FE-008; ADR 0016) --------
+    # Keys are SecretStr: never printed, logged or echoed in a validation error.
+    gemini_api_key: SecretStr | None = None
+    #: Grounded generation (answers, summaries, scenario explanations).
+    #: Release candidate (owner approval 2026-10-19); limited 10-case evaluation in
+    #: tests/eval/model-eval-2026-10-19.json. Configurable; no automatic fallback.
+    gemini_model: str = "gemini-3.5-flash-lite"
+    #: Short structured stages: follow-up condensing, language, scenario fact extraction.
+    gemini_fast_model: str = "gemini-3.5-flash-lite"
+    gemini_temperature: float = Field(default=0.2, ge=0.0, le=0.3)  # REQ-GEN-005
+    gemini_max_output_tokens: int = Field(default=2048, ge=256, le=8192)
+    gemini_timeout_seconds: int = Field(default=20, ge=1, le=30)  # REQ-GEN-005: ≤ 30 s
+    #: Gemini 3 thinking level for generation (fast stages always use the lowest).
+    gemini_thinking_level: str = Field(default="low", pattern="^(minimal|low|medium|high)$")
 
-    # --- Phase 11: embeddings and Pinecone (REQ-RAG-006) ----------------
-    embedding_model: str | None = None
-    embedding_dim: int | None = None
-    pinecone_api_key: str | None = None
-    pinecone_index: str | None = None
-    pinecone_namespace: str | None = None
+    # --- Phase 11: embeddings and the vector store (REQ-RAG-006; ADR 0017) ---
+    embedding_model: str = "gemini-embedding-2"
+    embedding_dim: int = Field(default=768, ge=128, le=3072)  # REQ-RAG-002
+    #: Chroma (owner technology decision, ADR 0017). "local": a Chroma server on this machine
+    #: (`chroma run`), no account. "cloud": Chroma Cloud with the three CHROMA_* values below.
+    chroma_mode: str = Field(default="local", pattern="^(local|cloud)$")
+    chroma_host: str = "127.0.0.1"
+    chroma_port: int = Field(default=8001, ge=1, le=65535)
+    chroma_api_key: SecretStr | None = None
+    chroma_tenant: str | None = None
+    chroma_database: str | None = None
+    #: Collection name prefixes; the embedding model and dimension are appended, so vectors
+    #: from different models can never share a collection (REQ-RAG-002).
+    vector_collection: str = "constitutionx-authoritative"
+    vector_user_collection: str = "constitutionx-user-documents"
+
+    # --- AI kill switches and global ceilings (REQ-COST-003/004; ADR 0016) --
+    ai_teacher_enabled: bool = False
+    ai_documents_enabled: bool = False
+    scenario_ai_enabled: bool = False
+    # ADR 0018: Role Play written decisions (needs scenario_ai_enabled too). Off by default.
+    role_play_custom_decisions_enabled: bool = False
+    ai_daily_generation_ceiling: int = Field(default=500, ge=0)
+    ai_daily_embedding_ceiling: int = Field(default=5000, ge=0)
+    ai_daily_document_page_ceiling: int = Field(default=1000, ge=0)
+    #: Provider free-tier daily limits, when known (AI Studio); the lower limit applies.
+    gemini_free_daily_generation_limit: int | None = Field(default=None, ge=0)
+    gemini_free_daily_embedding_limit: int | None = Field(default=None, ge=0)
+    ai_graph_deadline_seconds: int = Field(default=45, ge=5, le=120)
+    #: User documents (§9.6 v3.5, REQ-AIT-002).
+    document_max_bytes: int = Field(default=10 * 1024 * 1024, ge=1024)
+    document_max_pages: int = Field(default=100, ge=1)
+    document_max_stored: int = Field(default=20, ge=1)
+    document_retention_days: int = Field(default=30, ge=1, le=365)
+    #: Development only: comma-separated SHA-256 hashes of the synthetic test fixtures. When
+    #: set, any other upload is refused before it is stored, so a wrongly chosen file never
+    #: reaches extraction, OCR or the AI provider. A filename is never evidence of safety.
+    document_test_allowlist: str | None = None
+
+    @property
+    def document_allowed_hashes(self) -> frozenset[str] | None:
+        if not self.document_test_allowlist:
+            return None
+        hashes = self.document_test_allowlist.split(",")
+        return frozenset(h.strip().lower() for h in hashes if h.strip())
 
     # --- Phase 8: media storage and CDN (REQ-VID-035) -------------------
     media_storage_provider: str | None = None
@@ -103,11 +150,23 @@ class Settings(BaseSettings):
     media_secret_key: str | None = None
     media_cdn_base_url: str | None = None
     media_signed_url_ttl_seconds: int | None = Field(default=None, le=900)
+    #: CDN token key (Bunny token authentication); never logged, never sent to Flutter.
+    media_signing_key: SecretStr | None = None
+    #: ``MEDIA_STORAGE_PROVIDER=local``: a directory standing in for object storage, served by
+    #: ``scripts/local_media_server.py`` standing in for the CDN. Development only.
+    media_local_root: str | None = None
+    #: Development only: serve videos whose topic is ``synthetic-fixture`` (labelled test
+    #: media, never educational content) although they are not reviewed. Default off.
+    media_dev_fixtures_enabled: bool = False
+    #: Server-verifiable progress ordering (playback-session token + sequence). Needs
+    #: migration 0012 (pending owner approval); off keeps the timestamp ordering.
+    video_progress_sessions: bool = False
 
-    # --- Phase 11/14: retrieval tuning ----------------------------------
-    retrieval_top_k: int | None = None
-    retrieval_min_score: float | None = None
-    rag_context_token_budget: int | None = None
+    # --- Phase 11/14: retrieval tuning (REQ-RAG-003) ---------------------
+    retrieval_top_k: int = Field(default=8, ge=1, le=50)
+    #: Provisional until tuned against the eval set (§36.4); cosine similarity.
+    retrieval_min_score: float = Field(default=0.55, ge=0.0, le=1.0)
+    rag_context_token_budget: int = Field(default=6000, ge=500, le=6000)
 
     # --- Phase 2: transport and limits ----------------------------------
     # Comma-separated browser origins, e.g. "https://app.example.org". Empty
@@ -198,11 +257,42 @@ class Settings(BaseSettings):
         return self
 
     @model_validator(mode="after")
+    def _ai_switches_need_their_keys(self) -> Self:
+        """REQ-COST-004: a switched-on AI feature needs its provider key and vector store."""
+        enabled = self.ai_teacher_enabled or self.ai_documents_enabled or self.scenario_ai_enabled
+        if enabled and not self.gemini_api_key:
+            raise ValueError("an enabled AI feature needs GEMINI_API_KEY")
+        cloud = (self.chroma_api_key, self.chroma_tenant, self.chroma_database)
+        if enabled and self.chroma_mode == "cloud" and not all(cloud):
+            raise ValueError(
+                "CHROMA_MODE=cloud needs CHROMA_API_KEY, CHROMA_TENANT and CHROMA_DATABASE"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _local_media_in_development_only(self) -> Self:
+        """Local media storage and unreviewed synthetic fixtures never leave development."""
+        local = self.media_storage_provider == "local" or self.media_dev_fixtures_enabled
+        if local and self.app_env is not Environment.DEVELOPMENT:
+            raise ValueError(
+                "MEDIA_STORAGE_PROVIDER=local and MEDIA_DEV_FIXTURES_ENABLED are development only"
+            )
+        if self.document_test_allowlist and self.app_env is not Environment.DEVELOPMENT:
+            raise ValueError("DOCUMENT_TEST_ALLOWLIST is development only")
+        if self.media_storage_provider == "local" and not self.media_local_root:
+            raise ValueError("MEDIA_STORAGE_PROVIDER=local needs MEDIA_LOCAL_ROOT")
+        return self
+
+    @model_validator(mode="after")
     def _rate_limiting_outside_development(self) -> Self:
         """ADR 0011, D3: rate limiting can be switched off in development only."""
         if not self.rate_limit_enabled and self.app_env is not Environment.DEVELOPMENT:
             raise ValueError("RATE_LIMIT_ENABLED must be true outside development")
         return self
+
+    def collection_name(self, prefix: str) -> str:
+        """``<prefix>-<model>-<dim>``: one embedding space per collection (REQ-RAG-002)."""
+        return f"{prefix}-{self.embedding_model}-{self.embedding_dim}"
 
     @property
     def is_production(self) -> bool:

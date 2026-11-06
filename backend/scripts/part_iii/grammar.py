@@ -91,16 +91,19 @@ def text_problems(text: str) -> list[str]:
     return problems
 
 
-def record_problems(record: Mapping[str, object]) -> list[str]:
-    """Problems with one extracted Part III record."""
+def record_problems(
+    record: Mapping[str, object], part: str = "III", chapter: str | None = None
+) -> list[str]:
+    """Problems with one extracted record: Part III by default (Part V, Chapter I passes its
+    own ``part`` and ``chapter``)."""
     problems: list[str] = []
     if set(record) != RECORD_FIELDS:
         return [f"fields {sorted(record)} are not {sorted(RECORD_FIELDS)}"]
     number, title, text = record["number"], record["title"], record["official_text"]
     if not isinstance(number, str) or not _NUMBER.match(number):
         problems.append("number is not an Article number")
-    if record["part"] != "III" or record["chapter"] is not None:
-        problems.append("part must be 'III' and chapter null")
+    if record["part"] != part or record["chapter"] != chapter:
+        problems.append(f"part must be {part!r} and chapter {chapter!r}")
     if not isinstance(title, str) or not title or title != title.strip():
         problems.append("title is empty or padded")
     if not isinstance(text, str):

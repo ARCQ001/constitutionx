@@ -1,13 +1,17 @@
-"""Quiz JSONB — §11: ``QuestionOptions`` and ``CorrectAnswer``.
+"""Quiz JSONB — §11: ``QuestionOptions``, ``CorrectAnswer`` and ``GivenAnswer``.
 
-``answer.given_answer`` has no §11 model and deliberately none is defined here:
-the specification does not say that a given answer has the shape of a correct
-answer, so reusing ``CorrectAnswer`` would invent a contract (ADR 0010, C3).
+``GivenAnswer`` is the contract spec v3.4 gives ``answer.given_answer`` (ADR 0014,
+resolving ADR 0010 C3 for the supported types): ``{"option_ids": [...]}`` for an option
+question, ``{"boolean": b}`` for ``true_false``. It is a model of its own, not
+``CorrectAnswer``: a given answer never has the ``pairs`` shape, because no matching
+type is gradable yet. Stored option ids are canonical: unique and sorted.
 """
 
 from __future__ import annotations
 
-from pydantic import ConfigDict, RootModel
+from typing import Self
+
+from pydantic import ConfigDict, RootModel, model_validator
 
 from app.schemas.jsonb.base import JsonbModel
 
@@ -38,6 +42,24 @@ class PairsAnswer(JsonbModel):
 
 class BooleanAnswer(JsonbModel):
     boolean: bool
+
+
+class GivenOptionIds(JsonbModel):
+    """Options chosen for an option question: at least one, unique, sorted."""
+
+    option_ids: list[str]
+
+    @model_validator(mode="after")
+    def _canonical(self) -> Self:
+        if not self.option_ids or self.option_ids != sorted(set(self.option_ids)):
+            raise ValueError("option_ids must be non-empty, unique and sorted")
+        return self
+
+
+class GivenAnswer(RootModel[GivenOptionIds | BooleanAnswer]):
+    """``answer.given_answer`` — the choice a user submitted (spec v3.4, §11)."""
+
+    model_config = ConfigDict(strict=True, frozen=True)
 
 
 class CorrectAnswer(RootModel[OptionIdsAnswer | PairsAnswer | BooleanAnswer]):

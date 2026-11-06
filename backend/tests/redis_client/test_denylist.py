@@ -19,7 +19,7 @@ import pytest
 from pydantic import SecretStr
 from redis import Redis as SyncRedis
 
-from app.core.denylist import AccessTokenDenylist
+from app.core.denylist import CLOCK_SKEW_SECONDS, AccessTokenDenylist
 from app.core.errors import AppError, ErrorCode
 from app.core.redis import RedisClient
 from app.core.tokens import TokenClaims, TokenType
@@ -217,10 +217,108 @@ async def test_refresh_claims_are_refused_before_any_redis_call(
         await denylist.is_revoked(refresh)
 
 
-def test_the_denylist_exposes_only_revoke_and_is_revoked() -> None:
+def test_the_denylist_exposes_only_its_three_operations() -> None:
     public = {name for name in vars(AccessTokenDenylist) if not name.startswith("_")}
 
-    assert public == {"revoke", "is_revoked"}
+    assert public == {"revoke", "revoke_before_session", "is_revoked"}
+
+
+def _access(user: uuid.UUID, iat: int) -> TokenClaims:
+    return TokenClaims(
+        sub=user, jti=uuid.uuid4(), iat=iat, exp=iat + ACCESS_TTL_S, type=TokenType.ACCESS
+    )
+
+
+async def test_a_session_boundary_ends_same_second_old_tokens_but_not_its_own(
+    owned_redis: SecretStr, denylist_for: DenylistFactory
+) -> None:
+    """§47.1: whole-second iat means an old token can share the new session's
+    second; only the new session's own token survives it."""
+    denylist = denylist_for(owned_redis)
+    user = uuid.uuid4()
+    first = _access(user, NOW_S)
+    same_second_old, earlier, later = (
+        _access(user, NOW_S),
+        _access(user, NOW_S - 1),
+        _access(user, NOW_S + 1),
+    )
+
+    await denylist.revoke_before_session(user, first, first.iat)
+
+    assert not await denylist.is_revoked(first)
+    assert await denylist.is_revoked(same_second_old)
+    assert await denylist.is_revoked(earlier)
+    assert not await denylist.is_revoked(later)
+    assert not await denylist.is_revoked(_access(uuid.uuid4(), NOW_S - 1))
+    assert _stored_keys(owned_redis) == {f"cx:deny-before:{user}"}
+    with _inspect(owned_redis) as redis:
+        key = f"cx:deny-before:{user}"
+        assert redis.get(key) == f"{NOW_S}:{first.jti}".encode()
+        # Past the latest covered expiry by a second and the skew allowance.
+        keep = (ACCESS_TTL_S + 1 + CLOCK_SKEW_SECONDS) * 1000
+        assert keep - 5_000 < int(redis.pttl(key)) <= keep
+
+
+async def test_a_boundary_through_a_later_stamp_covers_a_skewed_old_token(
+    owned_redis: SecretStr, denylist_for: DenylistFactory
+) -> None:
+    """An old session stamped later than the new one, by another instance's clock,
+    is covered up to its refresh row's issue time; the new token still works."""
+    denylist = denylist_for(owned_redis)
+    user = uuid.uuid4()
+    first, skewed_old = _access(user, NOW_S), _access(user, NOW_S + 3)
+
+    await denylist.revoke_before_session(user, first, NOW_S + 3)
+
+    assert await denylist.is_revoked(skewed_old)
+    assert not await denylist.is_revoked(first)
+    assert not await denylist.is_revoked(_access(user, NOW_S + 4))
+    with _inspect(owned_redis) as redis:
+        key = f"cx:deny-before:{user}"
+        assert redis.get(key) == f"{NOW_S + 3}:{first.jti}".encode()
+        keep = (3 + ACCESS_TTL_S + 1 + CLOCK_SKEW_SECONDS) * 1000
+        assert keep - 5_000 < int(redis.pttl(key)) <= keep
+
+
+async def test_the_boundary_script_never_shortens_a_boundary_s_expiry(
+    owned_redis: SecretStr, denylist_for: DenylistFactory
+) -> None:
+    """A refused earlier write leaves the expiry alone, and an equal-second write
+    keeps the longer of its keep and what is left."""
+    denylist = denylist_for(owned_redis)
+    user = uuid.uuid4()
+    key = f"cx:deny-before:{user}"
+    first = _access(user, NOW_S)
+    await denylist.revoke_before_session(user, first, NOW_S + 30)
+    with _inspect(owned_redis) as redis:
+        long_left = int(redis.pttl(key))
+
+    earlier = _access(user, NOW_S - 50)  # refused: an earlier second
+    await denylist.revoke_before_session(user, earlier, NOW_S - 50)
+    same = _access(user, NOW_S + 30)  # equal second, a much shorter keep of its own
+    await denylist.revoke_before_session(user, same, NOW_S + 30)
+
+    with _inspect(owned_redis) as redis:
+        assert redis.get(key) == f"{NOW_S + 30}:{same.jti}".encode()
+        assert int(redis.pttl(key)) > long_left - 5_000  # not shortened
+    assert await denylist.is_revoked(first)  # only the latest restoration's is kept
+    assert not await denylist.is_revoked(same)
+
+
+async def test_the_boundary_script_never_moves_a_boundary_backwards(
+    owned_redis: SecretStr, denylist_for: DenylistFactory
+) -> None:
+    denylist = denylist_for(owned_redis)
+    user = uuid.uuid4()
+    later, earlier = _access(user, NOW_S + 10), _access(user, NOW_S)
+
+    await denylist.revoke_before_session(user, later, later.iat)
+    await denylist.revoke_before_session(user, earlier, earlier.iat)  # a delayed, older write
+
+    with _inspect(owned_redis) as redis:
+        assert redis.get(f"cx:deny-before:{user}") == f"{NOW_S + 10}:{later.jti}".encode()
+    assert await denylist.is_revoked(earlier)
+    assert not await denylist.is_revoked(later)
 
 
 # ----------------------------------------------------- failing closed (B12)

@@ -1,0 +1,192 @@
+# SUPERSEDED (2026-10-18): the approved items are in docs/purpose.md v3.5; kept for history only.
+--- a/docs/purpose.md (approved, 063e0ed2)
++++ b/docs/purpose.md (proposed v3.5)
+@@ -1,9 +1,9 @@
+ # CONSTITUTIONX — MASTER ENGINEERING SPECIFICATION
+ 
+ **Document ID:** CX-SPEC
+-**Version:** 3.4
++**Version:** 3.5
+ **Status:** NORMATIVE — binding on all contributors and AI coding agents
+-**Supersedes:** v3.3
++**Supersedes:** v3.4
+ **Ship target:** Closed testing live on Google Play by 30 September 2026 (§52)
+ **Project type:** Greenfield. Built from scratch. No legacy code reused.
+ **Stack (frozen):** Flutter/Dart · Riverpod · GoRouter · Dio · Freezed · Drift · Python/FastAPI ·
+@@ -69,6 +69,16 @@
+ | Quiz attempt history | score only; `given_answer` without a contract | **§10.7 `quiz_version`, answer snapshots; §11 `GivenAnswer`; REQ-QZ-006 replays from the attempt alone** |
+ | XP values | "live in `xp_table.py`" | **REQ-XP-010 the decided values; repeat cap per rolling 24 hours of server time** |
+ 
++**v3.4 → v3.5** (ADR 0016; owner instruction of 2026-10-17 adding AI Teacher with user PDFs and LangGraph)
++
++| Area | v3.4 | v3.5 |
++|---|---|---|
++| AI orchestration | unspecified | **§8.2 LangGraph, backend only, inside `app/ai/`; every RAG workflow (AI Teacher, documents, Scenario Engine retrieval) is a bounded graph** |
++| User documents | out of scope ("not a PDF reader") | **REQ-PRD-002a: a user's own PDF MAY be explained and summarised as a *user source*, never authoritative** |
++| PDF extraction | scripts only | **`pdfminer.six` also in `app/workers/user_documents/`, for user documents only (REQ-ING-009)** |
++| AI Teacher surface | 2 endpoints, no tables | **§9.7 threads, documents, reports; §10.8 tables; §16.3 user-document citation; §9.6 document limits** |
++| Deletion | AI data not listed | **REQ-ACC-004 adds threads, messages, documents, their chunks and vectors, reports** |
++
+ **Module registry is still frozen at 20 (§4).** Video is a content type within Visual Learning, not a new
+ module. Recommendation is a capability of Progress + Analytics, not a new module.
+ 
+@@ -146,6 +156,10 @@
+ **REQ-PRD-001.** The differentiator is the combination of source-grounded constitutional knowledge +
+ visual and video learning + AI teacher + RAG + real-life scenarios + role-play simulation + quizzes +
+ gamification + analytics. Scope is reduced by shipping each module **narrower**, never by deleting one.
++
++**REQ-PRD-002a (v3.5).** The AI Teacher MAY explain and summarise a PDF the user uploads. Such a
++document is a **user source**: it is never authoritative, never written to content tables, never cited as
++law, and is labelled "Your document — not verified law" wherever it is shown or cited (§16.3).
+ 
+ **REQ-PRD-002.** Not a generic chatbot, not a PDF reader, not a quiz app, not a search engine, not a legal
+ service. AI explains; retrieved authoritative sources are the authority.
+@@ -365,7 +379,8 @@
+ | Media delivery | CDN with signed URLs |
+ | Background jobs | Worker process consuming a Redis-backed queue |
+ | Source control / CI | GitHub + GitHub Actions |
+-| PDF text extraction | `pdfminer.six`, in `backend/scripts/` only; never imported by `app/` (REQ-ING-008) |
++| PDF text extraction | `pdfminer.six`, in `backend/scripts/` for authoritative content (REQ-ING-008), and in `app/workers/user_documents/` for user documents only (REQ-ING-009, v3.5); nowhere else in `app/` |
++| AI workflow orchestration (v3.5) | LangGraph, backend only, inside `app/ai/`; graph nodes call `app/ai/client.py` and `app/ai/retrieval.py` only |
+ 
+ **REQ-TECH-004.** Firebase, or any second backend, MUST NOT be introduced for data, auth or storage.
+ PostgreSQL is the system of record. **Firebase Cloud Messaging MAY be used solely as push-notification
+@@ -406,6 +421,9 @@
+ | 429 | `RATE_LIMITED` | Includes `Retry-After` |
+ | 500 | `INTERNAL_ERROR` | Logged with request_id, generic message |
+ | 503 | `UPSTREAM_UNAVAILABLE` | DB / Redis / Chroma / Gemini / storage down |
++| 422 | `AI_INSUFFICIENT_EVIDENCE` (v3.5) | No source above threshold; refusal, model not called or refused |
++| 502 | `AI_CITATION_VALIDATION_FAILED` (v3.5) | Second citation-validation failure (§16.2 step 8) |
++| 504 | `AI_UPSTREAM_TIMEOUT` (v3.5) | A provider call or the whole graph exceeded its deadline |
+ 
+ **REQ-API-005.** AI and media failures MUST use dedicated codes and MUST NOT be masked as success:
+ `AI_INSUFFICIENT_EVIDENCE`, `AI_CITATION_VALIDATION_FAILED`, `AI_UPSTREAM_TIMEOUT`, `AI_UNSAFE_REQUEST`,
+@@ -448,6 +466,7 @@
+ | `POST /auth/register` | 3/hour | IP |
+ | `POST /auth/refresh` | 30/hour | user |
+ | AI Teacher | 20/hour, 200/day | user |
++| AI Teacher documents (v3.5) | 5 uploads/day; ≤ 10 MB and ≤ 100 pages each; ≤ 20 stored per user | user |
+ | Scenario Engine | 15/hour | user |
+ | Role-play decisions | 60/hour | user |
+ | Semantic search | 60/hour | user |
+@@ -473,6 +492,10 @@
+              PUT  /videos/{id}/progress              ← idempotent watch progress
+ search       GET  /search?q=&type=                   POST /search/semantic
+ ai-teacher   POST /ai-teacher/messages               GET  /ai-teacher/threads/{id}
++             GET  /ai-teacher/threads                DELETE /ai-teacher/threads/{id}        ← v3.5
++             POST /ai-teacher/documents?filename=  (body: application/pdf, streamed, size-capped)
++             GET  /ai-teacher/documents /ai-teacher/documents/{id}
++             DELETE /ai-teacher/documents/{id}       POST /ai-teacher/messages/{id}/report  ← v3.5
+ scenario     POST /scenarios/analyze                 GET  /scenarios /scenarios/{id}
+ role-play    GET  /role-play/roles /role-play/scenarios /role-play/sessions/{id}
+              POST /role-play/sessions /role-play/sessions/{id}/decisions
+@@ -742,6 +765,41 @@
+ 
+ ---
+ 
++### 10.8 AI Teacher (v3.5, ADR 0016)
++
++```
++ai_thread(id, user_id FK CASCADE, title TEXT NULL, created_at, updated_at)
++ai_message(id, thread_id FK CASCADE, user_id FK CASCADE, role ENUM(user, assistant),
++      content TEXT, outcome ENUM(answered, insufficient_evidence, clarification, failed) NULL,
++      answer JSONB NULL → AiAnswer, prompt_version TEXT NULL, model TEXT NULL, request_id TEXT NULL,
++      retrieved_chunk_ids JSONB NULL → ChunkIdList, tokens_in INT NULL, tokens_out INT NULL,
++      latency_ms INT NULL, created_at)
++user_document(id, user_id FK CASCADE, filename TEXT, sha256 TEXT (64 hex), byte_size INT,
++      page_count INT NULL, status ENUM(uploaded, processing, ready, failed), failure_reason TEXT NULL,
++      text_pages INT NULL, scanned_pages INT NULL, chunk_count INT NULL, retain_until TIMESTAMPTZ,
++      created_at, updated_at) UNIQUE (user_id, sha256)
++user_document_page(id, document_id FK CASCADE, page_number INT, text_status ENUM(text, scanned, empty),
++      char_count INT) UNIQUE (document_id, page_number)
++user_document_chunk(id, chunk_id TEXT UNIQUE, document_id FK CASCADE, user_id FK CASCADE,
++      chunk_index INT, page_from INT, page_to INT, text TEXT, token_count INT)
++ai_report(id, user_id FK CASCADE, message_id FK ai_message CASCADE, reason TEXT, request_id TEXT NULL,
++      prompt_version TEXT NULL, chunk_ids JSONB NULL → ChunkIdList, created_at)
++```
++
++**REQ-AIT-001.** Every AI Teacher row is the user's data: it is read only by its owner (another owner's id is
++404), purged with the account (REQ-ACC-004) and exported (REQ-ACC-008, without PDF bytes or chunk text).
++**REQ-AIT-002.** A user document's bytes are never stored in PostgreSQL (REQ-VID-002 holds everywhere):
++they are staged in Redis under a key that expires after one hour, read once by the worker and deleted as
++soon as processing ends; an upload not processed within the hour ends `failed`. Its pages, chunks and
++vectors are kept until the user deletes the document or `retain_until` (30 days after upload) passes; the
++worker then deletes rows and vectors. Deleting a thread deletes its messages and reports.
++**REQ-AIT-003.** A scanned or empty page is reported as such ("This page is an image; its text could not be
++read"); no OCR is run (ADR 0016 C4). An encrypted, malformed or over-limit file ends `failed` with its
++reason. Document text is untrusted data (§33), handled exactly as retrieved context.
++**REQ-AIT-004.** User-document vectors live in their own Chroma collection, filtered on `user_id` and
++`document_id` on every query, and every returned chunk is re-checked against `user_document_chunk` for the
++caller before use. A chunk the database does not attribute to the caller is dropped.
++
+ ## 11. JSONB SCHEMA CONTRACTS (REQ-JSN-001)
+ 
+ **No free-form JSONB.** Every JSONB column has a named Pydantic model in `backend/app/schemas/jsonb/`,
+@@ -754,6 +812,8 @@
+ | `institution.powers` / `role.powers` | `PowerList` | `{"items": [{"title","description","article_refs":["str"],"citation_chunk_id"}]}` |
+ | `institution.functions` | `FunctionList` | same shape as `PowerList` |
+ | `institution.limitations` / `role.limitations` | `LimitationList` | same shape as `PowerList` |
++| `ai_message.answer` (v3.5) | `AiAnswer` | the §15 answer as served: `answer`, `claims`, `citations`, `document_citations`, `confidence`, `follow_up_questions`, `language` |
++| `ai_message.retrieved_chunk_ids` / `ai_report.chunk_ids` (v3.5) | `ChunkIdList` | `{"chunk_ids": ["str"]}` |
+ | `achievement.criteria` | `AchievementCriteria` | `{"type":"count\|streak\|accuracy\|completion","metric":"str","threshold":int,"scope":"str\|null"}` |
+ | `visual_node.position` | `NodePosition` | `{"x":float,"y":float,"layer":int\|null}` |
+ | `scenario_rule.condition` | `RuleCondition` | `{"all":[Predicate],"any":[Predicate]}`; `Predicate = {"fact":"str","op":"eq\|in\|gte\|lte\|exists","value":any}` |
+@@ -823,7 +883,8 @@
+ 
+ | ID | Rule |
+ |---|---|
+-| REQ-ING-002 | Ingestion lives in `backend/scripts/`, never in application code. No pasting constitutional text into source files. |
++| REQ-ING-002 | Ingestion of authoritative and derived content lives in `backend/scripts/`, never in application code. No pasting constitutional text into source files. (v3.5: user documents are processed by the worker, REQ-ING-009.) |
++| REQ-ING-009 (v3.5) | User documents are processed only by `app/workers/user_documents/`: validated (type, size, pages, encryption), extracted per page, chunked within page metadata, embedded and upserted to the user-document collection (REQ-AIT-004). They never touch the authoritative collection. |
+ | REQ-ING-003 | Deterministic: same input + same manifest params → identical `chunk_id`s. `chunk_id = sha256(document\|version\|structural_path\|chunk_index)[:32]`. |
+ | REQ-ING-004 | Chunk on structure first (Part → Article → Clause), then size: 500–900 tokens, 10–15% overlap, never splitting mid-clause. Values recorded in `manifest.json`; changing them requires a re-index. |
+ | REQ-ING-005 | Idempotent and resumable. `--dry-run` supported. Writes a verification report: documents, chunks, token stats, embeddings, failures, checksums. |
+@@ -893,6 +954,11 @@
+   "insufficient_evidence": false,
+   "follow_up_questions": ["string"] }
+ ```
++
++**v3.5 additions** (ADR 0016): `document_citations: [DocumentCitation]` (§16.3), kept apart from
++`citations`; `needs_clarification: bool` and `clarifying_question: string|null` — a clarification makes
++zero constitutional claims; `language: "en|hi|hinglish"`, the language the answer is written in.
++Constitutional text quoted in an answer stays verbatim in the source's language.
+ 
+ ---
+ 
+@@ -921,6 +987,19 @@
+ 8. On ANY failure → do not serve. Retry once with stricter grounding.
+    Second failure → AI_CITATION_VALIDATION_FAILED, logged with request_id.
+ ```
++
++### 16.3 User-document citation (v3.5, ADR 0016)
++
++```json
++{ "citation_id": "uuid", "source_kind": "user_document", "document_id": "uuid",
++  "filename": "string", "chunk_id": "string", "page_from": "int", "page_to": "int" }
++```
++
++A claim grounded in a user document cites a `DocumentCitation`; it is never an authoritative `Citation`.
++Validation for it: step 1 and 2 of §16.2 as for any chunk; step 3 resolves the chunk to the **caller's own**
++`user_document_chunk`, and its pages to that chunk's range. Steps 4–5 (Articles) and 6 (cases) apply to
++claims citing authoritative chunks: an Article named only by a user document is shown as what the
++document says, never as law. The UI labels every document citation "Your document — not verified law".
+ 
+ **REQ-CIT-003.** Failures increment `ai_citation_validation_failed_total`. A rising rate is an incident.
+ **REQ-CIT-004.** The UI MUST display citations with the answer. An AI answer without visible sources MUST NOT render.
+@@ -1465,6 +1544,7 @@
+ | `UPSTREAM_UNAVAILABLE` | "The learning service is temporarily unavailable. Please try again shortly." |
+ | `AI_INSUFFICIENT_EVIDENCE` | "I couldn't find enough source material to answer that reliably." |
+ | `AI_CITATION_VALIDATION_FAILED` | "I couldn't verify sources for that answer, so I'm not showing it." |
++| `AI_UPSTREAM_TIMEOUT` (v3.5) | "The AI Teacher took too long to answer. Please try again." |
+ | `RATE_LIMITED` | "You've made a lot of requests. Please wait a moment and try again." |
+ | `CONFLICT_INVALID_TRANSITION` | "That option isn't available at this step." |
+ | `AUTH_SESSION_EXPIRED` | "Your session expired. Please sign in again." |
+@@ -2062,7 +2142,7 @@
+ |---|---|
+ | REQ-ACC-002 | `DELETE /auth/me` MUST exist and be reachable from Profile in at most two taps, with a clear confirmation naming what is deleted. |
+ | REQ-ACC-003 | A **publicly accessible web URL** for requesting account deletion MUST exist and be listed in the Play Console data-safety form. Deletion MUST NOT require emailing the team. |
+-| REQ-ACC-004 | Purge MUST remove: user row, refresh tokens, device tokens, progress, XP events, achievements, bookmarks, quiz attempts and answers, scenario sessions, role-play sessions and steps, video progress, notification preferences, and analytics rows keyed to the user. |
++| REQ-ACC-004 | Purge MUST remove: user row, refresh tokens, device tokens, progress, XP events, achievements, bookmarks, quiz attempts and answers, scenario sessions, role-play sessions and steps, video progress, notification preferences, and analytics rows keyed to the user; and (v3.5) AI Teacher threads, messages and reports, user documents with their pages, chunks and stored bytes, and their vectors in Chroma. |
+ | REQ-ACC-005 | Purge MUST NOT remove authoritative or derived **content** (Articles, videos, rules). Content is not user data. |
+ | REQ-ACC-006 | Aggregate analytics MAY be retained only if it cannot be re-linked to the deleted user. |
+ | REQ-ACC-007 | A test MUST assert that after purge, no table contains that `user_id`. |

@@ -1,0 +1,432 @@
+{
+ "served": 54,
+ "roles": [
+  "Attorney-General for India",
+  "Chairperson of a Municipality (illustrative)",
+  "Chief Election Commissioner",
+  "Chief Justice of a High Court",
+  "Chief Minister of a State",
+  "Comptroller and Auditor-General of India",
+  "Governor of a State",
+  "Head of a village council (illustrative)",
+  "Officer in charge of a police station (illustrative)",
+  "President of India",
+  "Prime Minister",
+  "Sarpanch of a Gram Panchayat (illustrative)",
+  "Speaker of the Lok Sabha"
+ ],
+ "scenarios": {
+  "Advising the Government": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Courts, advice and private work": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Taking and holding the office": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "The Attorney-General in Parliament": {
+   "role": "Attorney-General for India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "After the count": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Pressure on the Commission": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "What the Commission runs": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Who goes on the roll": {
+   "role": "Chief Election Commissioner",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Answering to the Assembly together": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Choosing your Ministers": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "How large can the Council be?": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Keeping the Governor informed": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Turning policy into law": {
+   "role": "Chief Minister of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Auditing a State": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "First months in office": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3,
+   "outcome_statuses": [
+    "permitted"
+   ]
+  },
+  "Protecting the auditor": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "The auditor's mandate": {
+   "role": "Comptroller and Auditor-General of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4,
+   "outcome_statuses": [
+    "conditional",
+    "permitted",
+    "prohibited"
+   ]
+  },
+  "Property tax, entrusted functions, the Municipal Fund and audit": {
+   "role": "Chairperson of a Municipality (illustrative)",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "An absence, a judicial transfer and defiance of an order": {
+   "role": "Chief Justice of a High Court",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A dissolution order and what follows": {
+   "role": "Chairperson of a Municipality (illustrative)",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Wards Committees in a growing city": {
+   "role": "Chairperson of a Municipality (illustrative)",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Appointing a Registrar, staff rules and the Court's budget": {
+   "role": "Chief Justice of a High Court",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Nominated experts, the Chairperson's election and reserved seats": {
+   "role": "Chairperson of a Municipality (illustrative)",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A State Ordinance": {
+   "role": "Governor of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Forming a State Government": {
+   "role": "Governor of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "An arrest at the station": {
+   "role": "Officer in charge of a police station (illustrative)",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Bills on the President's desk": {
+   "role": "President of India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Three petitions for pardon": {
+   "role": "President of India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Advising a Proclamation of Emergency": {
+   "role": "Prime Minister",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "First weeks as Prime Minister": {
+   "role": "Prime Minister",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A road toll, a delayed grant and an audit": {
+   "role": "Sarpanch of a Gram Panchayat (illustrative)",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A motion to remove the Speaker": {
+   "role": "Speaker of the Lok Sabha",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Holding and leaving the chair": {
+   "role": "Speaker of the Lok Sabha",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Writ petitions, an ex parte stay and rules for subordinate courts": {
+   "role": "Chief Justice of a High Court",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Advice or discretion?": {
+   "role": "Governor of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "State Bills on the Governor's desk": {
+   "role": "Governor of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A Proclamation of Emergency": {
+   "role": "President of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Calling and closing Parliament": {
+   "role": "President of India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A disqualified member and a Minister's post": {
+   "role": "Prime Minister",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "An urgent measure while Parliament is in recess": {
+   "role": "Prime Minister",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Sessions, prorogation and dissolution: advising the President": {
+   "role": "Prime Minister",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Reserved seats, a reserved office and a new demand": {
+   "role": "Sarpanch of a Gram Panchayat (illustrative)",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A tied division": {
+   "role": "Speaker of the Lok Sabha",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Is it a Money Bill?": {
+   "role": "Speaker of the Lok Sabha",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "A State Government in crisis": {
+   "role": "Governor of a State",
+   "decisions": 1,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Calling and closing the State Legislature": {
+   "role": "Governor of a State",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Water from the village well": {
+   "role": "Head of a village council (illustrative)",
+   "decisions": 2,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 2
+  },
+  "An Ordinance between sessions": {
+   "role": "President of India",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  },
+  "Forming a new Union Government": {
+   "role": "President of India",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A Governor's report and President's Rule": {
+   "role": "Prime Minister",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Business rules, orders and a Minister in the other House": {
+   "role": "Prime Minister",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "A Panchayat's term, an amended law and a dissolution": {
+   "role": "Sarpanch of a Gram Panchayat (illustrative)",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "The Gram Sabha, a village plan and a disputed seat": {
+   "role": "Sarpanch of a Gram Panchayat (illustrative)",
+   "decisions": 3,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 3
+  },
+  "Deadlock between the Houses": {
+   "role": "Speaker of the Lok Sabha",
+   "decisions": 4,
+   "status": "completed",
+   "summary": true,
+   "steps_with_citations": 4
+  }
+ }
+}

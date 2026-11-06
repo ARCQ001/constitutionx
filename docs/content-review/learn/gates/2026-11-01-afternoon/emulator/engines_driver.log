@@ -1,0 +1,23 @@
+install: ['Success']
+CX_STEP sign_in: passed: a session was already stored: no Sign in form
+CX_STEP scenario_list: failed: Timed out waiting for Found 0 widgets with text containing  available: []
+CX_STEP scenario_article_22: passed: analysed in 5.8s; citations {Article 22 · v2026-05-01}; Article 22 shown 6 times; citation "Article 22 · v2026-05-01" opened the reader on Article 22 with its text loaded; second tap ignored while busy
+CX_STEP scenario_pm_missing_facts: passed: options marked "Not decided yet: more information needed" after 3.4s; the missing facts are asked for
+CX_ACTION go_offline
+CX_ACTION go_online
+CX_STEP scenario_offline_retry: passed: unreachable backend showed "You're offline. Connect to the internet and try again."; the retry analysed the situation
+CX_STEP scenario_new_family_money_bill: passed: analysed in 3.5s; "Prohibited" shown 1 times; citation "Article 109 · v2026-05-01" opened the reader on Article 109 with its text loaded
+CX_STEP role_play_list: failed: Timed out waiting for Found 0 widgets with text containing  available: []
+CX_STEP role_profiles: passed: Prime Minister profile shown with powers
+CX_STEP role_play_predefined: passed: decision 1 recorded with citation "Article 22 · v2026-05-01", which opened the reader on Article 22 with its text loaded; session left active for the restart run
+CX_STEP role_play_written: failed: Timed out waiting for Found 0 widgets with widget matching predicate: []
+CX_STEP role_play_pm_summary: passed: started at step 1, completed after 4 steps; summary shown (points true, learned true); XP awarded by the last decision: 0
+CX_STEP role_play_new_role_president: passed: started at step 0, completed after 3 steps; summary shown (points true, learned true); XP awarded by the last decision: 0
+CX_STEP role_play_new_role_sarpanch: passed: started at step 0, completed after 3 steps; summary shown (points true, learned true); XP awarded by the last decision: 0
+CX_REPORT {"run":"first","flows":13,"failed":3,"flutter_errors":[]}
+run 1: report received after 462s
+sign-in file left behind and removed: True
+CX_STEP sign_in: passed: a session was already stored: no Sign in form
+CX_STEP role_play_resume_summary: passed: started at step 1, completed after 3 steps; summary shown (points true, learned true); XP awarded by the last decision: 0
+CX_REPORT {"run":"restart","flows":2,"failed":0,"flutter_errors":[]}
+run 2: report received after 45s

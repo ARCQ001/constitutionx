@@ -9,6 +9,7 @@ is Phase 4; this proves the schema it will rely on.
 from __future__ import annotations
 
 import uuid
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import delete, func, select, update
@@ -17,14 +18,26 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from app.db.models import Base
+from app.db.models.ai_teacher import (
+    AiMessage,
+    AiMessageRole,
+    AiReport,
+    AiThread,
+    PageTextStatus,
+    UserDocument,
+    UserDocumentChunk,
+    UserDocumentPage,
+    UserDocumentStatus,
+)
 from app.db.models.content import Article, ContentReview, ContentSource
-from app.db.models.enums import ContentType, ProgressStatus, ReviewAction
+from app.db.models.enums import ContentType, IdempotencyEndpoint, ProgressStatus, ReviewAction
 from app.db.models.identity import (
     Achievement,
     Bookmark,
     DeviceToken,
     ProgressItem,
     RefreshToken,
+    RequestIdempotency,
     User,
     UserAchievement,
     UserProgress,
@@ -97,6 +110,59 @@ async def _user_with_everything(session: AsyncSession) -> User:
         session, QuizAttempt(user_id=uid, quiz_id=quiz.id, idempotency_key="k")
     )
     await factories.add(session, Answer(attempt_id=attempt.id, question_id=question.id))
+    await factories.add(
+        session,
+        RequestIdempotency(  # spec v3.4 (migration 0008): the attempt's durable record
+            user_id=uid,
+            endpoint=IdempotencyEndpoint.QUIZ_ATTEMPTS,
+            idempotency_key="fixture-key-0001",
+            payload_fingerprint="0" * 64,
+            content_type=ContentType.QUIZ,
+            content_id=quiz.id,
+            quiz_attempt_id=attempt.id,
+            xp_awarded=0,
+            xp_total=0,
+            streak_days=0,
+        ),
+    )
+    # §10.8 (spec v3.5, migration 0010): conversations, a document with a page and a chunk,
+    # and a report.
+    thread = await factories.add(session, AiThread(user_id=uid, title="Fixture thread"))
+    message = await factories.add(
+        session,
+        AiMessage(thread_id=thread.id, user_id=uid, role=AiMessageRole.ASSISTANT, content="x"),
+    )
+    await factories.add(session, AiReport(user_id=uid, message_id=message.id, reason="x"))
+    document = await factories.add(
+        session,
+        UserDocument(
+            user_id=uid,
+            filename="fixture.pdf",
+            sha256="0" * 64,
+            byte_size=1,
+            status=UserDocumentStatus.READY,
+            retain_until=datetime(2026, 11, 16, tzinfo=UTC),
+        ),
+    )
+    await factories.add(
+        session,
+        UserDocumentPage(
+            document_id=document.id, page_number=1, text_status=PageTextStatus.TEXT, char_count=1
+        ),
+    )
+    await factories.add(
+        session,
+        UserDocumentChunk(
+            chunk_id=factories.unique("chunk"),
+            document_id=document.id,
+            user_id=uid,
+            chunk_index=0,
+            page_from=1,
+            page_to=1,
+            text="x",
+            token_count=1,
+        ),
+    )
     return user
 
 
@@ -104,7 +170,13 @@ async def test_deleting_a_user_removes_every_row_keyed_to_them(session: AsyncSes
     """REQ-ACC-004 / REQ-ACC-007: after deletion no table holds that user_id."""
     user = await _user_with_everything(session)
     user_tables = [table for table in Base.metadata.sorted_tables if "user_id" in table.columns]
-    assert len(user_tables) == 11
+    # §10's 11, request_idempotency (v3.4, 0008) and §10.8's five user-keyed tables (v3.5, 0010)
+    assert len(user_tables) == 17
+    for user_table in user_tables:  # the fixture really wrote a row to every one of them
+        present = await session.execute(
+            select(func.count()).select_from(user_table).where(user_table.c.user_id == user.id)
+        )
+        assert present.scalar_one() >= 1, user_table.name
 
     await session.execute(delete(User).where(User.id == user.id))
 
@@ -115,6 +187,7 @@ async def test_deleting_a_user_removes_every_row_keyed_to_them(session: AsyncSes
         assert remaining.scalar_one() == 0, user_table.name
     assert await _count(session, RolePlayStep) == 0  # via role_play_session
     assert await _count(session, Answer) == 0  # via quiz_attempt
+    assert await _count(session, UserDocumentPage) == 0  # via user_document
 
 
 async def test_deleting_a_user_leaves_content_alone(session: AsyncSession) -> None:

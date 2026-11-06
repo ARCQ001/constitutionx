@@ -2,8 +2,10 @@
 
 ``quiz.difficulty`` and ``question.difficulty`` are ``TEXT NULL``: §10 gives
 them no type and the specification no vocabulary (ADR 0010, C4).
-``answer.given_answer`` is JSONB with no §11 contract, so it refuses every write
-(``UnspecifiedJSONB``; ADR 0010, C3 / A4).
+``answer.given_answer`` holds the submitted choice (``GivenAnswer``), and an attempt
+keeps what it was graded against: ``quiz_attempt.quiz_version`` and each answer's
+``correct_answer_snapshot`` and ``explanation_snapshot`` (spec v3.4, migration 0008,
+ADR 0014). All four are NULL on attempts written before 0008.
 """
 
 from __future__ import annotations
@@ -11,9 +13,8 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 from decimal import Decimal
-from typing import Any
 
-from sqlalchemy import ForeignKey, Numeric, UniqueConstraint
+from sqlalchemy import CheckConstraint, ForeignKey, Numeric, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Record
@@ -29,8 +30,8 @@ from app.db.models.enums import (
     QuizStatus,
     VerificationStatus,
 )
-from app.db.types import UnspecifiedJSONB, ValidatedJSONB
-from app.schemas.jsonb.quiz import CorrectAnswer, QuestionOptions
+from app.db.types import ValidatedJSONB
+from app.schemas.jsonb.quiz import CorrectAnswer, GivenAnswer, QuestionOptions
 
 
 class Quiz(Record, Base):
@@ -78,8 +79,12 @@ class QuizAttempt(Record, Base):
     started_at: Mapped[datetime | None]
     submitted_at: Mapped[datetime | None]
     idempotency_key: Mapped[str]
+    quiz_version: Mapped[str | None]  # 0008: the scoring.version graded against
 
-    __table_args__ = (UniqueConstraint("user_id", "idempotency_key"),)  # REQ-QZ-005
+    __table_args__ = (
+        UniqueConstraint("user_id", "idempotency_key"),  # REQ-QZ-005
+        CheckConstraint("char_length(quiz_version) = 64", name="quiz_version_digest"),
+    )
 
 
 class Answer(Record, Base):
@@ -89,7 +94,9 @@ class Answer(Record, Base):
     question_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("question.id", ondelete="RESTRICT")
     )
-    given_answer: Mapped[Any] = mapped_column(
-        UnspecifiedJSONB("answer.given_answer"), nullable=True
-    )
+    given_answer: Mapped[GivenAnswer | None] = mapped_column(ValidatedJSONB(GivenAnswer))
     is_correct: Mapped[bool | None]
+    correct_answer_snapshot: Mapped[CorrectAnswer | None] = mapped_column(
+        ValidatedJSONB(CorrectAnswer)
+    )
+    explanation_snapshot: Mapped[str | None]

@@ -18,7 +18,12 @@ abstract final class AppSpacing {
 abstract final class AppRadius {
   static const double sm = 8;
   static const double md = 12;
+
+  /// Cards and reading surfaces (Samvidhan `rounded-2xl`).
   static const double lg = 16;
+
+  /// Hero cards and large feature surfaces.
+  static const double xl = 20;
   static const double pill = 999;
 }
 

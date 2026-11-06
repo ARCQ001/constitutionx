@@ -32,14 +32,18 @@ class AppChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    final (foreground, background) = _palette(colors);
+    // A selected chip is a filled navy pill (pale navy in dark mode), as in a
+    // segmented control; the semantic selected flag carries the state too.
+    final (foreground, background) = selected
+        ? (colors.onPrimary, colors.primary)
+        : _palette(colors);
 
     final chip = Container(
       constraints: onTap == null
           ? null
           : const BoxConstraints(minHeight: AppTouchTarget.minimum),
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
+        horizontal: AppSpacing.md,
         vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
@@ -47,20 +51,26 @@ class AppChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
         border: Border.all(
           color: selected
-              ? foreground
+              ? background
               : colors.outline.withValues(alpha: AppOpacity.border),
         ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (selected && icon == null) ...[
+            Icon(Icons.check, size: AppIconSize.sm, color: foreground),
+            const SizedBox(width: AppSpacing.xxs),
+          ],
           if (icon != null) ...[
             Icon(icon, size: AppIconSize.sm, color: foreground),
             const SizedBox(width: AppSpacing.xxs),
           ],
-          Text(
-            label,
-            style: AppTypography.labelMedium.copyWith(color: foreground),
+          Flexible(
+            child: Text(
+              label,
+              style: AppTypography.labelMedium.copyWith(color: foreground),
+            ),
           ),
         ],
       ),

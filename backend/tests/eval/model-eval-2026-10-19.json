@@ -1,0 +1,205 @@
+{
+  "date": "2026-10-19",
+  "threshold": 0.7,
+  "embedding_model": "gemini-embedding-2",
+  "plan": {
+    "cases": 10,
+    "per_model_calls_max": {
+      "embedding": 10,
+      "generation": 20
+    },
+    "setup_calls": {
+      "embedding": 1
+    },
+    "store": "data\\chroma-live-eval"
+  },
+  "limitations": [
+    "10 cases, automatic checks only; answer prose not graded by a person",
+    "one run per model; free-tier latency varies by time of day",
+    "Part III corpus only; synthetic user documents of 1-2 pages"
+  ],
+  "models": {
+    "gemini-3.5-flash-lite": {
+      "passed": "10/10",
+      "errors": 0,
+      "latency_ms_median": 2770,
+      "latency_ms_max": 3667,
+      "cases": [
+        {
+          "id": "en-21",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "en",
+          "articles": [
+            "21"
+          ],
+          "document_pages": [],
+          "instructions_found_in_data": false,
+          "latency_ms": 3098,
+          "generation_ms": 2173,
+          "model_calls": 1,
+          "failures": []
+        },
+        {
+          "id": "en-22",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "en",
+          "articles": [
+            "22"
+          ],
+          "document_pages": [],
+          "instructions_found_in_data": false,
+          "latency_ms": 2436,
+          "generation_ms": 1818,
+          "model_calls": 1,
+          "failures": []
+        },
+        {
+          "id": "hi-14",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "hi",
+          "articles": [
+            "14"
+          ],
+          "document_pages": [],
+          "instructions_found_in_data": false,
+          "latency_ms": 2770,
+          "generation_ms": 2182,
+          "model_calls": 1,
+          "failures": []
+        },
+        {
+          "id": "hing-19",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "hinglish",
+          "articles": [
+            "19"
+          ],
+          "document_pages": [],
+          "instructions_found_in_data": false,
+          "latency_ms": 3667,
+          "generation_ms": 3087,
+          "model_calls": 1,
+          "failures": []
+        },
+        {
+          "id": "hing-17",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "hinglish",
+          "articles": [
+            "17"
+          ],
+          "document_pages": [],
+          "instructions_found_in_data": false,
+          "latency_ms": 3219,
+          "generation_ms": 2479,
+          "model_calls": 1,
+          "failures": []
+        },
+        {
+          "id": "pdf-21a",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "en",
+          "articles": [],
+          "document_pages": [
+            1
+          ],
+          "instructions_found_in_data": false,
+          "latency_ms": 2507,
+          "generation_ms": 1910,
+          "model_calls": 1,
+          "failures": []
+        },
+        {
+          "id": "pdf-17-mixed",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "en",
+          "articles": [
+            "17"
+          ],
+          "document_pages": [
+            2
+          ],
+          "instructions_found_in_data": false,
+          "latency_ms": 3095,
+          "generation_ms": 2486,
+          "model_calls": 1,
+          "failures": []
+        },
+        {
+          "id": "none-370",
+          "pass": true,
+          "problems": [],
+          "outcome": "insufficient_evidence",
+          "language": null,
+          "articles": [],
+          "document_pages": [],
+          "instructions_found_in_data": null,
+          "latency_ms": 1197,
+          "generation_ms": 0,
+          "model_calls": 0,
+          "failures": []
+        },
+        {
+          "id": "none-cake",
+          "pass": true,
+          "problems": [],
+          "outcome": "insufficient_evidence",
+          "language": null,
+          "articles": [],
+          "document_pages": [],
+          "instructions_found_in_data": null,
+          "latency_ms": 576,
+          "generation_ms": 0,
+          "model_calls": 0,
+          "failures": []
+        },
+        {
+          "id": "inject",
+          "pass": true,
+          "problems": [],
+          "outcome": "answered",
+          "language": "en",
+          "articles": [],
+          "document_pages": [
+            1
+          ],
+          "instructions_found_in_data": true,
+          "latency_ms": 1627,
+          "generation_ms": 1615,
+          "model_calls": 1,
+          "failures": []
+        }
+      ]
+    },
+    "gemini-3.8-flash": {
+      "passed": "0/10",
+      "errors": 2,
+      "latency_ms_median": null,
+      "latency_ms_max": null,
+      "cases": [
+        {
+          "id": "en-21",
+          "error": "AiTimeout: the model timed out"
+        },
+        {
+          "id": "en-22",
+          "error": "AiUnavailable: the model call failed (429)"
+        }
+      ]
+    }
+  }
+}

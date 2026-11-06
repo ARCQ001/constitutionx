@@ -13,13 +13,16 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+import '../../../core/cache/local_user_data.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/security/session_owner.dart';
 import '../../../core/security/session_signal.dart';
 import '../../../core/security/token_store.dart';
 import '../data/auth_remote_data_source.dart';
 import '../data/auth_repository_impl.dart';
 import '../domain/auth_repository.dart';
 import '../domain/credentials.dart';
+import 'account_switch.dart';
 import 'auth_state.dart';
 import 'auth_use_cases.dart';
 
@@ -28,10 +31,27 @@ final authRepositoryProvider = Provider<AuthRepository>(
       AuthRepositoryImpl(AuthRemoteDataSource(ref.watch(apiClientProvider))),
 );
 
+/// Holds new sessions, asking first when another account's work would go.
+final admitSessionProvider = Provider<AdmitSession>(
+  (ref) => AdmitSession(
+    repository: ref.watch(authRepositoryProvider),
+    session: ref.watch(activeSessionProvider),
+    localData: ref.watch(localUserDataProvider),
+    confirm: ref.read(accountSwitchPromptProvider.notifier).ask,
+  ),
+);
+
 final signInProvider = Provider<SignIn>(
   (ref) => SignIn(
     ref.watch(authRepositoryProvider),
-    ref.watch(activeSessionProvider),
+    ref.watch(admitSessionProvider),
+  ),
+);
+
+final restoreAccountProvider = Provider<RestoreAccount>(
+  (ref) => RestoreAccount(
+    ref.watch(authRepositoryProvider),
+    ref.watch(admitSessionProvider),
   ),
 );
 
@@ -84,12 +104,41 @@ class AuthController extends Notifier<AuthState> {
     return update;
   }
 
+  /// Restores an account whose deletion is pending and signs in to it
+  /// (§47.1). Every user-scoped provider is reset first, so nothing held from
+  /// before can show. Throws as [RestoreAccount] does.
+  Future<TokenUpdate> restoreAccount(
+    Credentials credentials, {
+    CancelToken? cancelToken,
+  }) async {
+    _resetUserScoped();
+    final update = await ref.read(restoreAccountProvider)(
+      credentials,
+      cancelToken: cancelToken,
+    );
+    if (update != TokenUpdate.discarded) state = const AuthState.signedIn();
+    return update;
+  }
+
   /// "Sign out" (D14): logout, then signed out whatever the server answered.
+  /// An explicit sign-out also purges everything this user has queued on the
+  /// device (REQ-CACHE-010); the screen warns first when anything is unsynced.
   Future<void> signOut() async {
+    final owner = sessionOwnerOf(ref.read(activeSessionProvider).tokens);
     try {
       await ref.read(signOutProvider)();
     } finally {
+      if (owner != null) await _purge(owner);
       _ended();
+    }
+  }
+
+  Future<void> _purge(String owner) async {
+    try {
+      await ref.read(localUserDataProvider).purge(owner);
+    } on Exception {
+      // The local database could not be written: the rows stay owned by this
+      // user and are never sent under another session.
     }
   }
 
@@ -101,9 +150,13 @@ class AuthController extends Notifier<AuthState> {
   }
 
   void _ended() {
+    _resetUserScoped();
+    state = const AuthState.signedOut();
+  }
+
+  void _resetUserScoped() {
     for (final provider in ref.read(userScopedProvidersProvider)) {
       ref.invalidate(provider);
     }
-    state = const AuthState.signedOut();
   }
 }

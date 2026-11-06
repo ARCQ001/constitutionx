@@ -30,6 +30,7 @@ from sqlalchemy.pool import NullPool
 
 from app.core.config import Environment, LogLevel, Settings
 from tests.conftest import AUTH_TEST_SETTINGS, NO_ENV_FILE, PLACEHOLDER_REDIS_URL
+from tests.database.target_guard import target_problems
 from tests.schema_spec import TABLES
 
 _ASYNCPG_SCHEME = "postgresql+asyncpg://"
@@ -40,11 +41,14 @@ class _TestDatabaseSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     test_database_url: SecretStr | None = None
+    #: Read only to prove the test target is not the application's database.
+    database_url: SecretStr | None = None
 
 
 @pytest.fixture(scope="session")
 def test_database_url() -> SecretStr:
-    url = _TestDatabaseSettings().test_database_url
+    settings = _TestDatabaseSettings()
+    url = settings.test_database_url
     if url is None or not url.get_secret_value():
         pytest.fail(
             "TEST_DATABASE_URL is not set. Database tests fail rather than skip "
@@ -53,6 +57,16 @@ def test_database_url() -> SecretStr:
         )
     if not url.get_secret_value().startswith(_ASYNCPG_SCHEME):
         pytest.fail(f"TEST_DATABASE_URL must be a {_ASYNCPG_SCHEME} URL.", pytrace=False)
+    # Before anything migrates or deletes: the target must be the disposable test database.
+    app = settings.database_url
+    problems = target_problems(
+        url.get_secret_value(), None if app is None else app.get_secret_value()
+    )
+    if problems:
+        pytest.fail(
+            f"Refusing to touch the database: {'; '.join(problems)}. See docs/adr/0010.",
+            pytrace=False,
+        )
     return url
 
 

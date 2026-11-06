@@ -148,3 +148,125 @@ is implemented as written.
   new revisions, never edits to `0001`–`0007`.
 - Account purge (Phase 4) cannot proceed for reviewer accounts until C1 is
   resolved.
+
+## Addendum: the database test target guard (2026-10-11)
+
+Appended under ADR 0001 (append-only): nothing above this section is edited. Added in
+Phase 6 (commit 3, slice 8; uncommitted when this was written) alongside
+`backend/tests/database/target_guard.py`. The guard, its unit tests and the CI change it
+needs have not yet run in GitHub Actions. The full database suite has not been run under
+the guard either: only the three Phase 6 Learn database test files have.
+
+### Why
+
+The fixtures in `backend/tests/database/conftest.py` migrate their target down to `base`
+and up again, and some tests commit and then delete rows, so they wipe the target. The
+foreign-table check under "Local test database" refuses a database that holds tables this
+schema does not own. It would not stop a misconfigured `TEST_DATABASE_URL` that names an
+empty or already-migrated development database. The guard runs first and rejects
+configurations that do not meet the required test database name, loopback-host and
+connection-argument rules. These checks do not prove that the database is disposable or
+contains no valuable data.
+
+### What the guard requires
+
+The `test_database_url` fixture runs the guard after its existing presence and
+`postgresql+asyncpg://` checks, and before the foreign-table check and any migration. The
+database, auth, articles and content-read test packages all reuse that fixture, so the guard
+covers every test that uses it. The guard judges the target asyncpg would actually connect
+to. It computes the connection arguments offline with SQLAlchemy's `PGDialect_asyncpg`, and
+does not read the URL path alone: that dialect merges query parameters over the path, so
+`…/constitutionx_v3_test?database=other` would connect to `other`.
+
+- **`TEST_DATABASE_URL`** must:
+  - be set and parseable;
+  - carry **no query string at all**;
+  - resolve to exactly one database, host and port; a `dsn` argument, several hosts or
+    ports, or a missing host is refused;
+  - name exactly the database `constitutionx_v3_test` (case-sensitive);
+  - point at a loopback host: `localhost` (in any case), or an IP address in the loopback
+    range, such as `127.0.0.1` or `::1`.
+- **`DATABASE_URL`** must be set separately, either in the environment or in the
+  git-ignored `backend/.env`. It must resolve unambiguously to one database, host and
+  port, and its **effective** database must not be `constitutionx_v3_test`. Query
+  parameters are allowed on it but judged by their effect: an override that lands on the
+  test database is refused, and an override away from it is accepted. The guard compares
+  database names only. A `DATABASE_URL` that names `constitutionx_v3_test` on any host is
+  refused.
+- The same rules apply locally and in CI. No environment marker, such as `CI` or
+  `GITHUB_ACTIONS`, relaxes them.
+- Problem messages name the rule that was broken. They never repeat a URL, user, password,
+  host, port or database name taken from the configuration.
+
+### Local setup now fails closed
+
+This supersedes two points of the setup guidance under "Local test database". Everything
+else there still applies: create the role and the two databases, keep the test database
+new and empty, keep both URLs out of tracked files, and percent-encode reserved password
+characters.
+
+1. The test database name `constitutionx_v3_test` is now **required**, not just the name
+   in the example. A `TEST_DATABASE_URL` naming any other database, including the legacy
+   `constitutionx_test`, is refused.
+2. **`DATABASE_URL` must now be configured even to run only the tests,** and must name a
+   different database. It is read for the comparison and never connected to by the guard.
+
+Missing, unparseable, ambiguous or non-compliant configuration stops the run. Every test
+that uses the fixture errors with `Refusing to touch the database: <rule>`, and nothing is
+migrated or deleted. None of these tests is skipped (REQ-CI-002, P3-D14 / A6). Locally,
+in the shell or the git-ignored `backend/.env`:
+
+- `DATABASE_URL`: a `postgresql+asyncpg://` URL for the application database, such as
+  `constitutionx_dev`, so never `constitutionx_v3_test`.
+- `TEST_DATABASE_URL`: a `postgresql+asyncpg://` URL with no query string, a loopback host
+  and the database `constitutionx_v3_test`.
+
+### CI
+
+The backend job's PostgreSQL service now creates `constitutionx_v3_test`: `POSTGRES_DB`,
+the `pg_isready` health check and `TEST_DATABASE_URL` all name it. It is still a throwaway
+container with trust authentication (P3-D13). The job also sets a placeholder
+`DATABASE_URL`, like the build job's (see `.github/workflows/ci.yml`), on the loopback
+address and port 9.
+It names a different effective database (`unused`), which is what the guard's comparison
+needs. Port 9, the discard port, is intended to make it unusable as an application
+connection target. The guard itself does not connect to `DATABASE_URL`: it only parses
+it. Neither the port choice nor the guard guarantees that other code in the job cannot
+attempt a connection to it. The placeholder does not make CI's database safer or show
+that any application database exists. Configuration tests that need `DATABASE_URL` unset
+clear it themselves. The Commit 3 workflow, including this placeholder and the database
+rename, has not yet been validated by a GitHub Actions run.
+
+### Limits
+
+- **Scope.** The guard protects this test suite only, meaning the tests that use the
+  `test_database_url` fixture. It does not protect application commands or scripts such as
+  the loaders and validators, which connect to whatever URL they are given.
+- **Driver.** It models SQLAlchemy's asyncpg dialect only. It does not prove that every
+  other URL parser or driver would resolve the same URL to the same target.
+- **Unix sockets** are not supported. No socket configuration is documented for the
+  project, so a socket path given as the host is refused as not loopback. A missing host is
+  refused too, because asyncpg would otherwise take it from the environment.
+- **`localhost`** is accepted by name, without DNS resolution. It is trusted to be
+  loopback on a developer machine and a CI runner; other host names are never resolved and
+  are always refused.
+- The guard checks names, not contents. The foreign-table and unknown-revision check above
+  still runs after it.
+
+## Addendum: `answer.given_answer` contract (2026-10-12)
+
+Appended under ADR 0001 (append-only): nothing above this section is edited. Recorded in
+Phase 6 with migration 0008 and spec v3.4; the decisions are in ADR 0014.
+
+- **C3 is resolved for the gradable question types only.** Spec v3.4 §11 gives
+  `answer.given_answer` the model `GivenAnswer`: `{"option_ids": [...]}` (non-empty, unique,
+  sorted) for `mcq` and `scenario`, `{"boolean": b}` for `true_false`. The column is no
+  longer fail-closed; it is validated like every other JSONB column, and CI stage 12 checks
+  stored values against the model. REQ-JSN-001 now holds for all 22 JSONB columns
+  (0008 adds `answer.correct_answer_snapshot`, bound to `CorrectAnswer`).
+- **Not resolved:** the shape of a given answer for the `*_match` types (§11 does not say
+  which options are left and which right), and for `visual_interpretation`,
+  `video_interpretation` and `role_play_decision`, whose modules are not built. A quiz
+  containing any of these types is still not served. `A4`'s fail-closed type
+  (`UnspecifiedJSONB`) remains available for any future unspecified column.
+- Every other conflict in this record (C1, C2, C4 to C12) is unchanged.

@@ -9,6 +9,10 @@ import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/core/security/session_signal.dart';
 import 'package:constitutionx/core/security/session_tokens.dart';
 import 'package:constitutionx/core/security/token_store.dart';
+import 'package:constitutionx/features/home/application/home_controller.dart';
+import 'package:constitutionx/features/progress/application/progress_controller.dart';
+import 'package:constitutionx/features/quiz/application/quiz_list_controller.dart';
+import 'package:constitutionx/features/quiz/application/quiz_session_controller.dart';
 import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/features/articles/application/articles_controller.dart';
 import 'package:constitutionx/features/auth/application/auth_controller.dart';
@@ -16,6 +20,8 @@ import 'package:constitutionx/features/auth/application/auth_state.dart';
 import 'package:constitutionx/features/auth/application/auth_use_cases.dart';
 import 'package:constitutionx/features/auth/domain/auth_repository.dart';
 import 'package:constitutionx/features/auth/domain/credentials.dart';
+import 'package:constitutionx/features/learn/application/learn_controller.dart';
+import 'package:constitutionx/features/profile/application/profile_controller.dart';
 import 'package:constitutionx/main.dart';
 import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:dio/dio.dart';
@@ -66,7 +72,16 @@ class _BrokenRepository implements AuthRepository {
       throw UnimplementedError();
 
   @override
+  Future<SessionTokens> cancelDeletion(
+    Credentials c, {
+    CancelToken? cancelToken,
+  }) => throw UnimplementedError();
+
+  @override
   Future<void> signOut(SessionTokens tokens) => throw StateError('a defect');
+
+  @override
+  Future<void> discard(SessionTokens tokens) => throw UnimplementedError();
 }
 
 void main() {
@@ -294,7 +309,7 @@ void main() {
   });
 
   test('this feature lists no user-scoped provider itself; the composition '
-      'root lists Articles (S10-D5)', () async {
+      'root lists every user-scoped controller (S10-D5)', () async {
     final bare = ProviderContainer();
     addTearDown(bare.dispose);
     final app = await FakeAuthApp.start();
@@ -302,6 +317,12 @@ void main() {
     expect(bare.read(userScopedProvidersProvider), isEmpty);
     expect(app.container().read(userScopedProvidersProvider), [
       articlesControllerProvider,
+      learnControllerProvider,
+      profileControllerProvider,
+      progressControllerProvider,
+      quizListControllerProvider,
+      quizSessionControllerProvider,
+      homeControllerProvider,
     ]);
   });
 

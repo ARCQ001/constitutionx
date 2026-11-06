@@ -1,0 +1,1422 @@
+{
+ "_about": "OCR corrections read against the page images, per file (SHA-256 prefix) and page. Each 'find' must occur in that page's OCR text, or the extractor reports it. 'complete' means every page of the file was compared with its image. Margin headings are the printed side notes, by section number. 'sections' gives explicit section starts (regular expressions searched in order from the enacting formula), read against the page images, for files whose layout the sequential rule misreads; 'heading' with an anchor is stated there (null: not printed) and 'note' records why.",
+ "83721135330e": {
+  "act": 98,
+  "complete": true,
+  "checked": "2026-10-31, both pages compared with their images at 110 dpi",
+  "pages": {
+   "1": [
+    {
+     "find": "[1st January, 2013}",
+     "replace": "[1st January, 2013]",
+     "why": "closing bracket printed ']' (page 1)"
+    },
+    {
+     "find": "1. (J) This Act may be called the Constitution (Ninety-eighth Amendment) Short title and\nAct, 2012. ; commencement.",
+     "replace": "1. (1) This Act may be called the Constitution (Ninety-eighth Amendment)\nAct, 2012.",
+     "why": "sub-section '(1)'; margin heading and stray ';' removed from the line (page 1)"
+    },
+    {
+     "find": "2. After article 371-1 of the Constitution, the following article shall be inserted, _ Insertion of new\nnamely:— article 371J.",
+     "replace": "2. After article 371-I of the Constitution, the following article shall be inserted,\nnamely:—",
+     "why": "printed 'article 371-I'; margin heading removed from the lines (page 1)"
+    },
+    {
+     "find": "“371J. (1) The President may, by order made with respect to the State of Special\n\nility of overnor for— provisions with\nKarnataka, provide for any special responsibility of the Governor for. respect to State\n\n(a) establishment of a separate development board for Hyderabad- of Karnataka.",
+     "replace": "“371J. (1) The President may, by order made with respect to the State of\nKarnataka, provide for any special responsibility of the Governor for—\n\n(a) establishment of a separate development board for Hyderabad-",
+     "why": "margin heading removed; a duplicated OCR line removed; 'for—' as printed (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "may provide for-—",
+     "replace": "may provide for—",
+     "why": "dash printed once (page 2)"
+    },
+    {
+     "find": "as may be specified in the order.”",
+     "replace": "as may be specified in the order.”.",
+     "why": "printed with a full stop after the closing quotation (page 2)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Insertion of new article 371J"
+  }
+ },
+ "301c37b48ef6": {
+  "act": 7,
+  "checked": "2026-10-31, section starts compared with the page images (pages 6-26)",
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "Short\\s+title\\s+and\\s+commencement\\s*\\.\\s*[-—–]",
+     "note": "The file prints this section without the figure '1.'; it is the Act's first section (number editorial).",
+     "heading": "Short title and commencement"
+    },
+    {
+     "number": "2",
+     "at": "(?<![\\d(])\\b2\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "3",
+     "at": "(?<![\\d(])\\b3\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "4",
+     "at": "(?<![\\d(])\\b4\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "5",
+     "at": "(?<![\\d(])\\b5\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "6",
+     "at": "(?<![\\d(])\\b6\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "7",
+     "at": "(?<![\\d(])\\b7\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "8",
+     "at": "(?<![\\d(])\\b8\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "9",
+     "at": "(?<![\\d(])\\b9\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "10",
+     "at": "(?<![\\d(])\\b10\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "11",
+     "at": "(?<![\\d(])\\b11\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "12",
+     "at": "(?<![\\d(])\\b12\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "13",
+     "at": "(?<![\\d(])\\b13\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "14",
+     "at": "(?<![\\d(])\\b14\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "15",
+     "at": "(?<![\\d(])\\b15\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "16",
+     "at": "(?<![\\d(])\\b16\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "17",
+     "at": "(?<![\\d(])\\b17\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "18",
+     "at": "(?<![\\d(])\\b18\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "19",
+     "at": "(?<![\\d(])\\b19\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "20",
+     "at": "(?<![\\d(])\\b20\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "21",
+     "at": "(?<![\\d(])\\b21\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "22",
+     "at": "(?<![\\d(])\\b22\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "23",
+     "at": "(?<![\\d(])\\b23\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "24",
+     "at": "(?<![\\d(])\\b24\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "25",
+     "at": "(?<![\\d(])\\b25\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "26",
+     "at": "(?<![\\d(])\\b26\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "27",
+     "at": "(?<![\\d(])\\b27\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "28",
+     "at": "(?<![\\d(])\\b28\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    },
+    {
+     "number": "29",
+     "at": "(?<![\\d(])\\b29\\s*\\.\\s+(?:Amendment|Amendments|Substitution|Insertion|Omission|Modification|Consequential|Repeal)\\b"
+    }
+   ],
+   "stop": "THE\\s+SCHEDULE\\s+\\(See\\s+section\\s+29\\)"
+  }
+ },
+ "92aee61f11e8": {
+  "act": 73,
+  "checked": "2026-10-31, page 10 compared with its image: the lines opening sections 3 and 4 are not printed",
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\s*\\.\\s+Short\\s+title\\s+and\\s+commencement"
+    },
+    {
+     "number": "2",
+     "at": "2\\s*\\.\\s+Insertion\\s+of\\s+new\\s+Part\\s+IX\\b"
+    },
+    {
+     "number": "3",
+     "at": "Constitution,\\s+after\\s+sub-clause\\s+\\(b\\)",
+     "heading": null,
+     "note": "Source defect: the official file does not print this section's opening line (page 10 runs from the end of section 2 straight to 'Constitution, after sub-clause (b)'). Its number, heading and the Article it amends are not in the file; the number is editorial, from its position, and no words are supplied."
+    },
+    {
+     "number": "4",
+     "at": "Constitution,\\s+the\\s+following\\s+Schedule\\s+shall\\s+be\\s+added",
+     "heading": null,
+     "note": "Source defect: the official file does not print this section's opening line (page 10 runs from section 3 straight to 'Constitution, the following Schedule shall be added'). Its number and heading are not in the file; the number is editorial, and the Schedule it adds (printed as the Eleventh Schedule) is part of this section."
+    }
+   ]
+  }
+ },
+ "049e28f7cff7": {
+  "act": 74,
+  "checked": "2026-10-31, section starts compared with the page images (pages 1-13)",
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\s*\\.\\s+Short\\s+title\\s+and\\s+commencement"
+    },
+    {
+     "number": "2",
+     "at": "2\\s*\\.\\s+Insertion\\s+of\\s+new\\s+Part\\s+IXA"
+    },
+    {
+     "number": "3",
+     "at": "3\\s*\\.\\s+Amendment\\s+of\\s+article\\s+280"
+    },
+    {
+     "number": "4",
+     "at": "4\\s*\\.\\s+Addition\\s+of\\s+Twelfth\\s+Schedule",
+     "note": "The Twelfth Schedule this section adds (entries 1-18) is part of the section; an earlier draft split its entries into sections 5-18."
+    }
+   ]
+  }
+ },
+ "9fd8cde6b5da": {
+  "act": 94,
+  "complete": true,
+  "checked": "2026-10-31, the page compared with its image (300 dpi OCR)",
+  "pages": {
+   "1": [
+    {
+     "find": "[12th fine, 2006.]",
+     "replace": "[12th June, 2006.]",
+     "why": "date printed '12th June' (page 1)"
+    },
+    {
+     "find": "AnAct further",
+     "replace": "An Act further",
+     "why": "word space as printed (page 1)"
+    },
+    {
+     "find": "Be it enacted",
+     "replace": "BE it enacted",
+     "why": "printed 'BE' in small capitals (page 1)"
+    },
+    {
+     "find": "Act, 2006. She. mile",
+     "replace": "Act, 2006.",
+     "why": "margin heading 'Short title.' removed from the line (page 1)"
+    },
+    {
+     "find": "2. Inarticle 164 of the Constitution, in clause (1), in the provisa, forthe word “Bihar”, Amerdment of\nthe words “Chhattisgarh, Jharkhand” shall be substituted, art: TOs.",
+     "replace": "2. In article 164 of the Constitution, in clause (1), in the proviso, for the word “Bihar”,\nthe words “Chhattisgarh, Jharkhand” shall be substituted.",
+     "why": "'In article', 'proviso', 'for the', the quotation marks and the closing full stop as printed; margin heading 'Amendment of article 164.' removed from the lines (page 1)"
+    },
+    {
+     "find": "K_N. CHATURVEDI,\nSeev. to the Gavi, ef India.",
+     "replace": "",
+     "why": "the signing officer's lines ('K.N. CHATURVEDI, Secy. to the Govt. of India.'), not enacted text, removed (page 1)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title",
+   "2": "Amendment of article 164"
+  }
+ },
+ "eff27952dea1": {
+  "act": 96,
+  "complete": true,
+  "checked": "2026-10-31, the page compared with its image (300 dpi OCR)",
+  "pages": {
+   "1": [
+    {
+     "find": "Be it enacted",
+     "replace": "BE it enacted",
+     "why": "printed 'BE' in small capitals (page 1)"
+    },
+    {
+     "find": "follows: —",
+     "replace": "follows:—",
+     "why": "no space before the dash (page 1)"
+    },
+    {
+     "find": "1, This Act may be called the Constitution (Ninety-sixth Amendment) Act, 2011. Short titie.",
+     "replace": "1. This Act may be called the Constitution (Ninety-sixth Amendment) Act, 2011.",
+     "why": "section number printed '1.'; margin heading 'Short title.' removed from the line (page 1)"
+    },
+    {
+     "find": "2. Inthe Eighth Schedule to the Constitution, in entry 15, for the word “Oriya”, the Amendment\n\nword “Odia” shall be substituted. of Eighth\nSchedule.",
+     "replace": "2. In the Eighth Schedule to the Constitution, in entry 15, for the word “Oriya”, the\nword “Odia” shall be substituted.",
+     "why": "'In the' as printed; margin heading 'Amendment of Eighth Schedule.' removed from the lines (page 1)"
+    },
+    {
+     "find": "V.K. BHASIN,\nSecy. to the Govt. of India.\n\nPRINTED BY DIRECTORATE OF PRINTING AT GOVERNMENT OF INDIA PRESS, MINTO ROAD,\nNEW DELHI AND PUBLISHED BY THE CONTROLLER OF PUBLICATIONS, DELHI—-2011.\n\nGMGIPMRND—2007GI(S3)—26-09-2011.",
+     "replace": "",
+     "why": "the signing officer's lines and the printer's lines (not enacted text) removed (page 1)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title",
+   "2": "Amendment of Eighth Schedule"
+  }
+ },
+ "48f5f504cac6": {
+  "act": 72,
+  "complete": true,
+  "checked": "2026-11-01, both pages compared with their images; two marks the scan leaves ambiguous are kept as the scan shows them and listed in 'ambiguous'",
+  "ambiguous": [
+   "page 1, assent line: the scan shows '[4th December. 1992.]' (a full stop or a comma whose tail did not print)",
+   "page 1, section 1(2): the scan shows 'Official Gazette. appoint' (a full stop or a comma whose tail did not print)"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "(4th December. 1992.3",
+     "replace": "[4th December. 1992.]",
+     "why": "brackets as printed; the mark after 'December' is ambiguous and kept as the scan shows it (page 1)"
+    },
+    {
+     "find": "to i:mend the Constitution",
+     "replace": "to amend the Constitution",
+     "why": "'amend' as printed (page 1)"
+    },
+    {
+     "find": "Bg it cnacted by Purliament",
+     "replace": "BE it enacted by Parliament",
+     "why": "printed 'BE it enacted by Parliament' (page 1)"
+    },
+    {
+     "find": "of India as follaws:—",
+     "replace": "of India as follows:—",
+     "why": "'follows:—' as printed (page 1)"
+    },
+    {
+     "find": "1. (r) This Act",
+     "replace": "1. (1) This Act",
+     "why": "sub-section '(1)' (page 1)"
+    },
+    {
+     "find": "ment) Act, 1992,",
+     "replace": "ment) Act, 1992.",
+     "why": "full stop as printed (page 1)"
+    },
+    {
+     "find": "{z} It shall come",
+     "replace": "(2) It shall come",
+     "why": "sub-section '(2)' (page 1)"
+    },
+    {
+     "find": "may, by actification in the Official Gazette. appoint.",
+     "replace": "may, by notification in the Official Gazette. appoint.",
+     "why": "'notification' as printed; the mark after 'Gazette' is ambiguous and kept as the scan shows it (page 1)"
+    },
+    {
+     "find": "2. (x In article 332 of the Constilution, after clause (3A), the follow-\ning clause shall be inserted, namely:—",
+     "replace": "2. (1) In article 332 of the Constitution, after clause (3A), the follow-\ning clause shall be inserted, namely:—",
+     "why": "sub-section '(1)', 'Constitution' as printed (page 1)"
+    },
+    {
+     "find": "the re-adjustment, under article 170, takes effec! on the basis of thz",
+     "replace": "the re-adjustment, under article 170, takes effect on the basis of the",
+     "why": "'effect' and 'the' as printed (page 1)"
+    },
+    {
+     "find": "Short\nlitle\n\nand come\nmenCe-\nment.\n\nAmiend-\nment of\narticle\n332,",
+     "replace": "",
+     "why": "margin headings ('Short title and commencement.', 'Amendment of article 332.') removed from the text (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "2 THE GAZETIE OF INDIA EXTRAORDINARY [Part l—Sec. 1]\n\n_ ——\n—\n\nee:\n\n",
+     "replace": "",
+     "why": "the running head and rule lines, not enacted text (page 2)"
+    },
+    {
+     "find": "firs' census afier the yerr 2000, of the number of seats in the Legis-\nlative Assembly of the State of Tripura, the seals which shall be\nreserved for the Scheduled Tribes in the Legislative Assembly shall\nbe, such number of seats as hears to the total number of seats, a\nproportion not less than the number. as on ihe date of coming into\nforce of the Consli‘ution (Seventy-scoond Amendment) Act, 1992, of\nmembers belonging to the Scheduled Tribes in the Legislative Assembly\nin existence on the said date bears to the total number of seats in that\nAssembly.”’.",
+     "replace": "first census after the year 2000, of the number of seats in the Legis-\nlative Assembly of the State of Tripura, the seats which shall be\nreserved for the Scheduled Tribes in the Legislative Assembly shall\nbe, such number of seats as bears to the total number of seats, a\nproportion not less than the number, as on the date of coming into\nforce of the Constitution (Seventy-second Amendment) Act, 1992, of\nmembers belonging to the Scheduled Tribes in the Legislative Assembly\nin existence on the said date bears to the total number of seats in that\nAssembly.”.",
+     "why": "OCR misreadings corrected against the image ('first', 'after', 'year', 'seats', 'bears', 'the', 'Constitution', 'Seventy-second'); the mark after 'number' is a comma, as the approved Constitution prints the same words in Article 332(3B) (page 2)"
+    },
+    {
+     "find": "(2} The amendment made to article 332 of the Constitution by sub-\nsection (1) shall not affect any represcntation in the Legislative Assembly\nof the State of Tripura until the dissolution of the Legislative Asseinbly\nex-sting at the commencement of this Act.",
+     "replace": "(2) The amendment made to article 332 of the Constitution by sub-\nsection (1) shall not affect any representation in the Legislative Assembly\nof the State of Tripura until the dissolution of the Legislative Assembly\nexisting at the commencement of this Act.",
+     "why": "'(2)', 'representation', 'Assembly', 'existing' as printed (page 2)"
+    },
+    {
+     "find": "K, L. MOHANPURIA,\nSecy, to the Govt. of India,\n\nee ee\n\nee ee\n\nPRINTED BY THE MANAGER, GOVERNMENT OF INDIA PRESS, MINTO ROAD, NEW DELHI\nAND TUBLISHED BY THE CON!ROLLER OF PUBLICATIONS, DELHI, 1992.\n\noe",
+     "replace": "",
+     "why": "the signing officer's and printer's lines, not enacted text (page 2)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Amendment of article 332"
+  }
+ },
+ "29ec711c3e08": {
+  "act": 103,
+  "complete": true,
+  "checked": "2026-11-01, both pages compared with their images; the inserted clauses also match the approved Constitution's Articles 15(6) and 16(6)",
+  "notes": [
+   "the print itself has no space in 'institutionsincluding', 'existingreservations' and 'eachcategory' (kept as printed; the approved Constitution prints the spaces)",
+   "section 3's margin heading is cut off after 'Amendment of article' in the file (no heading recorded)",
+   "a typed note on page 1, '14-01-2019 vide Notification No. S.O.292(E) dt.14th Jan. 2019.', is the uploader's commencement note, not printed text (removed from the enacted text)"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "[12th January, 2019]",
+     "replace": "[12th January, 2019.]",
+     "why": "full stop before the bracket as printed (page 1)"
+    },
+    {
+     "find": "Br itenacted by Parliament",
+     "replace": "BE it enacted by Parliament",
+     "why": "printed 'BE it enacted' (page 1)"
+    },
+    {
+     "find": "of the Republic of India as follows: —",
+     "replace": "BE it enacted by Parliament in the Sixty-ninth Year of the Republic of India as follows:—",
+     "why": "'follows:—' as printed (page 1)"
+    },
+    {
+     "find": "i. (/) This Act may be called the Constitution (One Hundred and Third Amendment) — Short title and\nAct, 2019. commencement",
+     "replace": "1. (1) This Act may be called the Constitution (One Hundred and Third Amendment)\nAct, 2019.",
+     "why": "section number '1.' and sub-section '(1)'; margin heading 'Short title and commencement' removed from the lines (page 1)"
+    },
+    {
+     "find": "(2) 1 shall come into force on such date as the Central Gavernment may. by notification\nin the Official Gazette. appoint.",
+     "replace": "(2) It shall come into force on such date as the Central Government may, by notification\nin the Official Gazette, appoint.",
+     "why": "'It', 'Government', and the commas after 'may' and 'Gazette' as printed (page 1)"
+    },
+    {
+     "find": "2. In article 15 of the Constitution, after clause (5), the following clause shall be Amendment of\ninseried, namely: article 15,",
+     "replace": "2. In article 15 of the Constitution, after clause (5), the following clause shall be\ninserted, namely:—",
+     "why": "'inserted, namely:—' as printed; margin heading 'Amendment of article 15.' removed from the lines (page 1)"
+    },
+    {
+     "find": "sub-clause (¢) of clause (1) of article 19",
+     "replace": "sub-clause (g) of clause (1) of article 19",
+     "why": "'(g)' as printed (italic g), as in the approved Constitution's Article 15(6) (page 1)"
+    },
+    {
+     "find": "of article 29 shall prevent the State from making,",
+     "replace": "of article 29 shall prevent the State from making,—",
+     "why": "'making,—' as printed (page 1)"
+    },
+    {
+     "find": "{a) any special provision",
+     "replace": "(a) any special provision",
+     "why": "'(a)' as printed (page 1)"
+    },
+    {
+     "find": "e 14-01-2019 vide Notification No. $.0.292(E) dt.14\" Jan. 2019.",
+     "replace": "",
+     "why": "the uploader's typed commencement note, not printed text (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "2 THE GAZETTE OF INDIAEXTRAORDINARY [Part II— Sec. 1]",
+     "replace": "",
+     "why": "the running head, not enacted text (page 2)"
+    },
+    {
+     "find": "tota! seats in eachcategory.",
+     "replace": "total seats in eachcategory.",
+     "why": "'total' as printed (page 2)"
+    },
+    {
+     "find": "Explanation. —F or the purposes of this article and article 16, “economically\nweaker sections” shall be such as may be notified by the State from time to time\n\non the basis of family income and other indicators of economic disadvantage.",
+     "replace": "Explanation.—For the purposes of this article and article 16, “economically\nweaker sections” shall be such as may be notified by the State from time to time\non the basis of family income and other indicators of economic disadvantage.",
+     "why": "'Explanation.—For' as printed (page 2)"
+    },
+    {
+     "find": "3. In article 16 of the Constitution. after clause (5), the following clause shall be\n\nAmendmentor inserted. namely:—\narticle\n",
+     "replace": "3. In article 16 of the Constitution, after clause (5), the following clause shall be\ninserted, namely:—\n",
+     "why": "commas and 'inserted, namely:—' as printed; margin heading (cut off in the file) removed from the lines (page 2)"
+    },
+    {
+     "find": "posts in each\n‘category",
+     "replace": "posts in each\ncategory",
+     "why": "a stray mark before 'category' removed (page 2)"
+    },
+    {
+     "find": "DR.G. NARAYANA RAJU,\nSecretary to the Govt. of India)\n\nUPLOADED BY THE MANAGER. GOVERNMENT OF INDIA PRESS. MINTO ROAD. NEW\nDELHI-110 002 AND PUBLISHED BY THE CONTROLLER OF PUBLICATIONS.\nDELHI-L10 054.\n\nAAAI) Secrest\nnee\n\nMGIPMRND—3228G1(S3)—12-01-2019.",
+     "replace": "",
+     "why": "the signing officer's and printer's lines, not enacted text (page 2)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Amendment of article 15"
+  }
+ },
+ "67766f9b560c": {
+  "act": 105,
+  "complete": true,
+  "checked": "2026-11-01, both pages compared with their images",
+  "notes": [
+   "a handwritten note on page 1, '15.9.2021:- Vide notification No. S.O. 4063(E) dated 15.9.2021. w.e.f.', is not printed text (removed from the enacted text)"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "Br it enacted by Parliament",
+     "replace": "BE it enacted by Parliament",
+     "why": "printed 'BE it enacted' (page 1)"
+    },
+    {
+     "find": "1. (J) This Act may be called the Constitution (One Hundred and Fifth Amendment) short title and\n\nAct, 2021.\n\ncommencement.",
+     "replace": "1. (1) This Act may be called the Constitution (One Hundred and Fifth Amendment)\nAct, 2021.",
+     "why": "sub-section '(1)'; margin heading 'Short title and commencement.' removed from the lines (page 1)"
+    },
+    {
+     "find": "+ 19°F. or] i— Vide mb pHtahirn\n\nwee-Le\n\nSo. Yost (ES olated. IST 268):",
+     "replace": "",
+     "why": "the handwritten commencement note, not printed text (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "Amendment 2. In article 338B of the Constitution, in clause (9), the following proviso shall be\n\nof article : =a\na38D, inserted, namely:",
+     "replace": "2. In article 338B of the Constitution, in clause (9), the following proviso shall be\ninserted, namely:—",
+     "why": "margin heading 'Amendment of article 338B.' removed from the lines; 'namely:—' as printed (page 2)"
+    },
+    {
+     "find": "Amendment 3. In article 342A of the Constitution,—\nof article\n\n342A. (a)",
+     "replace": "3. In article 342A of the Constitution,—\n\n(a)",
+     "why": "margin heading 'Amendment of article 342A.' removed from the lines (page 2)"
+    },
+    {
+     "find": "Amendment 4, In article 366 of the Constitution, for clause (26C), the following clause shall be\nof article 366. substituted, namely:",
+     "replace": "4. In article 366 of the Constitution, for clause (26C), the following clause shall be\nsubstituted, namely:—",
+     "why": "section number '4.'; margin heading 'Amendment of article 366.' removed from the lines (page 2)"
+    },
+    {
+     "find": "*(26C)",
+     "replace": "‘(26C)",
+     "why": "the opening quotation mark as printed (page 2)"
+    },
+    {
+     "find": "ANOOP KUMAR MENDIRATTA,\nSecretary to the Govt. of India.\n\nUPLOADED BY THE MANAGER, GOVERNMENT OF INDIA PRESS, MINTO ROAD, NEW DELHI-110002\nAND PUBLISHED BY THE CONTROLLER OF PUBLICATIONS, DELHI-110054.\n\nJAGANAT\n\nMGIPMRND—738GI(S3)—19-08-2021. ine Seca",
+     "replace": "",
+     "why": "the signing officer's and printer's lines, not enacted text (page 2)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Amendment of article 338B",
+   "3": "Amendment of article 342A",
+   "4": "Amendment of article 366"
+  }
+ },
+ "39d019d9930f": {
+  "act": 102,
+  "complete": true,
+  "checked": "2026-11-01, all three pages compared with their images (OCR re-read with automatic page layout, Tesseract --psm 3, to keep margin headings apart)",
+  "notes": [
+   "a typed note on page 1, '15/8/2018 vide Notification No. S.O..3989(E) dt.14-8-2018', is the uploader's commencement note, not printed text (removed from the enacted text)",
+   "the print has no space in 'classes;and' (338B(5)(e)); kept as printed"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "Br itenacted by Parliament",
+     "replace": "BE it enacted by Parliament",
+     "why": "printed 'BE it enacted' (page 1)"
+    },
+    {
+     "find": "Short title and\n\n1. (/) This Act may be called the Constitution (One Hundred and Second Amendment)\ncommencement,\n\nAct, 2018.\n(2) It shall come into force on such date as the Central Government ma\nin the Official Gazette, appoint.\n\n2. In article 338 of the Constitution, in clause (10), the words, brackets and figures \"to Amendment\n\nsuch other backward classes as the President may, on receipt of the report ofa Commission — of article\nappointed under clause (1) of article 340, by order specify and also\" shall be omitted. 238.\n\ny, by notification\n\n© 15/8/2018 vide Notification No. S.0..3989(E) dt.14-8-2018",
+     "replace": "1. (1) This Act may be called the Constitution (One Hundred and Second Amendment)\nAct, 2018.\n(2) It shall come into force on such date as the Central Government may, by notification\nin the Official Gazette, appoint.\n\n2. In article 338 of the Constitution, in clause (10), the words, brackets and figures \"to\nsuch other backward classes as the President may, on receipt of the report of a Commission\nappointed under clause (1) of article 340, by order specify and also\" shall be omitted.",
+     "why": "lines put back in their printed order; '(1)', 'may, by notification', 'of a Commission' as printed; margin headings ('Short title and commencement.', 'Amendment of article 338.') and the uploader's typed note removed (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "2 THE GAZETTE OF INDIAEXTRAORDINARY [Part II—\n\n",
+     "replace": "",
+     "why": "the running head, not enacted text (page 2)"
+    },
+    {
+     "find": "Insertion e 3, After article 338A of the Constitution, the following article shall be inserted, namely:—\nnew article\n\n338B.\n\nNational | “338B. (1) There shall be a Commission for the socially and educationally\nae backward classes to be known as the National Commission for Backward Classes.\nClasses\n",
+     "replace": "3. After article 338A of the Constitution, the following article shall be inserted, namely:—\n\n“338B. (1) There shall be a Commission for the socially and educationally\nbackward classes to be known as the National Commission for Backward Classes.\n",
+     "why": "margin headings ('Insertion of new article 338B.', 'National Commission for Backward Classes.') removed; '3.' as printed (page 2)"
+    },
+    {
+     "find": "consist ofa Chairperson",
+     "replace": "consist of a Chairperson",
+     "why": "word space as printed (page 2)"
+    },
+    {
+     "find": "Commission\n- shall be appointed",
+     "replace": "Commission\nshall be appointed",
+     "why": "a stray mark removed (page 2)"
+    },
+    {
+     "find": "backward classes,\n\n(c) to participate",
+     "replace": "backward classes;\n\n(c) to participate",
+     "why": "semicolon as printed (page 2)"
+    },
+    {
+     "find": "under the Union and any State,\n",
+     "replace": "under the Union and any State;\n",
+     "why": "semicolon as printed (page 2)"
+    },
+    {
+     "find": "backward classes:and",
+     "replace": "backward classes;and",
+     "why": "semicolon as printed (the print has no space before 'and') (page 2)"
+    },
+    {
+     "find": "acceptance, if any. of any",
+     "replace": "acceptance, if any, of any",
+     "why": "comma as printed (page 2)"
+    }
+   ],
+   "3": [
+    {
+     "find": "Sec. 1] THEGAZETTEOF INDIA EXTRAORDINARY 3\n\n",
+     "replace": "",
+     "why": "the running head, not enacted text (page 3)"
+    },
+    {
+     "find": "(d) requisitioning any public record or copy thereof from any court or\n\noffice; Insertion of\nnew article 342\n\n(e) issuing commissions for the examination of witnesses and documents: A.\n\n. J . Socially and\n(f) any other matter which the President may. by rule, determine. educationally\n\n. 2 i backward\n(9) The Union and every State Government shall consult the Commission on all stassas,\n\nmajor policy matters affecting the socially and educationally backward classes.\".",
+     "replace": "(d) requisitioning any public record or copy thereof from any court or\noffice;\n\n(e) issuing commissions for the examination of witnesses and documents;\n\n(f) any other matter which the President may, by rule, determine.\n\n(9) The Union and every State Government shall consult the Commission on all\nmajor policy matters affecting the socially and educationally backward classes.\".",
+     "why": "margin headings removed from the lines; 'documents;', 'may, by rule' and the line breaks as printed (page 3)"
+    },
+    {
+     "find": "4, After article 342",
+     "replace": "4. After article 342",
+     "why": "'4.' as printed (page 3)"
+    },
+    {
+     "find": "\"342A, (1)",
+     "replace": "\"342A. (1)",
+     "why": "'342A.' as printed (page 3)"
+    },
+    {
+     "find": "specify the socially and educationally backward classes which shall for the purposes Amendment\nof this Constitution be deemed to be socially and educationally backward classes in of article 366.\nrelation to that State",
+     "replace": "specify the socially and educationally backward classes which shall for the purposes\nof this Constitution be deemed to be socially and educationally backward classes in\nrelation to that State",
+     "why": "margin heading 'Amendment of article 366.' removed from the lines (page 3)"
+    },
+    {
+     "find": "after clause (26B). the following",
+     "replace": "after clause (26B), the following",
+     "why": "comma as printed (page 3)"
+    },
+    {
+     "find": "DR. G. NARAYANA RAJU,\nSecretary to the Govt. of India.\n\nUPLOADED BY THE MANAGER, GOVERNMENT OF INDIA PRESS, MINTO ROAD, NEW\nDELHI-110002AND PUBLISHED BY THE CONTROLLER OF PUBLICATIONS, DELHI-\n\n110054,\n\nMGIPMRND—1643G|(S3)—11 -08-2015. MANOJ syucrseue\nKUMAR fs",
+     "replace": "",
+     "why": "the signing officer's and printer's lines, not enacted text (page 3)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Amendment of article 338",
+   "3": "Insertion of new article 338B",
+   "4": "Insertion of new article 342A",
+   "5": "Amendment of article 366"
+  }
+ },
+ "69b64479d61a": {
+  "act": 75,
+  "complete": true,
+  "checked": "2026-11-01, both pages compared with their images; two marks the scan leaves ambiguous are kept as the scan shows them and listed in 'ambiguous'. No clearer official printing of the Act was found (the Legislative Department file is the Gazette copy; the National Portal's typed copy is no longer published)",
+  "ambiguous": [
+   "page 1, section 2: the scan shows 'in clause (2).—' (a full stop or a comma whose tail did not print)",
+   "page 1, section 2(a): the scan shows 'shall be inserted. namely:—' (a full stop or a comma whose tail did not print)"
+  ],
+  "notes": [
+   "a handwritten note on page 1, '1. (15-5-1994) vide Notification No. S.O. 372(E) dt. 13-5-1994', with a hand-drawn reference mark above 'date' in section 1(2), is a commencement note added by hand, not printed text (removed from the enacted text)",
+   "the mark after 'rent' in the inserted sub-clause (h) prints like a full stop; it is a comma, as the approved Constitution prints the same words in Article 323B(2)(h)"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "(Sch February, 1994.]",
+     "replace": "[5th February, 1994.]",
+     "why": "assent line as printed (page 1)"
+    },
+    {
+     "find": "the Constitution of Tndia",
+     "replace": "the Constitution of India",
+     "why": "'India' as printed (page 1)"
+    },
+    {
+     "find": "Bg it enacted by Parliament in the Forty-fourth Year of the Republic\nof India a, follows:—",
+     "replace": "BE it enacted by Parliament in the Forty-fourth Year of the Republic\nof India as follows:—",
+     "why": "'BE it enacted' and 'as follows' as printed (page 1)"
+    },
+    {
+     "find": "1. (1) This Act may be called the Constitution (Seventy-fifth — short\n\nAmendment) Act, 1993. title\nt and\n\n(2) It shall come into force on such date as the Central Government com-\n\nmay, hy notification in the Official Gazette, appoint. nent",
+     "replace": "1. (1) This Act may be called the Constitution (Seventy-fifth\nAmendment) Act, 1993.\n\n(2) It shall come into force on such date as the Central Government\nmay, by notification in the Official Gazette, appoint.",
+     "why": "margin heading ('Short title and commencement.') removed from the lines; 'may, by notification' as printed (the OCR reads the comma and the scan shows its tail) (page 1)"
+    },
+    {
+     "find": "2, In article 323B of the Constitution, in clause (2).— Amend-\nmant of\n\n(a) sub-clauses (h) and (1) shall be re-lettered as sub-clause article\n(i) and ()), and before sub-clause (i), as so re-lettered, the (ollow- naan.\ning sub-clause shall be inserted. namely:—~\n\n“(h) rent. its regulation and control and tenancy issues in-\ncluding the right, title and interest of landlords and tenants;”;\n\n1L, (IS-S- 999s yide pofrpicatierr Nev 6.0, 372 (BJA. 1951994",
+     "replace": "2. In article 323B of the Constitution, in clause (2).—\n\n(a) sub-clauses (h) and (i) shall be re-lettered as sub-clauses\n(i) and (j), and before sub-clause (i), as so re-lettered, the follow-\ning sub-clause shall be inserted. namely:—\n\n“(h) rent, its regulation and control and tenancy issues in-\ncluding the right, title and interest of landlords and tenants;”;",
+     "why": "margin heading ('Amendment of article 323B.') and the handwritten commencement note removed; '2.', '(i)', 'sub-clauses', '(j)' and 'following' as printed; 'rent, its' as the approved Constitution prints Article 323B(2)(h); the marks after 'clause (2)' and 'inserted' are ambiguous and kept as the scan shows them (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "2 THE GAZETTE OF INDIA EXTRAORDINARY [Parr —Ser. 1]\n\n—_ = ee a SS eS eee\n\n",
+     "replace": "",
+     "why": "the running head and a rule, not enacted text (page 2)"
+    },
+    {
+     "find": "(6) in sub-clause (i), as so re-lertered, for the brackets and letter\n“(9)”",
+     "replace": "(b) in sub-clause (i), as so re-lettered, for the brackets and letter\n“(g)”",
+     "why": "'(b)', 're-lettered' and '(g)' as printed (page 2)"
+    },
+    {
+     "find": "K. L. MOHANPURIA,\nSety, to the Govt. of India.\n\nrrr ee ee ee\n\nPRINTED BY THE MANAGER, GOVERNMENT OF INDIA PRESS. MINTO RCA, MEW DFLUI\nAND PYBDMSIER SY The GONTROLLSR OF FURLIGATIONS, DELHI, 199-4,",
+     "replace": "",
+     "why": "the signing officer's and printer's lines, not enacted text (page 2)"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Amendment of article 323B"
+  },
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\. \\(1\\) This Act may be called",
+     "heading": "Short title and commencement"
+    },
+    {
+     "number": "2",
+     "at": "2\\. In article 323B of the Constitution",
+     "heading": "Amendment of article 323B"
+    }
+   ]
+  }
+ },
+ "9540d734aa50": {
+  "act": 15,
+  "complete": true,
+  "checked": "2026-11-01, all four pages compared with their images; the inserted text also matches the approved Constitution's Articles 124(2A), 128, 217(3), 222(2), 224A (apart from its opening words, later substituted), 226 and 316(1A); one mark the scan leaves ambiguous is kept as the scan shows it and listed in 'ambiguous'",
+  "ambiguous": [
+   "page 1, section 4: the scan shows 'In article 217 of the Constitution.—' (a full stop or a comma whose tail did not print)"
+  ],
+  "notes": [
+   "page 4 also prints, after a rule, the Constitution (Sixteenth Amendment) Act, 1963, struck through by hand: it is not part of this Act and is removed",
+   "the margin heading of section 12 prints 'Amendment of he Seventh Schedule' (a letter did not print); recorded as 'Amendment of the Seventh Schedule'",
+   "the mark after 'shall' in the inserted clause (1A) of article 316 prints faintly; it is a comma, as the OCR reads it and as the approved Constitution prints the same words in Article 316(1A)"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "THE CONSTITUTION (ISTEENTH AMENDMENT)",
+     "replace": "THE CONSTITUTION (FIFTEENTH AMENDMENT)",
+     "why": "'FIFTEENTH' as printed in the title (page 1)"
+    },
+    {
+     "find": "Be it enacted by Parliament in the Fourteenth Year of the\nRepublic of India as follows: —",
+     "replace": "BE it enacted by Parliament in the Fourteenth Year of the\nRepublic of India as follows:—",
+     "why": "'BE it enacted' and 'follows:—' as printed (page 1)"
+    },
+    {
+     "find": "1. This Act may be called the Constitution (Fifteenth Amend- Sboft tite.\nment) Act, 1963.\n\n2. In article 124 of the Constitution, after clause (2), the follow- Amendment\n\ning clause shall be inserted, namely:— ate\n\n“(2A) The age of a Judge of the Supreme Court shall be\n\ndetermined by such authority and in such manner as Parliament\nmay by law provide.”.\n\n3. In article 128 of the Constitution, after the words “Federal Amendment\nCourt”, the words “or who has held the office of a Judge of a High of article\nCourt and is duly qualified for appointment as a Judge of the\nSupreme Court” shall be inserted.\n\n4. In article 217 of the Constitution Amendment\n\nf agti\n(a) in clause (1), for the words “sixty years\", the words a7, “\n\nsixty-two years” shall be substituted;\n\n(349)",
+     "replace": "1. This Act may be called the Constitution (Fifteenth Amend-\nment) Act, 1963.\n\n2. In article 124 of the Constitution, after clause (2), the follow-\ning clause shall be inserted, namely:—\n\n“(2A) The age of a Judge of the Supreme Court shall be\ndetermined by such authority and in such manner as Parliament\nmay by law provide.”.\n\n3. In article 128 of the Constitution, after the words “Federal\nCourt”, the words “or who has held the office of a Judge of a High\nCourt and is duly qualified for appointment as a Judge of the\nSupreme Court” shall be inserted.\n\n4. In article 217 of the Constitution.—\n\n(a) in clause (1), for the words “sixty years”, the words\n“sixty-two years” shall be substituted;",
+     "why": "margin headings (sections 1 to 4) and stray marks removed from the lines; quotation marks as printed; 'Constitution.—' in section 4 is an ambiguous mark, kept as the scan shows it; the page number '(349)' removed (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "350 THE GAZETTE OF INDIA EXTRAORDINARY [Pagr II\n(bv) after clause (2), the following clause shall be imserted\nand shall be deemed always to have been inserted, namely:—\n\n“(3) If any question arises as to the age of a Judge of\na High Court, the question shall be decided by the President\nafter consultation with the Chief Justice of India and the\ndecision of the President shall be final.”.\n\nAmendment 5. In article 222 of the Constitution, after clause (1), the follow-\n\nof article ing clause shall be inserted, namely:—\n\n, “(2) When a Judge has been or is so transferred, he shall,\nduring the period he serves, after the commencement of the\nConstitution (Fifteenth Amendment) Act, 1963, as a Judge of\nthe other High Court, be entitled to receive in addition to his\nsalary such compensatory allowance as may be determined by\n\nParliament by law and, until so determined, such compensatory\nallowance as the President may by order fix.”.\n\neo 6. In article 224 of the Constitution, in clause (3), for the words\n2a4. “sixty years”, the words “sixty-two years” shall be substituted.\n\nInsertion of = 7, After article 224 of the Constitution, the following article shal!\nnew articie\n\n224A, be inserted, namely :—\n\nAppoint- “294A, Notwithstanding anything in this Chapter, the Chief\npo Justice of a High Court for any State may at any time, with the\nJudges at previous consent of the President, request any person who has\n\nHigh not. held the office of a Judge of that Court or of any other High\nCourt to ait and act as a Judge of the High Court for that State,\nand every such person so requested shall, while so sitting and\nacting, be entitled to such allowances as the President may by\norder determine and have all the jurisdiction, powers and pri-\nvileges of, but shall not otherwise be deemed to be, a Judge of\nthat High Court:\n\nProvided that nothing in this article shall be deemed to\nrequire any such person as aforesaid to sit and act as a Judge\nof that High Court unless he consents so to do.”,\n\nAmendment 8. In article 226 of the Constitution,—\n\nof afticle\n\n26. (a) after clause (1), the following clause shall be inserted,\nnamely :—\n\n“(1A) The power conferred by clause (1) to tssue\ndirections, orders or writs to any Government, authority or\nperson may also be exercised by any High Court exercising",
+     "replace": "(b) after clause (2), the following clause shall be inserted\nand shall be deemed always to have been inserted, namely:—\n\n“(3) If any question arises as to the age of a Judge of\na High Court, the question shall be decided by the President\nafter consultation with the Chief Justice of India and the\ndecision of the President shall be final.”.\n\n5. In article 222 of the Constitution, after clause (1), the follow-\ning clause shall be inserted, namely:—\n\n“(2) When a Judge has been or is so transferred, he shall,\nduring the period he serves, after the commencement of the\nConstitution (Fifteenth Amendment) Act, 1963, as a Judge of\nthe other High Court, be entitled to receive in addition to his\nsalary such compensatory allowance as may be determined by\nParliament by law and, until so determined, such compensatory\nallowance as the President may by order fix.”.\n\n6. In article 224 of the Constitution, in clause (3), for the words\n“sixty years”, the words “sixty-two years” shall be substituted.\n\n7. After article 224 of the Constitution, the following article shall\nbe inserted, namely:—\n\n“224A. Notwithstanding anything in this Chapter, the Chief\nJustice of a High Court for any State may at any time, with the\nprevious consent of the President, request any person who has\nheld the office of a Judge of that Court or of any other High\nCourt to sit and act as a Judge of the High Court for that State,\nand every such person so requested shall, while so sitting and\nacting, be entitled to such allowances as the President may by\norder determine and have all the jurisdiction, powers and pri-\nvileges of, but shall not otherwise be deemed to be, a Judge of\nthat High Court:\n\nProvided that nothing in this article shall be deemed to\nrequire any such person as aforesaid to sit and act as a Judge\nof that High Court unless he consents so to do.”.\n\n8. In article 226 of the Constitution,—\n\n(a) after clause (1), the following clause shall be inserted,\nnamely:—\n\n“(1A) The power conferred by clause (1) to issue\ndirections, orders or writs to any Government, authority or\nperson may also be exercised by any High Court exercising",
+     "why": "the running head removed; '(b)', 'inserted', '7.', 'shall', 'namely:—', '224A.', 'sit', 'do.”.' and 'issue' as printed; margin headings (sections 5 to 8, and the inserted article 224A's 'Appointment of retired Judges at sittings of High Courts.') and stray marks removed from the lines (page 2)"
+    }
+   ],
+   "3": [
+    {
+     "find": "Sec 1] THE GAZETTE OF {NDIA EXTRAORDINARY 351\n\njurisdiction in relation to the territories within which the\ncause of action, wholly or in part, atises for the exercise of\nsuch power, notwithstanding that the seat of such Govern-\nment or authority or the residence of such person is not\nwithin those territories,”;\n\n(b) in clause (2), for the word, brackets and figure “slause\n{1)”, the words, brackets, figures and letter “clause (1) or clause\n{1A)” shall be substituted,\n\n9. .n article 297 of the Constitution, after the words “territorial\nwaters’, the words “or the continental shelf” shall be inserted.\n\n10. In article 311 of the Constitution, for clauses (2) and (8), the\ntullowing clauses shall be substituted, namel:—\n\n“(2) No such person as aforesaid saall be dismissed or\nvemoved or reduced in rank except after an inquiry in which\nhe has been informed of the charges against him and given a\nreasonable opportunity of being heard in respect of those\ncharges and where it is proposed, after such inquiry, to impose\non him any such penalty, until he has been given a reasonable\nopportunity of making representation on the penalty propo.ed,\nbut only on the basis of the evidence adduced during such\ninquiry:\n\nProvided that this clause shall not apply—\n\n(a) where a person is dismissed or removed or reduced\nin rank on the ground of conduct which has led to his con-\n\nviction on a criminal charge; or\n\n(b) where the authority empowered to dismiss or re-\nmove a person or to reduce him in rank is satisfied that for\nsome reason, to be recorded by that authority in writing,\nit is not reasonably practicable to hold such inquiry; or\n\n(c) where the President or the Governor, as the case\nmay be, is satisfied that in the interest of the security of the\nState it is not expedient to hold such inquiry.\n\n(3) If, in respect of any such person as aforesaid, a question\narises whether it ig reasonably practicable to hold such inquiry\nas is referred to in clause (2), the decision thereon of the autho-\nrlty empowered to dismiss or remove such person or to reduce\nhim in rank shall be final.”.\n\nAmendmcbt\nof article\n\n297.\n\nAmendment\nof article\n4\n\n11, In article 316 of the Constitution, after clause (1), the follow- Amendment\n\ning clause shall be inserted, namely: —\n\n“{1A) If the office of the Chairman of the Commission be-\ncomes vacant or if any such Chairman is by reason of absence or\n\nof article\n316.",
+     "replace": "jurisdiction in relation to the territories within which the\ncause of action, wholly or in part, arises for the exercise of\nsuch power, notwithstanding that the seat of such Govern-\nment or authority or the residence of such person is not\nwithin those territories.”;\n\n(b) in clause (2), for the word, brackets and figure “clause\n(1)”, the words, brackets, figures and letter “clause (1) or clause\n(1A)” shall be substituted.\n\n9. In article 297 of the Constitution, after the words “territorial\nwaters”, the words “or the continental shelf” shall be inserted.\n\n10. In article 311 of the Constitution, for clauses (2) and (3), the\nfollowing clauses shall be substituted, namely:—\n\n“(2) No such person as aforesaid shall be dismissed or\nremoved or reduced in rank except after an inquiry in which\nhe has been informed of the charges against him and given a\nreasonable opportunity of being heard in respect of those\ncharges and where it is proposed, after such inquiry, to impose\non him any such penalty, until he has been given a reasonable\nopportunity of making representation on the penalty proposed,\nbut only on the basis of the evidence adduced during such\ninquiry:\n\nProvided that this clause shall not apply—\n\n(a) where a person is dismissed or removed or reduced\nin rank on the ground of conduct which has led to his con-\nviction on a criminal charge; or\n\n(b) where the authority empowered to dismiss or re-\nmove a person or to reduce him in rank is satisfied that for\nsome reason, to be recorded by that authority in writing,\nit is not reasonably practicable to hold such inquiry; or\n\n(c) where the President or the Governor, as the case\nmay be, is satisfied that in the interest of the security of the\nState it is not expedient to hold such inquiry.\n\n(3) If, in respect of any such person as aforesaid, a question\narises whether it is reasonably practicable to hold such inquiry\nas is referred to in clause (2), the decision thereon of the autho-\nrity empowered to dismiss or remove such person or to reduce\nhim in rank shall be final.”.\n\n11. In article 316 of the Constitution, after clause (1), the follow-\ning clause shall be inserted, namely:—\n\n“(1A) If the office of the Chairman of the Commission be-\ncomes vacant or if any such Chairman is by reason of absence or",
+     "why": "the running head removed; 'arises', 'territories.”;', 'clause (1)', '(1A)', 'substituted.', 'In article 297', 'waters”', 'clauses (2) and (3)', 'following', 'namely:—', 'shall', 'removed', 'proposed', 'is', 'authority', '11.' and '(1A)' as printed; margin headings (sections 9 to 11) removed from the lines (page 3)"
+    }
+   ],
+   "4": [
+    {
+     "find": "352 THE GAZETTE OF INDIA EXTRAORDINARY [Parr IT\n\nfor any other reason unable to perform the duties of his office,\nthose duties shall, until some person appointed under clause (1)\nto the vacant office hus entered on the duties thereof or, as the\ncase may be, until the Chairman has resumed his duties, be\nperformed by such one of the other members of the Commission\nas the Presideni, in the case of the Union Commission or a Joint\nCommission, and the Governor of the State in the case of a State\nCommission, may appoint for the purpose.”.\n\nAmendment 12. In the Seventh Schedule to the Constitution, in List I, in\n\nof be entry 74, after the word “organisation”, the brackets and words\n\nSchedule, “(including vacations)” shall be inserted and shall be deemed always\nto have been inserted,\n\nAn Act further to ame\n\nRepublic of India as follows:—\nShort title. te Act may be called the Constitution (Sixteenth Amendment\n\nAet, 1962\n\nAmend- 2. rticle 19 of the Constitution,\nment of\n\narticle 19. : (a) in clause \\(2), after the w\n\nAmend- 3, In\\article 84 of the \\Constitution, for ¢lause (a), following\nment of clause shall be substituted, namely:—\n\nsome\\person authoriz\n\nan oath or affirmation \\ according to the form set ot for the\npurpoge in the Third Schedwe;”.\n\nAmend- 4. In article 173 of the Constitution, for cla (a), the following\nen os. clause shall be substituted, n\n\n“(a) is a citizen of\nnine person authorized in bat behalf by the El\nan oath or affirmation according to the form set out for the",
+     "replace": "for any other reason unable to perform the duties of his office,\nthose duties shall, until some person appointed under clause (1)\nto the vacant office has entered on the duties thereof or, as the\ncase may be, until the Chairman has resumed his duties, be\nperformed by such one of the other members of the Commission\nas the President, in the case of the Union Commission or a Joint\nCommission, and the Governor of the State in the case of a State\nCommission, may appoint for the purpose.”.\n\n12. In the Seventh Schedule to the Constitution, in List I, in\nentry 78, after the word “organisation”, the brackets and words\n“(including vacations)” shall be inserted and shall be deemed always\nto have been inserted.",
+     "why": "the running head removed; 'has', 'President', 'entry 78' and 'inserted.' as printed; the margin heading of section 12 removed from the lines; the Constitution (Sixteenth Amendment) Act, 1963, printed after a rule on this page and struck through by hand, removed (not part of this Act) (page 4)"
+    }
+   ]
+  },
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\. This Act may be called",
+     "heading": "Short title"
+    },
+    {
+     "number": "2",
+     "at": "2\\. In article 124",
+     "heading": "Amendment of article 124"
+    },
+    {
+     "number": "3",
+     "at": "3\\. In article 128",
+     "heading": "Amendment of article 128"
+    },
+    {
+     "number": "4",
+     "at": "4\\. In article 217",
+     "heading": "Amendment of article 217"
+    },
+    {
+     "number": "5",
+     "at": "5\\. In article 222",
+     "heading": "Amendment of article 222"
+    },
+    {
+     "number": "6",
+     "at": "6\\. In article 224",
+     "heading": "Amendment of article 224"
+    },
+    {
+     "number": "7",
+     "at": "7\\. After article 224",
+     "heading": "Insertion of new article 224A"
+    },
+    {
+     "number": "8",
+     "at": "8\\. In article 226",
+     "heading": "Amendment of article 226"
+    },
+    {
+     "number": "9",
+     "at": "9\\. In article 297",
+     "heading": "Amendment of article 297"
+    },
+    {
+     "number": "10",
+     "at": "10\\. In article 311",
+     "heading": "Amendment of article 311"
+    },
+    {
+     "number": "11",
+     "at": "11\\. In article 316",
+     "heading": "Amendment of article 316"
+    },
+    {
+     "number": "12",
+     "at": "12\\. In the Seventh Schedule",
+     "heading": "Amendment of the Seventh Schedule"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title",
+   "2": "Amendment of article 124",
+   "3": "Amendment of article 128",
+   "4": "Amendment of article 217",
+   "5": "Amendment of article 222",
+   "6": "Amendment of article 224",
+   "7": "Insertion of new article 224A",
+   "8": "Amendment of article 226",
+   "9": "Amendment of article 297",
+   "10": "Amendment of article 311",
+   "11": "Amendment of article 316",
+   "12": "Amendment of the Seventh Schedule"
+  }
+ },
+ "2a5e1424b372": {
+  "act": 97,
+  "complete": true,
+  "checked": "2026-11-01, all five pages compared with their images; the inserted Article 43B and Part IXB were also compared word by word with the approved Constitution, and every difference was read from the image",
+  "notes": [
+   "the print itself reads 'officer bearer' (article 243ZH(e)), 'Treasurer of a co-operative society' (no comma), 'memebrs' twice (article 243ZJ(3), third proviso), 'in case' (article 243ZL(1), first proviso) and '243.ZQ.'; kept as printed (the approved Constitution prints 'office bearer', 'Treasurer,', 'members', 'in a case' and '243ZQ.')",
+   "pages 4 and 5 print straight quotation marks (articles 243ZL(1) and 243ZR); kept as printed",
+   "the margin citation '10 of 1949' beside the Banking Regulation Act, 1949 (article 243ZL(1)) is a marginal note, not part of the line; removed from the text"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "Be it enacted by Parliament in the Sixty-second Year of the Republic of India as\nfollows:—",
+     "replace": "BE it enacted by Parliament in the Sixty-second Year of the Republic of India as\nfollows:—",
+     "why": "'BE it enacted' as printed (page 1)"
+    },
+    {
+     "find": "1. (/) This Act",
+     "replace": "1. (1) This Act",
+     "why": "sub-section '(1)' as printed (page 1)"
+    },
+    {
+     "find": "2. In Part Ill of the Constitution, in article 19, in clause (/), in sub-clause (c), after\nthe words ‘‘or unions”, the words “or co-operative societies” shall be inserted.",
+     "replace": "2. In Part III of the Constitution, in article 19, in clause (1), in sub-clause (c), after\nthe words “or unions”, the words “or co-operative societies” shall be inserted.",
+     "why": "'Part III', 'clause (1)' and the quotation marks as printed (page 1)"
+    },
+    {
+     "find": "‘‘43B.",
+     "replace": "“43B.",
+     "why": "opening quotation mark as printed (page 1)"
+    },
+    {
+     "find": "societies.”’.",
+     "replace": "societies.”.",
+     "why": "closing marks as printed (page 1)"
+    },
+    {
+     "find": "Short title\nand\ncommencement.\n\nAmendment of\narticle 19.\n\nInsertion of\nnew article\n43B.\n\nPromotion\nof co-\noperative\nsocieties.",
+     "replace": "",
+     "why": "margin headings removed from the text, the inserted article 43B's ('Promotion of co-operative societies.') included (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "2 THE GAZETTE OF INDIA EXTRAORDINARY [Part Il—\n\n",
+     "replace": "",
+     "why": "the running head, not enacted text (page 2)"
+    },
+    {
+     "find": "Insertion of new 4. After Part IXA of the Constitution, the following Part shall be inserted,\nPart XB. in\nnamely:—",
+     "replace": "4. After Part IXA of the Constitution, the following Part shall be inserted,\nnamely:—",
+     "why": "margin heading ('Insertion of new Part IXB.') removed from the lines (page 2)"
+    },
+    {
+     "find": "Definitions. 243ZH.",
+     "replace": "243ZH.",
+     "why": "the inserted article's margin heading ('Definitions.') removed from the line (page 2)"
+    },
+    {
+     "find": "(5) “board”",
+     "replace": "(b) “board”",
+     "why": "'(b)' as printed (page 2)"
+    },
+    {
+     "find": "(A) “State level",
+     "replace": "(h) “State level",
+     "why": "'(h)' as printed (page 2)"
+    },
+    {
+     "find": "Incorporation of 243ZI. Subject to the provisions of this Part, the Legislature of a State\nCo-operative may, by law, make provisions with respect to the incorporation, regulation\nsocieties.\n\nand winding up",
+     "replace": "243ZI. Subject to the provisions of this Part, the Legislature of a State\nmay, by law, make provisions with respect to the incorporation, regulation\nand winding up",
+     "why": "the inserted article's margin heading ('Incorporation of co-operative societies.') removed from the lines (page 2)"
+    },
+    {
+     "find": "autonomous functioning,",
+     "replace": "autonomous functioning.",
+     "why": "full stop as printed (also as the approved Constitution prints Article 243ZI) (page 2)"
+    },
+    {
+     "find": "Number and 243ZJ. (/) The board shall consist of such number of directors as may\nterm of be provided by the Legislature of.a State, by law:-\n\nmembers of ;\n\nboard and its Provided that the maximum number of directors of a co-operative society\noffice: bearers, shall not exceed twenty-one:",
+     "replace": "243ZJ. (1) The board shall consist of such number of directors as may\nbe provided by the Legislature of a State, by law:\n\nProvided that the maximum number of directors of a co-operative society\nshall not exceed twenty-one:",
+     "why": "the inserted article's margin heading ('Number and term of members of board and its office bearers.') removed from the lines; '(1)', 'of a State' and 'by law:' as printed (a scan smear follows the colon) (page 2)"
+    }
+   ],
+   "3": [
+    {
+     "find": "10 of 1949\n\nSrc. 1]\n\nTHE GAZETTE OF INDIA EXTRAORDINARY\n\n",
+     "replace": "",
+     "why": "the running head and the margin citation '10 of 1949' (beside the Banking Regulation Act, 1949) removed from the text (page 3)"
+    },
+    {
+     "find": "on the beard by",
+     "replace": "on the board by",
+     "why": "'board' as printed (page 3)"
+    },
+    {
+     "find": "first proviso to clause (/):",
+     "replace": "first proviso to clause (1):",
+     "why": "'(1)' as printed (page 3)"
+    },
+    {
+     "find": "\n_ or to be eligible",
+     "replace": "\nor to be eligible",
+     "why": "a speck removed (page 3)"
+    },
+    {
+     "find": "to clause (/). :",
+     "replace": "to clause (1).",
+     "why": "'(1).' as printed; a speck removed (page 3)"
+    },
+    {
+     "find": "243ZK. (/)",
+     "replace": "243ZK. (1)",
+     "why": "'(1)' as printed (page 3)"
+    },
+    {
+     "find": "243ZL. (/)",
+     "replace": "243ZL. (1)",
+     "why": "'(1)' as printed (page 3)"
+    },
+    {
+     "find": "(4) of its persistent default; or",
+     "replace": "(i) of its persistent default; or",
+     "why": "'(i)' as printed (page 3)"
+    },
+    {
+     "find": "Election of\nmembers of\nboard.\n\nSupersession and\nsuspension of\nboard and\ninterim\nmanagement.",
+     "replace": "",
+     "why": "the inserted articles' margin headings ('Election of members of board.', 'Supersession and suspension of board and interim management.') removed (page 3)"
+    }
+   ],
+   "4": [
+    {
+     "find": "THE GAZETTE OF INDIAEXTRAORDINARY [Part II~-\n\nAudit of\naccounts of\nco-operative\nsocieties.\n\nConvening of\ngeneral body\nmeetings.\n\nRight of a\nmember to get\ninformation.\n\nReturns.\n\n",
+     "replace": "",
+     "why": "the running head and the inserted articles' margin headings ('Audit of accounts of co-operative societies.', 'Convening of general body meetings.', 'Right of a member to get information.', 'Returns.') removed (page 4)"
+    },
+    {
+     "find": "the words\n“one year\" had",
+     "replace": "the words\n\"one year\" had",
+     "why": "straight quotation marks as printed (page 4)"
+    },
+    {
+     "find": "clause (/) and handover",
+     "replace": "clause (1) and handover",
+     "why": "'(1)' as printed (page 4)"
+    },
+    {
+     "find": "243ZM. (/)",
+     "replace": "243ZM. (1)",
+     "why": "'(1)' as printed (page 4)"
+    },
+    {
+     "find": "co-operative socicties.",
+     "replace": "co-operative societies.",
+     "why": "'societies' as printed (page 4)"
+    },
+    {
+     "find": "243ZO. (/)",
+     "replace": "243ZO. (1)",
+     "why": "'(1)' as printed (page 4)"
+    },
+    {
+     "find": "(6) its audited",
+     "replace": "(b) its audited",
+     "why": "'(b)' as printed (page 4)"
+    }
+   ],
+   "5": [
+    {
+     "find": "Sec. 1]\n\nTHE GAZETTE OF INDIA EXTRAORDINARY\n\n",
+     "replace": "",
+     "why": "the running head, not enacted text (page 5)"
+    },
+    {
+     "find": "such offences,",
+     "replace": "such offences.",
+     "why": "full stop as printed (page 5)"
+    },
+    {
+     "find": "under clause (/) shall",
+     "replace": "under clause (1) shall",
+     "why": "'(1)' as printed (page 5)"
+    },
+    {
+     "find": "offences, namely: —",
+     "replace": "offences, namely:—",
+     "why": "'namely:—' as printed (page 5)"
+    },
+    {
+     "find": "(6) any person wilfully",
+     "replace": "(b) any person wilfully",
+     "why": "'(b)' as printed (page 5)"
+    },
+    {
+     "find": "shall pot apply",
+     "replace": "shall not apply",
+     "why": "'not' as printed (page 5)"
+    },
+    {
+     "find": "V.K. BHASIN,\nSecy. to the Govt. of India.\n\nPRINTED BY DIRECTORATE OF PRINTING AT GOVERNMENT OF INDIA PRESS, MINTO ROAD,\nNEW DELHI AND PUBLISHED BY THE CONTROLLER OF PUBLICATIONS, DELHI, 2012.\n\nGMGIPMRND—3823GI(S3)—16-01-2012.\n\nOffences and\npenalties.\n\nApplication to\nmulti-State co-\noperative\nsocieties,\n\nApplication to\nUnion\nterritories.\n\nContinuance of\nexisting laws.",
+     "replace": "",
+     "why": "the signing officer's and printer's lines and the inserted articles' margin headings ('Offences and penalties.', 'Application to multi-State co-operative societies.', 'Application to Union territories.', 'Continuance of existing laws.') removed (page 5)"
+    }
+   ]
+  },
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\. \\(1\\) This Act may be called",
+     "heading": "Short title and commencement"
+    },
+    {
+     "number": "2",
+     "at": "2\\. In Part III of the Constitution",
+     "heading": "Amendment of article 19"
+    },
+    {
+     "number": "3",
+     "at": "3\\. In Part IV of the Constitution",
+     "heading": "Insertion of new article 43B"
+    },
+    {
+     "number": "4",
+     "at": "4\\. After Part IXA of the Constitution",
+     "heading": "Insertion of new Part IXB"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Amendment of article 19",
+   "3": "Insertion of new article 43B",
+   "4": "Insertion of new Part IXB"
+  }
+ },
+ "5b1aecec73a0": {
+  "act": 101,
+  "complete": true,
+  "checked": "2026-11-01, all six pages compared with their images; the inserted Articles 246A, 269A and 279A and the inserted clauses of articles 270 and 366 were also compared word by word with the approved Constitution, and every difference was read from the image",
+  "notes": [
+   "handwritten commencement notes on page 1, '12-09-2016 vide Notification No. S.O. 2915(E) for Sec. 12 dt. 10th Sept, 2016' and '16-09-2016 vide Notification No. S.O. 2986(E) for Sec. 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20 dt. 16th September', with an asterisk added by hand in section 1(2), are not printed text (removed from the enacted text)",
+   "the print itself reads 'exempted from the goods and services tax' (article 279A(4)(b)) and 'votes cast, and' (article 279A(9)(a)); kept as printed (the approved Constitution prints 'exempted from,' and 'cast; and')",
+   "the print mixes straight and curly quotation marks; kept as printed"
+  ],
+  "pages": {
+   "1": [
+    {
+     "find": "(8th September, 2016.]",
+     "replace": "[8th September, 2016.]",
+     "why": "assent line as printed (page 1)"
+    },
+    {
+     "find": "Be it enacted by Parliament",
+     "replace": "BE it enacted by Parliament",
+     "why": "'BE it enacted' as printed (page 1)"
+    },
+    {
+     "find": "1. (/) This Act may be called the Constitution (One Hundred and First Amendment) — Short title and\nAct, 2016. commencement.",
+     "replace": "1. (1) This Act may be called the Constitution (One Hundred and First Amendment)\nAct, 2016.",
+     "why": "sub-section '(1)' as printed; margin heading ('Short title and commencement.') removed from the lines (page 1)"
+    },
+    {
+     "find": "come into force off such date",
+     "replace": "come into force on such date",
+     "why": "'on' as printed (an asterisk added by hand above it was read as part of the word) (page 1)"
+    },
+    {
+     "find": "namely:— Insertion of\nnew article\n246A.",
+     "replace": "namely:—",
+     "why": "margin heading ('Insertion of new article 246A.') removed from the line (page 1)"
+    },
+    {
+     "find": "\"246A. (1) Notwithstanding anything contained in articles 246 and 254, — Special\nParliament, and, subject to clause (2), the Legislature of every State, have power to Provision\nmake laws with respect to goods and services tax imposed by the Union or by such piles\nState. services tax.",
+     "replace": "\"246A. (1) Notwithstanding anything contained in articles 246 and 254,\nParliament, and, subject to clause (2), the Legislature of every State, have power to\nmake laws with respect to goods and services tax imposed by the Union or by such\nState.",
+     "why": "the inserted article's margin heading ('Special provision with respect to goods and services tax.') and a stray dash removed from the lines (page 1)"
+    },
+    {
+     "find": "¥* 12-09-20/6 Viele Nohpicat o No. £0, 2915(E) de See. 2 Ad. lop Let, 20/6\n[6-09-~20/f Ucle Notify cotta. No- L060, 29 86(E) fer Sec. / ij My 2 Y, JZ; “L we g 7Z fe |,\n13.14 15,612 9 L320 ot. [oH ppt els 2ef",
+     "replace": "",
+     "why": "handwritten commencement notes, not printed text (page 1)"
+    }
+   ],
+   "2": [
+    {
+     "find": "Amendment\nof article 248.\n\nAmendment\nof article 249.\n\nAmendment\nof article 250.\n\nAmendment\nof article 268.\n\nOmission of\narticle 268A.\n\nAmendment\nof article 269.\n\nInsertion of new\n\narticle 269A.\n\nLevy and\ncollection of\ngoods and\nservices tax in\ncourse of\ninter-State\ntrade or\ncommerce.\n\nAmendment\nof article 270.\n\nAmendment\nof article 271.\n\n2 THE GAZETTE OF INDIA EXTRAORDINARY [Part II—\n\n",
+     "replace": "",
+     "why": "margin headings (sections 3 to 11, and the inserted article 269A's 'Levy and collection of goods and services tax in course of inter-State trade or commerce.') and the running head removed from the text (page 2)"
+    },
+    {
+     "find": "Tax Council.””.",
+     "replace": "Tax Council.”.",
+     "why": "closing marks as printed (page 2)"
+    },
+    {
+     "find": "3, In article 248",
+     "replace": "3. In article 248",
+     "why": "'3.' as printed (page 2)"
+    },
+    {
+     "find": "\"with respect to”",
+     "replace": "\"with respect to\"",
+     "why": "straight quotation marks as printed (sections 4 and 5) (page 2)"
+    },
+    {
+     "find": "commerce.”’.",
+     "replace": "commerce.”.",
+     "why": "closing marks as printed (page 2)"
+    },
+    {
+     "find": "“‘in those articles”",
+     "replace": "“in those articles”",
+     "why": "opening quotation mark as printed (page 2)"
+    }
+   ],
+   "3": [
+    {
+     "find": "Sec. 1] THE GAZETTE OF INDIA EXTRAORDINARY 3\n\n",
+     "replace": "",
+     "why": "the running head, not enacted text (page 3)"
+    },
+    {
+     "find": "namely:— Insertion of\nnew article\n279A.",
+     "replace": "namely:—",
+     "why": "margin heading ('Insertion of new article 279A.') removed from the line (page 3)"
+    },
+    {
+     "find": "“279A. (1) The President shall, within sixty days from the dateof commencement Goods and\nof the Constitution (One Hundred and First Amendment) Act, 2016, by order, constitute Services Tax\na Council to be called the Goods and Services Tax Council. ii",
+     "replace": "“279A. (1) The President shall, within sixty days from the date of commencement\nof the Constitution (One Hundred and First Amendment) Act, 2016, by order, constitute\na Council to be called the Goods and Services Tax Council.",
+     "why": "'date of' as printed; the inserted article's margin heading ('Goods and Services Tax Council.') and a stray mark removed from the lines (page 3)"
+    },
+    {
+     "find": "Minister....................0++ Chairperson;",
+     "replace": "Minister.................... Chairperson;",
+     "why": "dot leader as printed (stray characters removed) (page 3)"
+    },
+    {
+     "find": "Government...............0+ Members.",
+     "replace": "Government...............Members.",
+     "why": "dot leader as printed (stray characters removed) (page 3)"
+    }
+   ],
+   "4": [
+    {
+     "find": "Amendment\nof article\n286.\n\nAmendment\n\nof article 366.\n\nAmendment\n\nof article 368.\n\nAmendment\nof Sixth\nSchedule.\n\n>\n\nTHE GAZETTE OF INDIA EXTRAORDINARY [Part II—\n\n",
+     "replace": "",
+     "why": "margin headings (sections 13 to 16), a stray mark and the running head removed from the text (page 4)"
+    },
+    {
+     "find": "thereof.”’.",
+     "replace": "thereof.”.",
+     "why": "closing marks as printed (page 4)"
+    },
+    {
+     "find": "(iit) clause (3)",
+     "replace": "(iii) clause (3)",
+     "why": "'(iii)' as printed (page 4)"
+    }
+   ],
+   "5": [
+    {
+     "find": "Sec. 1] THE GAZETTE OF INDIA EXTRAORDINARY 5\n\n",
+     "replace": "",
+     "why": "the running head, not enacted text (page 5)"
+    },
+    {
+     "find": "(a) in List I— Union List,",
+     "replace": "(a) in List I—Union List,",
+     "why": "as printed, without a space (page 5)"
+    },
+    {
+     "find": "India, namely: —",
+     "replace": "India, namely:—",
+     "why": "'namely:—' as printed (page 5)"
+    },
+    {
+     "find": "(b) in List I1—State List,",
+     "replace": "(b) in List II—State List,",
+     "why": "'List II' as printed (page 5)"
+    },
+    {
+     "find": "until] amended",
+     "replace": "until amended",
+     "why": "a stray mark removed (page 5)"
+    },
+    {
+     "find": "20. (/) If any",
+     "replace": "20. (1) If any",
+     "why": "sub-section '(1)' as printed (page 5)"
+    },
+    {
+     "find": "Amendment\nof Seventh\nSchedule.\n\nCompensation\nto States for\nloss of\nrevenue on\naccount of\nintroduction\nof goods and\n\nservices tax.\n\nTransitional\nprovisions.\n\nPower of\nPresident to\nremove\ndifficulties.",
+     "replace": "",
+     "why": "margin headings (sections 17 to 20) removed (page 5)"
+    }
+   ],
+   "6": [
+    {
+     "find": "6 THE GAZETTE OF INDIA EXTRAORDINARY _ [Part II— Sec. 1]\n\n",
+     "replace": "",
+     "why": "the running head, not enacted text (page 6)"
+    },
+    {
+     "find": "sub-section (/)",
+     "replace": "sub-section (1)",
+     "why": "'(1)' as printed (page 6)"
+    },
+    {
+     "find": "DR. G NARAYANA RAJU,\nSecretary to the Govt. of India.\n\nPRINTED BY THE GENERAL MANAGER, GOVERNMENT OF INDIA PRESS, MINTO ROAD, NEW DELHI\nAND PUBLISHED BY THE CONTROLLER OF PUBLICATIONS, DELHI—2016.\n\nGMGIPMRND—2625GI—08-09-2016.",
+     "replace": "",
+     "why": "the signing officer's and printer's lines, not enacted text (page 6)"
+    }
+   ]
+  },
+  "sections": {
+   "anchors": [
+    {
+     "number": "1",
+     "at": "1\\. \\(1\\) This Act may be called",
+     "heading": "Short title and commencement"
+    },
+    {
+     "number": "2",
+     "at": "2\\. After article 246 ",
+     "heading": "Insertion of new article 246A"
+    },
+    {
+     "number": "3",
+     "at": "3\\. In article 248 ",
+     "heading": "Amendment of article 248"
+    },
+    {
+     "number": "4",
+     "at": "4\\. In article 249 ",
+     "heading": "Amendment of article 249"
+    },
+    {
+     "number": "5",
+     "at": "5\\. In article 250 ",
+     "heading": "Amendment of article 250"
+    },
+    {
+     "number": "6",
+     "at": "6\\. In article 268 ",
+     "heading": "Amendment of article 268"
+    },
+    {
+     "number": "7",
+     "at": "7\\. Article 268A ",
+     "heading": "Omission of article 268A"
+    },
+    {
+     "number": "8",
+     "at": "8\\. In article 269 ",
+     "heading": "Amendment of article 269"
+    },
+    {
+     "number": "9",
+     "at": "9\\. After article 269 ",
+     "heading": "Insertion of new article 269A"
+    },
+    {
+     "number": "10",
+     "at": "10\\. In article 270 ",
+     "heading": "Amendment of article 270"
+    },
+    {
+     "number": "11",
+     "at": "11\\. In article 271 ",
+     "heading": "Amendment of article 271"
+    },
+    {
+     "number": "12",
+     "at": "12\\. After article 279 ",
+     "heading": "Insertion of new article 279A"
+    },
+    {
+     "number": "13",
+     "at": "13\\. In article 286 ",
+     "heading": "Amendment of article 286"
+    },
+    {
+     "number": "14",
+     "at": "14\\. In article 366 ",
+     "heading": "Amendment of article 366"
+    },
+    {
+     "number": "15",
+     "at": "15\\. In article 368 ",
+     "heading": "Amendment of article 368"
+    },
+    {
+     "number": "16",
+     "at": "16\\. In the Sixth Schedule",
+     "heading": "Amendment of Sixth Schedule"
+    },
+    {
+     "number": "17",
+     "at": "17\\. In the Seventh Schedule",
+     "heading": "Amendment of Seventh Schedule"
+    },
+    {
+     "number": "18",
+     "at": "18\\. Parliament shall, by law",
+     "heading": "Compensation to States for loss of revenue on account of introduction of goods and services tax"
+    },
+    {
+     "number": "19",
+     "at": "19\\. Notwithstanding anything in this Act",
+     "heading": "Transitional provisions"
+    },
+    {
+     "number": "20",
+     "at": "20\\. \\(1\\) If any difficulty",
+     "heading": "Power of President to remove difficulties"
+    }
+   ]
+  },
+  "headings": {
+   "1": "Short title and commencement",
+   "2": "Insertion of new article 246A",
+   "3": "Amendment of article 248",
+   "4": "Amendment of article 249",
+   "5": "Amendment of article 250",
+   "6": "Amendment of article 268",
+   "7": "Omission of article 268A",
+   "8": "Amendment of article 269",
+   "9": "Insertion of new article 269A",
+   "10": "Amendment of article 270",
+   "11": "Amendment of article 271",
+   "12": "Insertion of new article 279A",
+   "13": "Amendment of article 286",
+   "14": "Amendment of article 366",
+   "15": "Amendment of article 368",
+   "16": "Amendment of Sixth Schedule",
+   "17": "Amendment of Seventh Schedule",
+   "18": "Compensation to States for loss of revenue on account of introduction of goods and services tax",
+   "19": "Transitional provisions",
+   "20": "Power of President to remove difficulties"
+  }
+ }
+}

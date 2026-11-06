@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only (local development and same-Wi-Fi LAN use; never the release build,
+     which has no such file and no exception). Plain HTTP is allowed here so a local APK can
+     reach the laptop at its LAN address (192.168.x.x, 10.x.x.x, ...) or through adb reverse
+     (127.0.0.1) / the emulator alias (10.0.2.2). Android cannot express IP ranges here, so the
+     app itself refuses plain http to anything but loopback and private-network hosts
+     (lib/core/config/server_address.dart) and accepts http only with APP_ENV=development
+     (REQ-SEC-009). System trust anchors only. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

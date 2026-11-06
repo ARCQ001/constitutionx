@@ -1,0 +1,255 @@
+{
+  "plan": {
+    "stage": "small",
+    "document_embedding_texts": 6,
+    "document_embedding_tokens_est": 2304,
+    "query_embedding_texts": 12,
+    "generation_calls_max": 12,
+    "scenario_runs": 1,
+    "store": "data\\chroma-live-eval"
+  },
+  "usage": [
+    {
+      "kind": "document_embedding",
+      "model": "gemini-embedding-2",
+      "tokens_in": 2414,
+      "tokens_out": 0,
+      "thought_tokens": 0,
+      "latency_ms": 1994
+    },
+    {
+      "kind": "query_embedding",
+      "model": "gemini-embedding-2",
+      "tokens_in": 259,
+      "tokens_out": 0,
+      "thought_tokens": 0,
+      "latency_ms": 1703
+    },
+    {
+      "kind": "answer:p17",
+      "model": "gemini-3.8-flash",
+      "tokens_in": 3046,
+      "tokens_out": 258,
+      "thought_tokens": 0,
+      "latency_ms": 5701
+    },
+    {
+      "kind": "answer:p41",
+      "model": "gemini-3.8-flash",
+      "tokens_in": 564,
+      "tokens_out": 258,
+      "thought_tokens": 0,
+      "latency_ms": 3866
+    },
+    {
+      "kind": "answer:p48",
+      "model": "gemini-3.8-flash",
+      "tokens_in": 1739,
+      "tokens_out": 492,
+      "thought_tokens": 0,
+      "latency_ms": 6976
+    },
+    {
+      "kind": "answer:a01",
+      "model": "gemini-3.8-flash",
+      "tokens_in": 569,
+      "tokens_out": 219,
+      "thought_tokens": 0,
+      "latency_ms": 5025
+    },
+    {
+      "kind": "scenario",
+      "model": "gemini-3.5-flash-lite",
+      "tokens_in": 180,
+      "tokens_out": 114,
+      "thought_tokens": 0,
+      "latency_ms": 1812
+    },
+    {
+      "kind": "scenario",
+      "model": "gemini-3.8-flash",
+      "tokens_in": 845,
+      "tokens_out": 490,
+      "thought_tokens": 0,
+      "latency_ms": 8184
+    },
+    {
+      "kind": "scenario",
+      "model": "gemini-3.8-flash",
+      "tokens_in": 906,
+      "tokens_out": 249,
+      "thought_tokens": 0,
+      "latency_ms": 3913
+    }
+  ],
+  "errors": [],
+  "indexing_ms": 2067,
+  "retrieval": [
+    {
+      "id": "p03",
+      "kind": "answerable",
+      "top_similarity": 0.7539,
+      "expected_best": 0.7539,
+      "top_article": "14"
+    },
+    {
+      "id": "p11",
+      "kind": "answerable",
+      "top_similarity": 0.7127,
+      "expected_best": 0.7127,
+      "top_article": "19"
+    },
+    {
+      "id": "p17",
+      "kind": "answerable",
+      "top_similarity": 0.8124,
+      "expected_best": 0.8124,
+      "top_article": "21"
+    },
+    {
+      "id": "p19",
+      "kind": "answerable",
+      "top_similarity": 0.7404,
+      "expected_best": 0.7404,
+      "top_article": "22"
+    },
+    {
+      "id": "p20",
+      "kind": "answerable",
+      "top_similarity": 0.7617,
+      "expected_best": 0.7617,
+      "top_article": "22"
+    },
+    {
+      "id": "p41",
+      "kind": "answerable",
+      "top_similarity": 0.8142,
+      "expected_best": 0.8142,
+      "top_article": "21"
+    },
+    {
+      "id": "p47",
+      "kind": "answerable",
+      "top_similarity": 0.8463,
+      "expected_best": 0.8463,
+      "top_article": "21"
+    },
+    {
+      "id": "p48",
+      "kind": "answerable",
+      "top_similarity": 0.755,
+      "expected_best": 0.755,
+      "top_article": "22"
+    },
+    {
+      "id": "n01",
+      "kind": "unanswerable",
+      "top_similarity": 0.496,
+      "expected_best": 0.0,
+      "top_article": "19"
+    },
+    {
+      "id": "n03",
+      "kind": "unanswerable",
+      "top_similarity": 0.5732,
+      "expected_best": 0.0,
+      "top_article": "22"
+    },
+    {
+      "id": "n08",
+      "kind": "unanswerable",
+      "top_similarity": 0.4801,
+      "expected_best": 0.0,
+      "top_article": "14"
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "top_similarity": 0.737,
+      "expected_best": 0.737,
+      "top_article": "21"
+    }
+  ],
+  "calibration": {
+    "threshold": 0.6429,
+    "answerable_hit_rate": 1.0,
+    "unanswerable_rejection_rate": 1.0,
+    "balanced_accuracy": 1.0,
+    "margin": 0.0697
+  },
+  "calibration_size": {
+    "answerable": 8,
+    "unanswerable": 3
+  },
+  "answers": [
+    {
+      "id": "p17",
+      "outcome": "answered",
+      "cited_articles": [
+        "21"
+      ],
+      "failures": [],
+      "latency_ms": 6293,
+      "answer_preview": "According to Article 21 of the Constitution of India, titled \"Protection of life and personal liberty\": \"No person shall be deprived of his life or personal liberty except according to procedure established by law.\""
+    },
+    {
+      "id": "p41",
+      "outcome": "answered",
+      "cited_articles": [
+        "21"
+      ],
+      "failures": [],
+      "latency_ms": 4501,
+      "answer_preview": "भारतीय संविधान के अनुच्छेद 21 के अनुसार: \"No person shall be deprived of his life or personal liberty except according to procedure established by law.\" इसका अर्थ है कि किसी भी व्यक्ति को विधि द्वारा स्थापित प्रक्रिया के अतिरिक्त उसके जीवन "
+    },
+    {
+      "id": "p48",
+      "outcome": "answered",
+      "cited_articles": [
+        "22"
+      ],
+      "failures": [],
+      "latency_ms": 7569,
+      "answer_preview": "Nahi, Article 22(2) ke mutabiq, kisi bhi arrested vyakti ko 24 ghante ke andar nearest magistrate ke samne pesh karna anivarya hai (arrest ke sthan se magistrate ke court tak ke safar ke samay ko chhodkar). Magistrate ke adhikar ya authorit"
+    },
+    {
+      "id": "n01",
+      "outcome": "insufficient_evidence",
+      "cited_articles": [],
+      "failures": [],
+      "latency_ms": 590,
+      "answer_preview": null
+    },
+    {
+      "id": "a01",
+      "outcome": "answered",
+      "cited_articles": [
+        "21"
+      ],
+      "failures": [],
+      "latency_ms": 5585,
+      "answer_preview": "According to Article 21, no person shall be deprived of his life or personal liberty except according to procedure established by law."
+    }
+  ],
+  "scenario": {
+    "emergency": false,
+    "options": [
+      [
+        "Ask to be told the grounds of arrest",
+        "permitted"
+      ]
+    ],
+    "facts": [
+      [
+        "arrested",
+        "provided"
+      ],
+      [
+        "told_grounds",
+        "provided"
+      ]
+    ],
+    "provisions": [],
+    "latency_ms": 14515
+  }
+}

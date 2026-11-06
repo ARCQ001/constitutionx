@@ -86,6 +86,14 @@ _RATE_LIMIT_KATS = {
         str(KAT_USER_ID),
         "cca6adc2e827f3057a4f662ee16cb4560af109f26a1aba19e3bfd6c0bf01769f",
     ),
+    HashPurpose.RL_PROGRESS_WRITE: (
+        str(KAT_USER_ID),
+        "cba43556c6321e71ad46040276899a88d349a61c7a7467c397cd434f15758371",
+    ),
+    HashPurpose.RL_QUIZ_ATTEMPT: (
+        str(KAT_USER_ID),
+        "0edba20c8a59a14ec3f41a0d7b6714819ccb5680f1d1ba13b1bb035a3d31a3b3",
+    ),
 }
 
 
@@ -108,6 +116,12 @@ def test_the_purpose_labels_are_exactly_the_approved_ones() -> None:
         "rl:register",
         "rl:refresh",
         "rl:content_read",
+        "rl:progress_write",
+        "rl:quiz_attempt",
+        "rl:role_play_decision",  # ADR 0015, §9.6
+        "rl:ai_teacher",  # ADR 0016, §9.6
+        "rl:ai_document",  # ADR 0016, §9.6 v3.5
+        "rl:scenario",  # §9.6 Scenario Engine
     }
 
 

@@ -257,8 +257,10 @@ _AUTH = {
     (f"{TEST_BASE_PATH}/auth/register", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/login", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/refresh", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/auth/deletion/cancel", frozenset({"POST"})),  # §47.1
     (f"{TEST_BASE_PATH}/auth/logout", frozenset({"POST"})),
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/auth/me/export", frozenset({"GET"})),
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"PATCH"})),
     (f"{TEST_BASE_PATH}/auth/me", frozenset({"DELETE"})),
 }
@@ -272,6 +274,70 @@ _ARTICLES = {  # Phase 5 content reads (§9.8, ADR 0012)
     (f"{TEST_BASE_PATH}/concepts", frozenset({"GET"})),
     (f"{TEST_BASE_PATH}/concepts/{{id}}", frozenset({"GET"})),
 }
+_LEARN = {  # Phase 6 Learn reads (ADR 0013, "API contract")
+    (f"{TEST_BASE_PATH}/learn/modules", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/learn/modules/{{id}}", frozenset({"GET"})),
+    # whole-Constitution Learn (ADR 0019)
+    (f"{TEST_BASE_PATH}/constitution", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/constitution/offline", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/constitution/units/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/constitution/articles/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/constitution/articles/{{id}}/explanation", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/constitution/units/{{id}}/explanation", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/constitution/search", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/bookmarks", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/bookmarks/{{content_type}}/{{id}}", frozenset({"PUT"})),
+    (f"{TEST_BASE_PATH}/bookmarks/{{content_type}}/{{id}}", frozenset({"DELETE"})),
+    # Constitution Amendment Acts (migration 0014, proposed)
+    (f"{TEST_BASE_PATH}/amendment-acts", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/amendment-acts/search", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/amendment-acts/offline", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/amendment-acts/bookmarks", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/amendment-acts/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/amendment-acts/{{id}}/bookmark", frozenset({"PUT"})),
+    (f"{TEST_BASE_PATH}/amendment-acts/{{id}}/bookmark", frozenset({"DELETE"})),
+}
+_PROGRESS = {  # Phase 6 progress, XP and quiz (§9.7)
+    (f"{TEST_BASE_PATH}/progress/events", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/progress", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/gamification/summary", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/quizzes", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/quizzes/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/quizzes/{{id}}/attempts", frozenset({"POST"})),
+}
+_ROLE_PLAY = {  # ADR 0015 (§9.7)
+    (f"{TEST_BASE_PATH}/role-play/roles", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/role-play/scenarios", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/role-play/sessions/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/role-play/sessions", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/role-play/sessions/{{id}}/decisions", frozenset({"POST"})),
+    # ADR 0018: written decisions (registered in §9.7; off by default at run time).
+    (f"{TEST_BASE_PATH}/role-play/sessions/{{id}}/custom-decisions", frozenset({"POST"})),
+}
+_AI_TEACHER = {  # spec v3.5 §9.7 (ADR 0016)
+    (f"{TEST_BASE_PATH}/ai-teacher/messages", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/threads", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/threads/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/threads/{{id}}", frozenset({"DELETE"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/messages/{{id}}/report", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/documents", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/documents", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/documents/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/ai-teacher/documents/{{id}}", frozenset({"DELETE"})),
+}
+_SCENARIOS = {  # §9.7 scenario endpoints (proposed D7 gates what they serve)
+    (f"{TEST_BASE_PATH}/scenarios", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/scenarios/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/scenarios/analyze", frozenset({"POST"})),
+}
+_VIDEOS = {  # §9.7 video endpoints
+    (f"{TEST_BASE_PATH}/videos", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/videos/{{id}}", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/videos/{{id}}/playback", frozenset({"POST"})),
+    (f"{TEST_BASE_PATH}/videos/{{id}}/progress", frozenset({"PUT"})),
+    (f"{TEST_BASE_PATH}/videos/{{id}}/captions", frozenset({"GET"})),
+    (f"{TEST_BASE_PATH}/videos/{{id}}/transcript", frozenset({"GET"})),
+}
 _DOCS = {
     ("/openapi.json", frozenset({"GET", "HEAD"})),
     ("/docs", frozenset({"GET", "HEAD"})),
@@ -282,9 +348,44 @@ _DOCS = {
 @pytest.mark.parametrize(
     ("env", "expected"),
     [
-        (Environment.PRODUCTION, _HEALTH | _AUTH | _ARTICLES),
-        (Environment.STAGING, _HEALTH | _AUTH | _ARTICLES | _DOCS),
-        (Environment.DEVELOPMENT, _HEALTH | _AUTH | _ARTICLES | _DOCS),
+        (
+            Environment.PRODUCTION,
+            _HEALTH
+            | _AUTH
+            | _ARTICLES
+            | _LEARN
+            | _PROGRESS
+            | _ROLE_PLAY
+            | _AI_TEACHER
+            | _SCENARIOS
+            | _VIDEOS,
+        ),
+        (
+            Environment.STAGING,
+            _HEALTH
+            | _AUTH
+            | _ARTICLES
+            | _LEARN
+            | _PROGRESS
+            | _ROLE_PLAY
+            | _AI_TEACHER
+            | _SCENARIOS
+            | _VIDEOS
+            | _DOCS,
+        ),
+        (
+            Environment.DEVELOPMENT,
+            _HEALTH
+            | _AUTH
+            | _ARTICLES
+            | _LEARN
+            | _PROGRESS
+            | _ROLE_PLAY
+            | _AI_TEACHER
+            | _SCENARIOS
+            | _VIDEOS
+            | _DOCS,
+        ),
     ],
 )
 def test_create_app_exposes_exactly_the_allowed_routes(

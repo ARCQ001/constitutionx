@@ -40,6 +40,10 @@ class AppColorScheme {
     required this.onWarning,
     required this.info,
     required this.onInfo,
+    required this.hero,
+    required this.onHero,
+    required this.heroAccent,
+    required this.hairline,
     required this.brightness,
   });
 
@@ -64,57 +68,77 @@ class AppColorScheme {
   final Color onWarning;
   final Color info;
   final Color onInfo;
+
+  /// The navy "hero" surface used for the one main continue action on a
+  /// screen, with its foreground. [heroAccent] reads on it at > 4.5:1.
+  final Color hero;
+  final Color onHero;
+
+  /// The accent that reads on [hero] (saffron tint, > 4.5:1 on navy).
+  final Color heroAccent;
+
+  /// The warm parchment hairline around cards (decoration, not meaning).
+  final Color hairline;
   final Brightness brightness;
 
-  /// Light mode.
+  /// Light mode — the Samvidhan parchment page, white reading cards, Ashoka
+  /// navy for headings and main actions, and saffron ink for accents.
   static const AppColorScheme light = AppColorScheme(
-    primary: Color(0xFF11485F),
+    primary: Color(0xFF0E1C2F),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFD3E9F3),
-    onPrimaryContainer: Color(0xFF08313F),
-    secondary: Color(0xFF6B3F00),
+    primaryContainer: Color(0xFFD6E3FE),
+    onPrimaryContainer: Color(0xFF0E1C2F),
+    secondary: Color(0xFFA23F00),
     onSecondary: Color(0xFFFFFFFF),
-    background: Color(0xFFFBFCFD),
-    onBackground: Color(0xFF15181B),
+    background: Color(0xFFFBF9F5),
+    onBackground: Color(0xFF1B1C1A),
     surface: Color(0xFFFFFFFF),
-    onSurface: Color(0xFF15181B),
-    surfaceVariant: Color(0xFFEEF1F4),
-    onSurfaceVariant: Color(0xFF43484D),
-    outline: Color(0xFF6E7377),
-    error: Color(0xFFA4131B),
+    onSurface: Color(0xFF1B1C1A),
+    surfaceVariant: Color(0xFFF5F0E6),
+    onSurfaceVariant: Color(0xFF44474C),
+    outline: Color(0xFF75777D),
+    error: Color(0xFFBA1A1A),
     onError: Color(0xFFFFFFFF),
-    success: Color(0xFF0F5C39),
+    success: Color(0xFF15803D),
     onSuccess: Color(0xFFFFFFFF),
-    warning: Color(0xFF7A4A00),
+    warning: Color(0xFF7C2E00),
     onWarning: Color(0xFFFFFFFF),
-    info: Color(0xFF0B4F7A),
+    info: Color(0xFF3A475C),
     onInfo: Color(0xFFFFFFFF),
+    hero: Color(0xFF0E1C2F),
+    onHero: Color(0xFFFFFFFF),
+    heroAccent: Color(0xFFFFB595),
+    hairline: Color(0xFFE2D9C8),
     brightness: Brightness.light,
   );
 
-  /// Dark mode.
+  /// Dark mode — Ashoka navy surfaces, warm ivory text and the saffron tint.
   static const AppColorScheme dark = AppColorScheme(
-    primary: Color(0xFF8ECCE8),
-    onPrimary: Color(0xFF00323F),
-    primaryContainer: Color(0xFF12495C),
-    onPrimaryContainer: Color(0xFFCDE8F5),
-    secondary: Color(0xFFF2BE6E),
-    onSecondary: Color(0xFF412C00),
-    background: Color(0xFF0F1417),
-    onBackground: Color(0xFFE3E6E8),
-    surface: Color(0xFF161C20),
-    onSurface: Color(0xFFE3E6E8),
-    surfaceVariant: Color(0xFF232A2F),
-    onSurfaceVariant: Color(0xFFC0C6CB),
-    outline: Color(0xFF8A9096),
-    error: Color(0xFFFFB4AA),
-    onError: Color(0xFF551009),
-    success: Color(0xFF7ED9A9),
-    onSuccess: Color(0xFF00391F),
-    warning: Color(0xFFF2C078),
-    onWarning: Color(0xFF422C00),
-    info: Color(0xFF97CDF0),
-    onInfo: Color(0xFF00344F),
+    primary: Color(0xFFBAC7E1),
+    onPrimary: Color(0xFF0E1C2F),
+    primaryContainer: Color(0xFF2A3A52),
+    onPrimaryContainer: Color(0xFFD6E3FE),
+    secondary: Color(0xFFFFB595),
+    onSecondary: Color(0xFF581F00),
+    background: Color(0xFF0B121D),
+    onBackground: Color(0xFFEFEDE8),
+    surface: Color(0xFF141D2B),
+    onSurface: Color(0xFFEFEDE8),
+    surfaceVariant: Color(0xFF1E2838),
+    onSurfaceVariant: Color(0xFFC5C6CD),
+    outline: Color(0xFF8F9099),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF690005),
+    success: Color(0xFF79DB8D),
+    onSuccess: Color(0xFF00391A),
+    warning: Color(0xFFFFB595),
+    onWarning: Color(0xFF581F00),
+    info: Color(0xFFBAC7E1),
+    onInfo: Color(0xFF0E1C2F),
+    hero: Color(0xFF1E3E62),
+    onHero: Color(0xFFFFFFFF),
+    heroAccent: Color(0xFFFFB595),
+    hairline: Color(0xFF2E3A4D),
     brightness: Brightness.dark,
   );
 

@@ -1,0 +1,933 @@
+[
+ {
+  "key": "article:264",
+  "body": {
+   "goal": "Know what \"Finance Commission\" means in Part XII.",
+   "explanation": "In Part XII, \"Finance Commission\" means a Finance Commission constituted under Article 280 — the national Commission, not the State Finance Commissions of Parts IX and IXA.",
+   "who": [
+    "The Finance Commission under Article 280"
+   ],
+   "conditions": [
+    "A definition for Part XII."
+   ],
+   "example": "Suppose Article 270 refers to the Finance Commission. Article 264 says it means the Commission under Article 280.",
+   "connections": [
+    {
+     "ref": "article:280",
+     "why": "Constitution of the Finance Commission."
+    }
+   ],
+   "recap": "In Part XII, \"Finance Commission\" is the Commission under Article 280."
+  },
+  "text_sha256": "a5636ef17a461525df2614df6f9e14cae95006b8507f5b81834a76da5d598c87"
+ },
+ {
+  "key": "article:265",
+  "body": {
+   "goal": "Understand that taxes require the authority of law.",
+   "explanation": "No tax may be levied or collected except by authority of law. The executive cannot impose or collect a tax on its own; there must be a valid law authorising it.",
+   "who": [
+    "The Union and State Governments",
+    "Taxpayers"
+   ],
+   "conditions": [
+    "Both levy and collection need the authority of law."
+   ],
+   "example": "Imagine a department starts charging a new tax by executive order with no law behind it. Article 265 forbids its levy and collection.",
+   "connections": [
+    {
+     "ref": "article:246",
+     "why": "Which legislature may tax which matter."
+    }
+   ],
+   "recap": "No tax can be levied or collected without a law authorising it."
+  },
+  "text_sha256": "33eb9d8089820c1b3aaa74c18d4a4b0bac89e38e7c22e96ac32d930db4018af1"
+ },
+ {
+  "key": "article:266",
+  "body": {
+   "goal": "Know what the Consolidated Funds and public accounts are.",
+   "explanation": "Subject to Article 267 and the assignment of certain tax proceeds to States, all revenues, loans and loan repayments received by the Government of India form the Consolidated Fund of India, and similarly for each State's Consolidated Fund (clause 1). Other public money received by or for the governments is credited to the public account of India or of the State (clause 2). No money is appropriated from a Consolidated Fund except by law, for the purposes and in the manner the Constitution provides (clause 3).",
+   "who": [
+    "The Union and State Governments",
+    "Parliament and State Legislatures"
+   ],
+   "conditions": [
+    "Appropriation only by law and as the Constitution provides."
+   ],
+   "example": "Suppose income tax is collected. It goes into the Consolidated Fund of India and can be spent only under an appropriation law.",
+   "connections": [
+    {
+     "ref": "article:114",
+     "why": "Appropriation Bills."
+    },
+    {
+     "ref": "article:267",
+     "why": "Contingency Funds."
+    }
+   ],
+   "recap": "Government revenues and loans form the Consolidated Funds; other public money goes to public accounts; spending needs law."
+  },
+  "text_sha256": "6027ef5ee5d2e523089b8445c8e8a0c3e300f526ab06c22ef78088c352ce463e"
+ },
+ {
+  "key": "article:267",
+  "body": {
+   "goal": "Understand the Contingency Funds.",
+   "explanation": "Parliament may by law establish a Contingency Fund of India, an imprest at the President's disposal for advances to meet unforeseen expenditure pending Parliament's authorisation under Article 115 or 116 (clause 1). A State Legislature may similarly establish a Contingency Fund of the State at the Governor's disposal (clause 2).",
+   "who": [
+    "Parliament and State Legislatures",
+    "The President and Governors"
+   ],
+   "conditions": [
+    "Advances must later be authorised by law."
+   ],
+   "example": "Imagine an earthquake requires immediate spending. An advance from the Contingency Fund can be made, to be authorised by Parliament later.",
+   "connections": [
+    {
+     "ref": "article:115",
+     "why": "Supplementary grants."
+    },
+    {
+     "ref": "article:266",
+     "why": "The Consolidated Fund."
+    }
+   ],
+   "recap": "Contingency Funds allow urgent unforeseen spending, later authorised by the legislature."
+  },
+  "text_sha256": "db15eb79c449e302a388f28ede98f271732fd06cd72678a6d9c88f4d07f5ad5c"
+ },
+ {
+  "key": "article:268",
+  "body": {
+   "goal": "Know which duties the Union levies but States collect and keep.",
+   "explanation": "Stamp duties mentioned in the Union List are levied by the Government of India but collected by it in Union territories and by the States elsewhere (clause 1). Proceeds arising in a State do not form part of the Consolidated Fund of India but are assigned to that State (clause 2). The printed text shows an omission with a note.",
+   "who": [
+    "The Government of India",
+    "State Governments"
+   ],
+   "conditions": [
+    "Proceeds in a State belong to that State."
+   ],
+   "example": "Suppose a stamp duty listed in the Union List is paid in a State. The State collects and keeps it.",
+   "connections": [
+    {
+     "ref": "article:270",
+     "why": "Taxes shared between Union and States."
+    }
+   ],
+   "recap": "Certain Union-levied stamp duties are collected and kept by the States where they arise."
+  },
+  "text_sha256": "db4da61bff9001489db3dc7ceb086d3ecf1e7728bf4fa54ace63dd6feecaed14"
+ },
+ {
+  "key": "article:269",
+  "body": {
+   "goal": "Understand taxes levied by the Union but assigned to States.",
+   "explanation": "Taxes on inter-State sale or purchase of goods (other than newspapers) and on inter-State consignment of goods, except as Article 269A provides, are levied and collected by the Government of India but assigned to the States from 1 April 1996 (clause 1). The proceeds do not form part of the Consolidated Fund of India and are distributed among the States as Parliament's law provides (clause 2). Parliament may formulate principles for when such sales or consignments occur (clause 3).",
+   "who": [
+    "The Government of India",
+    "States",
+    "Parliament"
+   ],
+   "conditions": [
+    "GST on inter-State supplies is dealt with by Article 269A."
+   ],
+   "example": "Imagine a tax on an inter-State consignment of goods. The Union collects it, but the money goes to the States.",
+   "connections": [
+    {
+     "ref": "article:269A",
+     "why": "GST on inter-State supplies."
+    }
+   ],
+   "recap": "Some inter-State sale and consignment taxes are collected by the Union and handed to the States."
+  },
+  "text_sha256": "e32b881ef44cbcaa6fec6e120fccbe2c2868224863e163dc346105d99243df13"
+ },
+ {
+  "key": "article:269A",
+  "body": {
+   "goal": "Know how GST on inter-State supplies is levied and shared.",
+   "explanation": "GST on supplies in the course of inter-State trade or commerce, including imports, is levied and collected by the Government of India and apportioned between the Union and the States as Parliament's law provides on the GST Council's recommendations (clause 1). A State's share does not form part of the Consolidated Fund of India (clause 2). Further clauses deal with adjustments and Parliament's power to formulate principles for determining place of supply.",
+   "who": [
+    "The Government of India",
+    "States",
+    "Parliament",
+    "The GST Council"
+   ],
+   "conditions": [
+    "Imports are treated as inter-State supplies."
+   ],
+   "example": "Suppose goods are imported into India. The GST on them is treated as inter-State and levied by the Union, then apportioned.",
+   "connections": [
+    {
+     "ref": "article:246A",
+     "why": "Law-making power for GST."
+    },
+    {
+     "ref": "article:279A",
+     "why": "The GST Council."
+    }
+   ],
+   "recap": "The Union levies inter-State GST (including on imports) and shares it with States as Parliament provides on the GST Council's advice."
+  },
+  "text_sha256": "4e62a9766ef106b9de49e5df9343e03c9963d9030bbe09bfcbd81d973abf4ec8"
+ },
+ {
+  "key": "article:270",
+  "body": {
+   "goal": "Understand how Union taxes are shared with the States.",
+   "explanation": "All Union List taxes and duties, except those under Articles 268, 269 and 269A, surcharges under Article 271 and cesses for specific purposes, are levied and collected by the Union and distributed between the Union and the States (clause 1). Union GST under Article 246A(1) is also distributed, as are certain amounts of inter-State GST (clauses 1A and 1B). A prescribed percentage of the net proceeds is assigned to States and distributed among them as the President prescribes by order after considering the Finance Commission's recommendations (clauses 2 and 3).",
+   "who": [
+    "The Union",
+    "States",
+    "The President",
+    "The Finance Commission"
+   ],
+   "conditions": [
+    "Surcharges and specific-purpose cesses are not shared."
+   ],
+   "example": "Imagine Union income tax revenue for a year. A share prescribed after the Finance Commission's recommendations goes to the States.",
+   "connections": [
+    {
+     "ref": "article:280",
+     "why": "The Finance Commission."
+    },
+    {
+     "ref": "article:271",
+     "why": "Surcharges not shared."
+    }
+   ],
+   "recap": "Most Union taxes are shared with States in proportions fixed after the Finance Commission's recommendations."
+  },
+  "text_sha256": "189aed1bbd14e39981743d6750ee79a2b2cf16642812ca302ee633cf87d25464"
+ },
+ {
+  "key": "article:271",
+  "body": {
+   "goal": "Know that Union surcharges are kept by the Union.",
+   "explanation": "Despite Articles 269 and 270, Parliament may at any time increase the duties or taxes referred to there, except GST under Article 246A, by a surcharge for Union purposes, and the whole proceeds go to the Consolidated Fund of India.",
+   "who": [
+    "Parliament",
+    "The Union"
+   ],
+   "conditions": [
+    "Not on GST."
+   ],
+   "example": "Suppose Parliament adds a surcharge to income tax. The surcharge revenue is not shared with the States.",
+   "connections": [
+    {
+     "ref": "article:270",
+     "why": "Shared taxes."
+    }
+   ],
+   "recap": "Parliament may levy surcharges (not on GST) whose proceeds stay with the Union."
+  },
+  "text_sha256": "a9dfa77e13491d0390dd5faec538fe89600d4e50bd64756d7d1623e24a01106a"
+ },
+ {
+  "key": "article:273",
+  "body": {
+   "goal": "Understand the transitional grants for jute-producing States.",
+   "explanation": "Grants-in-aid were charged on the Consolidated Fund of India each year for Assam, Bihar, Odisha and West Bengal in lieu of a share of export duty on jute and jute products (clause 1), for as long as such duty continued or ten years from commencement, whichever was earlier (clause 2).",
+   "who": [
+    "Assam, Bihar, Odisha and West Bengal",
+    "The Union"
+   ],
+   "conditions": [
+    "Limited to ten years from commencement at most."
+   ],
+   "example": "Imagine a reader asks whether these grants still run. The text limits them to at most ten years from 1950.",
+   "connections": [
+    {
+     "ref": "article:275",
+     "why": "Other grants to States."
+    }
+   ],
+   "recap": "A transitional grant replaced jute export duty shares for four States, for at most ten years."
+  },
+  "text_sha256": "06c294fcfaf660d21628535ec2c5f4319542afacee2e583156360d7761dfe13d"
+ },
+ {
+  "key": "article:274",
+  "body": {
+   "goal": "Know which tax Bills need the President's prior recommendation.",
+   "explanation": "No Bill or amendment that imposes or varies a tax or duty in which States are interested, varies the meaning of \"agricultural income\" for income-tax laws, affects the principles of distributing money to States, or imposes a Union surcharge may be introduced or moved in Parliament except on the President's recommendation (clause 1). \"Tax or duty in which States are interested\" is defined in clause (2).",
+   "who": [
+    "Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "The President's recommendation is needed before introduction."
+   ],
+   "example": "Suppose a Bill would change the rate of a tax whose proceeds go to States. It needs the President's recommendation to be introduced.",
+   "connections": [
+    {
+     "ref": "article:117",
+     "why": "Financial Bills."
+    },
+    {
+     "ref": "article:255",
+     "why": "Assent cures missing recommendations."
+    }
+   ],
+   "recap": "Bills affecting taxes in which States are interested need the President's prior recommendation."
+  },
+  "text_sha256": "74bbc539c8a7910e9e9e16aac7f42e313f59a1f3ba41b5dc4556cd048dcef2da"
+ },
+ {
+  "key": "article:275",
+  "body": {
+   "goal": "Understand grants from the Union to States in need.",
+   "explanation": "Such sums as Parliament provides by law are charged on the Consolidated Fund of India each year as grants-in-aid of States Parliament determines to need assistance, and amounts may differ by State. Grants are also paid for development schemes approved by the Government of India to promote the welfare of Scheduled Tribes or raise the administration of Scheduled Areas, and specific provision is made for Assam (clause 1). Until Parliament legislates, the President may provide by order after considering the Finance Commission's recommendations (clause 2).",
+   "who": [
+    "States needing assistance",
+    "Parliament",
+    "The President",
+    "Scheduled Tribes and Scheduled Areas"
+   ],
+   "conditions": [
+    "Tribal-welfare grants need Union approval of the scheme."
+   ],
+   "example": "Imagine a State runs an approved scheme to improve administration in its Scheduled Areas. Grants under Article 275 can meet its costs.",
+   "connections": [
+    {
+     "ref": "article:280",
+     "why": "The Finance Commission."
+    },
+    {
+     "ref": "schedule:fifth",
+     "why": "Scheduled Areas."
+    }
+   ],
+   "recap": "The Union gives grants-in-aid to States in need and for tribal welfare and Scheduled Area administration."
+  },
+  "text_sha256": "1c88075ccfec585982edecceb209148a40ff4fecbad061b20f18fdec85c1a437"
+ },
+ {
+  "key": "article:276",
+  "body": {
+   "goal": "Know the limits on State taxes on professions, trades and employments.",
+   "explanation": "A State law imposing taxes on professions, trades, callings or employments for the State or a local authority is not invalid on the ground that it is a tax on income (clause 1). The total payable by one person to the State or any one local authority cannot exceed two thousand five hundred rupees a year (clause 2). This does not limit Parliament's power over taxes on income from these sources (clause 3).",
+   "who": [
+    "States and local authorities",
+    "Persons paying profession tax"
+   ],
+   "conditions": [
+    "Cap of two thousand five hundred rupees per person per year to each taxing body."
+   ],
+   "example": "Suppose a State charges a professional tax on salaried employees. It cannot exceed two thousand five hundred rupees a year per person.",
+   "connections": [
+    {
+     "ref": "schedule:seventh",
+     "why": "Taxing entries in the Lists."
+    }
+   ],
+   "recap": "States may tax professions and employments, up to two thousand five hundred rupees per person a year."
+  },
+  "text_sha256": "3691426ad85921366f390e22702b964f76617b3d714f1063d0852b93b7e9976c"
+ },
+ {
+  "key": "article:277",
+  "body": {
+   "goal": "Understand the saving for pre-Constitution local taxes.",
+   "explanation": "Taxes, duties, cesses or fees lawfully levied before the Constitution by a State or local authority may continue to be levied and applied to the same purposes, even though they are in the Union List, until Parliament provides otherwise by law.",
+   "who": [
+    "States and local authorities",
+    "Parliament"
+   ],
+   "conditions": [
+    "Until Parliament legislates otherwise."
+   ],
+   "example": "Imagine a municipality collected a certain fee before 1950 on a matter now in the Union List. It may continue unless Parliament ends it.",
+   "connections": [
+    {
+     "ref": "article:246",
+     "why": "The division of taxing power."
+    }
+   ],
+   "recap": "Pre-1950 local taxes on Union-List matters may continue until Parliament says otherwise."
+  },
+  "text_sha256": "61a3a3d81c1562d3405b486c992b5edf9349c0dd571d3aae2c2404b387f58420"
+ },
+ {
+  "key": "article:279",
+  "body": {
+   "goal": "Know how \"net proceeds\" of taxes are calculated.",
+   "explanation": "\"Net proceeds\" of a tax or duty means its proceeds less the cost of collection, and the net proceeds attributable to an area are ascertained and certified by the Comptroller and Auditor-General, whose certificate is final (clause 1). Parliament's law or the President's order may provide how assigned proceeds are calculated, when and how payments are made, and adjustments between years (clause 2).",
+   "who": [
+    "The Comptroller and Auditor-General",
+    "Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "The CAG's certificate is final."
+   ],
+   "example": "Suppose a State's share depends on net proceeds of a tax. The CAG certifies the figure after deducting collection costs.",
+   "connections": [
+    {
+     "ref": "article:270",
+     "why": "Shared taxes."
+    },
+    {
+     "ref": "article:148",
+     "why": "The CAG."
+    }
+   ],
+   "recap": "Net proceeds are tax receipts less collection costs, finally certified by the CAG."
+  },
+  "text_sha256": "31a42c736bf20b2d339ba85d8973547bc1d167e222aaf3ce10fe1f73798c2d21"
+ },
+ {
+  "key": "article:279A",
+  "body": {
+   "goal": "Understand the Goods and Services Tax Council.",
+   "explanation": "The President was to constitute, within sixty days of the One Hundred and First Amendment, a GST Council of the Union Finance Minister (Chairperson), the Union Minister of State for Revenue or Finance, and a Minister nominated by each State Government, with a Vice-Chairperson chosen by the State members. It makes recommendations on taxes to be subsumed, goods and services to be taxed or exempted, model laws, principles of place of supply, thresholds, rates including floor rates, special rates for disasters, special provisions for certain States and other matters. Half its members form the quorum; decisions need at least three-fourths of the weighted votes of members present and voting, the Union's vote counting for one-third and the States' together two-thirds. It also establishes a mechanism to settle disputes.",
+   "who": [
+    "The Union Finance Minister and Minister of State",
+    "State Ministers",
+    "The President"
+   ],
+   "conditions": [
+    "Three-fourths weighted majority; Union one-third, States two-thirds."
+   ],
+   "example": "Imagine a proposal to change the GST rate on a product. The GST Council decides its recommendation by a three-fourths weighted majority.",
+   "connections": [
+    {
+     "ref": "article:246A",
+     "why": "Law-making power for GST."
+    },
+    {
+     "ref": "article:269A",
+     "why": "Inter-State GST."
+    }
+   ],
+   "recap": "The GST Council of Union and State Ministers recommends GST policy by a three-fourths weighted vote."
+  },
+  "text_sha256": "a3814aca217fa03144e080bff58ef92cd6b8de4d5664913db5e1fed77aefc086"
+ },
+ {
+  "key": "article:280",
+  "body": {
+   "goal": "Know the Finance Commission's constitution and duties.",
+   "explanation": "The President constitutes a Finance Commission of a Chairman and four members every fifth year, or earlier if necessary (clause 1). Parliament prescribes qualifications and selection (clause 2). It recommends on distributing net tax proceeds between the Union and States and among States, principles for grants-in-aid from the Consolidated Fund of India, measures to augment States' funds to supplement Panchayats' and Municipalities' resources on the basis of State Finance Commissions' recommendations, and other matters referred by the President (clause 3). It determines its procedure (clause 4).",
+   "who": [
+    "The President",
+    "The Finance Commission",
+    "Parliament"
+   ],
+   "conditions": [
+    "Constituted at least every five years."
+   ],
+   "example": "Suppose the States' share of Union taxes is to be revised. The Finance Commission's recommendations guide that revision.",
+   "connections": [
+    {
+     "ref": "article:270",
+     "why": "Distribution of taxes."
+    },
+    {
+     "ref": "article:281",
+     "why": "Its recommendations laid before Parliament."
+    }
+   ],
+   "recap": "Every five years a Finance Commission recommends how tax revenue and grants are shared between the Union and States."
+  },
+  "text_sha256": "1a46be9460eb07d35f1721537c400104fc4e89a0b98f3b7e2f36ca00333f227a"
+ },
+ {
+  "key": "article:281",
+  "body": {
+   "goal": "Know what happens to the Finance Commission's recommendations.",
+   "explanation": "The President causes every recommendation of the Finance Commission, with an explanatory memorandum on the action taken, to be laid before each House of Parliament.",
+   "who": [
+    "The President",
+    "Parliament"
+   ],
+   "conditions": [
+    "Every recommendation with an action-taken memorandum."
+   ],
+   "example": "Imagine the Commission submits its report. It is laid before Parliament with a note on what the Government is doing about each recommendation.",
+   "connections": [
+    {
+     "ref": "article:280",
+     "why": "The Finance Commission."
+    }
+   ],
+   "recap": "Finance Commission recommendations go before Parliament with an action-taken memorandum."
+  },
+  "text_sha256": "d3cecb5cf008ddd580e0e654c10402c8dc688253f748077f75d5bc65c6e08673"
+ },
+ {
+  "key": "article:282",
+  "body": {
+   "goal": "Understand the power to make grants for any public purpose.",
+   "explanation": "The Union or a State may make grants for any public purpose, even if the purpose is not one on which Parliament or the State Legislature may make laws.",
+   "who": [
+    "The Union",
+    "States"
+   ],
+   "conditions": [
+    "The purpose must be public."
+   ],
+   "example": "Suppose the Union funds a programme on a State-List subject such as public health. It may do so by grants under Article 282.",
+   "connections": [
+    {
+     "ref": "article:275",
+     "why": "Statutory grants-in-aid."
+    }
+   ],
+   "recap": "The Union and States may make grants for any public purpose, beyond their law-making fields."
+  },
+  "text_sha256": "4546769746c26912f2c575818f97ef02a8e23b8bb8135409de1fac4ab7a410a4"
+ },
+ {
+  "key": "article:283",
+  "body": {
+   "goal": "Know who regulates the custody of public funds.",
+   "explanation": "Custody of the Consolidated and Contingency Funds of India, payments into and withdrawals from them, and custody of other public money of the Government of India are regulated by Parliament's law, and until then by the President's rules (clause 1). The same applies to a State's Funds by the State Legislature's law or the Governor's rules (clause 2).",
+   "who": [
+    "Parliament and State Legislatures",
+    "The President and Governors"
+   ],
+   "conditions": [
+    "Rules apply until a law is made."
+   ],
+   "example": "Imagine a procedure for depositing government receipts into the treasury. It is governed by law or meanwhile by the President's rules.",
+   "connections": [
+    {
+     "ref": "article:266",
+     "why": "The Consolidated Funds and public accounts."
+    }
+   ],
+   "recap": "Custody of public funds is regulated by law or, until then, by the President's or Governor's rules."
+  },
+  "text_sha256": "f08ad0a819f5f6ee0f54ca610dd3f6e5de71ddbfa08f2e87e11e9b10d7900633"
+ },
+ {
+  "key": "article:284",
+  "body": {
+   "goal": "Understand where suitors' deposits and similar money go.",
+   "explanation": "Money received by or deposited with an officer of the Union or a State in that capacity (other than government revenues or public money) or with any court to the credit of a cause, matter, account or person is paid into the public account of India or of the State.",
+   "who": [
+    "Government officers",
+    "Courts",
+    "Depositors"
+   ],
+   "conditions": [
+    "Excludes government revenues and public money."
+   ],
+   "example": "Suppose a litigant deposits money in court as security. It is paid into the public account.",
+   "connections": [
+    {
+     "ref": "article:266",
+     "why": "Public accounts."
+    }
+   ],
+   "recap": "Deposits with officers and courts go into the public account of India or the State."
+  },
+  "text_sha256": "31015d0ac5930f15e144ed5c23d9eb20e35bfa77b2df1a7dcce952150aff8006"
+ },
+ {
+  "key": "article:285",
+  "body": {
+   "goal": "Know that Union property is exempt from State taxation.",
+   "explanation": "Union property is exempt from all taxes imposed by a State or any authority within it, unless Parliament provides otherwise (clause 1). Until Parliament provides otherwise, an authority may continue a tax on Union property that was liable to it before the Constitution, while that tax continues (clause 2).",
+   "who": [
+    "The Union",
+    "States and local authorities"
+   ],
+   "conditions": [
+    "Subject to Parliament's law and the pre-Constitution saving."
+   ],
+   "example": "Imagine a municipality wants to levy property tax on a Union government office building. Article 285 exempts it unless Parliament provides otherwise.",
+   "connections": [
+    {
+     "ref": "article:289",
+     "why": "State property exempt from Union taxation."
+    }
+   ],
+   "recap": "Union property is exempt from State and local taxes, subject to Parliament and old liabilities."
+  },
+  "text_sha256": "02644c79203dd71b91fc324b4c2cc41fc184640db24f57e930a45c59d4cd4f0b"
+ },
+ {
+  "key": "article:286",
+  "body": {
+   "goal": "Understand the limits on State taxation of supplies.",
+   "explanation": "No State law may tax the supply of goods or services or both where the supply takes place outside the State, or in the course of import into or export out of India (clause 1). Parliament may by law formulate principles for determining when a supply takes place in those ways (clause 2). Other clauses are printed as omitted.",
+   "who": [
+    "State Legislatures",
+    "Parliament"
+   ],
+   "conditions": [
+    "Applies to supplies outside the State and to imports and exports."
+   ],
+   "example": "Suppose goods are exported out of India from a State's port. The State cannot tax that export supply.",
+   "connections": [
+    {
+     "ref": "article:269A",
+     "why": "Inter-State and import GST."
+    }
+   ],
+   "recap": "States cannot tax supplies outside the State or in import and export; Parliament sets the principles."
+  },
+  "text_sha256": "b7949044a18c3f83dd7dfad9956a62a4d135bce9dfb052864e7048fafcc2f23d"
+ },
+ {
+  "key": "article:287",
+  "body": {
+   "goal": "Know the exemption from State taxes on electricity used by the Union and railways.",
+   "explanation": "Unless Parliament provides otherwise, no State law may tax the consumption or sale of electricity consumed by the Government of India or sold to it for its consumption, or consumed in or sold for building, maintaining or operating railways by the Government of India or a railway company; and a State law taxing sale of electricity must secure that the price to such consumers is lower by the tax.",
+   "who": [
+    "The Government of India",
+    "Railways",
+    "States"
+   ],
+   "conditions": [
+    "Subject to Parliament's law."
+   ],
+   "example": "Imagine electricity bought by a railway for running trains. A State cannot tax its sale or consumption under Article 287.",
+   "connections": [
+    {
+     "ref": "article:288",
+     "why": "Water and electricity of inter-State river authorities."
+    }
+   ],
+   "recap": "States cannot tax electricity used by the Union Government or by railways, unless Parliament allows."
+  },
+  "text_sha256": "bf0bd0c0cbdd30e9bbd4bc4559e374cb177e118cccfb69c71e71a2f03ef023e0"
+ },
+ {
+  "key": "article:288",
+  "body": {
+   "goal": "Understand the exemption for water and electricity of inter-State river authorities.",
+   "explanation": "Unless the President orders otherwise, no pre-Constitution State law may tax water or electricity stored, generated, consumed, distributed or sold by an authority set up by law to regulate or develop an inter-State river or river valley (clause 1). A State Legislature may impose such a tax by law only if it has been reserved for and assented to by the President (clause 2).",
+   "who": [
+    "Inter-State river authorities",
+    "States",
+    "The President"
+   ],
+   "conditions": [
+    "New State taxes on these need the President's assent."
+   ],
+   "example": "Suppose a river-valley authority generates power. A State tax on it needs a law reserved for and assented to by the President.",
+   "connections": [
+    {
+     "ref": "article:262",
+     "why": "Inter-State river disputes."
+    }
+   ],
+   "recap": "Water and electricity of inter-State river authorities are shielded from State taxes, save with the President's assent."
+  },
+  "text_sha256": "3c879b0726df4dd47bc1435858819efeb6e33fa7c807de9624f6e324282b85dd"
+ },
+ {
+  "key": "article:289",
+  "body": {
+   "goal": "Know that State property and income are exempt from Union taxation, with exceptions.",
+   "explanation": "A State's property and income are exempt from Union taxation (clause 1), but Parliament may by law tax a trade or business carried on by or for a State government, related operations, property and income (clause 2), except any trade or business Parliament declares incidental to the ordinary functions of government (clause 3).",
+   "who": [
+    "States",
+    "The Union",
+    "Parliament"
+   ],
+   "conditions": [
+    "Trading activities may be taxed unless declared incidental to government functions."
+   ],
+   "example": "Imagine a State government runs a commercial hotel business. Parliament may by law tax its income.",
+   "connections": [
+    {
+     "ref": "article:285",
+     "why": "Union property exempt from State taxation."
+    }
+   ],
+   "recap": "State property and income are free of Union tax, except State trading that Parliament chooses to tax."
+  },
+  "text_sha256": "40a202a74a10444bc2274d2d621d4049b0edabd1bcdadb85557a3d0057a1f398"
+ },
+ {
+  "key": "article:290",
+  "body": {
+   "goal": "Understand adjustments for shared court, commission and pension costs.",
+   "explanation": "Where the expenses of a court or Commission, or a pension, are charged on one Consolidated Fund but serve or relate to another government's needs or service, the appropriate share is charged on and paid out of the other government's Consolidated Fund, as agreed or as determined by an arbitrator appointed by the Chief Justice of India.",
+   "who": [
+    "The Union and States",
+    "The Chief Justice of India (for arbitrators)"
+   ],
+   "conditions": [
+    "By agreement or arbitration."
+   ],
+   "example": "Suppose a person served partly under the Union and partly under a State. The pension cost is shared between their Funds.",
+   "connections": [
+    {
+     "ref": "article:266",
+     "why": "The Consolidated Funds."
+    }
+   ],
+   "recap": "Shared costs of courts, commissions and pensions are adjusted between Union and State Funds."
+  },
+  "text_sha256": "e56723d37ca6fcb12554df901616e8e3a84f764f017f0c3cd76188d162bc3a4c"
+ },
+ {
+  "key": "article:290A",
+  "body": {
+   "goal": "Know the fixed annual payments to certain Devaswom Funds.",
+   "explanation": "Forty-six lakh and fifty thousand rupees are charged on Kerala's Consolidated Fund each year for the Travancore Devaswom Fund, and thirteen lakh and fifty thousand rupees on Tamil Nadu's for the Devaswom Fund for Hindu temples and shrines in territories transferred to it from Travancore-Cochin on 1 November 1956.",
+   "who": [
+    "Kerala and Tamil Nadu",
+    "The named Devaswom Funds"
+   ],
+   "conditions": [
+    "Fixed amounts charged on the States' Consolidated Funds."
+   ],
+   "example": "Imagine Kerala's annual budget. It includes this charged payment to the Travancore Devaswom Fund.",
+   "connections": [
+    {
+     "ref": "article:202",
+     "why": "Charged expenditure in State budgets."
+    }
+   ],
+   "recap": "Kerala and Tamil Nadu make fixed yearly payments to certain Devaswom Funds."
+  },
+  "text_sha256": "1d5605d9e641df4cff3dca214ca7018b403dbb72f87533a39b453ce609e07547"
+ },
+ {
+  "key": "article:292",
+  "body": {
+   "goal": "Understand borrowing by the Government of India.",
+   "explanation": "The Union's executive power extends to borrowing on the security of the Consolidated Fund of India within any limits Parliament fixes by law, and to giving guarantees within such limits.",
+   "who": [
+    "The Government of India",
+    "Parliament"
+   ],
+   "conditions": [
+    "Within limits Parliament may fix."
+   ],
+   "example": "Suppose the Union issues government bonds. That is borrowing on the security of the Consolidated Fund of India.",
+   "connections": [
+    {
+     "ref": "article:293",
+     "why": "Borrowing by States."
+    }
+   ],
+   "recap": "The Union may borrow and give guarantees within limits Parliament may fix."
+  },
+  "text_sha256": "682cb60d296a17cc20eb1d7d5d926390e7cc152b9b1f928813626a50be962968"
+ },
+ {
+  "key": "article:293",
+  "body": {
+   "goal": "Know the rules on borrowing by States.",
+   "explanation": "A State's executive power extends to borrowing within India on the security of its Consolidated Fund, within limits its Legislature fixes, and to guarantees (clause 1). The Government of India may lend to States or guarantee their loans (clause 2). A State may not, without the Government of India's consent, raise a loan while any part of a Union loan or guaranteed loan remains outstanding (clause 3), and consent may be subject to conditions (clause 4).",
+   "who": [
+    "States",
+    "The Government of India",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Borrowing only within India.",
+    "Union consent needed while Union loans are outstanding."
+   ],
+   "example": "Imagine a State owes money on a loan from the Union. It needs the Union's consent before raising a new loan.",
+   "connections": [
+    {
+     "ref": "article:292",
+     "why": "Union borrowing."
+    }
+   ],
+   "recap": "States borrow within India within their own limits, but need Union consent while owing the Union."
+  },
+  "text_sha256": "a0d730fccfaf50dff2843c3e71201a4cec69f6bbfaa92df46fd112142d5df5c4"
+ },
+ {
+  "key": "article:294",
+  "body": {
+   "goal": "Understand succession to pre-Constitution property and obligations of the Dominion and Provinces.",
+   "explanation": "From the commencement, property and assets vested in His Majesty for the Dominion of India and each Governor's Province vest in the Union and the corresponding State, and the rights, liabilities and obligations of those governments become those of the Government of India and of each State, subject to adjustments for partition and other events.",
+   "who": [
+    "The Union and States",
+    "Former Dominion and Provinces"
+   ],
+   "conditions": [
+    "Subject to the adjustments the Article mentions."
+   ],
+   "example": "Suppose a contract was made by a Provincial government in 1948. Its obligations passed to the corresponding State in 1950.",
+   "connections": [
+    {
+     "ref": "article:295",
+     "why": "Succession for Indian States."
+    }
+   ],
+   "recap": "Dominion and Provincial property and obligations passed to the Union and the States in 1950."
+  },
+  "text_sha256": "88e239e9be85df7c37010beaec0246e851a48f23fdbdb98f48d897c415f59b75"
+ },
+ {
+  "key": "article:295",
+  "body": {
+   "goal": "Understand succession to property and obligations of former Indian States.",
+   "explanation": "From the commencement, property of a former Indian State corresponding to a Part B State vested in the Union if held for purposes that became Union List purposes, and corresponding rights and obligations became the Government of India's, subject to agreement (clause 1). Otherwise the Part B State's government succeeded to them (clause 2).",
+   "who": [
+    "The Union",
+    "Former Part B States"
+   ],
+   "conditions": [
+    "Union succession depends on Union List purposes and any agreement."
+   ],
+   "example": "Imagine a princely State's railway. As railways are a Union matter, its property vested in the Union.",
+   "connections": [
+    {
+     "ref": "article:294",
+     "why": "Succession for the Dominion and Provinces."
+    }
+   ],
+   "recap": "Former princely States' property passed to the Union for Union purposes, otherwise to the States."
+  },
+  "text_sha256": "8b0ed2e560e9e44e25e9372baed0e0d7821a385996fad442b11b85306503b0a1"
+ },
+ {
+  "key": "article:296",
+  "body": {
+   "goal": "Know who gets property by escheat, lapse or bona vacantia.",
+   "explanation": "Property that would have accrued to His Majesty or a Ruler by escheat, lapse or bona vacantia (for want of a rightful owner) vests in the State where it is situated, and otherwise in the Union; property then possessed or controlled by a government vests according to whether it was used for Union or State purposes.",
+   "who": [
+    "States",
+    "The Union"
+   ],
+   "conditions": [
+    "Subject to the proviso on government-held property."
+   ],
+   "example": "Suppose a person dies leaving land in a State and no heir. That property vests in the State.",
+   "connections": [
+    {
+     "ref": "article:294",
+     "why": "Succession to property."
+    }
+   ],
+   "recap": "Ownerless property goes to the State where it lies, or else to the Union."
+  },
+  "text_sha256": "34f99ed6e30925314fce9b1fa0f20062234d23451451f6aab343b7c076c9fbd7"
+ },
+ {
+  "key": "article:297",
+  "body": {
+   "goal": "Understand that offshore resources belong to the Union.",
+   "explanation": "All lands, minerals and things of value under the ocean within India's territorial waters, continental shelf or exclusive economic zone vest in the Union (clause 1), as do all other resources of the exclusive economic zone (clause 2). Parliament specifies the limits of these maritime zones by law (clause 3).",
+   "who": [
+    "The Union",
+    "Parliament"
+   ],
+   "conditions": [
+    "Limits are fixed by Parliament's law."
+   ],
+   "example": "Imagine oil is found under the sea within India's continental shelf. It vests in the Union.",
+   "connections": [
+    {
+     "ref": "article:1",
+     "why": "Territory of India."
+    }
+   ],
+   "recap": "Undersea resources in India's territorial waters, continental shelf and exclusive economic zone belong to the Union."
+  },
+  "text_sha256": "7b2fbcfba45ce16d61a05cfde2187e6c2ad4dee1ee1981339c1d54f840a1cb2a"
+ },
+ {
+  "key": "article:298",
+  "body": {
+   "goal": "Know the governments' power to trade, hold property and make contracts.",
+   "explanation": "The executive power of the Union and each State extends to carrying on any trade or business, acquiring, holding and disposing of property, and making contracts for any purpose. Union trading on matters outside Parliament's legislative power is subject to State legislation in each State, and State trading outside the State's legislative power is subject to Parliament's legislation.",
+   "who": [
+    "The Union",
+    "States"
+   ],
+   "conditions": [
+    "Subject to the other legislature's laws as the proviso says."
+   ],
+   "example": "Suppose a State government sets up a business selling seeds. It has power to do so under Article 298.",
+   "connections": [
+    {
+     "ref": "article:299",
+     "why": "How government contracts are made."
+    }
+   ],
+   "recap": "The Union and States may trade, own property and contract, subject to each other's laws in the other's field."
+  },
+  "text_sha256": "b514051288b1f3d341456bf50844ec75d8dd214e1a515d00b26d52f81285f9c2"
+ },
+ {
+  "key": "article:299",
+  "body": {
+   "goal": "Understand how government contracts must be made.",
+   "explanation": "Contracts made in exercise of Union or State executive power must be expressed to be made by the President or the Governor, and executed on their behalf by persons and in the manner they direct or authorise (clause 1). Neither the President nor a Governor, nor a person executing a contract on their behalf, is personally liable on it (clause 2).",
+   "who": [
+    "The President and Governors",
+    "Authorised officers",
+    "Contracting parties"
+   ],
+   "conditions": [
+    "Expressed in the name of the President or Governor and executed by authorised persons."
+   ],
+   "example": "Imagine a road-construction contract with a State. It is made in the Governor's name and signed by an authorised officer.",
+   "connections": [
+    {
+     "ref": "article:298",
+     "why": "Power to contract."
+    }
+   ],
+   "recap": "Government contracts are made in the name of the President or Governor by authorised persons, with no personal liability."
+  },
+  "text_sha256": "9d18fe3285d79e8fd33632d36d5b1622583fc5aa636686c8e600f504157e7523"
+ },
+ {
+  "key": "article:300",
+  "body": {
+   "goal": "Know how the Union and States sue and are sued.",
+   "explanation": "The Government of India may sue or be sued as the Union of India, and a State government by the State's name, in the same cases as the Dominion, Provinces or Indian States could have, subject to laws of Parliament or the State Legislature (clause 1). Proceedings pending at the commencement continued with the Union or State substituted (clause 2).",
+   "who": [
+    "The Union of India",
+    "States",
+    "Litigants"
+   ],
+   "conditions": [
+    "Subject to applicable laws."
+   ],
+   "example": "Suppose a contractor claims money owed by the Union Government. The suit is filed against the Union of India.",
+   "connections": [
+    {
+     "ref": "article:299",
+     "why": "Government contracts."
+    }
+   ],
+   "recap": "The Union sues and is sued as the Union of India, and States in their own names, as earlier governments could."
+  },
+  "text_sha256": "d036201187734068596f2b01958bd3c2e8ce28381ef0df97d546246751650931"
+ },
+ {
+  "key": "article:300A",
+  "body": {
+   "goal": "Understand the protection of property by law.",
+   "explanation": "No person shall be deprived of property save by authority of law. Executive action alone cannot take a person's property; a law must authorise it. This is a constitutional right in Part XII, Chapter IV, not a Fundamental Right in Part III.",
+   "who": [
+    "Every person",
+    "The State"
+   ],
+   "conditions": [
+    "Deprivation must be by authority of law."
+   ],
+   "example": "Imagine an officer seizes someone's land without any law authorising it. Article 300A protects against such deprivation.",
+   "connections": [
+    {
+     "ref": "article:31",
+     "why": "The omitted Fundamental Right to property."
+    },
+    {
+     "ref": "article:265",
+     "why": "Taxation also needs the authority of law."
+    }
+   ],
+   "recap": "No one can be deprived of property except by authority of law."
+  },
+  "text_sha256": "2a6ff9120bdc1c3766feb3a6afa6c88327ce388a81376aa0feb4bc20d222b17b"
+ }
+]

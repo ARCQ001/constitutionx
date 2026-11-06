@@ -23,7 +23,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/cache/local_user_data.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/security/session_owner.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/components/app_badge.dart';
@@ -62,10 +64,17 @@ class _ArticlesScreenState extends ConsumerState<ArticlesScreen> {
   }
 
   Future<void> _signOut() async {
+    // Read now, so the warning reflects what would be discarded at this
+    // moment (REQ-CACHE-007, REQ-CACHE-010).
+    final unsynced = await unsyncedNow(
+      ref.read(localUserDataProvider),
+      ref.read(sessionOwnerProvider)(),
+    );
+    if (!mounted) return;
     final confirmed = await AppDialog.show(
       context,
       title: 'Sign out?',
-      message: "You'll need to sign in again to use ConstitutionX.",
+      message: signOutMessage(unsynced),
       confirmLabel: 'Sign out',
       cancelLabel: 'Cancel',
     );

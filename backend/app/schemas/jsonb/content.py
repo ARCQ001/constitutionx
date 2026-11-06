@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from app.schemas.jsonb.base import JsonbModel
 
 
@@ -27,6 +29,19 @@ class PowerItem(JsonbModel):
     description: str
     article_refs: list[str]
     citation_chunk_id: str | None
+    # Optional role-profile fields (ADR 0018). Absent in rows stored before them, which
+    # therefore still validate; they never change the meaning of the keys above.
+    kind: (
+        Literal["power", "responsibility", "limit", "prohibited", "requires_approval", "who_holds"]
+        | None
+    ) = None
+    holder: (
+        Literal[
+            "individual_office", "council_of_ministers", "president", "parliament", "constitution"
+        ]
+        | None
+    ) = None
+    requires: str | None = None
 
 
 class PowerList(JsonbModel):

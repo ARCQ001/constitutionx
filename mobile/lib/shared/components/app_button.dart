@@ -141,6 +141,7 @@ class AppButton extends StatelessWidget {
   }
 
   (Color, Color) _palette(AppColorScheme colors) => switch (variant) {
+    // The main call to action is the Ashoka navy "sovereign" action.
     AppButtonVariant.primary => (colors.primary, colors.onPrimary),
     AppButtonVariant.secondary => (Colors.transparent, colors.primary),
     AppButtonVariant.tertiary => (Colors.transparent, colors.primary),
@@ -175,7 +176,7 @@ class AppIconButton extends StatelessWidget {
       onTap: onPressed,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: Container(
           constraints: const BoxConstraints(
             minHeight: AppTouchTarget.minimum,

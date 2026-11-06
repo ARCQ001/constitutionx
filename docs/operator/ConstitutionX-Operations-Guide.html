@@ -1,0 +1,507 @@
+<!doctype html><meta charset='utf-8'><title>ConstitutionX Operations Guide</title><style>
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #1b2433; max-width: 46rem; margin: auto;
+       line-height: 1.5; font-size: 11pt; }
+h1 { font-family: Georgia, serif; color: #13264A; border-bottom: 3px solid #C9A55A; padding-bottom: .3rem; }
+h2 { font-family: Georgia, serif; color: #13264A; margin-top: 2rem; page-break-after: avoid; }
+h3 { color: #13264A; page-break-after: avoid; }
+code { background: #f3eee4; padding: 1px 4px; border-radius: 3px; font-size: 9.5pt; }
+pre { background: #f3eee4; padding: .7rem; border-radius: 6px; white-space: pre-wrap; font-size: 9pt;
+      page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #d8cfbd; padding: 4px 6px; vertical-align: top; }
+th { background: #13264A; color: #fff; }
+blockquote { border-left: 4px solid #C9A55A; margin: 0; padding: .3rem .8rem; background: #faf6ee; }
+img { max-width: 48%; border: 1px solid #d8cfbd; border-radius: 8px; margin: 4px; }
+</style><h1>ConstitutionX — Setup aur Operations Guide (Hinglish)</h1>
+<p>Version: 1 Nov 2026. Yeh guide Claude ke bina use karne ke liye hai — laptop restart ho, Claude ki usage limit khatam ho, ya koi naya phone add karna ho. Har command is project mein test ki gayi hai, jab tak "(test nahi hua)" na likha ho.</p>
+<blockquote>
+<p><strong>Owner/operator steps</strong> (aap, laptop par) aur <strong>user steps</strong> (phone par app use karne wala) alag likhe gaye hain.
+Is guide mein koi password, API key, token ya test credential nahi hai.</p>
+</blockquote>
+<hr />
+<h2>Quick start (1 page)</h2>
+<p><strong>Laptop (operator):</strong></p>
+<ol>
+<li>Laptop on karo, Wi-Fi se connect karo (wahi Wi-Fi jis par phone hai).</li>
+<li>PowerShell kholo (Start → "PowerShell").</li>
+<li>Project folder mein jao aur launcher chalao:</li>
+</ol>
+<pre><code class="language-powershell">cd C:\Users\Dell\OneDrive\Desktop\SEP_30
+powershell -ExecutionPolicy Bypass -File .\start-demo.ps1 -Lan
+</code></pre>
+<ol>
+<li>Last mein green box mein <strong>"Phone server address: http://192.168.x.x:8000"</strong> dikhega. Ise note karo.</li>
+<li>Check karna ho to: <code>powershell -ExecutionPolicy Bypass -File .\health-demo.ps1</code></li>
+</ol>
+<p><strong>Phone (user):</strong></p>
+<ol>
+<li>ConstitutionX app kholo → Sign in screen par <strong>Server … Change</strong> dabao.</li>
+<li>Laptop wala address daalo (jaise <code>http://192.168.1.5:8000</code>) → <strong>Test connection</strong> → <strong>Save</strong>.</li>
+<li>App ko poori tarah band karo (recent apps se hatao) aur dobara kholo.</li>
+<li><strong>Create account</strong> se account banao ya sign in karo.</li>
+</ol>
+<p><strong>Band karna:</strong> <code>powershell -ExecutionPolicy Bypass -File .\stop-demo.ps1</code> (data safe rehta hai).</p>
+<hr />
+<h2>Service aur port table</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Port / jagah</th>
+<th>Kaun start karta hai</th>
+<th>Network par khula?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL 18 (<code>postgresql-x64-18</code>)</td>
+<td>1986</td>
+<td>Windows service, apne aap (Automatic)</td>
+<td>Nahi — firewall mein koi rule nahi</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>WSL <code>Ubuntu-24.04</code> ke andar, db 1</td>
+<td>launcher (WSL keepalive + <code>redis-server</code> service)</td>
+<td>Nahi</td>
+</tr>
+<tr>
+<td>Chroma (vector store)</td>
+<td>127.0.0.1:8001</td>
+<td>launcher</td>
+<td>Nahi (sirf laptop)</td>
+</tr>
+<tr>
+<td>ConstitutionX API (backend)</td>
+<td>8000</td>
+<td>launcher</td>
+<td>USB mode: nahi; <code>-Lan</code> mode: haan, sirf Private network + local subnet</td>
+</tr>
+<tr>
+<td>Media server (video)</td>
+<td>8002</td>
+<td>launcher</td>
+<td>USB mode: nahi; <code>-Lan</code> mode: haan, sirf signed URLs</td>
+</tr>
+<tr>
+<td>Worker (video transcoding, documents)</td>
+<td>—</td>
+<td>launcher</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Configuration file: <code>backend\.env.demo</code> (isko kabhi share mat karo). Isme yeh variables hain (sirf naam):
+<code>APP_ENV, DATABASE_URL, DEMO_DATABASE_URL, REDIS_URL, JWT_SECRET, IDENTIFIER_HASH_SECRET, GEMINI_API_KEY, GEMINI_MODEL, MEDIA_STORAGE_PROVIDER, MEDIA_LOCAL_ROOT, MEDIA_CDN_BASE_URL, MEDIA_SIGNING_KEY, MEDIA_SIGNED_URL_TTL_SECONDS, FFMPEG_PATH, FFPROBE_PATH, RATE_LIMIT_ENABLED, AI_TEACHER_ENABLED, AI_DOCUMENTS_ENABLED, SCENARIO_AI_ENABLED, ROLE_PLAY_CUSTOM_DECISIONS_ENABLED</code> (aur kuch tuning values).</p>
+<hr />
+<h2>A. Abhi kya-kya kaam karta hai (coverage) aur limitations</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Abhi kya hai (1 Nov, demo par served)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn</td>
+<td>Poora Constitution: 624 entries (506 Articles), 498 explanations, 11 structured layouts. Sab 506 Articles sahi Part ke neeche; 34 omitted Articles "Omitted" ke saath dikhte hain. Official text, source notes aur explanation alag-alag.</td>
+</tr>
+<tr>
+<td>Amendment Acts</td>
+<td>103 Acts published (486 sections), poora searchable text — koi Act sirf image ke roop mein count nahi hua. <strong>Acts 15, 72 aur 75 held</strong> hain: official copy mein kuch punctuation marks (full stop ya comma) saaf nahi hain aur behtar official copy nahi mili.</td>
+</tr>
+<tr>
+<td>Real-life scenarios</td>
+<td>53 cases (rights, citizenship, chunav aur legislative process, Union/State institutions, local government, emergency). Rules deterministic hain; AI sirf facts nikalta aur explain karta hai.</td>
+</tr>
+<tr>
+<td>Role Play</td>
+<td>54 scenarios, 13 roles (11 ke source-cited profiles: Prime Minister, President, Governor, Chief Minister, Speaker, Chief Election Commissioner, CAG, Attorney-General, Sarpanch, Municipal Chairperson, High Court Chief Justice).</td>
+</tr>
+<tr>
+<td>AI Teacher / Documents</td>
+<td>Sources ke saath jawab; internet + Gemini quota chahiye.</td>
+</tr>
+<tr>
+<td>Quizzes, Videos, Profile</td>
+<td>Chalte hain; videos ke liye media server (launcher start karta hai).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Known limitations:</strong>
+- Sarpanch aur Municipal Chairperson ko Constitution mein lagbhag koi personal power nahi milti; unki asli powers State laws se aati hain jo sources mein nahi hain — isliye unke scenarios limits par focus karte hain.
+- Article 320(3) ka source text adhoora hai (koi case use cite nahi karta); Tenth Schedule paragraph 6 source data mein nahi hai; Articles 124, 217, 222 ke text mein NJAC wala wording hai (naye content ne us par bharosa nahi kiya).
+- Prime Minister coverage: Articles 74, 75, 77, 78, 85, 88, 123, 352, 356 ke scenarios; har PM power cover nahi hai, aur powers sahi holder (President/Council/Parliament) ko di gayi hain.
+- Physical phone par Wi-Fi verification abhi pending hai (POCO connect hone par).
+- Yeh local development build hai (profile, debug key) — Play Store release nahi.</p>
+<hr />
+<h2>B. Laptop services start / stop karna (operator)</h2>
+<h3>B1. Laptop restart ke baad — normal tareeka</h3>
+<ol>
+<li>PostgreSQL apne aap start hota hai (Windows service). Kuch karna nahi.</li>
+<li>PowerShell kholo:</li>
+</ol>
+<pre><code class="language-powershell">cd C:\Users\Dell\OneDrive\Desktop\SEP_30
+# same Wi-Fi par phone (bina USB):
+powershell -ExecutionPolicy Bypass -File .\start-demo.ps1 -Lan
+# ya USB cable wala purana tareeka (adb reverse, POCO):
+powershell -ExecutionPolicy Bypass -File .\start-demo.ps1
+</code></pre>
+<p>Launcher yeh order follow karta hai: WSL + Redis → Chroma → Backend (port 8000) → Media server (8002) → Worker → readiness check → (Lan mode mein) phone address. Jo already chal raha hai use chhod deta hai, isliye dobara chalana safe hai. Yeh kabhi migration nahi chalata aur data/quota reset nahi karta.</p>
+<p>Successful output ka example (tested, 1 Nov):</p>
+<pre><code>Wi-Fi mode: Ethernet on 'BGI GROUP' (Public), laptop address 192.168.12.52
+1/7 WSL (Redis)
+   Redis service active
+2/7 Chroma on 127.0.0.1:8001 (private)
+3/7 Demo backend on 0.0.0.0:8000 (no migration)
+4/7 Media server on 0.0.0.0:8002 (signed video only)
+5/7 Background worker (video transcoding, documents)
+6/7 Waiting for the backend to be ready
+   backend ready (database, cache and vector store up)
+7/7 Same-Wi-Fi check
+   the API answers at http://192.168.12.52:8000 (200)
+   Phone server address:  http://192.168.12.52:8000
+</code></pre>
+<h3>B2. Health check (kuch change nahi karta)</h3>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File .\health-demo.ps1
+</code></pre>
+<p>Har service ki ek line dikhegi: PostgreSQL, Redis, Chroma, Backend, Media server, Worker, Readiness, Wi-Fi address, Firewall rules.</p>
+<h3>B3. Band karna (data safe)</h3>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File .\stop-demo.ps1
+</code></pre>
+<p>Sirf ConstitutionX ke processes band hote hain (backend, media server, worker, Chroma, WSL keepalive). PostgreSQL chalta rehta hai. Worker ka adhoora job agli baar worker start hone par dobara queue ho jata hai.</p>
+<h3>B4. Agar launcher fail ho — har service manually (alag PowerShell window mein)</h3>
+<pre><code class="language-powershell">cd C:\Users\Dell\OneDrive\Desktop\SEP_30\backend
+# 1. Redis (WSL) ko jagaye rakho (yeh window khuli rakho)
+wsl -d Ubuntu-24.04 -e sleep infinity
+# 2. Redis service check / start
+wsl -d Ubuntu-24.04 -e systemctl is-active redis-server
+wsl -d Ubuntu-24.04 -u root -e systemctl start redis-server
+# 3. Chroma
+.\.venv\Scripts\chroma.exe run --path data/chroma --host 127.0.0.1 --port 8001
+# 4. Backend (USB mode: --host 127.0.0.1; Wi-Fi mode: --host 0.0.0.0)
+.\.venv\Scripts\python.exe -I scripts\run_with_demo_env.py .\.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
+# 5. Media server (Wi-Fi mode mein pehle: $env:CX_LAN_MEDIA_BASE_URL = &quot;http://&lt;laptop-ip&gt;:8002&quot; aur --host 0.0.0.0)
+.\.venv\Scripts\python.exe -I scripts\run_with_demo_env.py .\.venv\Scripts\python.exe -m scripts.local_media_server --host 127.0.0.1 --port 8002
+# 6. Worker
+.\.venv\Scripts\python.exe -I scripts\run_with_demo_env.py .\.venv\Scripts\python.exe -m app.workers.run
+</code></pre>
+<p>Wi-Fi mode mein backend aur media server dono shuru karne se pehle usi window mein <code>$env:CX_LAN_MEDIA_BASE_URL = "http://&lt;laptop-ip&gt;:8002"</code> set karo, warna video links phone par nahi khulenge.</p>
+<p>Ready check: browser ya PowerShell mein <code>http://127.0.0.1:8000/api/v1/health/ready</code> → <code>"status":"ready"</code> aur cache, database, vector_store sab <code>up</code>.</p>
+<hr />
+<h2>C. Same Wi-Fi par bina USB (operator + user)</h2>
+<p><strong>Ek baar ka setup (operator, administrator chahiye):</strong></p>
+<ol>
+<li>Windows: Settings → Network &amp; internet → Wi-Fi → apna network → <strong>Network profile type: Private</strong> (sirf apne bharose wale ghar/office Wi-Fi par).</li>
+<li>Administrator PowerShell (right-click → Run as administrator):</li>
+</ol>
+<pre><code class="language-powershell">cd C:\Users\Dell\OneDrive\Desktop\SEP_30
+powershell -ExecutionPolicy Bypass -File .\lan-firewall.ps1
+</code></pre>
+<p>Yeh sirf do rules banata hai: TCP 8000 (API) aur TCP 8002 (video), sirf Private network aur local subnet ke liye. Firewall on rehta hai, router par koi port forwarding nahi, database/Redis/Chroma kabhi nahi khulte.</p>
+<blockquote>
+<p>Note: is laptop par pehle se <code>python.exe</code> ke purane rules hain jo <strong>Public</strong> network par kisi bhi port ko allow karte hain (kisi purane "Allow access" prompt se). Unki wajah se Wi-Fi mode public network par bhi dikh sakta hai. Inhe band karna optional hai (baaki Python programs par bhi asar padega):
+<code>powershell -ExecutionPolicy Bypass -File .\lan-firewall.ps1 -DisablePythonPublicRules</code></p>
+</blockquote>
+<p><strong>Har baar (operator):</strong> <code>start-demo.ps1 -Lan</code> → green box ka address phone par daalo.</p>
+<p><strong>Phone par (user):</strong> Sign in screen (ya sign-in ke baad Profile) → <strong>Server: … Change</strong> → address → <strong>Test connection</strong> → <strong>Save</strong> → app poori tarah band karke dobara kholo.</p>
+<p>Zaroori baatein:
+- Laptop aur saari services chalti rehni chahiye. Laptop sleep/band = app ko server nahi milega.
+- Live AI (AI Teacher, scenario analysis, written decisions) ke liye <strong>laptop par internet</strong> chahiye (Gemini).
+- Learn ka downloaded offline copy (Learn → Save for offline reading) server ke bina bhi padha ja sakta hai; baaki sab server maangta hai.
+- Yeh <strong>local hosting</strong> hai — sirf usi Wi-Fi par chalta hai, internet par public deployment nahi hai.
+- Guest/public Wi-Fi aksar devices ko aapas mein baat nahi karne deta (<strong>client isolation</strong>). Aisa ho to ghar ka Wi-Fi ya phone hotspot use karo (laptop ko hotspot se connect karo).
+- USB wala tareeka (<code>start-demo.ps1</code> bina <code>-Lan</code>) fallback ke roop mein abhi bhi kaam karta hai.</p>
+<hr />
+<h2>D. Wi-Fi ya laptop ka IP badal jaye</h2>
+<ol>
+<li>Laptop par: <code>start-demo.ps1 -Lan</code> dobara chalao (ya <code>health-demo.ps1</code>) — naya address green box / "Wi-Fi address" line mein dikhega.</li>
+<li>Agar backend pehle se USB mode (127.0.0.1) mein chal raha tha to launcher bolega "close the backend window, then run this again with -Lan" — <code>stop-demo.ps1</code> chalao, phir <code>start-demo.ps1 -Lan</code>.</li>
+<li>Phone par: Server → Change → naya address → Save → app band karke kholo.</li>
+<li>Naye network ko bhi Private banana padega (C, step 1). Firewall rules dobara banane ki zaroorat nahi.</li>
+</ol>
+<hr />
+<h2>E. Doosre phone par APK install / update (user)</h2>
+<p>APK: <code>ConstitutionX-normal-2026-11-01-4f23cee5.apk</code> (laptop par <code>C:\Users\Dell\Downloads\</code> mein). Ise USB/Drive/WhatsApp-file se phone par bhejo — sirf apne bharose ke source se.</p>
+<ul>
+<li>Android <strong>7.0 ya naya</strong> chahiye (minSdk 24, target 36).</li>
+<li>Phone par file kholo → "Install unknown apps" permission maange to us app (Files/Chrome) ke liye <strong>Allow from this source</strong> on karo → Install.</li>
+<li>Yeh <strong>local development build</strong> hai (profile mode, Android debug key se signed) — Play Store production release nahi.</li>
+<li><strong>Update:</strong> naya APK usi tarah install karo; same signing key hone se data (account, progress) bana rehta hai. <strong>Uninstall mat karo</strong> — uninstall karne par phone ka saved data mit jata hai. POCO par USB se: <code>adb -s 49MVGYPN5PVSSK8P install -r &lt;apk&gt;</code>.</li>
+<li>Install ke baad: Server address set karo (C), phir account banao.</li>
+</ul>
+<hr />
+<h2>F. Naya user: registration aur roz ka use (user)</h2>
+<p><strong>Account banana:</strong> Sign in → <strong>Create account</strong> → Email, Password (12 se 128 characters), Display name (optional). Email verification aur "forgot password" is project mein <strong>nahi</strong> hai — password yaad rakho. Account delete Profile se hota hai (30 din tak restore ho sakta hai).</p>
+<p><strong>Modules:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Kya karta hai</th>
+<th>Kya chahiye</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn / Articles</td>
+<td>Poora Constitution (624 entries), explanations, bookmarks, reading position, text size, search</td>
+<td>Server; offline copy save karne ke baad bina server padh sakte ho</td>
+</tr>
+<tr>
+<td>Amendment Acts</td>
+<td>103 Acts ka text, search, bookmarks, offline</td>
+<td>Server (offline copy ke baad offline)</td>
+</tr>
+<tr>
+<td>Real-life scenarios</td>
+<td>Apni situation likho → rules check, citations</td>
+<td>Server + laptop par internet (Gemini)</td>
+</tr>
+<tr>
+<td>Role Play</td>
+<td>54 scenarios, 13 roles, decisions, summary, XP</td>
+<td>Server; "Write your own decision" ke liye internet</td>
+</tr>
+<tr>
+<td>AI Teacher / Documents</td>
+<td>Sources ke saath sawal-jawab, PDF upload</td>
+<td>Server + internet; document ka text AI service ko jata hai</td>
+</tr>
+<tr>
+<td>Quizzes, Videos, Profile</td>
+<td>Quiz, video (seek/resume/captions), profile/export</td>
+<td>Server (video ke liye media server)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kaun sa data laptop se bahar jata hai:</strong> AI Teacher ke sawal, scenario mein likhi situation, written decisions aur upload kiye document ka text Google Gemini (free tier) ko jata hai. Documents screen par notice: free service par text service sudharne ke liye use ho sakta hai — sirf public/sample PDFs upload karo. Baaki sab (account, progress, bookmarks) laptop ke database mein rehta hai.</p>
+<p>Sign out: Profile → Sign out (server par session khatam ho jata hai).</p>
+<hr />
+<h2>G. Apna video add karna (operator) — Claude ke bina</h2>
+<p>Tool: <code>backend\scripts\video_ingest.py</code>. Laptop par launcher chal raha ho (worker + media server zaroori). Sample files: <code>docs\operator\video-sample\sample.en.vtt</code>, <code>sample.transcript.json</code>.</p>
+<p><strong>1. Files taiyar karo:</strong> master video (<code>.mp4/.mov/.mkv/.m4v/.webm</code>), captions <strong>WebVTT</strong> (<code>.vtt</code>, video ki length ke andar), optional transcript JSON (<code>[{"start":0,"end":5,"text":"..."}]</code>; na do to captions se banta hai), optional poster <code>.jpg</code>. SRT ho to: <code>ffmpeg -i in.srt out.vtt</code>.</p>
+<p><strong>2. Check (dry run) aur add:</strong></p>
+<pre><code class="language-powershell">cd C:\Users\Dell\OneDrive\Desktop\SEP_30\backend
+$RUN = &quot;.\.venv\Scripts\python.exe -I scripts\run_with_demo_env.py .\.venv\Scripts\python.exe -m scripts.video_ingest&quot;
+Invoke-Expression &quot;$RUN add --file D:/videos/article21.mp4 --title 'Article 21 explained' --description 'Short description' --topic fundamental-rights --language en --articles 21,21A --source-authority 'Your name' --source-document 'Own recording' --licence-note 'Recorded by the owner' --captions D:/videos/article21.en.vtt --dry-run&quot;
+</code></pre>
+<p>Dry run sab check karta hai (video chalti hai ya nahi, topic, language <code>en</code>/<code>hi</code>, Article Learn mein published hai ya nahi, captions valid hain ya nahi). Theek ho to <code>--dry-run</code> hata kar wahi command chalao → video id milega aur transcoding queue ho jayegi. Same file dobara add karne par kuch duplicate nahi banta.</p>
+<p><strong>3. Status dekho:</strong> <code>Invoke-Expression "$RUN status --id &lt;video-id&gt;"</code> → <code>processing ready</code> hone tak (worker ffmpeg se HLS banata hai; 16 second ki clip ~1 minute mein ready hui).</p>
+<p><strong>4. Poster (optional):</strong> <code>Invoke-Expression "$RUN poster --id &lt;video-id&gt; --file D:/videos/poster.jpg"</code></p>
+<p><strong>5. Khud check karo</strong> (video, captions, transcript sahi hain), phir <strong>publish</strong> (yeh owner ka faisla hai):</p>
+<pre><code class="language-powershell">Invoke-Expression &quot;$RUN publish --id &lt;video-id&gt; --reviewer &lt;aapka-app-email&gt; --confirm&quot;
+</code></pre>
+<p>Publish ke liye zaroori: <code>processing ready</code>, us language ke captions + transcript, aur reviewer ek active app account. Tabhi video app mein dikhta hai.</p>
+<p><strong>6. Phone par check:</strong> Videos → video → play, seek, band karke dobara kholo (resume), captions aur transcript.</p>
+<p><strong>7. Fail ho jaye to:</strong> <code>Invoke-Expression "$RUN retry --id &lt;video-id&gt;"</code> (failed job dobara queue; ready video ko chhoota nahi; worker adhoora package pehle hata deta hai). Worker logs: worker ki PowerShell window.</p>
+<p><strong>Limits samjho:</strong>
+- <strong>Claude usage limit:</strong> is tool aur video services ko Claude ki zaroorat nahi — sab local chalta hai.
+- <strong>Gemini quota khatam:</strong> video ingestion par asar nahi (captions/transcript aap khud dete ho, koi AI call nahi). Sirf AI Teacher/scenario/written decisions ruk jate hain jab tak quota wapas na aaye — quota reset ya bypass mat karo.
+- <strong>Storage/upload limit:</strong> videos <code>backend\data\media</code> mein laptop disk par jaate hain; disk bharne par purani masters hata kar jagah banao (database se mat chhedo).</p>
+<p>Test (1 Nov): ek synthetic test clip (<code>synthetic-operator-test</code>, educational nahi) se add → transcoding → ready → poster → publish-guard (bina <code>--confirm</code> refuse) test hua. Synthetic clip publish <strong>nahi</strong> ki gayi; isliye <code>publish</code> ka success path live data par test nahi hua.</p>
+<hr />
+<h2>H. Common problems: symptom → check → fix</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App: "You're offline" / server nahi mila</td>
+<td><code>health-demo.ps1</code> → Backend, Readiness</td>
+<td><code>start-demo.ps1 -Lan</code>; phone par Server address sahi hai?</td>
+</tr>
+<tr>
+<td>Readiness: cache down</td>
+<td><code>wsl -d Ubuntu-24.04 -e systemctl is-active redis-server</code></td>
+<td><code>start-demo.ps1</code> dobara (WSL keepalive + Redis start)</td>
+</tr>
+<tr>
+<td>Port already in use (8000/8001/8002)</td>
+<td><code>Get-NetTCPConnection -State Listen -LocalPort 8000</code></td>
+<td><code>stop-demo.ps1</code>, phir start; kisi aur program ka ho to use band karo</td>
+</tr>
+<tr>
+<td>Phone par connect nahi hota, laptop par chalta hai</td>
+<td><code>health-demo.ps1</code> → Wi-Fi address reachable? Network profile Private? Firewall rules 2 of 2?</td>
+<td>Network Private karo, <code>lan-firewall.ps1</code> (admin), same Wi-Fi, guest Wi-Fi nahi (client isolation)</td>
+</tr>
+<tr>
+<td>Launcher: "listening on 127.0.0.1 only (USB mode)"</td>
+<td>—</td>
+<td><code>stop-demo.ps1</code> → <code>start-demo.ps1 -Lan</code></td>
+</tr>
+<tr>
+<td>Video "processing" mein atka</td>
+<td><code>health-demo.ps1</code> → Worker</td>
+<td><code>start-demo.ps1</code> (worker start); fail ho to <code>video_ingest retry</code></td>
+</tr>
+<tr>
+<td>Video nahi chalta phone par</td>
+<td>Media server 0.0.0.0:8002? Launcher <code>-Lan</code> se chala?</td>
+<td><code>stop-demo.ps1</code> → <code>start-demo.ps1 -Lan</code> (video links laptop IP ke naam se bante hain)</td>
+</tr>
+<tr>
+<td>AI jawab nahi deta / "service unavailable"</td>
+<td>Laptop par internet? Gemini quota?</td>
+<td>Internet check; quota agle din wapas aata hai — bypass mat karo. Learn, Role Play (predefined), Acts chalte rehte hain</td>
+</tr>
+<tr>
+<td>"Session expired"</td>
+<td>—</td>
+<td>Dobara sign in (data safe rehta hai)</td>
+</tr>
+<tr>
+<td>Laptop restart / beech mein band</td>
+<td>—</td>
+<td><code>start-demo.ps1 -Lan</code>; worker adhoore jobs khud dobara uthata hai</td>
+</tr>
+<tr>
+<td>Too many requests (429)</td>
+<td>Rate limit (jaise Role Play: 60 decisions/ghanta)</td>
+<td>Thoda ruko; limit badhao mat</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Claude limit ≠ Gemini quota ≠ backend failure:</strong> Claude sirf coding assistant hai (app chalane ke liye zaroori nahi). Gemini quota sirf live AI features rokta hai. Backend failure mein <code>health-demo.ps1</code> batata hai kaunsi service down hai.</p>
+<hr />
+<h2>Naya APK banana (operator)</h2>
+<p>Purana APK use karna: code nahi badla to wahi APK install karo. Code badla to naya banao:</p>
+<pre><code class="language-powershell">cd C:\Users\Dell\OneDrive\Desktop\SEP_30\mobile
+flutter build apk --profile --dart-define=API_BASE_URL=http://127.0.0.1:8000 --dart-define=APP_ENV=development
+# output: mobile\build\app\outputs\flutter-apk\app-profile.apk
+</code></pre>
+<p>Install se pehle signing check (same key = data bana rahega):</p>
+<pre><code class="language-powershell">&amp; &quot;$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\apksigner.bat&quot; verify --print-certs mobile\build\app\outputs\flutter-apk\app-profile.apk
+# &quot;Signer #1 certificate SHA-256 digest: e73d5afe...&quot; hona chahiye
+</code></pre>
+<p><code>API_BASE_URL</code> sirf default hai; phone par Server address se badla ja sakta hai (rebuild ki zaroorat nahi).</p>
+<h2>Content operations (operator, standing authorization ke tahat)</h2>
+<p>Validate → load (draft) → decision record → apply. Example (scenario batch):</p>
+<pre><code class="language-powershell">cd C:\Users\Dell\OneDrive\Desktop\SEP_30\backend
+$env:DEMO_DATABASE_URL = (Get-Content .env.demo | Where-Object { $_ -like 'DATABASE_URL=*' }) -replace '^DATABASE_URL=',''
+.\.venv\Scripts\python.exe -m scripts.scenario_content validate --candidates ..\docs\content-review\scenario_batch_A_candidates.json
+.\.venv\Scripts\python.exe -m scripts.scenario_content load --candidates ..\docs\content-review\scenario_batch_A_candidates.json --database-url-env DEMO_DATABASE_URL --dry-run
+</code></pre>
+<p>Decision ledger mein sirf <code>scripts\record_owner_decision.py</code> likhta hai (<code>--standing-authorization</code> agent-prepared content ke liye; aapke apne faisle ke liye <code>--quote</code>). Uske baad <code>... apply --database-url-env DEMO_DATABASE_URL --expect-database constitutionx_demo</code>. Database par koi bhi write karne se pehle backup lo (<code>docs\content-review\owner-decisions.md</code> mein tareeka). Kabhi <code>alembic upgrade head</code> demo par mat chalao.</p>
+<hr />
+<h2>I. Final APK aur verification results</h2>
+<p><strong>APK:</strong> <code>C:\Users\Dell\Downloads\ConstitutionX-normal-2026-11-01-4f23cee5.apk</code>
+- SHA-256 <code>4f23cee5311d655537c88802fb07b880aa582c55fd7e1c770474182299fdafa3</code>
+- <code>com.constitutionx.app</code>, version 1.0.0 (1), Android 7.0+ (minSdk 24)
+- Profile (local development) build, <code>APP_ENV=development</code>; Android debug key, certificate SHA-256 <code>e73d5afe73824795693d4e4391d75eb926c9e73ddae504850231cfe73f516faf</code> (POCO par installed app jaisa hi — update par data bana rehta hai). Play Store release <strong>nahi</strong>.
+- Source: app code commit <code>3834a91</code> (guide/tests ke baad HEAD <code>895a3dc</code>, app code same).</p>
+<p><strong>Screenshots (asli app, emulator, 1 Nov):</strong></p>
+<p><img alt="Home" src="screens/home.png" /> <img alt="Server address saved" src="screens/server-dialog-saved.png" />
+<img alt="Profile: Wi-Fi server" src="screens/profile-server-lan.png" /> <img alt="Scenario library over Wi-Fi" src="screens/scenario-library-lan.png" />
+<img alt="Role Play library over Wi-Fi" src="screens/role-play-library-lan.png" /> <img alt="Video resume over Wi-Fi" src="screens/video-resume-lan.png" />
+<img alt="Article reader" src="screens/article-reader.png" /> <img alt="Dark mode, 1.5x text" src="screens/dark-large-text.png" /></p>
+<p><strong>Pass / fail / pending:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Evidence type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario list: loading → results (koi "No scenarios yet" flash nahi)</td>
+<td>Pass — 5 second ki empty screen reproduce nahi hui; spinner ke baad seedha 53</td>
+<td>Emulator (timed screenshots)</td>
+</tr>
+<tr>
+<td>Dono list-flow emulator tests</td>
+<td>Pass — kaaran harness tha (ek visit mein do search; "1 of 53 shown" ko galat padh raha tha), app nahi</td>
+<td>Emulator</td>
+</tr>
+<tr>
+<td>Written decision: draft, request key aur jawab card hatne par bhi bache; retry same key</td>
+<td>Pass</td>
+<td>Unit test + emulator</td>
+</tr>
+<tr>
+<td>Back from Real-life scenarios → Home</td>
+<td>Pass (pehle app band ho jata tha)</td>
+<td>Emulator</td>
+</tr>
+<tr>
+<td>Engines harness</td>
+<td>Pass — 13/13 + restart 2/2</td>
+<td>Emulator</td>
+</tr>
+<tr>
+<td>Learn harness (restyle ke baad)</td>
+<td>Pass — 32/32 + restart 7/7</td>
+<td>Emulator</td>
+</tr>
+<tr>
+<td>Wi-Fi: API, login, Learn, scenarios, role play, video (HLS, seek/resume, captions, transcript) bina adb reverse</td>
+<td>Pass</td>
+<td>Emulator app + LAN API client (laptop)</td>
+</tr>
+<tr>
+<td>Server links mein 127.0.0.1/localhost nahi (LAN mode)</td>
+<td>Pass</td>
+<td>LAN API client</td>
+</tr>
+<tr>
+<td>Naya user: register → login → use → logout → login</td>
+<td>Pass (registration: email, password 12–128, display name optional)</td>
+<td>LAN API client</td>
+</tr>
+<tr>
+<td>Do accounts ka isolation (bookmarks, role play session, AI threads/documents, doosre ka ID → 404)</td>
+<td>Pass</td>
+<td>LAN API client</td>
+</tr>
+<tr>
+<td>Video tool: add, refusals, idempotency, transcode, poster, publish-guard</td>
+<td>Pass; publish success path live data par nahi chalaya (synthetic clip publish nahi ki)</td>
+<td>Laptop</td>
+</tr>
+<tr>
+<td>Dark mode + 1.5x text</td>
+<td>Pass (screenshot)</td>
+<td>Emulator</td>
+</tr>
+<tr>
+<td>Backend gate (format, lint, types, 3,587 tests)</td>
+<td>Pass</td>
+<td>Laptop</td>
+</tr>
+<tr>
+<td>Flutter gate (format, analyze, 894 tests)</td>
+<td>Pass</td>
+<td>Laptop</td>
+</tr>
+<tr>
+<td><strong>Physical phone par Wi-Fi (USB hata ke)</strong></td>
+<td><strong>Pending</strong> — POCO connect hone par</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Firewall rules + network Private</td>
+<td><strong>Pending — aapka admin step</strong> (<code>lan-firewall.ps1</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Amendment Acts 15, 72, 75</td>
+<td>Held (source punctuation unsettled)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>App icon / splash abhi Flutter ka default logo</td>
+<td>Open polish item</td>
+<td>Emulator</td>
+</tr>
+</tbody>
+</table>

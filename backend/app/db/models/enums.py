@@ -52,6 +52,14 @@ class ContentType(StrEnum):
     QUESTION = "question"
     SCENARIO = "scenario"
     QUIZ = "quiz"
+    ROLE = "role"  # migration 0009, ADR 0015
+    ROLE_PLAY_SCENARIO = "role_play_scenario"  # migration 0009, ADR 0015
+    SCENARIO_RULE = "scenario_rule"  # proposed D7 (migration 0011)
+    CONSTITUTION_NODE = "constitution_node"  # proposed, migration 0013 (ADR 0019)
+    ARTICLE_EXPLANATION = "article_explanation"  # proposed, migration 0013 (ADR 0019)
+    NODE_EXPLANATION = "node_explanation"  # proposed, migration 0013 (ADR 0019)
+    AMENDMENT_ACT = "amendment_act"  # proposed, migration 0014
+    AMENDMENT_ACT_SECTION = "amendment_act_section"  # proposed, migration 0014
 
 
 class ProgressStatus(StrEnum):
@@ -141,6 +149,14 @@ class QuestionType(StrEnum):
     ROLE_PLAY_DECISION = "role_play_decision"
 
 
+class IdempotencyEndpoint(StrEnum):
+    """§9.5: the endpoint scope of a durable idempotency record (migration 0008)."""
+
+    PROGRESS_EVENTS = "progress.events"
+    QUIZ_ATTEMPTS = "quiz.attempts"
+    ROLE_PLAY_DECISIONS = "role_play.decisions"  # migration 0009, ADR 0015
+
+
 class QuestionOrigin(StrEnum):
     HUMAN = "human"
     AI_GENERATED = "ai_generated"
@@ -161,3 +177,4 @@ CAPTION_FORMAT = pg_enum(CaptionFormat, "caption_format")
 QUIZ_STATUS = pg_enum(QuizStatus, "quiz_status")
 QUESTION_TYPE = pg_enum(QuestionType, "question_type")
 QUESTION_ORIGIN = pg_enum(QuestionOrigin, "question_origin")
+IDEMPOTENCY_ENDPOINT = pg_enum(IdempotencyEndpoint, "idempotency_endpoint")

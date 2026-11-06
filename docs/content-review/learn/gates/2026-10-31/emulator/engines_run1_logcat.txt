@@ -1,0 +1,13 @@
+CX_STEP sign_in: passed: a session was already stored: no Sign in form
+CX_STEP scenario_list: passed: both reviewed scenarios listed
+CX_STEP scenario_article_22: passed: analysed in 36.8s; citations {Article 22 · v2026-05-01}; Article 22 shown 4 times; citation opened the reader (Article 22 visible: true); second tap ignored while busy
+CX_STEP scenario_pm_missing_facts: passed: options marked "Not decided yet: more information needed" after 6.2s; the missing facts are asked for
+CX_ACTION go_offline
+CX_ACTION go_online
+CX_STEP scenario_offline_retry: passed: unreachable backend showed "You're offline. Connect to the internet and try again."; the retry analysed the situation
+CX_STEP role_play_list: passed: three reviewed scenarios listed
+CX_STEP role_profiles: passed: Prime Minister profile shown with powers
+CX_STEP role_play_predefined: passed: decision 1 recorded with citation "Article 22 · v2026-05-01", opened in the reader; session left active for the restart run
+CX_STEP role_play_written: passed: assessed in 11.8s: "Cannot determine from available facts or verified coverage"
+CX_STEP role_play_pm_summary: passed: started at step 3, completed after 6 steps; summary shown (points true, learned true); XP awarded by the last decision: 15
+CX_REPORT {"run":"first","flows":10,"failed":0,"flutter_errors":[]}

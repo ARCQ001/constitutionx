@@ -1,0 +1,844 @@
+[
+ {
+  "key": "article:12",
+  "body": {
+   "goal": "Know who counts as \"the State\" when Part III speaks of the State, because most Fundamental Rights are protections against the State.",
+   "explanation": "Article 12 is a definition. Whenever Part III says \"the State\", it includes the Government and Parliament of India, the Government and the Legislature of each State, and all local or other authorities within India or under the control of the Government of India. The words \"unless the context otherwise requires\" mean the definition yields where a particular Article clearly means something else. The list is inclusive (\"includes\"), so it describes who is covered rather than closing the list.",
+   "who": [
+    "The Union Government and Parliament",
+    "State Governments and State Legislatures",
+    "Local authorities such as municipalities and panchayats",
+    "Other authorities within India or under the control of the Government of India"
+   ],
+   "conditions": [
+    "The definition applies \"in this Part\" (Part III) only.",
+    "It applies \"unless the context otherwise requires\".",
+    "\"Includes\" signals the list is not exhaustive."
+   ],
+   "example": "Suppose a municipal corporation refuses a market licence to someone only because of their religion. Because a local authority is part of \"the State\" for Part III, the person can rely on the Fundamental Rights against that corporation.",
+   "connections": [
+    {
+     "ref": "article:13",
+     "why": "Article 13 says laws made by the State that take away these rights are void."
+    },
+    {
+     "ref": "article:36",
+     "why": "Part IV adopts the same meaning of \"the State\"."
+    }
+   ],
+   "recap": "\"The State\" in Part III covers the Union and State Governments and Legislatures and local or other authorities — the bodies against which the Fundamental Rights are usually claimed."
+  },
+  "text_sha256": "330ca6eed27763e7f1c52b229d2bd41fddeb2344e2f9ef46afd8e1a2310d6082"
+ },
+ {
+  "key": "article:13",
+  "body": {
+   "goal": "Understand that laws conflicting with the Fundamental Rights are void to the extent of the conflict.",
+   "explanation": "Article 13 protects Part III from being overridden by ordinary law. Laws already in force when the Constitution began are void so far as they are inconsistent with Part III (clause 1). The State may not make new laws that take away or abridge these rights; a law made in breach is void to the extent of the breach (clause 2). \"Law\" is defined widely: Ordinances, orders, bye-laws, rules, regulations, notifications, and customs or usages having the force of law (clause 3). Clause (4) says the Article does not apply to amendments of the Constitution made under Article 368.",
+   "who": [
+    "Parliament and State Legislatures",
+    "Any authority making rules, orders or notifications",
+    "Every person who relies on a Fundamental Right"
+   ],
+   "conditions": [
+    "A law is void only \"to the extent of\" the inconsistency, not necessarily as a whole.",
+    "Pre-Constitution laws and new laws are dealt with separately (clauses 1 and 2).",
+    "Constitutional amendments under Article 368 are excluded by clause (4)."
+   ],
+   "example": "Suppose a town's bye-law bars a group of citizens from a public well on the ground of caste. The bye-law is \"law\" under clause (3); to that extent it conflicts with Part III and is void.",
+   "connections": [
+    {
+     "ref": "article:12",
+     "why": "Defines the State whose laws are tested."
+    },
+    {
+     "ref": "article:32",
+     "why": "Gives the remedy in the Supreme Court for enforcing the rights."
+    },
+    {
+     "ref": "article:368",
+     "why": "Clause (4) excludes amendments made under this Article."
+    }
+   ],
+   "recap": "Any law, old or new, that conflicts with Part III is void to that extent; \"law\" includes ordinances, rules, bye-laws and customs with legal force, but not constitutional amendments under Article 368."
+  },
+  "text_sha256": "9f3c7c6cde4fab80230aa9aa8b6d1fc737bb2792a096f8bdaa1a946338c19b4f"
+ },
+ {
+  "key": "article:14",
+  "body": {
+   "goal": "Grasp the basic promise of equality: the State must treat people equally before the law and give them equal protection of the laws.",
+   "explanation": "Article 14 has two parts. \"Equality before the law\" means no one is above the law and the law applies to everyone. \"Equal protection of the laws\" means people in like situations should be treated alike by the laws. The right belongs to \"any person\" — not only citizens — within the territory of India, and it binds \"the State\".",
+   "who": [
+    "Every person in India, citizen or not",
+    "The State, as defined in Article 12"
+   ],
+   "conditions": [
+    "The duty is on the State.",
+    "It protects \"any person\", not only citizens.",
+    "It applies \"within the territory of India\"."
+   ],
+   "example": "Imagine a State rule that charges a higher fee for the same public service to people from one district than to people from another, with no reason connected to the service. A person charged more could rely on Article 14 to question that unequal treatment.",
+   "connections": [
+    {
+     "ref": "article:15",
+     "why": "Applies equality to specific grounds such as religion, caste and sex."
+    },
+    {
+     "ref": "article:16",
+     "why": "Applies equality to public employment."
+    },
+    {
+     "ref": "article:12",
+     "why": "Defines \"the State\" against which equality is claimed."
+    }
+   ],
+   "recap": "The State must not deny any person equality before the law or the equal protection of the laws anywhere in India."
+  },
+  "text_sha256": "eba28fd258b60ba34d2d63648e6be4709029a77df1bd32bc7c851308781fa4b3"
+ },
+ {
+  "key": "article:15",
+  "body": {
+   "goal": "Learn which grounds of discrimination are forbidden and the special provisions the State may still make.",
+   "explanation": "The State must not discriminate against any citizen on grounds only of religion, race, caste, sex, place of birth or any of them (clause 1). No citizen may, on those grounds alone, be restricted in access to shops, public restaurants, hotels and places of public entertainment, or in using wells, tanks, bathing ghats, roads and places of public resort maintained by State funds or dedicated to public use (clause 2). The State may still make special provisions for women and children (clause 3), for the advancement of socially and educationally backward classes and the Scheduled Castes and Scheduled Tribes (clause 4), including admission to educational institutions other than minority institutions (clause 5), and for economically weaker sections, with reservation in admissions capped at ten per cent. of seats in each category in addition to existing reservations (clause 6).",
+   "who": [
+    "Citizens",
+    "The State",
+    "Owners of places open to the public covered by clause (2)",
+    "Women and children; backward classes; Scheduled Castes and Scheduled Tribes; economically weaker sections"
+   ],
+   "conditions": [
+    "The word \"only\" matters: the bar is on discrimination on these grounds alone.",
+    "Clause (2) applies to the places it lists, including ones not run by the State.",
+    "Clauses (5) and (6)(b) exclude minority educational institutions under Article 30(1).",
+    "Economically weaker sections are those the State notifies on the basis of family income and other indicators of economic disadvantage (Explanation)."
+   ],
+   "example": "Suppose a restaurant refuses to serve a citizen because of their caste. Clause (2) forbids that restriction on access to public restaurants.",
+   "connections": [
+    {
+     "ref": "article:14",
+     "why": "The general guarantee of equality."
+    },
+    {
+     "ref": "article:16",
+     "why": "The parallel rules for public employment."
+    },
+    {
+     "ref": "article:29",
+     "why": "Clause (2) of Article 29 on admission is read together with clauses (4) and (6)."
+    },
+    {
+     "ref": "article:30",
+     "why": "Minority institutions are excluded from clauses (5) and (6)(b)."
+    }
+   ],
+   "recap": "No discrimination against citizens on religion, race, caste, sex or place of birth alone, including in public places; but the State may make special provisions for women, children and disadvantaged groups as clauses (3) to (6) allow."
+  },
+  "text_sha256": "8f6f8a34f3fada681adba5bc9514ff41751488ac317561c02e00ecc9d5cd456d"
+ },
+ {
+  "key": "article:16",
+  "body": {
+   "goal": "Understand equal opportunity in government jobs and the exceptions the Article itself allows.",
+   "explanation": "All citizens have equality of opportunity in employment or appointment to any office under the State (clause 1). No citizen may be ineligible for, or discriminated against in, such employment on grounds only of religion, race, caste, sex, descent, place of birth, residence or any of them (clause 2). The Article then allows exceptions: Parliament may prescribe a residence requirement for certain posts in a State or Union territory (clause 3); the State may reserve posts for backward classes not adequately represented (clause 4); it may provide reservation in promotion with consequential seniority for the Scheduled Castes and Scheduled Tribes (clause 4A); unfilled reserved vacancies may be carried forward as a separate class, outside the fifty per cent. ceiling of the later year (clause 4B); offices in religious or denominational institutions may be limited to followers of that religion (clause 5); and posts may be reserved for economically weaker sections up to ten per cent. in addition to existing reservation (clause 6).",
+   "who": [
+    "Citizens seeking posts under the State",
+    "The State as employer",
+    "Parliament (for residence requirements)",
+    "Backward classes, Scheduled Castes, Scheduled Tribes and economically weaker sections"
+   ],
+   "conditions": [
+    "Grounds are barred when they are the \"only\" basis of exclusion.",
+    "Residence requirements under clause (3) can be laid down only by Parliament.",
+    "Clause (4) needs the State's opinion that the class is not adequately represented.",
+    "Clause (6) is limited to ten per cent. of the posts in each category."
+   ],
+   "example": "Suppose a State advertises clerk posts open only to men, with no basis in the job. Clause (2) forbids making a citizen ineligible on grounds only of sex.",
+   "connections": [
+    {
+     "ref": "article:15",
+     "why": "Defines economically weaker sections for this Article too (Explanation)."
+    },
+    {
+     "ref": "article:335",
+     "why": "Claims of the Scheduled Castes and Scheduled Tribes to services are considered with administrative efficiency."
+    },
+    {
+     "ref": "article:35",
+     "why": "Laws under clause (3) can be made only by Parliament."
+    }
+   ],
+   "recap": "Government employment is open to all citizens equally, without discrimination on listed grounds alone, subject to the reservations and residence and religious-office exceptions written into the Article."
+  },
+  "text_sha256": "5768d10b9b75e90feb8967d38725021aba6391ec8a45e8b5e42a4d4af5ddd067"
+ },
+ {
+  "key": "article:17",
+  "body": {
+   "goal": "Know that untouchability is abolished and that enforcing any disability arising from it is an offence.",
+   "explanation": "Article 17 abolishes \"Untouchability\" and forbids its practice in any form. Enforcing any disability arising out of untouchability is an offence punishable in accordance with law. Unlike most rights in Part III, this one is not limited to action by the State: the practice is forbidden to everyone.",
+   "who": [
+    "Every person and body, not only the State",
+    "Those who suffer any disability arising out of untouchability",
+    "Parliament, which makes the law prescribing punishment"
+   ],
+   "conditions": [
+    "The prohibition covers the practice \"in any form\".",
+    "Punishment is \"in accordance with law\" — Parliament prescribes it (Article 35)."
+   ],
+   "example": "Imagine a shopkeeper keeps separate utensils for customers of a particular caste and refuses to let them enter the shop. Enforcing such a disability is an offence under the law made for Article 17.",
+   "connections": [
+    {
+     "ref": "article:35",
+     "why": "Parliament makes the laws prescribing punishment for offences under Part III."
+    },
+    {
+     "ref": "article:15",
+     "why": "Forbids caste-based restrictions on access to public places."
+    }
+   ],
+   "recap": "Untouchability is abolished; practising it in any form is forbidden, and enforcing any disability arising from it is a punishable offence."
+  },
+  "text_sha256": "05d79008a95b948c7b4442031f6b56ff4553f6f26235d90e08d82e5928b2f300"
+ },
+ {
+  "key": "article:18",
+  "body": {
+   "goal": "Understand the limits on titles conferred by the State and on accepting titles or gifts from foreign States.",
+   "explanation": "The State may not confer titles, except military or academic distinctions (clause 1). Citizens may not accept any title from a foreign State (clause 2). A non-citizen holding an office of profit or trust under the State needs the President's consent to accept a foreign title (clause 3). Anyone holding such an office needs the President's consent to accept any present, emolument or office from or under a foreign State (clause 4).",
+   "who": [
+    "The State",
+    "Citizens",
+    "Persons, citizens or not, holding an office of profit or trust under the State",
+    "The President, whose consent is required under clauses (3) and (4)"
+   ],
+   "conditions": [
+    "Military and academic distinctions are not barred.",
+    "Clauses (3) and (4) operate only while the person holds the office.",
+    "The President's consent is the condition for clauses (3) and (4)."
+   ],
+   "example": "Suppose a government officer is offered a valuable gift by a foreign government. Under clause (4) the officer may not accept it without the President's consent.",
+   "connections": [
+    {
+     "ref": "article:14",
+     "why": "Titles are abolished in the spirit of equality."
+    }
+   ],
+   "recap": "No titles from the State except military or academic distinctions; no foreign titles for citizens; foreign titles, gifts or offices for office-holders need the President's consent."
+  },
+  "text_sha256": "045fd43d1c5387d5e3993f03775a0ea802734f6db09f9bb3b1dfe41036546c84"
+ },
+ {
+  "key": "article:19",
+  "body": {
+   "goal": "Learn the six freedoms guaranteed to citizens and the grounds on which each may be reasonably restricted.",
+   "explanation": "Clause (1) gives all citizens the right to: freedom of speech and expression; assemble peaceably and without arms; form associations, unions or co-operative societies; move freely throughout India; reside and settle anywhere in India; and practise any profession or carry on any occupation, trade or business. (Sub-clause (f) is printed as omitted.) Clauses (2) to (6) allow existing or new laws imposing reasonable restrictions on each freedom, but only on stated grounds: for speech, the sovereignty and integrity of India, security of the State, friendly relations with foreign States, public order, decency or morality, contempt of court, defamation or incitement to an offence; for assembly, sovereignty and integrity or public order; for association, those and morality; for movement and residence, the interests of the general public or protection of any Scheduled Tribe; for occupation, the interests of the general public, including laws on professional qualifications and State trading.",
+   "who": [
+    "Citizens (not all persons)",
+    "The State, which may impose reasonable restrictions by law"
+   ],
+   "conditions": [
+    "Only citizens hold these freedoms.",
+    "Each restriction must be imposed by law, be reasonable, and fall within the grounds listed for that freedom.",
+    "Assembly must be peaceable and without arms.",
+    "Clause (6) expressly allows professional or technical qualifications and State monopolies of trade or business."
+   ],
+   "example": "Suppose a State orders that no one may criticise a government scheme in a newspaper. To stand, such a restriction on speech would have to be reasonable and fit one of the grounds in clause (2); simply avoiding criticism is not among them.",
+   "connections": [
+    {
+     "ref": "article:358",
+     "why": "During an Emergency declared on grounds of war or external aggression, Article 19 is affected."
+    },
+    {
+     "ref": "article:21",
+     "why": "Protection of life and personal liberty for all persons."
+    },
+    {
+     "ref": "article:31C",
+     "why": "Certain laws giving effect to directive principles are saved from challenge under Article 19."
+    }
+   ],
+   "recap": "Citizens have six freedoms — speech, assembly, association, movement, residence and occupation — each subject only to reasonable restrictions by law on the grounds listed for it."
+  },
+  "text_sha256": "306b01147a0feb79890cbbf767214aec6fcb38570a061bc22f60e0fdfbb8192c"
+ },
+ {
+  "key": "article:20",
+  "body": {
+   "goal": "Understand three protections for anyone accused of a crime.",
+   "explanation": "Clause (1): no one can be convicted except for breaking a law in force when the act was done, and no one can be given a greater penalty than the law then allowed — so criminal laws cannot punish past acts or increase past penalties. Clause (2): no one can be prosecuted and punished for the same offence more than once. Clause (3): no one accused of an offence can be compelled to be a witness against himself.",
+   "who": [
+    "Every person accused of or convicted for an offence",
+    "Legislatures and the State in creating offences and penalties"
+   ],
+   "conditions": [
+    "Clause (1) concerns conviction and penalty under the law in force at the time of the act.",
+    "Clause (2) requires both prosecution and punishment for the same offence.",
+    "Clause (3) protects a person who is \"accused of any offence\" against compulsion."
+   ],
+   "example": "Suppose an act was lawful in January and a law making it an offence is passed in March. A person who did it in January cannot be convicted under the March law.",
+   "connections": [
+    {
+     "ref": "article:21",
+     "why": "Life and liberty may be taken only by procedure established by law."
+    },
+    {
+     "ref": "article:22",
+     "why": "Protections on arrest and detention."
+    },
+    {
+     "ref": "article:359",
+     "why": "Articles 20 and 21 cannot be suspended during an Emergency."
+    }
+   ],
+   "recap": "No conviction or heavier punishment under a law made after the act, no double punishment for the same offence, and no forced self-incrimination."
+  },
+  "text_sha256": "20f34a4c65b259959b10b67d7044462a2a1850bff1636ab94ebb7ca6abd44460"
+ },
+ {
+  "key": "article:21",
+  "body": {
+   "goal": "Understand the protection of life and personal liberty for every person.",
+   "explanation": "No person may be deprived of life or personal liberty except according to procedure established by law. The right belongs to every person, not only citizens. It does not forbid every deprivation of liberty; it requires that any deprivation follow a procedure established by law.",
+   "who": [
+    "Every person in India",
+    "The State and its authorities"
+   ],
+   "conditions": [
+    "The protection is against deprivation without a procedure established by law.",
+    "It applies to \"any person\".",
+    "Article 359 does not permit the enforcement of this right to be suspended during an Emergency."
+   ],
+   "example": "Imagine the police keep someone locked up with no law or legal procedure authorising it. Article 21 protects against such deprivation of personal liberty.",
+   "connections": [
+    {
+     "ref": "article:21A",
+     "why": "The right to education was added immediately after this Article."
+    },
+    {
+     "ref": "article:22",
+     "why": "Sets specific safeguards on arrest and detention."
+    },
+    {
+     "ref": "article:359",
+     "why": "Articles 20 and 21 remain enforceable during an Emergency."
+    }
+   ],
+   "recap": "No one's life or personal liberty can be taken away except according to procedure established by law."
+  },
+  "text_sha256": "dd9bbbe29e452c79256a9a745a721a28fd9149bff255bd0f5ffce50199a2c02b"
+ },
+ {
+  "key": "article:21A",
+  "body": {
+   "goal": "Know the right of children aged six to fourteen to free and compulsory education.",
+   "explanation": "The State must provide free and compulsory education to all children aged six to fourteen. The manner in which this is done is for the State to determine by law. It is a separate Article from Article 21, numbered 21A.",
+   "who": [
+    "All children aged six to fourteen",
+    "The State, which must provide the education and decide the manner by law",
+    "Parents and guardians, whose duty is in Article 51A(k)"
+   ],
+   "conditions": [
+    "The right covers ages six to fourteen.",
+    "The manner is as the State determines \"by law\"."
+   ],
+   "example": "Suppose a ten-year-old's family cannot afford school fees. Under Article 21A, education for that child is to be provided free and compulsorily, in the manner the State's law sets out.",
+   "connections": [
+    {
+     "ref": "article:45",
+     "why": "The directive principle on early childhood care and education below six."
+    },
+    {
+     "ref": "article:51A",
+     "why": "Clause (k) makes it a duty of parents or guardians to provide opportunities for education to children aged six to fourteen."
+    },
+    {
+     "ref": "article:21",
+     "why": "Article 21 is a different Article: life and personal liberty."
+    }
+   ],
+   "recap": "Every child from six to fourteen has a right to free and compulsory education, provided by the State in the manner its law determines."
+  },
+  "text_sha256": "df6e450fb88a89a876d8ed9f714218d29a5f2fedb3553fdf4e50a44b1d7acf7b"
+ },
+ {
+  "key": "article:22",
+  "body": {
+   "goal": "Learn the safeguards on arrest, and the separate rules for preventive detention.",
+   "explanation": "A person arrested must be told the grounds of arrest as soon as may be and may consult and be defended by a lawyer of their choice (clause 1). They must be produced before the nearest magistrate within twenty-four hours, excluding travel time, and cannot be held longer without a magistrate's authority (clause 2). These two safeguards do not apply to enemy aliens or to persons held under preventive detention laws (clause 3). For preventive detention, detention beyond three months needs an Advisory Board's report of sufficient cause, or must follow a law made by Parliament under clause (7) (clause 4); the detenu must be told the grounds as soon as may be and given the earliest opportunity to make a representation (clause 5), though facts against the public interest need not be disclosed (clause 6). Parliament may prescribe the cases of longer detention without an Advisory Board, the maximum period and the Board's procedure (clause 7).",
+   "who": [
+    "Arrested persons",
+    "Persons held under preventive detention laws",
+    "Magistrates",
+    "Advisory Boards",
+    "Parliament"
+   ],
+   "conditions": [
+    "Clauses (1) and (2) exclude enemy aliens and preventive detention.",
+    "The twenty-four hours exclude journey time to the magistrate's court.",
+    "Grounds in preventive detention are communicated, but facts against the public interest may be withheld (clause 6)."
+   ],
+   "example": "Suppose someone is arrested on Monday morning in a town a few hours from the nearest magistrate. They must be produced before that magistrate within twenty-four hours, not counting the journey, and told why they were arrested.",
+   "connections": [
+    {
+     "ref": "article:21",
+     "why": "The general protection of personal liberty."
+    },
+    {
+     "ref": "article:20",
+     "why": "Protections in criminal prosecution."
+    }
+   ],
+   "recap": "On arrest: grounds, a lawyer and a magistrate within twenty-four hours; for preventive detention, which these do not cover, an Advisory Board, communicated grounds and a chance to make a representation."
+  },
+  "text_sha256": "03f856e7852ddedf1980a802aea025faa1a87b3dccab1e971b5fbd2b96a59869"
+ },
+ {
+  "key": "article:23",
+  "body": {
+   "goal": "Understand the ban on human trafficking and forced labour.",
+   "explanation": "Traffic in human beings, begar and other similar forms of forced labour are prohibited, and any contravention is an offence punishable in accordance with law (clause 1). The State may still impose compulsory service for public purposes, but without discrimination on grounds only of religion, race, caste or class (clause 2).",
+   "who": [
+    "Every person, protected against trafficking and forced labour",
+    "Everyone, including private persons, bound not to traffic or force labour",
+    "The State, which may impose compulsory service for public purposes"
+   ],
+   "conditions": [
+    "Contravention is an offence punishable in accordance with law.",
+    "Compulsory service is allowed only for public purposes and without discrimination on the listed grounds."
+   ],
+   "example": "Imagine a contractor makes workers labour without pay to \"repay\" a debt they cannot leave. That is a similar form of forced labour prohibited by clause (1).",
+   "connections": [
+    {
+     "ref": "article:24",
+     "why": "Prohibits employment of children in factories, mines and hazardous work."
+    },
+    {
+     "ref": "article:35",
+     "why": "Parliament makes the laws punishing offences under Part III."
+    }
+   ],
+   "recap": "Trafficking, begar and similar forced labour are banned and punishable; only non-discriminatory compulsory service for public purposes is allowed."
+  },
+  "text_sha256": "a2c2985b7d864383e5ebf0e3a59b7ffbe4e63d33892fd6461443db1ced4bfd38"
+ },
+ {
+  "key": "article:24",
+  "body": {
+   "goal": "Know the protection of children below fourteen from work in factories, mines and hazardous employment.",
+   "explanation": "No child below the age of fourteen may be employed to work in any factory or mine or engaged in any other hazardous employment.",
+   "who": [
+    "Children below fourteen years",
+    "Employers of factories, mines and hazardous work"
+   ],
+   "conditions": [
+    "The age limit is below fourteen years.",
+    "It covers factories, mines and any other hazardous employment."
+   ],
+   "example": "Suppose a mine owner hires a twelve-year-old to carry loads underground. Article 24 forbids that employment.",
+   "connections": [
+    {
+     "ref": "article:21A",
+     "why": "Children of the same age have a right to education."
+    },
+    {
+     "ref": "article:39",
+     "why": "Directs the State to ensure children are not abused or forced into unsuitable work."
+    }
+   ],
+   "recap": "Children below fourteen may not work in factories, mines or other hazardous employment."
+  },
+  "text_sha256": "ca89bbe303a72c95f08c956dc24d29c635aba808fe92315d6b143b4334e84ef7"
+ },
+ {
+  "key": "article:25",
+  "body": {
+   "goal": "Understand freedom of conscience and religion, and its limits.",
+   "explanation": "All persons are equally entitled to freedom of conscience and the right freely to profess, practise and propagate religion, subject to public order, morality, health and the other provisions of Part III (clause 1). The State may still regulate or restrict economic, financial, political or other secular activities associated with religious practice, and may provide for social welfare and reform or throw open Hindu religious institutions of a public character to all classes and sections of Hindus (clause 2). Explanation I includes wearing and carrying kirpans in the profession of the Sikh religion; Explanation II reads \"Hindus\" in clause (2)(b) to include persons professing the Sikh, Jaina or Buddhist religion.",
+   "who": [
+    "All persons, citizens or not",
+    "The State, which may regulate secular activities and provide for social reform"
+   ],
+   "conditions": [
+    "Subject to public order, morality and health, and to the other provisions of Part III.",
+    "Secular activities associated with religion can be regulated.",
+    "Explanations I and II apply as printed."
+   ],
+   "example": "Suppose a person wishes to change their religion and to tell others about their faith. Clause (1) protects that freedom, so long as it is exercised consistently with public order, morality and health.",
+   "connections": [
+    {
+     "ref": "article:26",
+     "why": "Rights of religious denominations to manage their affairs."
+    },
+    {
+     "ref": "article:27",
+     "why": "No compulsory taxes to promote a particular religion."
+    },
+    {
+     "ref": "article:28",
+     "why": "Religious instruction in educational institutions."
+    }
+   ],
+   "recap": "Everyone may hold, practise and propagate their religion, subject to public order, morality, health and Part III, while the State may regulate secular activities and promote social reform."
+  },
+  "text_sha256": "441129fca2f25b2a38959a311c4a8ec894d57afc5756af214f132b3430a99360"
+ },
+ {
+  "key": "article:26",
+  "body": {
+   "goal": "Learn the rights of religious denominations to run their religious affairs and institutions.",
+   "explanation": "Subject to public order, morality and health, every religious denomination or section of one has the right to establish and maintain institutions for religious and charitable purposes, to manage its own affairs in matters of religion, to own and acquire movable and immovable property, and to administer that property in accordance with law.",
+   "who": [
+    "Religious denominations and their sections"
+   ],
+   "conditions": [
+    "Subject to public order, morality and health.",
+    "Property is administered \"in accordance with law\"."
+   ],
+   "example": "Imagine a religious group wants to set up a charitable hospital and decide its own rituals. Article 26 protects both, subject to public order, morality and health, while its property is administered under the law.",
+   "connections": [
+    {
+     "ref": "article:25",
+     "why": "Individual freedom of religion."
+    },
+    {
+     "ref": "article:30",
+     "why": "Minorities' right to establish educational institutions."
+    }
+   ],
+   "recap": "Religious denominations may found and run religious and charitable institutions, manage their religious affairs and own and administer property under the law."
+  },
+  "text_sha256": "a273a763138caef7c6b29400ea6a9b4e2ce493183ddab8e98635e213a1f4a8f0"
+ },
+ {
+  "key": "article:27",
+  "body": {
+   "goal": "Understand that no one can be forced to pay a tax earmarked to promote a particular religion.",
+   "explanation": "No person can be compelled to pay any taxes whose proceeds are specifically appropriated to pay for the promotion or maintenance of any particular religion or religious denomination.",
+   "who": [
+    "Every person",
+    "The State in raising and spending taxes"
+   ],
+   "conditions": [
+    "The bar concerns taxes whose proceeds are \"specifically appropriated\" for a particular religion."
+   ],
+   "example": "Suppose a law imposed a special tax and directed that every rupee collected go to maintain one religion's places of worship. Article 27 protects people from being compelled to pay it.",
+   "connections": [
+    {
+     "ref": "article:25",
+     "why": "Freedom of religion."
+    }
+   ],
+   "recap": "No one can be made to pay a tax specifically earmarked for promoting or maintaining a particular religion."
+  },
+  "text_sha256": "c79b05e2871fa5a72b11b9d6ef2bf72ddde5091a8dc79e7e80725d54fd08adcb"
+ },
+ {
+  "key": "article:28",
+  "body": {
+   "goal": "Know when religious instruction may be given in educational institutions and when attendance must be voluntary.",
+   "explanation": "No religious instruction may be given in any educational institution wholly maintained out of State funds (clause 1), except one administered by the State but established under an endowment or trust that requires religious instruction (clause 2). In institutions recognised by the State or receiving State aid, no one may be required to take part in religious instruction or worship without their consent, or, for a minor, their guardian's consent (clause 3).",
+   "who": [
+    "Students and their guardians",
+    "Educational institutions maintained, recognised or aided by the State"
+   ],
+   "conditions": [
+    "Clause (1) concerns institutions wholly maintained out of State funds.",
+    "Clause (2) is the exception for State-administered institutions under such an endowment or trust.",
+    "Clause (3) requires consent for participation in recognised or aided institutions."
+   ],
+   "example": "Suppose a privately run but State-aided school holds prayers. A student may not be required to attend unless the student, or the guardian of a minor student, consents.",
+   "connections": [
+    {
+     "ref": "article:25",
+     "why": "Freedom of conscience and religion."
+    },
+    {
+     "ref": "article:30",
+     "why": "Minority educational institutions."
+    }
+   ],
+   "recap": "No religious instruction in wholly State-funded institutions (barring trust-based exceptions), and no compulsory religious instruction or worship in recognised or aided ones without consent."
+  },
+  "text_sha256": "cee87db6bdc13969bfef34d0091060da8c4ec5a0df724a32da18f96bd9cd595d"
+ },
+ {
+  "key": "article:29",
+  "body": {
+   "goal": "Understand the right of any section of citizens to conserve its language, script or culture, and equal admission to State-maintained or aided institutions.",
+   "explanation": "Any section of citizens with a distinct language, script or culture has the right to conserve it (clause 1). No citizen may be denied admission into an educational institution maintained by the State or receiving State aid on grounds only of religion, race, caste, language or any of them (clause 2).",
+   "who": [
+    "Sections of citizens with a distinct language, script or culture",
+    "Citizens seeking admission",
+    "Institutions maintained or aided by the State"
+   ],
+   "conditions": [
+    "Clause (2) bars denial \"on grounds only\" of the listed reasons.",
+    "Clause (2) applies to institutions maintained by the State or receiving aid from State funds."
+   ],
+   "example": "Imagine a State-aided college refusing admission to an applicant only because of the language they speak. Clause (2) forbids that.",
+   "connections": [
+    {
+     "ref": "article:30",
+     "why": "Minorities' right to establish and administer educational institutions."
+    },
+    {
+     "ref": "article:15",
+     "why": "Clauses (4) and (6) of Article 15 allow special provisions notwithstanding clause (2)."
+    }
+   ],
+   "recap": "Groups may preserve their language, script and culture, and no citizen may be refused admission to State-maintained or aided institutions only on religion, race, caste or language."
+  },
+  "text_sha256": "98a12e911e7732c98c719ff819ac744107dd7efafe106aa6ae8282f0d6bb233f"
+ },
+ {
+  "key": "article:30",
+  "body": {
+   "goal": "Know the right of minorities to establish and administer educational institutions of their choice.",
+   "explanation": "All minorities, based on religion or language, may establish and administer educational institutions of their choice (clause 1). When a law provides for compulsory acquisition of property of such an institution, the amount fixed must not restrict or abrogate this right (clause 1A). In granting aid, the State must not discriminate against an institution because it is managed by a minority (clause 2).",
+   "who": [
+    "Religious and linguistic minorities",
+    "Their educational institutions",
+    "The State in acquisition and grant of aid"
+   ],
+   "conditions": [
+    "The minority may be based on religion or language.",
+    "Clause (1A) concerns the amount for compulsory acquisition.",
+    "Clause (2) forbids discrimination in aid on the ground of minority management."
+   ],
+   "example": "Suppose a State distributing school grants leaves out a school only because a linguistic minority runs it. Clause (2) forbids that discrimination.",
+   "connections": [
+    {
+     "ref": "article:29",
+     "why": "Conservation of language, script and culture."
+    },
+    {
+     "ref": "article:15",
+     "why": "Minority institutions are excluded from clauses (5) and (6)(b)."
+    }
+   ],
+   "recap": "Religious and linguistic minorities may found and run their own educational institutions, protected in acquisition and in the grant of State aid."
+  },
+  "text_sha256": "45463225f7ce2e3ebb2fbf8fb8b0268367a90fbc7935e1d2e4cab3103e6947aa"
+ },
+ {
+  "key": "article:31A",
+  "body": {
+   "goal": "Understand which laws on land reform and corporate management are protected from challenge under Articles 14 and 19.",
+   "explanation": "Notwithstanding Article 13, laws of the kinds listed in clause (1) cannot be held void for being inconsistent with Article 14 or Article 19: acquiring estates or rights in them, the State taking over management of property for a limited period, amalgamating corporations, changing the rights of managers, directors or shareholders of corporations, and changing or ending mining leases or licences. A State law gets this protection only if reserved for, and assented to by, the President. A further proviso requires compensation at no less than market value when land under personal cultivation within the applicable ceiling, or buildings on it, are acquired. Clause (2) defines \"estate\" (including jagir, inam, muafi, janmam rights, ryotwari land and agricultural land) and \"rights\".",
+   "who": [
+    "Legislatures making land reform and related laws",
+    "Holders of estates and land",
+    "Corporations, their managers and shareholders",
+    "Holders of mining leases",
+    "The President, whose assent is needed for State laws"
+   ],
+   "conditions": [
+    "The protection is only against challenge under Articles 14 and 19.",
+    "A State law needs the President's assent.",
+    "Land under personal cultivation within the ceiling needs compensation of at least market value."
+   ],
+   "example": "Suppose a State law, assented to by the President, takes over large agricultural estates for redistribution. Under Article 31A it cannot be struck down merely for being inconsistent with Article 14 or 19.",
+   "connections": [
+    {
+     "ref": "article:31B",
+     "why": "Validates Acts placed in the Ninth Schedule."
+    },
+    {
+     "ref": "article:31C",
+     "why": "Saves laws giving effect to directive principles."
+    },
+    {
+     "ref": "article:13",
+     "why": "Article 31A operates notwithstanding Article 13."
+    }
+   ],
+   "recap": "Listed land reform, temporary management, merger and mining laws are shielded from challenge under Articles 14 and 19, with conditions for State laws and for land under personal cultivation."
+  },
+  "text_sha256": "3d10fc0385b30362ebdec6db2685161173e3248fe39fd7391b7b704d79938548"
+ },
+ {
+  "key": "article:31B",
+  "body": {
+   "goal": "Understand how Acts listed in the Ninth Schedule are validated against challenges under Part III.",
+   "explanation": "Without limiting Article 31A, none of the Acts and Regulations specified in the Ninth Schedule, nor any of their provisions, is void or is to be treated as ever having become void on the ground of inconsistency with any provision of Part III. They continue in force notwithstanding any court decision to the contrary, subject to the power of a competent Legislature to repeal or amend them.",
+   "who": [
+    "Legislatures whose Acts are in the Ninth Schedule",
+    "Persons affected by those Acts"
+   ],
+   "conditions": [
+    "Applies only to Acts and Regulations specified in the Ninth Schedule.",
+    "A competent Legislature may still repeal or amend them."
+   ],
+   "example": "Imagine a land ceiling Act listed in the Ninth Schedule. Under Article 31B it is not void merely because it is inconsistent with a provision of Part III.",
+   "connections": [
+    {
+     "ref": "schedule:ninth",
+     "why": "Lists the Acts and Regulations this Article validates."
+    },
+    {
+     "ref": "article:31A",
+     "why": "Article 31B operates without prejudice to Article 31A."
+    }
+   ],
+   "recap": "Acts in the Ninth Schedule are not void for conflicting with Part III and continue in force unless a competent Legislature repeals or amends them."
+  },
+  "text_sha256": "5696c54ad49cefd050815f910bc06a017a2d6bc72a3b42cc76002dc7544aa105"
+ },
+ {
+  "key": "article:31C",
+  "body": {
+   "goal": "Understand how laws giving effect to the Directive Principles are protected, as the Article is printed in this edition.",
+   "explanation": "Notwithstanding Article 13, a law giving effect to the State's policy towards securing all or any of the principles in Part IV is not void for being inconsistent with Article 14 or Article 19. The printed text also contains words, shown in italics with a note in this edition, barring a court from questioning a law that declares it gives effect to such policy; readers should look at the note printed with the text for its status. A State law gets this protection only if reserved for the President and assented to.",
+   "who": [
+    "Legislatures making laws to implement Part IV",
+    "Persons affected by such laws",
+    "The President, whose assent is needed for State laws"
+   ],
+   "conditions": [
+    "Protection is only against challenge under Articles 14 and 19.",
+    "A State law must receive the President's assent.",
+    "The italicised words carry a note in the source; this explanation does not decide their effect."
+   ],
+   "example": "Suppose Parliament makes a law to distribute material resources to serve the common good, a principle in Part IV. Article 31C prevents it being held void merely for inconsistency with Article 14 or 19.",
+   "connections": [
+    {
+     "ref": "article:39",
+     "why": "Lists principles of policy such laws may give effect to."
+    },
+    {
+     "ref": "article:13",
+     "why": "Article 31C operates notwithstanding Article 13."
+    },
+    {
+     "ref": "article:31A",
+     "why": "A related saving for specific kinds of laws."
+    }
+   ],
+   "recap": "Laws implementing the Directive Principles are protected from challenge under Articles 14 and 19, State laws needing the President's assent; check the printed note on the italicised words."
+  },
+  "text_sha256": "28712d0d1b5f4e25081ffdb5d5617e4d2b2552ad78e385899bc1580cbba7751b"
+ },
+ {
+  "key": "article:32",
+  "body": {
+   "goal": "Know the guaranteed right to go to the Supreme Court to enforce the Fundamental Rights.",
+   "explanation": "The right to move the Supreme Court by appropriate proceedings to enforce Part III rights is itself guaranteed (clause 1). The Supreme Court may issue directions, orders or writs, including habeas corpus, mandamus, prohibition, quo warranto and certiorari (clause 2). Parliament may by law empower other courts to exercise these powers within their local limits (clause 3). The right cannot be suspended except as the Constitution provides (clause 4).",
+   "who": [
+    "Anyone whose Part III right is affected",
+    "The Supreme Court",
+    "Parliament, which may empower other courts",
+    "Other courts so empowered"
+   ],
+   "conditions": [
+    "It is for enforcing rights conferred by Part III.",
+    "Suspension only as the Constitution provides, such as during an Emergency under Article 359."
+   ],
+   "example": "Suppose a person is held without lawful authority. A petition in the nature of habeas corpus can ask the Supreme Court to have them produced and released if the detention is unlawful.",
+   "connections": [
+    {
+     "ref": "article:226",
+     "why": "High Courts also have power to issue writs."
+    },
+    {
+     "ref": "article:359",
+     "why": "Provides for suspension of enforcement during an Emergency."
+    },
+    {
+     "ref": "article:35",
+     "why": "Laws under clause (3) can be made only by Parliament."
+    }
+   ],
+   "recap": "Going to the Supreme Court to enforce Fundamental Rights is itself a guaranteed right, with power to issue writs, suspendable only as the Constitution provides."
+  },
+  "text_sha256": "f224ec24a387dce7afd7a3e0587b15c07c2817cf737ec181eeb4633417779c68"
+ },
+ {
+  "key": "article:33",
+  "body": {
+   "goal": "Understand Parliament's power to restrict rights for the armed forces and similar services.",
+   "explanation": "Parliament may by law decide how far Part III rights are restricted or abrogated for members of the Armed Forces, forces charged with maintaining public order, people employed in intelligence or counter-intelligence organisations of the State, and people working in telecommunication systems set up for those forces or organisations. The purpose is to ensure the proper discharge of their duties and the maintenance of discipline among them.",
+   "who": [
+    "Members of the Armed Forces",
+    "Members of public order forces",
+    "Staff of State intelligence organisations",
+    "Staff of their telecommunication systems",
+    "Parliament"
+   ],
+   "conditions": [
+    "Only Parliament, by law, can do this.",
+    "The purpose is proper discharge of duties and maintenance of discipline."
+   ],
+   "example": "Imagine a law limiting soldiers' right to form unions. Parliament may make such a law under Article 33 to maintain discipline.",
+   "connections": [
+    {
+     "ref": "article:35",
+     "why": "Only Parliament may make laws under Article 33."
+    },
+    {
+     "ref": "article:19",
+     "why": "Among the rights that may be restricted."
+    }
+   ],
+   "recap": "Parliament may limit Fundamental Rights for armed, police, intelligence and related telecommunication personnel to ensure duty and discipline."
+  },
+  "text_sha256": "32fb8f213f5732fe8557708a75a01e74fcbf9e5d31367c01af4f8235084ae2ec"
+ },
+ {
+  "key": "article:34",
+  "body": {
+   "goal": "Understand how Parliament may protect acts done while martial law was in force.",
+   "explanation": "Despite the earlier provisions of Part III, Parliament may by law indemnify any person in the service of the Union or a State, or any other person, for acts done in connection with maintaining or restoring order in an area where martial law was in force. It may also validate sentences, punishments, forfeitures or other acts done under martial law there.",
+   "who": [
+    "Persons in Union or State service and others who acted to maintain or restore order",
+    "Parliament"
+   ],
+   "conditions": [
+    "Only Parliament, by law.",
+    "It concerns an area where martial law was in force."
+   ],
+   "example": "Suppose order was restored in an area under martial law and officials then face claims for their actions. Parliament could pass a law indemnifying them under Article 34.",
+   "connections": [
+    {
+     "ref": "article:35",
+     "why": "Only Parliament may make laws under Article 34."
+    }
+   ],
+   "recap": "Parliament may by law indemnify persons and validate acts done under martial law to maintain or restore order."
+  },
+  "text_sha256": "8b533d10b78229f2981eb62bff3d242f02b7c26f611c158334f8ca9a9db1fcfc"
+ },
+ {
+  "key": "article:35",
+  "body": {
+   "goal": "Know which laws under Part III only Parliament can make, and what happens to earlier laws on those matters.",
+   "explanation": "Notwithstanding anything in the Constitution, Parliament, and not a State Legislature, has power to make laws on matters that Article 16(3), Article 32(3), Article 33 and Article 34 leave to Parliament's law, and to prescribe punishment for acts declared offences under Part III; Parliament was to make such punishment laws as soon as may be after the commencement of the Constitution. Laws in force before the Constitution on those matters continue, with adaptations under Article 372, until Parliament alters, repeals or amends them. \"Law in force\" has the meaning given in Article 372.",
+   "who": [
+    "Parliament",
+    "State Legislatures, which do not have this power"
+   ],
+   "conditions": [
+    "The power is exclusive to Parliament.",
+    "Earlier laws continue until altered by Parliament."
+   ],
+   "example": "Suppose a State wanted to fix punishments for practising untouchability. Under Article 35 that is for Parliament, not the State Legislature.",
+   "connections": [
+    {
+     "ref": "article:16",
+     "why": "Residence requirements under clause (3)."
+    },
+    {
+     "ref": "article:17",
+     "why": "Untouchability is declared an offence under Part III."
+    },
+    {
+     "ref": "article:372",
+     "why": "Defines \"law in force\" and continues earlier laws."
+    }
+   ],
+   "recap": "Only Parliament legislates on the listed Part III matters and on punishments for Part III offences; earlier laws continue until Parliament changes them."
+  },
+  "text_sha256": "ad86fe3686f41e4742796d289e8844059e255fccdbd0f4aeaa2bf1ea3a04584c"
+ }
+]

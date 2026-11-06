@@ -1,13 +1,13 @@
 # CONSTITUTIONX — MASTER ENGINEERING SPECIFICATION
 
 **Document ID:** CX-SPEC
-**Version:** 3.3
+**Version:** 3.5
 **Status:** NORMATIVE — binding on all contributors and AI coding agents
-**Supersedes:** v3.2
+**Supersedes:** v3.4.1
 **Ship target:** Closed testing live on Google Play by 30 September 2026 (§52)
 **Project type:** Greenfield. Built from scratch. No legacy code reused.
 **Stack (frozen):** Flutter/Dart · Riverpod · GoRouter · Dio · Freezed · Drift · Python/FastAPI ·
-PostgreSQL · Redis · Pinecone · Google Gemini · Object Storage + CDN · GitHub + GitHub Actions
+PostgreSQL · Redis · Chroma · Google Gemini · Object Storage + CDN · GitHub + GitHub Actions
 
 ---
 
@@ -60,6 +60,40 @@ PostgreSQL · Redis · Pinecone · Google Gemini · Object Storage + CDN · GitH
 | Verification evidence | `content_review` row | **REQ-CNT-011 review ledger tied to the SHA-256 of the reviewed text and its source pages** |
 | PDF extraction | unspecified | **REQ-ING-008 span-level, checksum-verified, deterministic; `pdfminer.six` in scripts only (§8.2)** |
 
+**v3.3 → v3.4** (ADR 0014; owner approval for these sections only)
+
+| Area | v3.3 | v3.4 |
+|---|---|---|
+| Request idempotency | "stored unique on (user_id, endpoint, key)", no table | **§9.5 `request_idempotency` (§10.1): durable binding + original result, same transaction as the effects; Redis is a result cache only** |
+| Write rate limits | none named | **§9.6 progress writes 120/min + 1,000/hour; quiz attempts 20/min + 120/hour, per user** |
+| Quiz attempt history | score only; `given_answer` without a contract | **§10.7 `quiz_version`, answer snapshots; §11 `GivenAnswer`; REQ-QZ-006 replays from the attempt alone** |
+| XP values | "live in `xp_table.py`" | **REQ-XP-010 the decided values; repeat cap per rolling 24 hours of server time** |
+
+**v3.4 → v3.4.1** (ADR 0017; owner technology decision of 2026-10-18 — provider change only)
+
+| Area | v3.4 | v3.4.1 |
+|---|---|---|
+| Vector store | Pinecone | **Chroma** (Chroma Cloud, or a local persistent Chroma server needing no account); every Pinecone-specific clause replaced by its Chroma equivalent; collections stamped with embedding model, dimension and cosine metric |
+| AI orchestration | unspecified | **LangGraph** for every RAG workflow (§8.2) |
+
+**v3.4.1 → v3.5** (ADR 0016; owner approval of 2026-10-18 for C1, C3, C5–C10, C12, C13 and D7 only)
+
+| Area | v3.4.1 | v3.5 |
+|---|---|---|
+| User documents (C1) | out of scope ("not a PDF reader") | **REQ-PRD-002a: a user's own PDF MAY be explained and summarised as a *user source*, never authoritative** |
+| PDF extraction (C3) | scripts only | **`pdfminer.six` also in `app/workers/user_documents/`, for user documents only (REQ-ING-009)** |
+| OCR (C4, owner decision) | none | **local Tesseract (English + Hindi) with Poppler, in the worker only; page images never leave the backend** |
+| AI Teacher surface (C5, C6, C8) | 2 endpoints, no tables | **§9.7 threads, documents, reports; §10.8 tables; §16.3 user-document citation** |
+| Vector collections (C7) | one authoritative collection | **REQ-AIT-004 a separate user-document collection, filtered per user and re-checked in PostgreSQL** |
+| Account data (C9) | AI data not listed | **REQ-ACC-004 / REQ-ACC-008 cover AI data; vectors deleted first, retryably** |
+| Limits and switches (C10) | none for documents | **§9.6 document limits; REQ-COST-004a switches default off; global ceiling values set by the owner** |
+| Languages (C12) | unspecified | **REQ-AIT-005 English, Hindi, Hinglish; quotes verbatim** |
+| Retention (C13) | unspecified | **REQ-AIT-002 PDF bytes deleted after processing; extracted text and vectors ≤ 30 days; conversations until deleted, with expired sources marked** |
+| Scenario review (D7) | no review columns | **§10.5 review status on `scenario` / `scenario_rule` (migration 0011); only verified rules served** |
+
+Not changed by v3.5: provider data use (C11) is decided for testing only — free tier, no billing, public or
+synthetic content — and is not an approval of public rollout or of any educational content.
+
 **Module registry is still frozen at 20 (§4).** Video is a content type within Visual Learning, not a new
 module. Recommendation is a capability of Progress + Analytics, not a new module.
 
@@ -91,7 +125,7 @@ If two sections conflict, the agent MUST stop and raise it (§41.4). Silent inte
 
 Out of scope, MUST NOT be built: any module outside §4 · social features (feeds, following, user-to-user
 chat, public leaderboards) · payments/ads · user-generated authoritative content · real legal services ·
-web or desktop frontends · direct client access to Pinecone/Gemini/object storage credentials ·
+web or desktop frontends · direct client access to Chroma/Gemini/object storage credentials ·
 scraping licence-restricted legal databases · user-uploaded video.
 
 ### 0.5 Change control (REQ-DOC-005)
@@ -137,6 +171,11 @@ LEARN → VISUALIZE → ASK → APPLY → SIMULATE → TEST → TRACK → RECOMM
 **REQ-PRD-001.** The differentiator is the combination of source-grounded constitutional knowledge +
 visual and video learning + AI teacher + RAG + real-life scenarios + role-play simulation + quizzes +
 gamification + analytics. Scope is reduced by shipping each module **narrower**, never by deleting one.
+
+**REQ-PRD-002a (v3.5).** The AI Teacher MAY explain and summarise a PDF the user uploads. Such a
+document is a **user source**: it is never authoritative, never written to content tables, never part of the
+verified constitutional corpus, never cited as law, and is labelled "Your document — not verified law"
+wherever it is shown or cited (§16.3).
 
 **REQ-PRD-002.** Not a generic chatbot, not a PDF reader, not a quiz app, not a search engine, not a legal
 service. AI explains; retrieved authoritative sources are the authority.
@@ -230,7 +269,7 @@ propose derived content for review · generate candidate quiz items for the gate
 |---|---|
 | REQ-AI-002 | LLM output MUST NOT be written to any column read by deterministic logic unless it passed a validation gate and is stored as derived content with `verification_status`. |
 | REQ-AI-003 | Every LLM call site MUST live in `backend/app/ai/`. LLM calls from routes, repositories or Flutter are merge blockers. |
-| REQ-AI-004 | CI MUST fail if the Gemini client is imported outside `app/ai/**`, or if `gemini`/`pinecone`/`api_key` appears in any Dart file. |
+| REQ-AI-004 | CI MUST fail if the Gemini client is imported outside `app/ai/**`, or if `gemini`/`chroma`/`pinecone`/`api_key` appears in any Dart file. |
 
 ---
 
@@ -251,7 +290,7 @@ propose derived content for review · generate candidate quiz items for the gate
                  └─┬──┬──┬──┘   │
       ┌────────────┘  │  └──────────────┬───────────────┐
       ▼               ▼                 ▼               ▼
- PostgreSQL      RULE ENGINE        Pinecone         Gemini
+ PostgreSQL      RULE ENGINE        Chroma           Gemini
  (truth of       (deterministic)    (retrieval)     (generation)
   record)             │
                  ┌────┴────┐
@@ -285,7 +324,7 @@ constitutionx/
         rules/
       ai/
         client.py                     ONLY place Gemini is called
-        retrieval.py                  ONLY place Pinecone is called
+        retrieval.py                  ONLY place the vector store (Chroma) is called
         prompts/                      versioned templates
         schemas/                      structured-output models
         citation.py
@@ -350,13 +389,15 @@ majors. `pubspec.lock` committed.
 | ORM / migrations | SQLAlchemy async + Alembic |
 | Relational DB | PostgreSQL |
 | Cache / limits / queue | Redis |
-| Vector DB | Pinecone (backend-only) |
+| Vector DB | Chroma (backend-only): Chroma Cloud, or a local persistent Chroma server needing no account (v3.4.1, ADR 0017) |
 | LLM + embeddings | Google Gemini (backend-only) |
+| AI workflow orchestration | LangGraph (backend-only, inside `app/ai/`): every RAG workflow; the Rule Engine stays the Scenario Engine's decision stage (v3.4.1, owner technology decision 2026-10-18) |
 | Media storage | Object storage (S3-compatible) |
 | Media delivery | CDN with signed URLs |
 | Background jobs | Worker process consuming a Redis-backed queue |
 | Source control / CI | GitHub + GitHub Actions |
-| PDF text extraction | `pdfminer.six`, in `backend/scripts/` only; never imported by `app/` (REQ-ING-008) |
+| PDF text extraction | `pdfminer.six`, in `backend/scripts/` for authoritative content (REQ-ING-008), and in `app/workers/user_documents/` for user documents only (REQ-ING-009, v3.5); nowhere else in `app/` |
+| OCR (v3.5, C4) | Tesseract (English + Hindi models) and Poppler `pdftoppm`, run locally by `app/workers/user_documents/` only; no OCR provider |
 
 **REQ-TECH-004.** Firebase, or any second backend, MUST NOT be introduced for data, auth or storage.
 PostgreSQL is the system of record. **Firebase Cloud Messaging MAY be used solely as push-notification
@@ -396,7 +437,11 @@ Every request carries or is assigned `X-Request-ID`, echoed in the response and 
 | 422 | `UNPROCESSABLE_` | Semantically invalid |
 | 429 | `RATE_LIMITED` | Includes `Retry-After` |
 | 500 | `INTERNAL_ERROR` | Logged with request_id, generic message |
-| 503 | `UPSTREAM_UNAVAILABLE` | DB / Redis / Pinecone / Gemini / storage down |
+| 503 | `UPSTREAM_UNAVAILABLE` | DB / Redis / Chroma / Gemini / storage down |
+| 422 | `AI_INSUFFICIENT_EVIDENCE` (v3.5) | No source above threshold; refusal, model not called or refused |
+| 502 | `AI_CITATION_VALIDATION_FAILED` (v3.5) | Second citation-validation failure (§16.2 step 8) |
+| 504 | `AI_UPSTREAM_TIMEOUT` (v3.5) | A provider call or the whole graph exceeded its deadline |
+| 409 | `MEDIA_NOT_READY` (v3.5, owner decision 2026-10-19) | Only for a caller authorised to see that video's processing/review state (today: its recorded reviewer); unknown videos and drafts the caller cannot see stay 404 |
 
 **REQ-API-005.** AI and media failures MUST use dedicated codes and MUST NOT be masked as success:
 `AI_INSUFFICIENT_EVIDENCE`, `AI_CITATION_VALIDATION_FAILED`, `AI_UPSTREAM_TIMEOUT`, `AI_UNSAFE_REQUEST`,
@@ -415,6 +460,20 @@ Retryable state changes (XP, quiz submission, role-play decision, progress sync,
 `Idempotency-Key` and return the original result for a repeated key within 24 hours. Stored unique on
 `(user_id, endpoint, key)`.
 
+**REQ-API-014 (v3.4).** For `POST /progress/events` and `POST /quizzes/{id}/attempts` the store is the
+`request_idempotency` table (§10.1). The key is 8–128 characters of `A-Z a-z 0-9 . _ : -`. Its row holds a
+SHA-256 fingerprint of the canonical payload — the target resource included — and the original business result,
+and is written in the **same transaction** as the request's effects:
+
+- the same key and payload return the original result (`meta.replayed: true`; a quiz replay is 200) and apply
+  nothing, at any age;
+- the same key with another payload is 409 `CONFLICT_IDEMPOTENCY_KEY_REUSED`, at any age;
+- a request that rolls back leaves no row, so its retry keeps every reward it is eligible for.
+
+Redis may cache a committed result for the 24-hour window; it is never the source of the binding or of reward
+deduplication, and a Redis failure never changes a result. Rows are deleted with the account (REQ-ACC-004);
+no other expiry exists until a retry-horizon retention policy is approved.
+
 ### 9.6 Rate limits (REQ-API-010)
 
 Redis-backed, shared across workers. Headers: `X-RateLimit-Limit`, `-Remaining`, `-Reset`.
@@ -425,11 +484,14 @@ Redis-backed, shared across workers. Headers: `X-RateLimit-Limit`, `-Remaining`,
 | `POST /auth/register` | 3/hour | IP |
 | `POST /auth/refresh` | 30/hour | user |
 | AI Teacher | 20/hour, 200/day | user |
-| Scenario Engine | 15/hour | user |
+| AI Teacher documents (v3.5) | 5 uploads/day; ≤ 10 MB and ≤ 100 pages each; ≤ 20 stored per user | user |
+| Scenario Engine (includes Role Play written decisions, ADR 0018) | 15/hour | user |
 | Role-play decisions | 60/hour | user |
 | Semantic search | 60/hour | user |
 | Playback URL issuance | 120/hour | user |
 | Content reads | 300/min | user |
+| Progress writes (`POST /progress/events`) | 120/min, 1,000/hour | user |
+| Quiz attempts (`POST /quizzes/{id}/attempts`) | 20/min, 120/hour | user |
 
 **REQ-API-011.** In-process rate limiting is forbidden in any multi-worker environment.
 
@@ -448,9 +510,14 @@ video        GET  /videos /videos/{id} /videos/{id}/transcript /videos/{id}/capt
              PUT  /videos/{id}/progress              ← idempotent watch progress
 search       GET  /search?q=&type=                   POST /search/semantic
 ai-teacher   POST /ai-teacher/messages               GET  /ai-teacher/threads/{id}
+             GET  /ai-teacher/threads                DELETE /ai-teacher/threads/{id}        ← v3.5
+             POST /ai-teacher/documents?filename=  (body: application/pdf, streamed, size-capped)
+             GET  /ai-teacher/documents /ai-teacher/documents/{id}
+             DELETE /ai-teacher/documents/{id}       POST /ai-teacher/messages/{id}/report  ← v3.5
 scenario     POST /scenarios/analyze                 GET  /scenarios /scenarios/{id}
 role-play    GET  /role-play/roles /role-play/scenarios /role-play/sessions/{id}
              POST /role-play/sessions /role-play/sessions/{id}/decisions
+             POST /role-play/sessions/{id}/custom-decisions   ← ADR 0018, off by default
 quiz         GET  /quizzes /quizzes/{id}             POST /quizzes/{id}/attempts
 progress     GET  /progress /progress/analytics /progress/recommendations
              POST /progress/events
@@ -530,6 +597,13 @@ xp_event(id, user_id FK, event_type TEXT, activity_id TEXT, xp_amount INT CHECK 
      idempotency_key TEXT NOT NULL, created_at)
      UNIQUE (user_id, idempotency_key)              ← REQ-XP-001
      INDEX (user_id, created_at DESC)
+
+request_idempotency(id, user_id FK CASCADE, endpoint ENUM(progress.events, quiz.attempts),
+     idempotency_key TEXT CHECK (8–128 chars), payload_fingerprint TEXT CHECK (64 hex chars),
+     content_type ENUM, content_id UUID, quiz_attempt_id FK→quiz_attempt CASCADE NULL,
+     progress_status ENUM NULL, completed_at NULL, xp_awarded INT ≥ 0, xp_total INT ≥ 0,
+     streak_days INT ≥ 0, created_at)
+     UNIQUE (user_id, endpoint, idempotency_key)  ← REQ-API-014 (v3.4)
 
 progress_item(id, user_id FK, content_type ENUM, content_id UUID,
      status ENUM(not_started,in_progress,completed), score NUMERIC(5,2) NULL, completed_at NULL)
@@ -640,15 +714,23 @@ video_progress(id, user_id FK CASCADE, video_id FK CASCADE,
 
 ```
 scenario(id, title, description, category, difficulty ENUM(beginner,intermediate,advanced),
-     initial_context TEXT, source_id FK, version)
+     initial_context TEXT, source_id FK, version, verification_status NOT NULL DEFAULT draft,
+     reviewer_id FK user RESTRICT NULL, reviewed_at NULL, supersedes_id FK scenario RESTRICT NULL)
 scenario_rule(id, scenario_id FK, condition JSONB NOT NULL → RuleCondition, action TEXT,
      status ENUM(permitted, prohibited, conditional), explanation TEXT,
      citation JSONB NOT NULL → Citation, required_facts JSONB → RequiredFacts,
-     priority INT NOT NULL DEFAULT 100, version, effective_date DATE)
+     priority INT NOT NULL DEFAULT 100, version, effective_date DATE,
+     verification_status NOT NULL DEFAULT draft, reviewer_id FK user RESTRICT NULL, reviewed_at NULL)
 scenario_outcome(id, scenario_id FK, rule_id FK, outcome, consequence, next_step)
 scenario_session(id, user_id FK, scenario_id FK NULL, input_text TEXT,
      extracted_facts JSONB → FactSet, result JSONB → ScenarioResult, created_at)
 ```
+
+**REQ-SCN-REV (v3.5, D7, migration 0011).** A scenario is analysed only with `verified` rules of a
+`verified` scenario (REQ-REV-005); anything else is an honest "not available", never a guess. Reviews are
+recorded in `content_review` (`content_type` values `scenario`, `scenario_rule`); a correction is a new
+scenario version (`supersedes_id`), never an edit of reviewed rows. Approval of this contract does not
+approve any scenario or rule content.
 
 ### 10.6 Role Play
 
@@ -672,6 +754,16 @@ role_play_step(id, session_id FK, node_id FK, option_id FK, status, score_delta 
 **REQ-RP-001.** `decision_outcome.next_node_id` MUST reference a node in the same scenario; enforced by
 constraint or CI seed validation.
 
+**Review, versioning and history (migration 0009, ADR 0015).** `role` and `role_play_scenario` carry
+`verification_status` (NOT NULL, default `draft`), `reviewer_id` (FK `user`, RESTRICT) and `reviewed_at`;
+`role_play_scenario` also carries `version` (NOT NULL, default `'1'`) and `supersedes_id` (FK
+`role_play_scenario`, RESTRICT), UNIQUE (`role_id`, `title`, `version`). Only a `verified` scenario of a
+`verified` role is served (REQ-REV-005); reviews are recorded in `content_review` (`content_type` values
+`role`, `role_play_scenario`); a correction is a new scenario version, never an edit of reviewed rows.
+`role_play_step` keeps `explanation_snapshot`, `consequence_snapshot`, `citations_snapshot` (JSONB →
+`CitationList`) and `rubric_version`, so a session's history stays readable when its content changes. A
+role-play decision's durable idempotency record links its step (`request_idempotency.role_play_step_id`).
+
 ### 10.7 Quiz
 
 ```
@@ -683,14 +775,68 @@ question(id, quiz_id FK, question_type ENUM(mcq, true_false, scenario, article_m
      explanation TEXT NOT NULL, difficulty, reference_type ENUM NULL, reference_id UUID NULL,
      origin ENUM(human, ai_generated), verification_status ENUM, reviewer_id, reviewed_at)
 quiz_attempt(id, user_id FK, quiz_id FK, score NUMERIC(5,2), total INT, correct INT,
-     started_at, submitted_at, idempotency_key TEXT) UNIQUE (user_id, idempotency_key)
-answer(id, attempt_id FK, question_id FK, given_answer JSONB, is_correct BOOL)
+     started_at, submitted_at, idempotency_key TEXT,
+     quiz_version TEXT NULL CHECK (64 hex chars)) UNIQUE (user_id, idempotency_key)   ← v3.4
+answer(id, attempt_id FK, question_id FK, given_answer JSONB → GivenAnswer, is_correct BOOL,
+     correct_answer_snapshot JSONB NULL → CorrectAnswer, explanation_snapshot TEXT NULL)   ← v3.4
 ```
 
 **REQ-QZ-001.** `question.correct_answer` MUST NEVER appear in any response served before submission.
 A test MUST assert this for every question type.
 
+**REQ-QZ-006 (v3.4).** An attempt stores what it was graded against: the quiz `version` it was submitted
+for, and per answer the canonical `given_answer`, `is_correct`, the correct answer and the explanation. A
+result — first or replayed — is built from those rows alone, never from current question content. Attempts
+written before v3.4 return their stored score, counts and XP with `history_available: false` and `null`
+choices, keys and explanations; nothing is reconstructed from current content.
+
 ---
+
+### 10.8 AI Teacher (v3.5, ADR 0016, migration 0010)
+
+```
+ai_thread(id, user_id FK CASCADE, title TEXT NULL, created_at, updated_at)
+ai_message(id, thread_id FK CASCADE, user_id FK CASCADE, role ENUM(user, assistant),
+      content TEXT, outcome ENUM(answered, insufficient_evidence, clarification, failed) NULL,
+      answer JSONB NULL → AiAnswer, prompt_version TEXT NULL, model TEXT NULL, request_id TEXT NULL,
+      retrieved_chunk_ids JSONB NULL → ChunkIdList, tokens_in INT NULL, tokens_out INT NULL,
+      latency_ms INT NULL, created_at)
+user_document(id, user_id FK CASCADE, filename TEXT, sha256 TEXT (64 hex), byte_size INT,
+      page_count INT NULL, status ENUM(uploaded, processing, ready, failed), failure_reason TEXT NULL,
+      text_pages INT NULL, ocr_pages INT NULL, scanned_pages INT NULL, chunk_count INT NULL,
+      retain_until TIMESTAMPTZ, created_at, updated_at) UNIQUE (user_id, sha256)
+user_document_page(id, document_id FK CASCADE, page_number INT,
+      text_status ENUM(text, scanned, empty, ocr), char_count INT) UNIQUE (document_id, page_number)
+user_document_chunk(id, chunk_id TEXT UNIQUE, document_id FK CASCADE, user_id FK CASCADE,
+      chunk_index INT, page_from INT, page_to INT, text TEXT, token_count INT)
+ai_report(id, user_id FK CASCADE, message_id FK ai_message CASCADE, reason TEXT, request_id TEXT NULL,
+      prompt_version TEXT NULL, chunk_ids JSONB NULL → ChunkIdList, created_at)
+```
+
+**REQ-AIT-001.** Every AI Teacher row is the user's data: it is read only by its owner (another owner's id is
+404), purged with the account (REQ-ACC-004) and exported (REQ-ACC-008, without PDF bytes or chunk text).
+**REQ-AIT-002 (retention, C13).** A user document's bytes are never stored in PostgreSQL (REQ-VID-002
+holds everywhere). They are staged in bounded temporary storage (Redis, expiring after one hour), read by
+the worker and deleted as soon as processing ends, successfully or not; on restart the worker fails any
+document whose staged bytes are gone. A document whose content was lost is `failed`, never reported as
+processed. Its pages, chunks and vectors are kept until the user deletes the document or `retain_until`
+(30 days after upload) passes; the worker then deletes vectors first, then rows. Conversations are kept
+until the user deletes them or the account is purged; deleting a thread deletes its messages and reports.
+A saved answer whose document source was deleted or expired keeps its text but shows each such source as
+"no longer available" — never as a live link and never silently dropped.
+**REQ-AIT-003 (OCR, C4).** A page without a text layer is read by local OCR and marked `ocr`; a page OCR
+cannot read stays `scanned` and is reported ("This page is an image; its text could not be read"), never
+counted as processed. A document with no readable page, or an encrypted, malformed or over-limit file,
+ends `failed` with its reason. Document text is untrusted data (§33), handled exactly as retrieved context.
+**REQ-AIT-004 (C7).** User-document vectors live in their own Chroma collection
+(`<prefix>-user-documents-<model>-<dim>`), metadata `user_id`, `document_id`, `page_from`, `page_to`,
+`source_kind` only (no text, no filename), filtered on `user_id` and `document_id` on every query; every
+returned chunk is re-checked against `user_document_chunk` for the caller before use. A chunk the database
+does not attribute to the caller is dropped. Text always comes from PostgreSQL.
+**REQ-AIT-005 (C12).** Answers are written in the learner's language — English, Hindi (Devanagari) or
+Hinglish. Constitutional text is quoted verbatim in the source's language. Article numbers are recognised
+as "Article 21", "Art. 21A", "अनुच्छेद २१" or "anuchhed 21" (Devanagari digits normalised); other forms
+apply no Article filter, and retrieval still runs.
 
 ## 11. JSONB SCHEMA CONTRACTS (REQ-JSN-001)
 
@@ -704,6 +850,8 @@ The Dart side has the matching Freezed model.
 | `institution.powers` / `role.powers` | `PowerList` | `{"items": [{"title","description","article_refs":["str"],"citation_chunk_id"}]}` |
 | `institution.functions` | `FunctionList` | same shape as `PowerList` |
 | `institution.limitations` / `role.limitations` | `LimitationList` | same shape as `PowerList` |
+| `ai_message.answer` (v3.5) | `AiAnswer` | the §15 answer as served: `answer`, `claims`, `citations`, `document_citations`, `confidence`, `follow_up_questions`, `language` |
+| `ai_message.retrieved_chunk_ids` / `ai_report.chunk_ids` (v3.5) | `ChunkIdList` | `{"chunk_ids": ["str"]}` |
 | `achievement.criteria` | `AchievementCriteria` | `{"type":"count\|streak\|accuracy\|completion","metric":"str","threshold":int,"scope":"str\|null"}` |
 | `visual_node.position` | `NodePosition` | `{"x":float,"y":float,"layer":int\|null}` |
 | `scenario_rule.condition` | `RuleCondition` | `{"all":[Predicate],"any":[Predicate]}`; `Predicate = {"fact":"str","op":"eq\|in\|gte\|lte\|exists","value":any}` |
@@ -714,6 +862,8 @@ The Dart side has the matching Freezed model.
 | `decision_outcome.citations` | `CitationList` | `{"citations":[Citation]}` — `Citation` per §16.1 |
 | `question.options` | `QuestionOptions` | `{"options":[{"id":"str","text":"str"}]}` |
 | `question.correct_answer` | `CorrectAnswer` | `{"option_ids":["str"]}` or `{"pairs":[{"left":"str","right":"str"}]}` or `{"boolean": bool}` |
+| `answer.given_answer` (v3.4) | `GivenAnswer` | `{"option_ids":["str"]}` (non-empty, unique, sorted) or `{"boolean": bool}` — supported question types only |
+| `answer.correct_answer_snapshot` (v3.4) | `CorrectAnswer` | as `question.correct_answer`, copied at grading |
 | `video.renditions` | `RenditionList` | §11.9 below |
 | `video_transcript.segments` | `TranscriptSegments` | §11.10 below |
 | analytics `properties` | `AnalyticsProperties` | allow-listed keys only, no free text (§24.4) |
@@ -765,13 +915,14 @@ draft → in_review → verified → (superseded | retired)
 
 ```
 source document → licence check → checksum → validation → extraction → cleaning
- → structural chunking → metadata → embedding → Pinecone upsert → verification report
+ → structural chunking → metadata → embedding → Chroma upsert → verification report
 ```
-Video path: `video → transcript (reviewed) → segment chunking → metadata → embedding → Pinecone`.
+Video path: `video → transcript (reviewed) → segment chunking → metadata → embedding → Chroma`.
 
 | ID | Rule |
 |---|---|
-| REQ-ING-002 | Ingestion lives in `backend/scripts/`, never in application code. No pasting constitutional text into source files. |
+| REQ-ING-002 | Ingestion of authoritative and derived content lives in `backend/scripts/`, never in application code. No pasting constitutional text into source files. (v3.5: user documents are processed by the worker, REQ-ING-009.) |
+| REQ-ING-009 (v3.5) | User documents are processed only by `app/workers/user_documents/`: validated (type, size, pages, encryption), extracted per page (text layer, else local OCR), chunked within page metadata, embedded and upserted to the user-document collection (REQ-AIT-004). They never touch the authoritative collection or the verified corpus. |
 | REQ-ING-003 | Deterministic: same input + same manifest params → identical `chunk_id`s. `chunk_id = sha256(document\|version\|structural_path\|chunk_index)[:32]`. |
 | REQ-ING-004 | Chunk on structure first (Part → Article → Clause), then size: 500–900 tokens, 10–15% overlap, never splitting mid-clause. Values recorded in `manifest.json`; changing them requires a re-index. |
 | REQ-ING-005 | Idempotent and resumable. `--dry-run` supported. Writes a verification report: documents, chunks, token stats, embeddings, failures, checksums. |
@@ -794,17 +945,17 @@ Video path: `video → transcript (reviewed) → segment chunking → metadata �
 
 ```
 question → normalize → intent + entity extraction → embed
-        → Pinecone query (namespace + metadata filter) → threshold → dedupe → rank
+        → Chroma query (collection + metadata filter) → threshold → dedupe → rank
         → context builder (token budget)
 ```
 
 | ID | Rule |
 |---|---|
-| REQ-RAG-002 | `EMBEDDING_MODEL` and `EMBEDDING_DIM` come from config and are recorded in `manifest.json`. Verify against current provider docs (§0.6). A mismatch with the Pinecone index dimension MUST fail at startup, not silently at query time. |
+| REQ-RAG-002 | `EMBEDDING_MODEL` and `EMBEDDING_DIM` come from config and are recorded in `manifest.json`. Verify against current provider docs (§0.6). Each Chroma collection is created without an embedding function, in the cosine space, and stamped with the model, dimension and metric; a collection whose stamp differs MUST be refused at startup (readiness) and on use, never queried with mismatched embeddings. Similarity is `1 − cosine distance`; thresholds are calibrated per embedding model (REQ-RAG-003). |
 | REQ-RAG-003 | Defaults: `top_k = 8`; min score tuned against the eval set (§36.4), not guessed; context ≤ 6000 tokens; ≤ 3 chunks from one `structural_path`. |
 | REQ-RAG-004 | If the question names an Article, retrieval MUST add a metadata filter on `article`. |
 | REQ-RAG-005 | Zero chunks above threshold → `insufficient_evidence`. The generation model MUST NOT be called with empty or unrelated context. |
-| REQ-RAG-006 | Pinecone is reachable only from `backend/app/ai/retrieval.py`. Flutter never holds a Pinecone key. |
+| REQ-RAG-006 | The vector store (Chroma) is reachable only from `backend/app/ai/retrieval.py`. Flutter never holds a Chroma key. |
 | REQ-RAG-007 | Query embeddings MAY be cached in Redis (TTL ≤ 24h). Generated answers MUST NOT be shared across users unless prompt, context and citations are identical and re-validated on serve. |
 | REQ-RAG-008 | When a video node is the subject, retrieval MUST filter on that `media_id` first, then widen. |
 
@@ -842,6 +993,10 @@ ignored and reported.
   "follow_up_questions": ["string"] }
 ```
 
+**v3.5 additions** (ADR 0016, C8, C12): `document_citations: [DocumentCitation]` (§16.3), kept apart from
+`citations`; `needs_clarification: bool` and `clarifying_question: string|null` — a clarification makes
+zero constitutional claims; `language: "en|hi|hinglish"`, the language the answer is written in.
+
 ---
 
 ## 16. CITATION CONTRACT (REQ-CIT-001)
@@ -869,6 +1024,20 @@ ignored and reported.
 8. On ANY failure → do not serve. Retry once with stricter grounding.
    Second failure → AI_CITATION_VALIDATION_FAILED, logged with request_id.
 ```
+
+### 16.3 User-document citation (v3.5, ADR 0016, C8)
+
+```json
+{ "citation_id": "uuid", "source_kind": "user_document", "document_id": "uuid",
+  "filename": "string", "chunk_id": "string", "page_from": "int", "page_to": "int" }
+```
+
+A claim grounded in a user document cites a `DocumentCitation`; it is never an authoritative `Citation`.
+Validation: steps 1 and 2 of §16.2 as for any chunk; step 3 resolves the chunk to the **caller's own**
+`user_document_chunk`, and its pages to that chunk's range. Steps 4–7 apply to claims citing authoritative
+chunks: an Article named only by a user document is shown as what the document says, never as law. The UI
+labels every document citation "Your document — not verified law", and a citation whose document is gone
+"no longer available" (REQ-AIT-002).
 
 **REQ-CIT-003.** Failures increment `ai_citation_validation_failed_total`. A rising rate is an incident.
 **REQ-CIT-004.** The UI MUST display citations with the answer. An AI answer without visible sources MUST NOT render.
@@ -947,7 +1116,7 @@ Fact = { "key": "string", "value": "any|null",
 | State | Meaning | Effect on rule evaluation |
 |---|---|---|
 | `provided` | The user explicitly stated it. `evidence_span` MUST quote their words. | May satisfy a condition. |
-| `inferred` | Strongly implied but not stated. | **MUST NOT alone satisfy a condition.** Forces `conditional` and appears in `fact_dependencies`. |
+| `inferred` | Strongly implied but not stated. | **MUST NOT satisfy or exclude a condition** (owner decision, 19 Oct 2026). The action is undetermined (`missing_facts`) with a confirming question, and the fact appears in `fact_dependencies`. See docs/content-review/scenario-status-contract-proposal.md. |
 | `ambiguous` | Stated but unclear or contradictory. | Forces a `clarifying_question`; treated as not satisfied. |
 | `unknown` | Not present in the input. | Never guessed. Forces `unknown`/`conditional` + clarifying question. |
 
@@ -1087,6 +1256,7 @@ original result and awards no second XP.
 | REQ-XP-007 | All XP values live in `domain/gamification/xp_table.py`. No XP number inline in a service, route or widget. |
 | REQ-XP-008 | Two simultaneous requests for the same event result in exactly one award. Concurrency test required. |
 | REQ-XP-009 | The LLM never determines XP, levels, streaks or achievements. |
+| REQ-XP-010 (v3.4) | First completion: Article 5, Learn module 20, quiz 10 + 2 per correct answer. Repeat: 1, 2 and 2, at most once per activity per local date, and at most 10 repeat XP per rolling 24 hours of server time (immune to profile timezone edits). `started` earns 0. No level formula is defined. |
 
 ---
 
@@ -1153,7 +1323,7 @@ any protected or sensitive attribute · any inferred psychological or behavioura
 | REQ-FE-005 | Tokens stored only in `flutter_secure_storage`. Plaintext `SharedPreferences` for tokens is a merge blocker. |
 | REQ-FE-006 | 401 → refresh **once**, single-flight with concurrent requests queued → retry the original **once** → on failure clear credentials and go unauthenticated. Never loop, never refresh on refresh failure. |
 | REQ-FE-007 | Never log access token, refresh token, password or `Authorization` header, in any build. Release builds strip debug logging. |
-| REQ-FE-008 | Flutter holds configuration only (base URL, feature flags). No Gemini, Pinecone, storage or DB credential. Ever. |
+| REQ-FE-008 | Flutter holds configuration only (base URL, feature flags). No Gemini, Chroma, storage or DB credential. Ever. |
 | REQ-FE-009 | Routing through GoRouter with a single auth redirect guard; no ad-hoc `Navigator.push` for top-level destinations. |
 | REQ-FE-010 | Every screen cancels its in-flight requests on dispose using Dio `CancelToken`. |
 | REQ-FE-011 | No blocking work on the UI thread: JSON payloads over ~100 KB, transcript parsing, graph layout and any loop over >1000 items run in an isolate (`compute`). Drift queries run off the UI isolate. |
@@ -1412,6 +1582,7 @@ One catalog: `backend/app/core/errors.py` + `mobile/lib/core/errors/`.
 | `UPSTREAM_UNAVAILABLE` | "The learning service is temporarily unavailable. Please try again shortly." |
 | `AI_INSUFFICIENT_EVIDENCE` | "I couldn't find enough source material to answer that reliably." |
 | `AI_CITATION_VALIDATION_FAILED` | "I couldn't verify sources for that answer, so I'm not showing it." |
+| `AI_UPSTREAM_TIMEOUT` (v3.5) | "The AI Teacher took too long to answer. Please try again." |
 | `RATE_LIMITED` | "You've made a lot of requests. Please wait a moment and try again." |
 | `CONFLICT_INVALID_TRANSITION` | "That option isn't available at this step." |
 | `AUTH_SESSION_EXPIRED` | "Your session expired. Please sign in again." |
@@ -1419,6 +1590,9 @@ One catalog: `backend/app/core/errors.py` + `mobile/lib/core/errors/`.
 | `MEDIA_URL_EXPIRED` | "Playback link expired. Tap play again." |
 | `OFFLINE` | "You're offline. Showing saved content." |
 | `ARTICLE_NOT_FOUND`, `CASE_NOT_FOUND`, `INSTITUTION_NOT_FOUND`, `CONCEPT_NOT_FOUND` | "We couldn't find what you were looking for." |
+| `CONFLICT_IDEMPOTENCY_KEY_REUSED` (v3.4) | "This request key was already used for a different request." |
+| `CONFLICT_QUIZ_CHANGED` (v3.4) | "This quiz has changed. Reload it before submitting." |
+| `CONFLICT_ASSESSMENT_NOT_AVAILABLE` (ADR 0018) | "Written decisions are not available for this situation. Choose one of the options." |
 
 **REQ-ERR-002.** Forbidden in user-facing strings: exception class names, file paths, line numbers, SQL,
 provider error codes, internal IDs. **REQ-ERR-003.** Every error state offers a next action.
@@ -1443,7 +1617,7 @@ client identifiers in rate-limit keys (§9.6).
 `rule_engine_unknown_total` · `xp_duplicate_suppressed_total` · `rate_limit_hits_total` · `db_errors_total` ·
 `media_playback_url_issued_total` · `media_transcode_failures_total` · `background_job_duration_seconds`.
 
-**REQ-OBS-005.** `/health/live` and `/health/ready` (DB + Redis + Pinecone + Gemini + storage, with timeouts).
+**REQ-OBS-005.** `/health/live` and `/health/ready` (DB + Redis + Chroma + Gemini + storage, with timeouts).
 Readiness MUST NOT leak provider error details.
 
 ### 35.3 Mobile metrics — mandatory (REQ-OBS-010)
@@ -1636,8 +1810,8 @@ is the only home for media.
 
 ## 39. ENVIRONMENTS AND CONFIGURATION (REQ-ENV-001)
 
-Three environments: `development`, `staging`, `production` — separate databases, separate Pinecone
-indexes/namespaces, separate storage buckets, separate credentials.
+Three environments: `development`, `staging`, `production` — separate databases, separate Chroma
+databases/collections, separate storage buckets, separate credentials.
 
 **REQ-ENV-002.** Development and staging MUST be incapable of reaching production data. Enforced by
 credential separation, not convention.
@@ -1651,7 +1825,8 @@ JWT_SECRET, JWT_ACCESS_TTL_SECONDS, JWT_REFRESH_TTL_SECONDS
 IDENTIFIER_HASH_SECRET
 GEMINI_API_KEY, GEMINI_MODEL, GEMINI_TEMPERATURE, GEMINI_MAX_OUTPUT_TOKENS, GEMINI_TIMEOUT_SECONDS
 EMBEDDING_MODEL, EMBEDDING_DIM
-PINECONE_API_KEY, PINECONE_INDEX, PINECONE_NAMESPACE
+CHROMA_MODE, CHROMA_HOST, CHROMA_PORT, CHROMA_API_KEY, CHROMA_TENANT, CHROMA_DATABASE
+VECTOR_COLLECTION
 MEDIA_STORAGE_PROVIDER, MEDIA_BUCKET, MEDIA_REGION, MEDIA_ACCESS_KEY, MEDIA_SECRET_KEY
 MEDIA_CDN_BASE_URL, MEDIA_SIGNED_URL_TTL_SECONDS
 RETRIEVAL_TOP_K, RETRIEVAL_MIN_SCORE, RAG_CONTEXT_TOKEN_BUDGET
@@ -1665,7 +1840,7 @@ correlation across the rotation point and resets rate-limit windows once.
 Flutter config (non-secret only): `API_BASE_URL`, `APP_ENV`, feature flags.
 
 **REQ-ENV-004.** Startup fails fast with a clear message if a required variable is missing, or if
-`EMBEDDING_DIM` ≠ the Pinecone index dimension.
+a Chroma collection's stamped model, dimension or metric ≠ `EMBEDDING_MODEL` / `EMBEDDING_DIM` / cosine.
 
 ---
 
@@ -1839,7 +2014,7 @@ Scenario Engine · Role Play · Quiz · XP · Progress. Reduce scope by **narrow
 [ ] Flutter release build smoke-tested on a physical device
 [ ] Backend production config; no debug mode
 [ ] Migrations applied; rollback plan written
-[ ] Pinecone connectivity + dimension match verified
+[ ] Chroma connectivity + collection stamp (model, dimension, metric) verified
 [ ] Gemini connectivity + model name verified against current docs
 [ ] Object storage private; CDN configured; signed URL TTL enforced
 [ ] Secrets from secret manager only; nothing in the repo or its history
@@ -1855,7 +2030,7 @@ Scenario Engine · Role Play · Quiz · XP · Progress. Reduce scope by **narrow
 ```
 
 ### 43.2 Security audit (REQ-REL-002)
-Repository and **git history** scanned for `GEMINI_API_KEY`, `PINECONE_API_KEY`, `JWT_SECRET`, `IDENTIFIER_HASH_SECRET`, `MEDIA_SECRET_KEY`,
+Repository and **git history** scanned for `GEMINI_API_KEY`, `CHROMA_API_KEY`, `PINECONE_API_KEY`, `JWT_SECRET`, `IDENTIFIER_HASH_SECRET`, `MEDIA_SECRET_KEY`,
 `PASSWORD`, `TOKEN`, `Authorization`, `?key=`, `.env`. Zero production secrets anywhere.
 
 ### 43.3 AI trust audit (REQ-REL-003)
@@ -1916,7 +2091,7 @@ no API dumps on any screen.
 9. Session score and XP are separate, deterministic, and never decided by an LLM.
 10. AI explains; AI never decides permission, status, score, XP, recommendations or state.
 11. Flutter + Riverpod + GoRouter + Dio + Freezed + Drift is the frozen mobile stack; one solution per concern.
-12. Flutter is the only frontend; FastAPI the only backend; PostgreSQL the system of record; Pinecone the
+12. Flutter is the only frontend; FastAPI the only backend; PostgreSQL the system of record; Chroma the
     vector store; Gemini reached only through the backend.
 13. No provider secret in Flutter. No secret in source control or its history. Ever.
 14. Performance, UI/UX quality, accessibility, security and tests are requirements, not optional phases.
@@ -2007,7 +2182,7 @@ user requests deletion (in-app or web)
 |---|---|
 | REQ-ACC-002 | `DELETE /auth/me` MUST exist and be reachable from Profile in at most two taps, with a clear confirmation naming what is deleted. |
 | REQ-ACC-003 | A **publicly accessible web URL** for requesting account deletion MUST exist and be listed in the Play Console data-safety form. Deletion MUST NOT require emailing the team. |
-| REQ-ACC-004 | Purge MUST remove: user row, refresh tokens, device tokens, progress, XP events, achievements, bookmarks, quiz attempts and answers, scenario sessions, role-play sessions and steps, video progress, notification preferences, and analytics rows keyed to the user. |
+| REQ-ACC-004 | Purge MUST remove: user row, refresh tokens, device tokens, progress, XP events, achievements, bookmarks, quiz attempts and answers, scenario sessions, role-play sessions and steps, video progress, notification preferences, and analytics rows keyed to the user; and (v3.5, C9) AI Teacher threads, messages and reports, user documents with their pages, chunks and any staged bytes, and their vectors in Chroma. Vectors are deleted first; if the vector store is unreachable the vector deletion is recorded and retried until it succeeds, and the account is not reported purged before it has. |
 | REQ-ACC-005 | Purge MUST NOT remove authoritative or derived **content** (Articles, videos, rules). Content is not user data. |
 | REQ-ACC-006 | Aggregate analytics MAY be retained only if it cannot be re-linked to the deleted user. |
 | REQ-ACC-007 | A test MUST assert that after purge, no table contains that `user_id`. |
@@ -2015,7 +2190,10 @@ user requests deletion (in-app or web)
 ### 47.2 Export
 
 **REQ-ACC-008.** `GET /auth/me/export` returns the user's own data as JSON: profile, progress, XP ledger,
-attempts, sessions, bookmarks, watch progress. Rate-limited to 1/day. It MUST NOT include other users' data,
+attempts, sessions, bookmarks, watch progress, and (v3.5, C9) AI Teacher threads with their messages and
+document metadata (filename, size, pages, status, dates — no PDF bytes) and, owner decision 2026-10-19, the
+user's own retained extracted PDF text with page references, OCR-derived text marked. Never other users'
+material, deleted or expired content, or official content bodies. Rate-limited to 1/day. It MUST NOT include other users' data,
 internal IDs of unrelated records, or content bodies.
 
 ### 47.3 Privacy documents
@@ -2047,7 +2225,7 @@ retention MUST be stated in the privacy policy.
 
 ## 49. COST AND QUOTA GUARDRAILS (REQ-COST-001)
 
-Gemini, Pinecone, object storage and CDN are all metered. Per-user rate limits (§9.6) protect against abuse;
+Gemini, Chroma Cloud, object storage and CDN are all metered (a local Chroma server is not). Per-user rate limits (§9.6) protect against abuse;
 they do not protect against a budget being consumed in a day.
 
 | ID | Rule |
@@ -2055,6 +2233,7 @@ they do not protect against a budget being consumed in a day.
 | REQ-COST-002 | A monthly budget cap MUST be configured for every metered provider, with billing alerts at 50%, 80% and 100%. |
 | REQ-COST-003 | In addition to per-user limits, a **global daily ceiling** MUST exist for AI requests, embedding calls and playback-URL issuance, configurable by environment. |
 | REQ-COST-004 | A feature kill switch MUST exist for AI Teacher, Scenario Engine and Role Play. When tripped, the app shows an honest unavailable state (§34) and every other module keeps working. It MUST NOT serve fake or cached AI answers (REQ-DEF-008). |
+| REQ-COST-004a (v3.5, C10) | Switches `AI_TEACHER_ENABLED`, `AI_DOCUMENTS_ENABLED`, `SCENARIO_AI_ENABLED` default to **off** in every environment; turning one on needs its keys and index. While off, every endpoint of that feature answers 503 before touching its tables. Global ceilings (REQ-COST-003; owner approval 2026-10-19), as application maxima: 500 generation requests, 5,000 embedding requests and 1,000 uploaded document pages per day. The effective limit is the lower of each ceiling and the provider's free-tier limit when configured; every outbound attempt is counted before it is sent, retries included, in one counter shared by every process; an attempt over the limit, or one that cannot be counted, is refused (honest 503). The day resets at midnight America/Los_Angeles (the provider's quota day). The ceilings never authorise exceeding a free quota or enabling billing. |
 | REQ-COST-005 | Cost-relevant metrics MUST be recorded: tokens in/out per request, embedding calls, retrieval calls, CDN egress bytes, transcode minutes. |
 | REQ-COST-006 | Ingestion and re-indexing scripts MUST report their estimated embedding call count in `--dry-run` before executing. A full re-index is an explicit, costed decision (§41.4). |
 | REQ-COST-007 | Development and staging MUST use smaller limits and a separate quota so a debug loop cannot drain the production budget. |

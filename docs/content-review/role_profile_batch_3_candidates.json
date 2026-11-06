@@ -1,0 +1,793 @@
+{
+  "format": 1,
+  "status": "agent-prepared under the owner's standing authorization of 1 Nov 2026; source-checked by the validator",
+  "profiles": [
+    {
+      "role_key": "role-sarpanch-gram-panchayat",
+      "origin": "ai_generated",
+      "name": "Sarpanch of a Gram Panchayat (illustrative)",
+      "description": "An illustrative profile of the Chairperson of a Panchayat at the village level, commonly called the Sarpanch. Part IX of the Constitution does not list personal powers of the Sarpanch: the Panchayat's powers, taxes, funds, audit and the Gram Sabha's functions all come from the law the State Legislature makes, and elections belong to the State Election Commission. This profile keeps those apart.",
+      "constitutional_basis": "Part IX of the Constitution, Articles 243A, 243C, 243D, 243E, 243F, 243G, 243H, 243J and 243K.",
+      "version": "1",
+      "powers_and_responsibilities": [
+        {
+          "title": "The Panchayat's powers come from State law",
+          "description": "The State Legislature may, by law, endow Panchayats with the powers and authority needed to function as institutions of self-government, including devolving the preparation of plans and the implementation of schemes (including Eleventh Schedule matters), subject to the conditions that law specifies. The power belongs to the Panchayat as State law shapes it, not to the Sarpanch personally.",
+          "holder": "constitution",
+          "quotes": [
+            "the Legislature of a State may, by law, endow the Panchayats with such powers and authority as may be necessary to enable them to function as institutions of self-government"
+          ],
+          "references": [
+            {
+              "article_number": "243G",
+              "clause": null,
+              "pdf_page": 154,
+              "printed_page": 123
+            }
+          ]
+        },
+        {
+          "title": "The Gram Sabha's functions are set by State law",
+          "description": "A Gram Sabha may exercise the powers and perform the functions at village level that the State Legislature provides by law.",
+          "holder": "constitution",
+          "quotes": [
+            "A Gram Sabha may exercise such powers and perform such functions at the village level as the Legislature of a State may, by law, provide."
+          ],
+          "references": [
+            {
+              "article_number": "243A",
+              "clause": null,
+              "pdf_page": 150,
+              "printed_page": 119
+            }
+          ]
+        },
+        {
+          "title": "Taxes, fees and funds only as State law authorises",
+          "description": "A Panchayat may levy, collect and appropriate taxes, duties, tolls and fees only as the State law authorises, by its procedure and within its limits; assigned State taxes, grants-in-aid and Panchayat Funds likewise follow the law.",
+          "holder": "constitution",
+          "quotes": [
+            "authorise a Panchayat to levy, collect and appropriate such taxes, duties, tolls and fees in accordance with such procedure and subject to such limits"
+          ],
+          "references": [
+            {
+              "article_number": "243H",
+              "clause": "(a)",
+              "pdf_page": 154,
+              "printed_page": 123
+            }
+          ]
+        },
+        {
+          "title": "Keep accounts for audit as State law provides",
+          "description": "The State Legislature may by law provide for the maintenance of accounts by Panchayats and the auditing of those accounts; a Panchayat keeps and produces its accounts under that law.",
+          "holder": "constitution",
+          "kind": "responsibility",
+          "quotes": [
+            "make provisions with respect to the maintenance of accounts by the Panchayats and the auditing of such accounts"
+          ],
+          "references": [
+            {
+              "article_number": "243J",
+              "clause": null,
+              "pdf_page": 155,
+              "printed_page": 124
+            }
+          ]
+        }
+      ],
+      "limits_and_prohibited": [
+        {
+          "title": "Five years and no longer",
+          "description": "Every Panchayat, unless sooner dissolved under law, continues for five years from the date appointed for its first meeting and no longer. A Panchayat cannot extend its own term.",
+          "holder": "constitution",
+          "kind": "prohibited",
+          "quotes": [
+            "shall continue for five years from the date appointed for its first meeting and no longer"
+          ],
+          "references": [
+            {
+              "article_number": "243E",
+              "clause": "(1)",
+              "pdf_page": 153,
+              "printed_page": 122
+            }
+          ]
+        },
+        {
+          "title": "An amended law cannot cut short a functioning Panchayat",
+          "description": "No amendment of a law in force can dissolve a Panchayat functioning immediately before the amendment until its five-year duration expires.",
+          "holder": "constitution",
+          "quotes": [
+            "No amendment of any law for the time being in force shall have the effect of causing dissolution of a Panchayat"
+          ],
+          "references": [
+            {
+              "article_number": "243E",
+              "clause": "(2)",
+              "pdf_page": 153,
+              "printed_page": 122
+            }
+          ]
+        },
+        {
+          "title": "Reserved seats and rotation are constitutional requirements",
+          "description": "Seats are reserved for the Scheduled Castes and Scheduled Tribes in proportion to population, and not less than one-third of directly elected seats for women (counting SC and ST women); such seats may be allotted by rotation. A Panchayat cannot undo these.",
+          "holder": "constitution",
+          "quotes": [
+            "Not less than one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election in every Panchayat shall be reserved for women and such seats may be allotted by rotation to different constituencies in a Panchayat"
+          ],
+          "references": [
+            {
+              "article_number": "243D",
+              "clause": "(3)",
+              "pdf_page": 152,
+              "printed_page": 121
+            }
+          ]
+        },
+        {
+          "title": "Disqualification questions are not decided by the Sarpanch",
+          "description": "Whether a member has become disqualified is referred to the authority, and decided in the manner, that the State law provides.",
+          "holder": "constitution",
+          "kind": "prohibited",
+          "quotes": [
+            "the question shall be referred for the decision of such authority and in such manner as the Legislature of a State may, by law, provide"
+          ],
+          "references": [
+            {
+              "article_number": "243F",
+              "clause": "(2)",
+              "pdf_page": 153,
+              "printed_page": 122
+            }
+          ]
+        }
+      ],
+      "requires_other_authority": [
+        {
+          "title": "Conducting Panchayat elections",
+          "description": "The preparation of electoral rolls and the conduct of all Panchayat elections are vested in the State Election Commission, whose State Election Commissioner the Governor appoints.",
+          "holder": "constitution",
+          "requires": "the State Election Commission",
+          "quotes": [
+            "The superintendence, direction and control of the preparation of electoral rolls for, and the conduct of, all elections to the Panchayats shall be vested in a State Election Commission"
+          ],
+          "references": [
+            {
+              "article_number": "243K",
+              "clause": "(1)",
+              "pdf_page": 155,
+              "printed_page": 124
+            }
+          ]
+        },
+        {
+          "title": "A new tax, toll or fee",
+          "description": "A levy not authorised by the State law needs that law first; the Panchayat's own resolution is not enough.",
+          "holder": "constitution",
+          "requires": "a law made by the State Legislature authorising the levy",
+          "quotes": [
+            "The Legislature of a State may, by law,—"
+          ],
+          "references": [
+            {
+              "article_number": "243H",
+              "clause": null,
+              "pdf_page": 154,
+              "printed_page": 123
+            }
+          ]
+        },
+        {
+          "title": "Reservation for backward classes",
+          "description": "Part IX does not prevent the State Legislature from providing reservation of seats or of Chairpersons' offices for backward classes; the provision is the Legislature's to make.",
+          "holder": "constitution",
+          "requires": "a provision made by the State Legislature",
+          "quotes": [
+            "Nothing in this Part shall prevent the Legislature of a State from making any provision for reservation of seats"
+          ],
+          "references": [
+            {
+              "article_number": "243D",
+              "clause": "(6)",
+              "pdf_page": 152,
+              "printed_page": 121
+            }
+          ]
+        },
+        {
+          "title": "Election after a dissolution",
+          "description": "An election to constitute a Panchayat must be completed before its duration expires, or within six months of a dissolution (unless less than six months of the term would remain).",
+          "holder": "constitution",
+          "requires": "an election conducted under the State Election Commission within the period",
+          "quotes": [
+            "before the expiration of a period of six months from the date of its dissolution"
+          ],
+          "references": [
+            {
+              "article_number": "243E",
+              "clause": "(3)",
+              "pdf_page": 153,
+              "printed_page": 122
+            }
+          ]
+        }
+      ],
+      "individual_and_collective": [
+        {
+          "title": "The Sarpanch (individual office)",
+          "description": "The Chairperson of the village Panchayat. The office itself may be reserved for the Scheduled Castes, the Scheduled Tribes and women in the manner State law provides, allotted by rotation.",
+          "holder": "individual_office",
+          "quotes": [
+            "The offices of the Chairpersons in the Panchayats at the village or any other level shall be reserved"
+          ],
+          "references": [
+            {
+              "article_number": "243D",
+              "clause": "(4)",
+              "pdf_page": 152,
+              "printed_page": 121
+            }
+          ]
+        },
+        {
+          "title": "The State Legislature",
+          "description": "Makes the laws on the Panchayat's composition, powers, taxes, funds, audit and the Gram Sabha's functions.",
+          "holder": "constitution",
+          "quotes": [
+            "the Legislature of a State may, by law, make provisions with respect to the composition of Panchayats"
+          ],
+          "references": [
+            {
+              "article_number": "243C",
+              "clause": "(1)",
+              "pdf_page": 150,
+              "printed_page": 119
+            }
+          ]
+        },
+        {
+          "title": "The State Election Commission",
+          "description": "Superintends, directs and controls the electoral rolls and the conduct of Panchayat elections.",
+          "holder": "constitution",
+          "quotes": [
+            "consisting of a State Election Commissioner to be appointed by the Governor"
+          ],
+          "references": [
+            {
+              "article_number": "243K",
+              "clause": "(1)",
+              "pdf_page": 155,
+              "printed_page": 124
+            }
+          ]
+        }
+      ],
+      "not_covered": [
+        "The Sarpanch's actual powers and duties, which come from each State's Panchayat law (not part of this source).",
+        "Article 243C(2) to (5), including the Chairperson's right to vote and the manner of electing the village Chairperson: this edition's extraction records Article 243C on printed page 119 only, so those clauses (PDF page 151) are not cited here.",
+        "State Finance Commissions (Article 243I), Union territories and excluded areas (Articles 243L and 243M)."
+      ],
+      "source_note": "Agent-prepared under the owner's standing authorization of 1 Nov 2026; quotes checked verbatim against the approved text; not verified until reviewed. The profile format has no separate holder value for the State Legislature, the Governor, the State Election Commission or a High Court as a court; such items use the holder \"constitution\" and name the actual authority in the description."
+    },
+    {
+      "role_key": "role-chairperson-municipality",
+      "origin": "ai_generated",
+      "name": "Chairperson of a Municipality (illustrative)",
+      "description": "An illustrative profile of the Chairperson of a Municipality (a Nagar Panchayat, Municipal Council or Municipal Corporation). Part IXA does not list the Chairperson's personal powers: how the Chairperson is elected, the Municipality's and committees' powers, taxes and funds come from State law; Wards Committees, reservation and duration are fixed by the Constitution; elections belong to the State Election Commission.",
+      "constitutional_basis": "Part IXA of the Constitution, Articles 243Q, 243R, 243S, 243T, 243U, 243W, 243X, 243Z and 243ZA.",
+      "version": "1",
+      "powers_and_responsibilities": [
+        {
+          "title": "The Municipality's powers come from State law",
+          "description": "The State Legislature may, by law, endow Municipalities with powers needed to function as institutions of self-government, including devolving plans and schemes (including Twelfth Schedule matters) subject to the conditions it specifies.",
+          "holder": "constitution",
+          "quotes": [
+            "the Municipalities with such powers and authority as may be necessary to enable them to function as institutions of self-government"
+          ],
+          "references": [
+            {
+              "article_number": "243W",
+              "clause": "(a)",
+              "pdf_page": 162,
+              "printed_page": 131
+            }
+          ]
+        },
+        {
+          "title": "Committees' powers come from State law",
+          "description": "Committees, including Wards Committees, have the powers State law endows them with to carry out the responsibilities conferred on them.",
+          "holder": "constitution",
+          "quotes": [
+            "the Committees with such powers and authority as may be necessary to enable them to carry out the responsibilities conferred upon them"
+          ],
+          "references": [
+            {
+              "article_number": "243W",
+              "clause": "(b)",
+              "pdf_page": 162,
+              "printed_page": 131
+            }
+          ]
+        },
+        {
+          "title": "Taxes and fees only as State law authorises",
+          "description": "A Municipality levies, collects and appropriates taxes, duties, tolls and fees only as State law authorises, by its procedure and within its limits.",
+          "holder": "constitution",
+          "quotes": [
+            "authorise a Municipality to levy, collect and appropriate such taxes, duties, tolls and fees in accordance with such procedure and subject to such limits"
+          ],
+          "references": [
+            {
+              "article_number": "243X",
+              "clause": "(a)",
+              "pdf_page": 162,
+              "printed_page": 131
+            }
+          ]
+        },
+        {
+          "title": "Keep accounts for audit as State law provides",
+          "description": "The State Legislature may by law provide for the maintenance of accounts by Municipalities and their audit.",
+          "holder": "constitution",
+          "kind": "responsibility",
+          "quotes": [
+            "make provisions with respect to the maintenance of accounts by the Municipalities and the auditing of such accounts"
+          ],
+          "references": [
+            {
+              "article_number": "243Z",
+              "clause": null,
+              "pdf_page": 163,
+              "printed_page": 132
+            }
+          ]
+        }
+      ],
+      "limits_and_prohibited": [
+        {
+          "title": "Wards Committees are mandatory at three lakh or more",
+          "description": "Wards Committees, of one or more wards, must be constituted within a Municipality having a population of three lakhs or more.",
+          "holder": "constitution",
+          "quotes": [
+            "There shall be constituted Wards Committees, consisting of one or more wards, within the territorial area of a Municipality having a population of three lakhs or more"
+          ],
+          "references": [
+            {
+              "article_number": "243S",
+              "clause": "(1)",
+              "pdf_page": 160,
+              "printed_page": 129
+            }
+          ]
+        },
+        {
+          "title": "Nominated experts do not vote",
+          "description": "Persons with special knowledge or experience in municipal administration whom State law adds to a Municipality have no right to vote in its meetings.",
+          "holder": "constitution",
+          "kind": "prohibited",
+          "quotes": [
+            "the persons referred to in paragraph (i) shall not have the right to vote in the meetings of the Municipality"
+          ],
+          "references": [
+            {
+              "article_number": "243R",
+              "clause": "(2)(a)(i), proviso",
+              "pdf_page": 159,
+              "printed_page": 128
+            }
+          ]
+        },
+        {
+          "title": "Five years and no longer; a hearing before dissolution",
+          "description": "A Municipality continues for five years from its first meeting and no longer unless sooner dissolved under law, and must be given a reasonable opportunity of being heard before dissolution.",
+          "holder": "constitution",
+          "quotes": [
+            "shall continue for five years from the date appointed for its first meeting and no longer",
+            "Provided that a Municipality shall be given a reasonable opportunity of being heard before its dissolution."
+          ],
+          "references": [
+            {
+              "article_number": "243U",
+              "clause": "(1)",
+              "pdf_page": 161,
+              "printed_page": 130
+            }
+          ]
+        },
+        {
+          "title": "Reserved seats for women",
+          "description": "Not less than one-third of directly elected seats (counting SC and ST women) are reserved for women, and may be allotted by rotation.",
+          "holder": "constitution",
+          "quotes": [
+            "Not less than one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election in every Municipality shall be reserved for women and such seats may be allotted by rotation to different constituencies in a Municipality"
+          ],
+          "references": [
+            {
+              "article_number": "243T",
+              "clause": "(3)",
+              "pdf_page": 160,
+              "printed_page": 129
+            }
+          ]
+        }
+      ],
+      "requires_other_authority": [
+        {
+          "title": "How the Chairperson is elected",
+          "description": "The manner of electing the Chairperson of a Municipality is what State law provides.",
+          "holder": "constitution",
+          "requires": "a law made by the State Legislature",
+          "quotes": [
+            "the manner of election of the Chairperson of a Municipality"
+          ],
+          "references": [
+            {
+              "article_number": "243R",
+              "clause": "(2)(b)",
+              "pdf_page": 159,
+              "printed_page": 128
+            }
+          ]
+        },
+        {
+          "title": "Composition of Wards Committees and other committees",
+          "description": "The composition, territorial area and manner of filling seats of a Wards Committee, and any additional committees, are for State law.",
+          "holder": "constitution",
+          "requires": "a law made by the State Legislature",
+          "quotes": [
+            "the composition and the territorial area of a Wards Committee"
+          ],
+          "references": [
+            {
+              "article_number": "243S",
+              "clause": "(2)",
+              "pdf_page": 160,
+              "printed_page": 129
+            }
+          ]
+        },
+        {
+          "title": "Municipal elections",
+          "description": "Electoral rolls and the conduct of all Municipal elections are vested in the State Election Commission referred to in Article 243K.",
+          "holder": "constitution",
+          "requires": "the State Election Commission",
+          "quotes": [
+            "shall be vested in the State Election Commission referred to in article 243K"
+          ],
+          "references": [
+            {
+              "article_number": "243ZA",
+              "clause": "(1)",
+              "pdf_page": 164,
+              "printed_page": 133
+            }
+          ]
+        },
+        {
+          "title": "Withdrawing money from Municipal Funds",
+          "description": "Funds for moneys received by or on behalf of Municipalities, and withdrawals from them, are as specified in State law.",
+          "holder": "constitution",
+          "requires": "the procedure specified in the State law",
+          "quotes": [
+            "provide for constitution of such Funds for crediting all moneys received"
+          ],
+          "references": [
+            {
+              "article_number": "243X",
+              "clause": "(d)",
+              "pdf_page": 163,
+              "printed_page": 132
+            }
+          ]
+        }
+      ],
+      "individual_and_collective": [
+        {
+          "title": "The Chairperson (individual office)",
+          "description": "Elected in the manner State law provides; the office may be reserved for the Scheduled Castes, the Scheduled Tribes and women as State law provides.",
+          "holder": "individual_office",
+          "quotes": [
+            "The offices of Chairpersons in the Municipalities shall be reserved for the Scheduled Castes, the Scheduled Tribes and women"
+          ],
+          "references": [
+            {
+              "article_number": "243T",
+              "clause": "(4)",
+              "pdf_page": 161,
+              "printed_page": 130
+            }
+          ]
+        },
+        {
+          "title": "A Wards Committee's Chairperson",
+          "description": "Where a Wards Committee has one ward, the member representing that ward is its Chairperson; with two or more wards, one of those members elected by the Committee's members.",
+          "holder": "constitution",
+          "quotes": [
+            "one ward, the member representing that ward in the Municipality"
+          ],
+          "references": [
+            {
+              "article_number": "243S",
+              "clause": "(4)",
+              "pdf_page": 160,
+              "printed_page": 129
+            }
+          ]
+        },
+        {
+          "title": "The State Legislature and the Governor",
+          "description": "The State Legislature makes the laws on powers, taxes, funds, committees and the Chairperson's election; the Governor specifies by public notification what counts as a transitional, smaller or larger urban area.",
+          "holder": "constitution",
+          "quotes": [
+            "a Municipal Corporation for a larger urban area"
+          ],
+          "references": [
+            {
+              "article_number": "243Q",
+              "clause": "(1)",
+              "pdf_page": 158,
+              "printed_page": 127
+            }
+          ]
+        }
+      ],
+      "not_covered": [
+        "The Chairperson's actual powers and duties under each State's Municipal law (not part of this source).",
+        "Article 243Q(1) proviso and 243Q(2) (industrial townships; the Governor's notification of areas): this edition's extraction records Article 243Q on printed page 127 only, so those parts (PDF page 159) are not cited.",
+        "Disqualifications (243V), State Finance Commission review (243Y), Metropolitan and District Planning Committees (243ZD, 243ZE)."
+      ],
+      "source_note": "Agent-prepared under the owner's standing authorization of 1 Nov 2026; quotes checked verbatim against the approved text; not verified until reviewed. The profile format has no separate holder value for the State Legislature, the Governor, the State Election Commission or a High Court as a court; such items use the holder \"constitution\" and name the actual authority in the description."
+    },
+    {
+      "role_key": "role-chief-justice-high-court",
+      "origin": "ai_generated",
+      "name": "Chief Justice of a High Court",
+      "description": "Heads a High Court. The Constitution gives the Chief Justice personally the appointment of the Court's officers and servants and rules on their service conditions (some needing the Governor's approval). The writ, superintendence, transfer and control powers belong to the High Court as a court; an acting Chief Justice is appointed by the President.",
+      "constitutional_basis": "Part VI, Chapter V of the Constitution: Articles 215, 216, 223, 225, 226, 227, 228, 229 and 235.",
+      "version": "1",
+      "powers_and_responsibilities": [
+        {
+          "title": "Appoints the Court's officers and servants",
+          "description": "Appointments of officers and servants of a High Court are made by the Chief Justice, or by another Judge or officer of the Court whom the Chief Justice directs.",
+          "holder": "individual_office",
+          "quotes": [
+            "Appointments of officers and servants of a High Court shall be made by the Chief Justice of the Court or such other Judge or officer of the Court as he may direct"
+          ],
+          "references": [
+            {
+              "article_number": "229",
+              "clause": "(1)",
+              "pdf_page": 138,
+              "printed_page": 107
+            }
+          ]
+        },
+        {
+          "title": "Makes rules on their conditions of service",
+          "description": "Subject to any State law, the conditions of service of the Court's officers and servants are prescribed by rules made by the Chief Justice or a Judge or officer he authorises.",
+          "holder": "individual_office",
+          "quotes": [
+            "shall be such as may be prescribed by rules made by the Chief Justice of the Court"
+          ],
+          "references": [
+            {
+              "article_number": "229",
+              "clause": "(2)",
+              "pdf_page": 138,
+              "printed_page": 107
+            }
+          ]
+        },
+        {
+          "title": "The High Court's writ power",
+          "description": "Every High Court may issue directions, orders or writs, including habeas corpus, mandamus, prohibition, quo warranto and certiorari, to enforce Part III rights and for any other purpose. This belongs to the Court, not to the Chief Justice personally.",
+          "holder": "constitution",
+          "quotes": [
+            "for the enforcement of any of the rights conferred by Part III and for any other purpose"
+          ],
+          "references": [
+            {
+              "article_number": "226",
+              "clause": "(1)",
+              "pdf_page": 135,
+              "printed_page": 104
+            }
+          ]
+        },
+        {
+          "title": "Superintendence over subordinate courts and tribunals",
+          "description": "Every High Court has superintendence over all courts and tribunals in its territories.",
+          "holder": "constitution",
+          "quotes": [
+            "Every High Court shall have superintendence over all courts and tribunals throughout the territories in relation to which it exercises jurisdiction"
+          ],
+          "references": [
+            {
+              "article_number": "227",
+              "clause": "(1)",
+              "pdf_page": 136,
+              "printed_page": 105
+            }
+          ]
+        }
+      ],
+      "limits_and_prohibited": [
+        {
+          "title": "No superintendence over Armed Forces courts",
+          "description": "Article 227 confers no superintendence over a court or tribunal constituted under a law relating to the Armed Forces.",
+          "holder": "constitution",
+          "kind": "prohibited",
+          "quotes": [
+            "Nothing in this article shall be deemed to confer on a High Court powers of superintendence over any court or tribunal constituted by or under any law relating to the Armed Forces"
+          ],
+          "references": [
+            {
+              "article_number": "227",
+              "clause": "(4)",
+              "pdf_page": 137,
+              "printed_page": 106
+            }
+          ]
+        },
+        {
+          "title": "An ex parte interim order must be dealt with in two weeks",
+          "description": "Where an interim order was made without copies or a hearing and the affected party applies to vacate it, the Court must dispose of the application within two weeks, or the order stands vacated.",
+          "holder": "constitution",
+          "quotes": [
+            "the High Court shall dispose of the application within a period of two weeks"
+          ],
+          "references": [
+            {
+              "article_number": "226",
+              "clause": "(3)",
+              "pdf_page": 136,
+              "printed_page": 105
+            }
+          ]
+        },
+        {
+          "title": "Outsiders may need Public Service Commission consultation",
+          "description": "The Governor may by rule require that, in specified cases, no one not already attached to the Court is appointed to an office connected with it except after consulting the State Public Service Commission.",
+          "holder": "constitution",
+          "quotes": [
+            "no person not already attached to the Court shall be appointed to any office connected with the Court save after consultation with the State Public Service Commission"
+          ],
+          "references": [
+            {
+              "article_number": "229",
+              "clause": "(1)",
+              "pdf_page": 138,
+              "printed_page": 107
+            }
+          ]
+        },
+        {
+          "title": "Fees form part of the Consolidated Fund",
+          "description": "The Court's administrative expenses, including staff salaries, allowances and pensions, are charged on the State's Consolidated Fund, and fees taken by the Court form part of that Fund.",
+          "holder": "constitution",
+          "quotes": [
+            "any fees or other moneys taken by the Court shall form part of that Fund"
+          ],
+          "references": [
+            {
+              "article_number": "229",
+              "clause": "(3)",
+              "pdf_page": 138,
+              "printed_page": 107
+            }
+          ]
+        }
+      ],
+      "requires_other_authority": [
+        {
+          "title": "Service rules on salaries, allowances, leave or pensions",
+          "description": "Rules under Article 229(2), so far as they relate to salaries, allowances, leave or pensions, require the Governor's approval.",
+          "holder": "constitution",
+          "requires": "the approval of the Governor of the State",
+          "quotes": [
+            "so far as they relate to salaries, allowances, leave or pensions, require the approval of the Governor of the State"
+          ],
+          "references": [
+            {
+              "article_number": "229",
+              "clause": "(2)",
+              "pdf_page": 138,
+              "printed_page": 107
+            }
+          ]
+        },
+        {
+          "title": "Rules, forms and fee tables for subordinate courts",
+          "description": "Rules, forms and tables made by the High Court for subordinate courts must be consistent with law and require the Governor's previous approval.",
+          "holder": "constitution",
+          "requires": "the previous approval of the Governor",
+          "quotes": [
+            "shall not be inconsistent with the provision of any law for the time being in force, and shall require the previous approval of the Governor"
+          ],
+          "references": [
+            {
+              "article_number": "227",
+              "clause": "(3), proviso",
+              "pdf_page": 137,
+              "printed_page": 106
+            }
+          ]
+        },
+        {
+          "title": "An acting Chief Justice",
+          "description": "When the office is vacant or the Chief Justice is unable to perform its duties, they are performed by such one of the other Judges as the President appoints.",
+          "holder": "president",
+          "requires": "appointment by the President of one of the other Judges",
+          "quotes": [
+            "the duties of the office shall be performed by such one of the other Judges of the Court as the President may appoint for the purpose"
+          ],
+          "references": [
+            {
+              "article_number": "223",
+              "clause": null,
+              "pdf_page": 133,
+              "printed_page": 102
+            }
+          ]
+        }
+      ],
+      "individual_and_collective": [
+        {
+          "title": "The Chief Justice (individual office)",
+          "description": "Appoints the Court's officers and servants and makes their service rules, directly or through a Judge or officer he directs or authorises.",
+          "holder": "individual_office",
+          "quotes": [
+            "Appointments of officers and servants of a High Court shall be made by the Chief Justice"
+          ],
+          "references": [
+            {
+              "article_number": "229",
+              "clause": "(1)",
+              "pdf_page": 138,
+              "printed_page": 107
+            }
+          ]
+        },
+        {
+          "title": "The High Court (as a court)",
+          "description": "A court of record with power to punish for contempt of itself; holds the writ, superintendence and case-transfer powers, and control over district and subordinate courts.",
+          "holder": "constitution",
+          "quotes": [
+            "Every High Court shall be a court of record and shall have all the powers of such a court including the power to punish for contempt of itself"
+          ],
+          "references": [
+            {
+              "article_number": "215",
+              "clause": null,
+              "pdf_page": 130,
+              "printed_page": 99
+            }
+          ]
+        },
+        {
+          "title": "The President",
+          "description": "Appoints the Court's other Judges as the President deems necessary, and appoints an acting Chief Justice.",
+          "holder": "president",
+          "quotes": [
+            "Every High Court shall consist of a Chief Justice and such other Judges as the President may from time to time deem it necessary to appoint"
+          ],
+          "references": [
+            {
+              "article_number": "216",
+              "clause": null,
+              "pdf_page": 130,
+              "printed_page": 99
+            }
+          ]
+        }
+      ],
+      "not_covered": [
+        "Appointment, transfer and removal of Judges (Articles 217, 222, 224) and retired Judges sitting (Article 224A): this edition's text of those Articles refers to the National Judicial Appointments Commission; how that text stands after later judicial decisions is not part of this source, so they are not used here.",
+        "Article 226(2) (cause of action) and the High Court's rules of court under Article 225 beyond what Article 225 states."
+      ],
+      "source_note": "Agent-prepared under the owner's standing authorization of 1 Nov 2026; quotes checked verbatim against the approved text; not verified until reviewed. The profile format has no separate holder value for the State Legislature, the Governor, the State Election Commission or a High Court as a court; such items use the holder \"constitution\" and name the actual authority in the description."
+    }
+  ]
+}

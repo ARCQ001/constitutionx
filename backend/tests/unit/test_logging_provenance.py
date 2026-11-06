@@ -18,8 +18,11 @@ import pytest
 
 APP_ROOT = Path(__file__).resolve().parents[2] / "app"
 
-# The only module that may build an HMAC; ``hmac.compare_digest`` is allowed anywhere.
+# The only module that may build an HMAC of an identifier; ``hmac.compare_digest`` is
+# allowed anywhere. ``media/signing.py`` also builds one, for CDN URL tokens (ADR 0016,
+# §21): it signs a media path and an expiry, never a user identifier, and logs nothing.
 _HMAC_OWNER = "core/identifiers.py"
+_HMAC_OTHER_OWNERS = frozenset({"media/signing.py"})
 _HMAC_BUILDERS = frozenset({"new", "digest", "HMAC"})
 # The only module that may name the field as a log field.
 _FIELD_OWNER = "core/logging.py"
@@ -31,7 +34,7 @@ Rule = Callable[[str, ast.Module], Iterator[Violation]]
 
 
 def _hmac_is_built_only_by_the_hasher(module: str, tree: ast.Module) -> Iterator[Violation]:
-    if module == _HMAC_OWNER:
+    if module == _HMAC_OWNER or module in _HMAC_OTHER_OWNERS:
         return
     for node in ast.walk(tree):
         if (

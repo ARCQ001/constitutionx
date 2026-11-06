@@ -117,7 +117,8 @@ class ArticlesController extends Notifier<ArticlesState> {
       state = ViewState.success(
         list.copyWith(
           next: NextPage.failed(
-            message: error.message,
+            // Every loaded row stays: say so (an interim offline wording).
+            message: error.messageKeepingContent,
             retryable: error.isRetryable,
           ),
         ),

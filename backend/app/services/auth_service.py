@@ -68,12 +68,42 @@ use, and only then commits; ``purge_after`` is ``PURGE_DELAY`` later. A wrong
 password writes nothing; an account that stopped being active meanwhile is
 ``AUTH_SESSION_EXPIRED`` with nothing written; a failed denylist write rolls the
 rest back.
+
+Deletion cancelled (§47.1; ADR 0011 D5, D7): within the 30-day window the account
+signs in again to restore itself, since the deletion request revoked every
+session. ``cancel_deletion`` takes the sign-in credentials, after the route has
+applied the sign-in limit, and verifies the password exactly as login does, so
+an unknown email and a wrong password are the same 401 and no status is told
+before a correct password.
+
+It then locks the account row and only then reads the application clock — the
+same clock that wrote ``purge_after`` — so the deadline is judged at the moment
+the account can no longer change underneath: a request that waited on a lock
+across the deadline is too late, and at ``purge_after`` itself it is too late.
+With the lock held, in one transaction: the account is restored (status
+``active``, both deletion times cleared); every refresh token still live is
+revoked — the deletion's accepted residuals S8-D10 and S8-D16 could leave one,
+harmless only while the account was not active; the new session's tokens are
+issued; and, before the commit, every earlier access token of the account is
+ended (``revoke_before_session``: every token issued at or before the later
+of the new token's second and the latest refresh-token issue time of the
+account, except the new token itself, kept one second plus the clock-skew
+allowance past their expiry). PostgreSQL and Redis share no transaction:
+the Redis write comes first, so a Redis failure leaves the account pending
+(the transaction rolls back), and a failed commit after it leaves only a
+boundary that ends tokens already unusable. ``auth_deletion_cancelled`` is
+logged, with the request's ``user_id_hash``, once committed. An account that
+is already active (a retry after a lost answer, say) is 409
+``CONFLICT_INVALID_TRANSITION``, after which the client signs in; one past its
+deadline stays 403 ``FORBIDDEN_ACCOUNT_DELETION_PENDING`` — still scheduled for
+deletion, which is all that is known.
 """
 
 from __future__ import annotations
 
 import logging
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
@@ -89,6 +119,7 @@ from app.db.models.enums import UserStatus
 from app.db.models.identity import RefreshToken, User
 from app.repositories.auth_repo import AuthRepository
 from app.schemas.auth import (
+    CancelDeletionRequest,
     DeleteAccountRequest,
     DeletionRequested,
     LoginRequest,
@@ -124,6 +155,10 @@ def _profile(user: User) -> UserProfile:
             "created_at": user.created_at,
         }
     )
+
+
+def _utcnow() -> datetime:
+    return datetime.now(UTC)
 
 
 def _utc(seconds: int) -> datetime:
@@ -200,8 +235,10 @@ class AuthService:
         tokens: TokenService,
         identifiers: IdentifierHasher,
         denylist: AccessTokenDenylist,
+        clock: Callable[[], datetime] = _utcnow,
     ) -> None:
         self._session = session
+        self._clock = clock  # the application clock for the deletion window
         self._repo = AuthRepository(session)
         self._passwords = passwords
         self._tokens = tokens
@@ -224,14 +261,15 @@ class AuthService:
     async def login(self, request: LoginRequest, *, user_agent: str | None) -> TokenPair:
         """A token pair for an active account; 401, 403 or 500 otherwise."""
         password = request.password.get_secret_value()
-        user = await self._verified_user(request.email, password)
+        # FOR KEY SHARE from this read to the commit: a restoration waits for it.
+        user = await self._verified_user(request.email, password, key_share=True)
         record_user_id_hash(self._identifiers.user_id(user.id))
         _require_active(user)
         return await self._start_session(user, password, user_agent)
 
-    async def _verified_user(self, email: str, password: str) -> User:
+    async def _verified_user(self, email: str, password: str, *, key_share: bool = False) -> User:
         """The account, if ``password`` is its password. One Argon2 verification either way."""
-        user = await self._repo.find_user_by_email(email)
+        user = await self._repo.find_user_by_email(email, key_share=key_share)
         if user is None:
             await self._passwords.verify_dummy(password)
             raise AppError(ErrorCode.AUTH_INVALID_CREDENTIALS)
@@ -239,9 +277,19 @@ class AuthService:
             raise AppError(ErrorCode.AUTH_INVALID_CREDENTIALS)
         return user
 
-    async def _start_session(self, user: User, password: str, user_agent: str | None) -> TokenPair:
+    async def _start_session(
+        self,
+        user: User,
+        password: str,
+        user_agent: str | None,
+        *,
+        deny_access_through: datetime | None = None,
+    ) -> TokenPair:
         access = self._tokens.issue(user.id, TokenType.ACCESS)
         refresh = self._tokens.issue(user.id, TokenType.REFRESH)
+        if deny_access_through is not None:  # before the commit: a failure rolls all back
+            through = int(deny_access_through.timestamp())
+            await self._denylist.revoke_before_session(user.id, access.claims, through)
         signed_in_at = _utc(refresh.claims.iat)
         await self._repo.insert_refresh_token(
             user_id=user.id,
@@ -260,6 +308,52 @@ class AuthService:
             refresh_token=refresh.token,
             refresh_expires_in=refresh.claims.exp - refresh.claims.iat,
         )
+
+    async def cancel_deletion(
+        self, request: CancelDeletionRequest, *, user_agent: str | None
+    ) -> TokenPair:
+        """Restore a pending-deletion account within its window and sign it in
+        (§47.1); 401, 403, 409, 500 or 503 otherwise, with nothing written."""
+        password = request.password.get_secret_value()
+        user = await self._verified_user(request.email, password)
+        record_user_id_hash(self._identifiers.user_id(user.id))
+        if user.status is None:
+            raise _integrity_fault(ErrorCode.INTERNAL_ERROR)
+        if user.status is UserStatus.ACTIVE:
+            raise AppError(ErrorCode.CONFLICT_INVALID_TRANSITION)
+        if user.status is UserStatus.DISABLED:
+            raise AppError(ErrorCode.FORBIDDEN_ACCOUNT_DISABLED)
+        if user.purge_after is None:
+            raise _integrity_fault(ErrorCode.INTERNAL_ERROR)
+        locked = await self._repo.lock_user(user.id)  # held to the commit
+        if locked is None or locked.status is not UserStatus.DELETION_REQUESTED:
+            raise await self._cancellation_refused(user.id)
+        now = self._clock()  # read with the lock held: the deadline's instant
+        restored = await self._repo.cancel_deletion(user.id, now)
+        if restored is None:  # at or past purge_after
+            raise await self._cancellation_refused(user.id)
+        await self._repo.revoke_refresh_tokens_of(user.id, now)  # S8-D10, S8-D16
+        # Every earlier session's access token was issued no later than its
+        # refresh row; sign-ins under way finished before the lock was granted.
+        latest = await self._repo.latest_session_issue(user.id)
+        pair = await self._start_session(
+            restored, password, user_agent, deny_access_through=latest or now
+        )
+        _log.info("auth_deletion_cancelled")  # committed; carries user_id_hash
+        return pair
+
+    async def _cancellation_refused(self, user_id: uuid.UUID) -> AppError:
+        """Why restoring matched nothing, read again after the attempt."""
+        user = await self._repo.find_user_by_id(user_id)
+        if user is None:  # gone meanwhile: as if it never existed
+            return AppError(ErrorCode.AUTH_INVALID_CREDENTIALS)
+        if user.status is UserStatus.ACTIVE:
+            return AppError(ErrorCode.CONFLICT_INVALID_TRANSITION)
+        if user.status is UserStatus.DELETION_REQUESTED:
+            return AppError(ErrorCode.FORBIDDEN_ACCOUNT_DELETION_PENDING)  # past its window
+        if user.status is UserStatus.DISABLED:
+            return AppError(ErrorCode.FORBIDDEN_ACCOUNT_DISABLED)
+        return _integrity_fault(ErrorCode.INTERNAL_ERROR)
 
     def verify_refresh_token(self, request: RefreshRequest) -> TokenClaims:
         """The presented refresh token's claims, or 401. Touches neither Redis nor PostgreSQL."""

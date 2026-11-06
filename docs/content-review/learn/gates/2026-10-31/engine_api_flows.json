@@ -1,0 +1,96 @@
+{
+ "scenario_article22": {
+  "status": 200,
+  "seconds": 6.5,
+  "options": [
+   [
+    "Keeping the arrested person in custody beyond 24 hours (journey time to the court excluded) without a magistrate's authority",
+    "unknown"
+   ],
+   [
+    "Keeping the arrested person in custody without telling them the grounds of arrest",
+    "unknown"
+   ],
+   [
+    "Refusing the arrested person the right to consult a legal practitioner of their choice",
+    "unknown"
+   ]
+  ],
+  "articles_cited": [
+   "22"
+  ],
+  "clarifying_questions": 2,
+  "error": null
+ },
+ "scenario_pm": {
+  "status": 200,
+  "seconds": 3.6,
+  "options": [
+   [
+    "Appointing the person as a Minister",
+    "unknown"
+   ],
+   [
+    "Responding to the President's request for information",
+    "unknown"
+   ],
+   [
+    "Responding when the President requires a Minister's decision to go to the Council",
+    "unknown"
+   ],
+   [
+    "Setting the size of the Council of Ministers",
+    "unknown"
+   ],
+   [
+    "The Minister taking office",
+    "unknown"
+   ]
+  ],
+  "articles_cited": [],
+  "error": null
+ },
+ "scenario_short_input": 400,
+ "xp_before": 20,
+ "replay": {
+  "same_key_same_payload": 200,
+  "replayed": true,
+  "same_key_other_payload": 409,
+  "error": "CONFLICT_IDEMPOTENCY_KEY_REUSED",
+  "resume_get": 200,
+  "steps_after_replay": 3
+ },
+ "roleplay_arrest_first": {
+  "decisions": 1,
+  "status": "completed",
+  "score": 11,
+  "xp_awarded": [
+   15
+  ],
+  "summary": true,
+  "step_citations": 3
+ },
+ "xp_after_first": 35,
+ "roleplay_arrest_second": {
+  "decisions": 3,
+  "status": "completed",
+  "score": 11,
+  "xp_awarded": [
+   0,
+   0,
+   0
+  ],
+  "summary": true,
+  "step_citations": 3
+ },
+ "xp_after_second": 35,
+ "pm_custom_offered": true,
+ "pm_written": {
+  "status": 201,
+  "seconds": 3.7,
+  "verdict": "cannot_determine",
+  "label": "Cannot determine from available facts or verified coverage",
+  "actions": [],
+  "error": null
+ }
+}

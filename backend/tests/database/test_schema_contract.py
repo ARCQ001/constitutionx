@@ -109,9 +109,12 @@ def live(migrated_url: SecretStr) -> LiveSchema:
     return asyncio.run(read())
 
 
-def test_all_39_section_10_tables_exist(live: LiveSchema) -> None:
+def test_all_49_tables_exist(live: LiveSchema) -> None:
+    """§10's 39, ``request_idempotency`` (spec v3.4, 0008), §10.8's six (v3.5, 0010) and the
+    three whole-Constitution Learn tables (proposed 0013, ADR 0019) and the three Amendment Act
+    tables (proposed 0014)."""
     assert set(live.tables) == set(TABLES)
-    assert len(live.tables) == 39
+    assert len(live.tables) == 53
 
 
 @pytest.mark.parametrize("name", sorted(TABLES))
@@ -170,7 +173,22 @@ def test_indexes_are_exactly_section_10s(live: LiveSchema, name: str) -> None:
 
 def test_enum_types_and_their_values(live: LiveSchema) -> None:
     """P3-D7 / P3-D8 / A3; REQ-CNT-002; REQ-MOD-003."""
-    assert len(live.enums) == 18
+    assert len(live.enums) == 23
+    # §10.8 (spec v3.5, migration 0010, ADR 0016)
+    assert live.enums["ai_message_role"] == ["user", "assistant"]
+    assert live.enums["ai_message_outcome"] == [
+        "answered",
+        "insufficient_evidence",
+        "clarification",
+        "failed",
+    ]
+    assert live.enums["user_document_status"] == ["uploaded", "processing", "ready", "failed"]
+    assert live.enums["page_text_status"] == ["text", "scanned", "empty", "ocr"]
+    assert live.enums["idempotency_endpoint"] == [  # 0008, then 0009 (ADR 0015)
+        "progress.events",
+        "quiz.attempts",
+        "role_play.decisions",
+    ]
     assert live.enums["verification_status"] == [
         "draft",
         "in_review",
@@ -192,8 +210,15 @@ def test_enum_types_and_their_values(live: LiveSchema) -> None:
         "question",
         "scenario",
         "quiz",
+        "role",  # 0009: ADR 0015 supersedes A3 for Role Play review records
+        "role_play_scenario",
+        "scenario_rule",  # 0011: proposed D7 (Scenario Engine review records)
+        "constitution_node",  # 0013: proposed (ADR 0019)
+        "article_explanation",  # 0013: proposed (ADR 0019)
+        "node_explanation",  # 0013: proposed (ADR 0019)
+        "amendment_act",  # 0014: proposed
+        "amendment_act_section",  # 0014: proposed
     ]
-    assert not any("role" in value for value in live.enums["content_type"])  # A3
     # Scenario Engine and Role Play: the same values, in two distinct types (REQ-MOD-003).
     assert {"scenario_rule_status", "decision_outcome_status"} <= set(live.enums)
     assert live.enums["scenario_rule_status"] == live.enums["decision_outcome_status"]
@@ -207,8 +232,8 @@ def test_no_column_holds_binary_data(live: LiveSchema) -> None:
             assert udt != "bytea", (name, column_name)
 
 
-def test_the_21_jsonb_columns_are_exactly_section_10s(live: LiveSchema) -> None:
-    """REQ-JSN-001: 21 JSONB columns — 20 bound to a §11 model, 1 without a contract (C3)."""
+def test_the_36_jsonb_columns_are_exactly_section_10s(live: LiveSchema) -> None:
+    """REQ-JSN-001: 22 JSONB columns, every one bound to a §11 model since spec v3.4."""
     found = {
         (name, column_name)
         for name, live_table in live.tables.items()
@@ -222,4 +247,7 @@ def test_the_21_jsonb_columns_are_exactly_section_10s(live: LiveSchema) -> None:
         if col.udt == "jsonb"
     }
     assert found == expected
-    assert len(found) == 21
+    # 22; role_play_step.citations_snapshot (0009, ADR 0015); ai_message.answer and
+    # .retrieved_chunk_ids, ai_report.chunk_ids (0010, ADR 0016); ten in the proposed
+    # whole-Constitution tables (0013, ADR 0019).
+    assert len(found) == 36

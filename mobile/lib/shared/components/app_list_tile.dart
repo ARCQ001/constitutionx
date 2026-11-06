@@ -1,4 +1,9 @@
 /// List row — REQ-DS-003: leading, title, subtitle, trailing, tap feedback.
+///
+/// REQ-A11Y-005: at large text sizes a trailing widget such as a badge cannot
+/// shrink, and beside the title it would push the row past the screen's edge.
+/// From [stackTrailingAtTextScale] up it goes beneath the title instead, so
+/// the row grows taller rather than overflowing.
 library;
 
 import 'package:flutter/material.dart';
@@ -8,6 +13,9 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 
+/// The text scale from which a row's trailing widget sits beneath its title.
+const stackTrailingAtTextScale = 1.3;
+
 class AppListTile extends StatelessWidget {
   const AppListTile({
     required this.title,
@@ -16,6 +24,7 @@ class AppListTile extends StatelessWidget {
     this.trailing,
     this.onTap,
     this.semanticLabel,
+    this.subtitleMaxLines,
     super.key,
   });
 
@@ -29,9 +38,15 @@ class AppListTile extends StatelessWidget {
   /// rather than a stream of fragments (REQ-A11Y-008).
   final String? semanticLabel;
 
+  /// Clamps a long subtitle in dense libraries; the full text stays on the detail screen.
+  final int? subtitleMaxLines;
+
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final stacked =
+        trailing != null &&
+        MediaQuery.textScalerOf(context).scale(1) >= stackTrailingAtTextScale;
     return Semantics(
       button: onTap != null,
       label: semanticLabel,
@@ -57,7 +72,15 @@ class AppListTile extends StatelessWidget {
             child: Row(
               children: [
                 if (leading != null) ...[
-                  leading!,
+                  // Leading glyphs take the accent colour unless the caller
+                  // chose one, like the outlined icons of the reference look.
+                  IconTheme.merge(
+                    data: IconThemeData(
+                      color: colors.primary,
+                      size: AppIconSize.md,
+                    ),
+                    child: leading!,
+                  ),
                   const SizedBox(width: AppSpacing.sm),
                 ],
                 Expanded(
@@ -74,15 +97,23 @@ class AppListTile extends StatelessWidget {
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
                           subtitle!,
+                          maxLines: subtitleMaxLines,
+                          overflow: subtitleMaxLines == null
+                              ? null
+                              : TextOverflow.ellipsis,
                           style: AppTypography.bodySmall.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
                         ),
                       ],
+                      if (stacked) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        trailing!,
+                      ],
                     ],
                   ),
                 ),
-                if (trailing != null) ...[
+                if (trailing != null && !stacked) ...[
                   const SizedBox(width: AppSpacing.sm),
                   trailing!,
                 ],

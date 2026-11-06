@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Samvidhan palette: parchment page and Ashoka navy. -->
+    <color name="cx_parchment">#FBF9F5</color>
+    <color name="cx_navy">#0E1C2F</color>
+    <color name="cx_night">#0B121D</color>
+    <color name="ic_launcher_background">#0E1C2F</color>
+</resources>

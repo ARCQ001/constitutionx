@@ -8,10 +8,12 @@ library;
 
 import 'package:dio/dio.dart';
 
+import '../../../core/network/auth_interceptor.dart';
 import 'auth_dtos.dart';
 
 const loginPath = '/auth/login';
 const logoutPath = '/auth/logout';
+const cancelDeletionPath = '/auth/deletion/cancel';
 
 class AuthRemoteDataSource {
   const AuthRemoteDataSource(this._dio);
@@ -35,8 +37,31 @@ class AuthRemoteDataSource {
     };
   }
 
-  /// `POST /auth/logout`, answered 204 with no body. Throws `DioException`.
-  Future<void> logout(LogoutRequest request) async {
-    await _dio.post<Object?>(logoutPath, data: request.toJson());
+  /// `POST /auth/deletion/cancel` with the sign-in credentials: the answer's
+  /// `data`, a `TokenPair` (§47.1). Throws `DioException`.
+  Future<Object?> cancelDeletion(
+    LoginRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _dio.post<Object?>(
+      cancelDeletionPath,
+      data: request.toJson(),
+      cancelToken: cancelToken,
+    );
+    return switch (response.data) {
+      {'data': final Object? data} => data,
+      _ => null,
+    };
+  }
+
+  /// `POST /auth/logout`, answered 204 with no body. With [bearer], that
+  /// access token is sent instead of the session's (tokens never held).
+  /// Throws `DioException`.
+  Future<void> logout(LogoutRequest request, {String? bearer}) async {
+    await _dio.post<Object?>(
+      logoutPath,
+      data: request.toJson(),
+      options: bearer == null ? null : Options(extra: {ownBearerExtra: bearer}),
+    );
   }
 }

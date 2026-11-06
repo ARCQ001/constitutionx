@@ -125,7 +125,7 @@ class AppTextField extends StatelessWidget {
                 ? null
                 : Icon(suffixIcon, size: AppIconSize.md),
             filled: true,
-            fillColor: colors.surfaceVariant,
+            fillColor: colors.surface,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.md,
               vertical: AppSpacing.sm,

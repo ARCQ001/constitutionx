@@ -170,6 +170,13 @@ class LoginRequest(_Request):
     password: LoginPassword
 
 
+class CancelDeletionRequest(LoginRequest):
+    """``POST /auth/deletion/cancel``: the account's sign-in credentials (§47.1).
+
+    The same fields and rules as a sign-in: a deletion request revoked every
+    session, so the account proves itself again with its password."""
+
+
 class RefreshRequest(_Request):
     """``POST /auth/refresh``: the refresh token of a signed-in session."""
 

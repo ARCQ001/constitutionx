@@ -19,6 +19,7 @@ import 'package:constitutionx/shared/models/view_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/progress_fakes.dart';
 import '../support/fake_api_adapter.dart';
 import '../support/part_iii_api.dart';
 import '../support/part_iii_texts.dart';
@@ -52,7 +53,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(log, [
+    // The Article's own requests; the progress panel's reads are checked apart.
+    expect(withoutProgressReads(log), [
       'store.read',
       'GET $articlesPath Bearer access-1',
       'GET ${partIIIPath('21A')} Bearer access-1',
@@ -60,6 +62,7 @@ void main() {
       'store.write',
       'GET ${partIIIPath('21A')} Bearer a-2',
     ]);
+    expect(readProgress(log), isTrue);
     expect(app.store.stored?.accessToken, 'a-2');
     expect(find.text(partIIITitles['21A']!), findsOneWidget);
   });

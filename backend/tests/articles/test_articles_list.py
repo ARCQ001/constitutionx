@@ -9,6 +9,7 @@ stack trace.
 
 from __future__ import annotations
 
+import json
 import uuid
 from typing import Any
 
@@ -45,6 +46,22 @@ def _validation(response: Response) -> list[dict[str, str]]:
     assert error["code"] == "VALIDATION_FAILED"
     details: list[dict[str, str]] = error["details"]
     return details
+
+
+def _echo_surface(response: Response) -> str:
+    """The error body as it could echo a value: every field but ``error.request_id``.
+
+    The request id (§9.2) is correlation metadata — a random UUIDv4, or the caller's
+    own ``X-Request-ID`` — so a short value can appear in it by chance (CI run
+    38290737575: ``21a`` inside ``...12721a17dc5d``). It is checked here to be exactly
+    the id the response header carries, then left out; message, details and any
+    other field stay in the scan.
+    """
+    body = response.json()
+    error = body["error"]
+    assert error["request_id"] == response.headers["X-Request-ID"]
+    rest = {key: value for key, value in error.items() if key != "request_id"}
+    return json.dumps({**body, "error": rest}, ensure_ascii=False)
 
 
 # ------------------------------------------------------------ authentication
@@ -272,7 +289,52 @@ async def test_a_value_outside_the_allow_list_is_400_and_never_echoed(
     assert detail["field"] == field
     value = next(iter(params.values()))
     if value.strip():
-        assert value not in response.text
+        assert value not in _echo_surface(response)
+
+
+async def test_a_request_id_holding_the_rejected_value_is_not_an_echo(
+    client: AsyncClient, seeded: Seeded, reader: SignedIn
+) -> None:
+    """The CI collision made deterministic: the caller's id carries ``21a``."""
+    response = await client.get(
+        ARTICLES,
+        params={"number": "21a"},
+        headers={**auth(reader), "X-Request-ID": "fixture-21a-request"},
+    )
+
+    (detail,) = _validation(response)
+    assert detail["field"] == "number"
+    assert response.json()["error"]["request_id"] == "fixture-21a-request"
+    assert "21a" not in _echo_surface(response)
+
+
+def _envelope(*, request_id: str, header: str | None = None, message: str, issue: str) -> Response:
+    error = {
+        "code": "VALIDATION_FAILED",
+        "message": message,
+        "request_id": request_id,
+        "details": [{"field": "number", "issue": issue}],
+    }
+    headers = {"X-Request-ID": request_id if header is None else header}
+    return Response(400, headers=headers, json={"error": error})
+
+
+def test_the_no_echo_scan_skips_only_the_request_id() -> None:
+    """Without a database: the id may hold the value; message and details may not."""
+    clean = _envelope(request_id="fixture-21a-request", message="Invalid.", issue="is not valid")
+    assert "21a" in clean.text
+    assert "21a" not in _echo_surface(clean)
+
+    in_message = _envelope(request_id="fixture-id", message="21a is invalid.", issue="is not valid")
+    in_details = _envelope(request_id="fixture-id", message="Invalid.", issue="21a is not valid")
+    assert "21a" in _echo_surface(in_message)
+    assert "21a" in _echo_surface(in_details)
+
+    mismatched = _envelope(
+        request_id="fixture-21a-request", header="another-id", message="Invalid.", issue="x"
+    )
+    with pytest.raises(AssertionError):
+        _echo_surface(mismatched)
 
 
 async def test_an_unknown_parameter_is_400_named_by_location_only(

@@ -1,0 +1,747 @@
+[
+ {
+  "key": "article:52",
+  "body": {
+   "goal": "Know that the Constitution creates the office of President of India.",
+   "explanation": "Article 52 simply says there shall be a President of India. The following Articles say how the President is elected, for how long, with what qualifications, and with what powers.",
+   "who": [
+    "The President of India"
+   ],
+   "conditions": [
+    "The office is created here; its details are in Articles 53 to 62 and elsewhere."
+   ],
+   "example": "Suppose a student asks where the presidency comes from. Article 52 is the provision that establishes the office.",
+   "connections": [
+    {
+     "ref": "article:53",
+     "why": "The executive power vested in the President."
+    },
+    {
+     "ref": "article:54",
+     "why": "How the President is elected."
+    }
+   ],
+   "recap": "There shall be a President of India."
+  },
+  "text_sha256": "f33516cde976cef657780d33a21bce957958baa0b87d3004cd757cf145131b55"
+ },
+ {
+  "key": "article:53",
+  "body": {
+   "goal": "Understand that the executive power of the Union is vested in the President, and how it is exercised.",
+   "explanation": "The executive power of the Union is vested in the President, who exercises it directly or through subordinate officers in accordance with the Constitution (clause 1). The supreme command of the Defence Forces is vested in the President, its exercise regulated by law (clause 2). The Article does not transfer to the President functions that existing law gives to a State Government or another authority, and does not prevent Parliament from giving functions by law to authorities other than the President (clause 3).",
+   "who": [
+    "The President",
+    "Officers subordinate to the President",
+    "The Defence Forces",
+    "Parliament"
+   ],
+   "conditions": [
+    "Exercised \"in accordance with this Constitution\" — including Article 74 on ministerial advice.",
+    "Supreme command is regulated by law."
+   ],
+   "example": "Imagine an order of the Union Government issued by a ministry. It is an exercise of the executive power vested in the President, carried out through officers.",
+   "connections": [
+    {
+     "ref": "article:74",
+     "why": "The President acts on the advice of the Council of Ministers."
+    },
+    {
+     "ref": "article:73",
+     "why": "How far the Union's executive power extends."
+    },
+    {
+     "ref": "article:77",
+     "why": "Executive action is taken in the President's name."
+    }
+   ],
+   "recap": "Union executive power and supreme command of the Defence Forces are vested in the President, exercised under the Constitution, directly or through officers."
+  },
+  "text_sha256": "a07338e5d54390705938bd99a535c8602b7df0cc74d3e1ba7f66f2c601946695"
+ },
+ {
+  "key": "article:54",
+  "body": {
+   "goal": "Know who elects the President.",
+   "explanation": "The President is elected by an electoral college consisting of the elected members of both Houses of Parliament and the elected members of the State Legislative Assemblies. For this Article and Article 55, \"State\" includes the National Capital Territory of Delhi and the Union territory of Puducherry.",
+   "who": [
+    "Elected members of both Houses of Parliament",
+    "Elected members of State Legislative Assemblies, including Delhi and Puducherry"
+   ],
+   "conditions": [
+    "Only elected members vote; nominated members are not part of the college.",
+    "Delhi and Puducherry are treated as States here."
+   ],
+   "example": "Suppose a member was nominated to the Council of States rather than elected. That member is not part of the electoral college under Article 54.",
+   "connections": [
+    {
+     "ref": "article:55",
+     "why": "How votes are valued and cast."
+    },
+    {
+     "ref": "article:71",
+     "why": "Disputes about the election."
+    }
+   ],
+   "recap": "The President is elected by the elected members of Parliament and of the State Legislative Assemblies (including Delhi and Puducherry)."
+  },
+  "text_sha256": "05040e9376c2e65aded55ea8545710e88b2f277bca098297ee9523fae1a70a45"
+ },
+ {
+  "key": "article:55",
+  "body": {
+   "goal": "Understand how votes are weighted and cast in the presidential election.",
+   "explanation": "There should be uniformity in the scale of representation among States and parity between the States as a whole and the Union. Each elected MLA has as many votes as there are thousands in the State's population divided by the number of elected members of its Assembly, plus one more if the remainder is at least five hundred. Each elected MP has the total of all MLAs' votes divided by the number of elected MPs, fractions over one-half counting as one. The election is by proportional representation by means of the single transferable vote, by secret ballot. \"Population\" refers to the census figures specified in the Explanation and its proviso.",
+   "who": [
+    "Elected MPs and MLAs who vote",
+    "The Election Commission, which conducts the election under Article 324"
+   ],
+   "conditions": [
+    "The formula gives MLAs of more populous States more votes each.",
+    "Total MP votes equal total MLA votes.",
+    "Single transferable vote, secret ballot."
+   ],
+   "example": "Imagine a State of 2,000,000 people with 200 elected MLAs. Dividing gives 10,000, which is ten thousands, so each MLA casts 10 votes.",
+   "connections": [
+    {
+     "ref": "article:54",
+     "why": "Who forms the electoral college."
+    },
+    {
+     "ref": "article:324",
+     "why": "The Election Commission conducts the election."
+    }
+   ],
+   "recap": "Votes are weighted so States are represented uniformly and the States together equal Parliament; voting is by single transferable vote and secret ballot."
+  },
+  "text_sha256": "1a907362d989186d11d250ce3b2cd32ef014a2ce16ccd595815e82107abd42b7"
+ },
+ {
+  "key": "article:56",
+  "body": {
+   "goal": "Know the President's term and how it can end early.",
+   "explanation": "The President holds office for five years from entering office. The President may resign by writing addressed to the Vice-President; may be removed by impeachment for violation of the Constitution under Article 61; and continues in office after the term until a successor takes office. The Vice-President must at once communicate a resignation to the Speaker of the House of the People.",
+   "who": [
+    "The President",
+    "The Vice-President, who receives a resignation",
+    "The Speaker of the House of the People"
+   ],
+   "conditions": [
+    "Removal only by impeachment for violation of the Constitution.",
+    "No gap: the President stays until the successor enters office."
+   ],
+   "example": "Suppose a President's five years end before the successor takes office. Under clause (c) of the proviso, the outgoing President continues until then.",
+   "connections": [
+    {
+     "ref": "article:61",
+     "why": "The impeachment procedure."
+    },
+    {
+     "ref": "article:62",
+     "why": "Timing of elections to fill the office."
+    }
+   ],
+   "recap": "Five-year term; resignation to the Vice-President; removal only by impeachment; continuance until the successor takes office."
+  },
+  "text_sha256": "8ad703fc8b2a408f5d7f3d0ab95b9a6cae1cb2e24bc68b8c219bf1987cdd9f96"
+ },
+ {
+  "key": "article:57",
+  "body": {
+   "goal": "Know that a President may be re-elected.",
+   "explanation": "A person who holds or has held office as President is eligible for re-election, subject to the other provisions of the Constitution.",
+   "who": [
+    "Present and former Presidents"
+   ],
+   "conditions": [
+    "Subject to the other provisions of the Constitution, such as the qualifications in Article 58."
+   ],
+   "example": "Imagine a President completing a first term wishes to stand again. Article 57 makes them eligible, provided they meet the other conditions.",
+   "connections": [
+    {
+     "ref": "article:58",
+     "why": "Qualifications for election."
+    }
+   ],
+   "recap": "A President, current or former, can be elected again."
+  },
+  "text_sha256": "a25d147322f4e55f410bcd1b03ce8db5500a6a94c2b0261985db1e5f9d8c429f"
+ },
+ {
+  "key": "article:58",
+  "body": {
+   "goal": "Learn the qualifications for election as President.",
+   "explanation": "A candidate must be a citizen of India, at least thirty-five years old, and qualified for election to the House of the People. A person holding an office of profit under the Government of India, a State Government, or a local or other authority controlled by them is not eligible. Being President, Vice-President, Governor or a Union or State Minister is not treated as an office of profit for this purpose.",
+   "who": [
+    "Candidates for President"
+   ],
+   "conditions": [
+    "Citizenship, age thirty-five, and qualification for the House of the People.",
+    "No office of profit, with the listed exceptions."
+   ],
+   "example": "Suppose a senior government servant on a salary wants to stand for President. Holding that office of profit would make them ineligible unless they leave it.",
+   "connections": [
+    {
+     "ref": "article:84",
+     "why": "Qualifications for membership of Parliament."
+    },
+    {
+     "ref": "article:66",
+     "why": "Parallel qualifications for Vice-President."
+    }
+   ],
+   "recap": "Citizen, thirty-five or over, qualified for the House of the People, and not holding an office of profit (ministers and the listed offices excepted)."
+  },
+  "text_sha256": "cfa8a2667aa202484d387af59ac902f9446c72e7408e857facefcb33f7bbc5bb"
+ },
+ {
+  "key": "article:59",
+  "body": {
+   "goal": "Understand the conditions attached to the President's office.",
+   "explanation": "The President cannot be a member of Parliament or of a State Legislature; a member elected President vacates the seat on taking office (clause 1). The President cannot hold any other office of profit (clause 2). The President is entitled to official residences rent-free and to emoluments, allowances and privileges fixed by Parliament's law, or until then those in the Second Schedule (clause 3). These cannot be reduced during the term (clause 4).",
+   "who": [
+    "The President",
+    "Parliament, which fixes emoluments"
+   ],
+   "conditions": [
+    "Emoluments and allowances cannot be diminished during the term."
+   ],
+   "example": "Imagine a sitting member of a State Assembly is elected President. Their Assembly seat is treated as vacated on the day they take office.",
+   "connections": [
+    {
+     "ref": "schedule:second",
+     "why": "Emoluments until Parliament legislates."
+    }
+   ],
+   "recap": "No legislative seat or other office of profit; rent-free residence and emoluments fixed by law, which cannot be cut during the term."
+  },
+  "text_sha256": "a8c37d28673a11adc3ada7563c44e097c5e8de140c445b8e6116f2a004fb56fa"
+ },
+ {
+  "key": "article:60",
+  "body": {
+   "goal": "Know the oath or affirmation the President makes before taking office.",
+   "explanation": "Every President, and anyone acting as or discharging the functions of President, must before entering office make and subscribe, before the Chief Justice of India or, in the Chief Justice's absence, the senior-most available Judge of the Supreme Court, an oath or affirmation in the printed form: to faithfully execute the office, to preserve, protect and defend the Constitution and the law to the best of their ability, and to devote themselves to the service and well-being of the people of India. The printed form offers \"swear in the name of God\" or \"solemnly affirm\" as alternatives (printed one above the other).",
+   "who": [
+    "The President, and anyone acting as or discharging the functions of President",
+    "The Chief Justice of India or the senior-most available Judge"
+   ],
+   "conditions": [
+    "Made before entering office.",
+    "The person chooses to swear or to affirm."
+   ],
+   "example": "Suppose a Vice-President must discharge the President's functions during an illness. They too make this oath or affirmation before doing so.",
+   "connections": [
+    {
+     "ref": "article:65",
+     "why": "When the Vice-President acts as or discharges the functions of President."
+    },
+    {
+     "ref": "article:69",
+     "why": "The Vice-President's own oath."
+    }
+   ],
+   "recap": "Before taking office the President swears or affirms, before the Chief Justice, to execute the office faithfully and to preserve, protect and defend the Constitution and the law."
+  },
+  "text_sha256": "1dc22fd8ff4f298b20910d499f59be36f67be37edef0675ba499abb8f7f81f34"
+ },
+ {
+  "key": "article:61",
+  "body": {
+   "goal": "Learn the procedure for impeaching the President.",
+   "explanation": "Impeachment is for violation of the Constitution, and either House may prefer the charge (clause 1). The resolution must be moved after at least fourteen days' written notice signed by at least one-fourth of the House's total members, and be passed by at least two-thirds of the total membership (clause 2). The other House then investigates or causes investigation, and the President may appear and be represented (clause 3). If that House passes a resolution by at least two-thirds of its total membership declaring the charge sustained, the President is removed from that date (clause 4).",
+   "who": [
+    "Both Houses of Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "The ground is violation of the Constitution.",
+    "Notice of fourteen days signed by a quarter of the House.",
+    "Two-thirds of total membership in each House."
+   ],
+   "example": "Imagine one House passes a charge against the President by the required majority. The other House must investigate, hearing the President, before any removal.",
+   "connections": [
+    {
+     "ref": "article:56",
+     "why": "Removal by impeachment ends the term."
+    }
+   ],
+   "recap": "One House frames the charge (quarter's notice, two-thirds majority); the other investigates and removes by a two-thirds majority."
+  },
+  "text_sha256": "b070e925bc37619f15027373e42b33f2e46e7e901ceb68f543d6ed5aa50f34f3"
+ },
+ {
+  "key": "article:62",
+  "body": {
+   "goal": "Know when elections to fill the President's office must be held.",
+   "explanation": "When the term is ending, the election must be completed before it expires (clause 1). When a vacancy arises by death, resignation, removal or otherwise, the election must be held as soon as possible and in any case within six months; the person elected holds office for a full five-year term from entering office (clause 2).",
+   "who": [
+    "The electoral college",
+    "The Election Commission"
+   ],
+   "conditions": [
+    "Six months is the outer limit for filling a casual vacancy.",
+    "A person elected to a casual vacancy gets a full term, subject to Article 56."
+   ],
+   "example": "Suppose a President resigns mid-term. A new election must be held within six months, and the person elected serves a full five years.",
+   "connections": [
+    {
+     "ref": "article:65",
+     "why": "The Vice-President acts as President meanwhile."
+    }
+   ],
+   "recap": "Elections must finish before the term ends; a casual vacancy must be filled within six months, for a fresh five-year term."
+  },
+  "text_sha256": "1e370c686b8936d6d6a9e64c76df01d958ba84160a6856f031b958c5e0f6cd55"
+ },
+ {
+  "key": "article:63",
+  "body": {
+   "goal": "Know that the Constitution creates the office of Vice-President.",
+   "explanation": "Article 63 says there shall be a Vice-President of India. The office's functions include chairing the Council of States and acting for the President when needed.",
+   "who": [
+    "The Vice-President of India"
+   ],
+   "conditions": [
+    "Details are in Articles 64 to 71."
+   ],
+   "example": "Suppose someone asks which provision creates the vice-presidency. It is Article 63.",
+   "connections": [
+    {
+     "ref": "article:64",
+     "why": "Chairman of the Council of States."
+    },
+    {
+     "ref": "article:65",
+     "why": "Acting as President."
+    }
+   ],
+   "recap": "There shall be a Vice-President of India."
+  },
+  "text_sha256": "f433b754886f9e31849b40f9b2005bb0fa5f56a8ff824af2215f3ddfbed53cd2"
+ },
+ {
+  "key": "article:64",
+  "body": {
+   "goal": "Understand that the Vice-President chairs the Council of States.",
+   "explanation": "The Vice-President is ex officio Chairman of the Council of States and holds no other office of profit. While acting as President or discharging the President's functions, the Vice-President does not perform the Chairman's duties and is not paid the Chairman's salary or allowances under Article 97.",
+   "who": [
+    "The Vice-President",
+    "The Council of States"
+   ],
+   "conditions": [
+    "The chairmanship comes with the office (ex officio).",
+    "Suspended while acting as President."
+   ],
+   "example": "Imagine the Vice-President is discharging the President's functions during the President's illness. During that time the Vice-President does not preside over the Council of States.",
+   "connections": [
+    {
+     "ref": "article:89",
+     "why": "The Chairman and Deputy Chairman of the Council of States."
+    },
+    {
+     "ref": "article:97",
+     "why": "Salaries of the Chairman."
+    }
+   ],
+   "recap": "The Vice-President chairs the Council of States, except while acting as President."
+  },
+  "text_sha256": "6b912b941edb99d1a47b629d05dfb74a3cf1053f4c4ef0b60675569e506785f6"
+ },
+ {
+  "key": "article:65",
+  "body": {
+   "goal": "Know when the Vice-President acts as or discharges the functions of the President.",
+   "explanation": "If the President's office falls vacant by death, resignation, removal or otherwise, the Vice-President acts as President until a newly elected President takes office (clause 1). If the President cannot discharge functions because of absence, illness or other cause, the Vice-President discharges them until the President resumes (clause 2). Meanwhile the Vice-President has all the President's powers and immunities and the emoluments fixed by Parliament's law or the Second Schedule (clause 3).",
+   "who": [
+    "The Vice-President",
+    "The President"
+   ],
+   "conditions": [
+    "Clause (1) covers a vacancy; clause (2) a temporary inability.",
+    "Full powers and immunities of the President apply during the period."
+   ],
+   "example": "Suppose the President travels abroad for medical treatment and cannot perform duties. The Vice-President discharges the President's functions until the President resumes.",
+   "connections": [
+    {
+     "ref": "article:62",
+     "why": "Election to fill the vacancy."
+    },
+    {
+     "ref": "article:70",
+     "why": "Contingencies not covered here."
+    }
+   ],
+   "recap": "The Vice-President acts as President in a vacancy and discharges the President's functions during absence or illness, with the President's powers."
+  },
+  "text_sha256": "35f8f87a936b497ddad5a892325ed410811940110bafc199a01b4a5fd06a214e"
+ },
+ {
+  "key": "article:66",
+  "body": {
+   "goal": "Learn how the Vice-President is elected and who qualifies.",
+   "explanation": "The Vice-President is elected by an electoral college of the members of both Houses of Parliament, by proportional representation through the single transferable vote and by secret ballot (clause 1). The Vice-President cannot be a member of Parliament or a State Legislature; a member elected vacates the seat on taking office (clause 2). A candidate must be a citizen, at least thirty-five years old, and qualified for election to the Council of States (clause 3), and must not hold an office of profit under the Union, a State or an authority they control, with exceptions for the President, Vice-President, Governors and Ministers (clause 4).",
+   "who": [
+    "All members (elected and nominated) of both Houses of Parliament, as the electoral college",
+    "Candidates for Vice-President"
+   ],
+   "conditions": [
+    "The college is \"the members of both Houses\" — not limited to elected members, unlike Article 54.",
+    "Qualification for the Council of States is required."
+   ],
+   "example": "Imagine a nominated member of the Council of States. Unlike in the presidential election, they vote in the Vice-President's election.",
+   "connections": [
+    {
+     "ref": "article:54",
+     "why": "Compare the presidential electoral college."
+    },
+    {
+     "ref": "article:84",
+     "why": "Qualifications for Parliament."
+    }
+   ],
+   "recap": "Elected by all members of Parliament by single transferable vote; candidate must be a citizen of thirty-five qualified for the Council of States, with no office of profit."
+  },
+  "text_sha256": "b5d9bb1bd94e3e6455e8cd2527f212a9bef44a5d2a8f17e3cb3a3ecd2f87340c"
+ },
+ {
+  "key": "article:67",
+  "body": {
+   "goal": "Know the Vice-President's term and how it can end.",
+   "explanation": "The Vice-President holds office for five years. The Vice-President may resign by writing to the President; may be removed by a resolution of the Council of States passed by a majority of all its then members and agreed to by the House of the People, after at least fourteen days' notice; and continues until a successor takes office.",
+   "who": [
+    "The Vice-President",
+    "The Council of States",
+    "The House of the People",
+    "The President, who receives a resignation"
+   ],
+   "conditions": [
+    "Removal needs a majority of all then members of the Council of States, agreement of the House of the People, and fourteen days' notice."
+   ],
+   "example": "Suppose members of the Council of States wish to remove the Vice-President. They must give fourteen days' notice, pass the resolution by a majority of all members, and secure the House of the People's agreement.",
+   "connections": [
+    {
+     "ref": "article:68",
+     "why": "Filling a vacancy."
+    }
+   ],
+   "recap": "Five-year term; resignation to the President; removal by the Council of States with the House of the People's agreement after fourteen days' notice."
+  },
+  "text_sha256": "1ab1b58465201a0b2fe58a4e435cc6334213750c4f68fbed10dd8e416a494b43"
+ },
+ {
+  "key": "article:68",
+  "body": {
+   "goal": "Know when the Vice-President's office must be filled.",
+   "explanation": "The election to fill a vacancy at the end of the term must be completed before the term expires (clause 1). A vacancy caused by death, resignation, removal or otherwise must be filled as soon as possible; the person elected holds office for a full five-year term (clause 2). Unlike Article 62, no six-month outer limit is stated.",
+   "who": [
+    "Members of Parliament as the electoral college"
+   ],
+   "conditions": [
+    "\"As soon as possible\"; no fixed outer limit is written.",
+    "A full five-year term for the person elected."
+   ],
+   "example": "Imagine a Vice-President resigns. The election must be held as soon as possible, and the person chosen gets five years.",
+   "connections": [
+    {
+     "ref": "article:62",
+     "why": "The President's equivalent, which has a six-month limit."
+    }
+   ],
+   "recap": "Fill the vice-presidency before the term ends, or as soon as possible after a casual vacancy, for a full term."
+  },
+  "text_sha256": "09af2024c3793bf0dd390779eaa9f3f90dfc1bec4a87947ce1f6dae7a2498d78"
+ },
+ {
+  "key": "article:69",
+  "body": {
+   "goal": "Know the Vice-President's oath or affirmation.",
+   "explanation": "Before entering office, the Vice-President makes and subscribes, before the President or a person the President appoints, an oath or affirmation in the printed form: to bear true faith and allegiance to the Constitution of India as by law established and to faithfully discharge the duty about to be entered upon. The form offers \"swear in the name of God\" or \"solemnly affirm\" (printed one above the other).",
+   "who": [
+    "The Vice-President",
+    "The President or the person the President appoints"
+   ],
+   "conditions": [
+    "Made before entering office.",
+    "Swear or affirm, as the person chooses."
+   ],
+   "example": "Suppose a newly elected Vice-President prefers not to swear in the name of God. They may solemnly affirm instead.",
+   "connections": [
+    {
+     "ref": "article:60",
+     "why": "The President's oath."
+    }
+   ],
+   "recap": "Before taking office the Vice-President swears or affirms allegiance to the Constitution and to discharge the office faithfully."
+  },
+  "text_sha256": "db724d631a82a45b23d490f79219ff2b2d06d6bea0087a8356720cd8aac0140a"
+ },
+ {
+  "key": "article:70",
+  "body": {
+   "goal": "Understand Parliament's power to provide for the President's functions in unforeseen situations.",
+   "explanation": "Parliament may make such provision as it thinks fit for the discharge of the President's functions in any contingency not provided for in this Chapter.",
+   "who": [
+    "Parliament"
+   ],
+   "conditions": [
+    "Only for contingencies not already covered by the Chapter."
+   ],
+   "example": "Imagine the offices of both President and Vice-President fall vacant at once. Parliament may provide by law who discharges the President's functions then.",
+   "connections": [
+    {
+     "ref": "article:65",
+     "why": "The ordinary rule when the President is unavailable."
+    }
+   ],
+   "recap": "Parliament may provide for the President's functions in any contingency the Chapter does not cover."
+  },
+  "text_sha256": "c7fd083712269a0da3565183aa6b2ac4a276c8c6974d3c353e4d962cfc5cf492"
+ },
+ {
+  "key": "article:71",
+  "body": {
+   "goal": "Know who decides disputes about presidential and vice-presidential elections.",
+   "explanation": "All doubts and disputes about the election of a President or Vice-President are inquired into and decided by the Supreme Court, whose decision is final (clause 1). If an election is declared void, acts done in the office up to that decision remain valid (clause 2). Parliament may by law regulate matters connected with these elections (clause 3). An election cannot be questioned because of a vacancy in the electoral college (clause 4).",
+   "who": [
+    "The Supreme Court",
+    "Parliament",
+    "Candidates and electors"
+   ],
+   "conditions": [
+    "The Supreme Court's decision is final.",
+    "Acts done before a voiding decision are not invalidated.",
+    "A vacancy in the electoral college is no ground of challenge."
+   ],
+   "example": "Suppose a losing candidate claims irregularities in the presidential election. The dispute goes to the Supreme Court.",
+   "connections": [
+    {
+     "ref": "article:54",
+     "why": "The electoral college."
+    },
+    {
+     "ref": "article:66",
+     "why": "The Vice-President's election."
+    }
+   ],
+   "recap": "The Supreme Court finally decides election disputes; earlier acts stay valid; vacancies in the electoral college cannot be used to challenge the result."
+  },
+  "text_sha256": "69544683f9e47912c42c8fad3941c9b5fa11c8032e7734225597d6a38fa392f9"
+ },
+ {
+  "key": "article:72",
+  "body": {
+   "goal": "Understand the President's power of pardon and to suspend, remit or commute sentences.",
+   "explanation": "The President may grant pardons, reprieves, respites or remissions of punishment, or suspend, remit or commute the sentence of a person convicted of an offence, in three kinds of cases: sentences by a Court Martial; offences against laws on matters to which the Union's executive power extends; and all death sentences (clause 1). Armed Forces officers' legal powers over Court Martial sentences are unaffected (clause 2), as is a Governor's power under law to suspend, remit or commute a death sentence (clause 3).",
+   "who": [
+    "The President",
+    "Convicted persons",
+    "Armed Forces officers",
+    "Governors"
+   ],
+   "conditions": [
+    "Limited to the three classes of case in clause (1).",
+    "Exercised, like other executive powers, in accordance with the Constitution (Article 74)."
+   ],
+   "example": "Suppose a person is sentenced to death and petitions for mercy. The President has power under clause (1)(c) to commute the sentence.",
+   "connections": [
+    {
+     "ref": "article:161",
+     "why": "The Governor's power to pardon."
+    },
+    {
+     "ref": "article:74",
+     "why": "Advice of the Council of Ministers."
+    }
+   ],
+   "recap": "The President may pardon or reduce sentences in Court Martial cases, Union-law offences and all death sentences."
+  },
+  "text_sha256": "700813a33ac4f93a72960e5507d3ca33d14365772cc046eb62669cc33c3f4111"
+ },
+ {
+  "key": "article:73",
+  "body": {
+   "goal": "Know how far the Union's executive power extends.",
+   "explanation": "Subject to the Constitution, the Union's executive power extends to matters on which Parliament can make laws, and to rights, authority and jurisdiction exercisable by the Government of India under any treaty or agreement (clause 1). But in a State, on matters where the State Legislature can also make laws, it does not extend there unless the Constitution or Parliament's law expressly says so (proviso). Until Parliament provides otherwise, States and their officers may continue exercising such executive power as they had before the Constitution in matters within Parliament's law-making power for that State (clause 2).",
+   "who": [
+    "The Union Government",
+    "State Governments",
+    "Parliament"
+   ],
+   "conditions": [
+    "Concurrent matters: Union executive power extends into a State only if expressly provided.",
+    "Clause (2) is transitional, until Parliament provides otherwise."
+   ],
+   "example": "Imagine a subject on which both Parliament and State Legislatures can legislate. The Union Government's executive power in a State on that subject depends on an express provision in the Constitution or a law of Parliament.",
+   "connections": [
+    {
+     "ref": "article:162",
+     "why": "The extent of a State's executive power."
+    },
+    {
+     "ref": "article:246",
+     "why": "The division of law-making subjects."
+    },
+    {
+     "ref": "schedule:seventh",
+     "why": "The Union, State and Concurrent Lists."
+    }
+   ],
+   "recap": "Union executive power follows Parliament's law-making power and treaties, but not into concurrent State matters unless expressly provided."
+  },
+  "text_sha256": "39acf6ca6cc3a3584cceb4f2b0ff02c01aa7c789090664f079f812b4ca3cb731"
+ },
+ {
+  "key": "article:74",
+  "body": {
+   "goal": "Understand that the President acts on the aid and advice of the Council of Ministers headed by the Prime Minister.",
+   "explanation": "There is a Council of Ministers with the Prime Minister at its head to aid and advise the President, who in exercising functions acts in accordance with that advice. The President may require the Council to reconsider its advice, generally or otherwise, and must then act on the advice given after reconsideration. No court may inquire into whether, or what, advice Ministers gave the President (clause 2).",
+   "who": [
+    "The President",
+    "The Council of Ministers",
+    "The Prime Minister"
+   ],
+   "conditions": [
+    "The President may ask once for reconsideration; then acts on the advice tendered after it.",
+    "Courts cannot inquire into the advice given."
+   ],
+   "example": "Suppose the Council of Ministers advises the President to issue an order and the President has doubts. The President can send it back for reconsideration, but must act on the advice then given.",
+   "connections": [
+    {
+     "ref": "article:75",
+     "why": "Appointment and responsibility of Ministers."
+    },
+    {
+     "ref": "article:78",
+     "why": "The Prime Minister's duty to inform the President."
+    },
+    {
+     "ref": "article:53",
+     "why": "The executive power exercised on this advice."
+    }
+   ],
+   "recap": "The President acts on the Council of Ministers' advice, may ask once for reconsideration, and the advice cannot be examined in court."
+  },
+  "text_sha256": "93f30143a6260008f5f6383a8274e9cc07ae9d8c13dd452e0084683864d9c740"
+ },
+ {
+  "key": "article:75",
+  "body": {
+   "goal": "Learn the rules on appointing Ministers, their number, tenure, responsibility, oath and salaries.",
+   "explanation": "The President appoints the Prime Minister, and the other Ministers on the Prime Minister's advice (clause 1). The Council may not exceed fifteen per cent. of the members of the House of the People (clause 1A). A member disqualified for defection under the Tenth Schedule cannot be appointed a Minister for the period stated (clause 1B). Ministers hold office during the President's pleasure (clause 2). The Council of Ministers is collectively responsible to the House of the People (clause 3). Ministers take oaths of office and secrecy in the Third Schedule form (clause 4). A Minister who is not a member of either House for six consecutive months ceases to be a Minister (clause 5). Salaries are fixed by Parliament's law or, until then, the Second Schedule (clause 6).",
+   "who": [
+    "The President",
+    "The Prime Minister",
+    "Ministers",
+    "The House of the People"
+   ],
+   "conditions": [
+    "Size cap of fifteen per cent. of the House of the People.",
+    "Collective responsibility to the House of the People.",
+    "Six months' limit for a non-member Minister."
+   ],
+   "example": "Imagine a person who is not an MP is appointed a Minister. They must become a member of either House within six consecutive months or cease to be a Minister.",
+   "connections": [
+    {
+     "ref": "article:74",
+     "why": "The Council's role of aid and advice."
+    },
+    {
+     "ref": "schedule:third",
+     "why": "Forms of the oaths of office and secrecy."
+    },
+    {
+     "ref": "schedule:tenth",
+     "why": "Disqualification on ground of defection."
+    }
+   ],
+   "recap": "PM appointed by the President, Ministers on the PM's advice; size capped at fifteen per cent.; collectively responsible to the House of the People; must enter Parliament within six months."
+  },
+  "text_sha256": "0558433c277a59d1e5b75d01a7bd4b2d9b4f6b81af27ad5e822d31f54e9ebe52"
+ },
+ {
+  "key": "article:76",
+  "body": {
+   "goal": "Know who the Attorney-General is and what the office does.",
+   "explanation": "The President appoints as Attorney-General a person qualified to be a Judge of the Supreme Court (clause 1). The Attorney-General advises the Government of India on legal matters referred, performs other legal duties assigned by the President, and discharges functions under the Constitution or law (clause 2), with right of audience in all courts in India (clause 3). The office is held during the President's pleasure, with remuneration the President determines (clause 4).",
+   "who": [
+    "The Attorney-General for India",
+    "The President",
+    "The Government of India"
+   ],
+   "conditions": [
+    "Must be qualified to be a Supreme Court Judge.",
+    "Holds office during the President's pleasure."
+   ],
+   "example": "Suppose the Union Government needs an opinion on whether a draft law is constitutional. It may refer the question to the Attorney-General.",
+   "connections": [
+    {
+     "ref": "article:88",
+     "why": "The Attorney-General's right to speak in Parliament."
+    },
+    {
+     "ref": "article:165",
+     "why": "The Advocate-General for a State."
+    }
+   ],
+   "recap": "The Attorney-General, qualified as a Supreme Court Judge, is the Union's chief legal adviser, with audience in all courts, serving at the President's pleasure."
+  },
+  "text_sha256": "fbeb5e0a3f4323bc5d413cfa3eb88030e62a3374152129ef6481e9d736206973"
+ },
+ {
+  "key": "article:77",
+  "body": {
+   "goal": "Understand how the Government of India's business is conducted in the President's name.",
+   "explanation": "All executive action of the Government of India is expressed to be taken in the President's name (clause 1). Orders and instruments in the President's name are authenticated as rules made by the President specify, and an order so authenticated cannot be challenged on the ground that the President did not make it (clause 2). The President makes rules for the convenient transaction of government business and its allocation among Ministers (clause 3). Clause (4) is printed as omitted.",
+   "who": [
+    "The Government of India",
+    "The President",
+    "Ministers and officers who authenticate orders"
+   ],
+   "conditions": [
+    "Authentication must follow the President's rules for the protection in clause (2)."
+   ],
+   "example": "Imagine a notification issued by a ministry begins \"In exercise of the powers conferred... the President is pleased to\". That is executive action expressed in the President's name.",
+   "connections": [
+    {
+     "ref": "article:53",
+     "why": "The President's executive power."
+    },
+    {
+     "ref": "article:166",
+     "why": "The equivalent for State Governments."
+    }
+   ],
+   "recap": "Union executive action is taken in the President's name, authenticated under the President's rules, which also allocate business among Ministers."
+  },
+  "text_sha256": "dc81a8bedf84a49ecd9d50de52d33d0956d7b622579fc7cdec3aaf69f660d794"
+ },
+ {
+  "key": "article:78",
+  "body": {
+   "goal": "Know the Prime Minister's duties to keep the President informed.",
+   "explanation": "The Prime Minister must communicate to the President all decisions of the Council of Ministers on the administration of the Union and proposals for legislation; furnish information on these that the President calls for; and, if the President requires, submit to the Council any matter a Minister has decided that the Council has not considered.",
+   "who": [
+    "The Prime Minister",
+    "The President",
+    "The Council of Ministers"
+   ],
+   "conditions": [
+    "Clause (c) applies when the President so requires."
+   ],
+   "example": "Suppose a Minister decides an important matter without the Council discussing it. The President can require the Prime Minister to place it before the Council.",
+   "connections": [
+    {
+     "ref": "article:74",
+     "why": "The Council's advisory role."
+    },
+    {
+     "ref": "article:167",
+     "why": "The Chief Minister's equivalent duties."
+    }
+   ],
+   "recap": "The Prime Minister informs the President of Council decisions and legislative proposals, supplies information asked for, and refers individual Ministers' decisions to the Council when required."
+  },
+  "text_sha256": "81518256ba45e5f17cb5d01d619d54f874ae007f752e72208e7889cdab58a5d9"
+ }
+]

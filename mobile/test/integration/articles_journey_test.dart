@@ -26,6 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/progress_fakes.dart';
 import '../support/fake_api_adapter.dart';
 import '../support/part_iii_api.dart';
 import '../support/part_iii_texts.dart';
@@ -170,7 +171,8 @@ void main() {
     expect((kept.items.length, kept.page, kept.hasNext), (30, 2, false));
 
     // Every request, in order: nothing reloaded, nothing asked twice.
-    expect(log, [
+    // The Article's own requests; the progress panel's reads are checked apart.
+    expect(withoutProgressReads(log), [
       'store.read',
       'POST /auth/login no bearer',
       'store.write',
@@ -178,6 +180,7 @@ void main() {
       'GET $articlesPath Bearer a-2',
       'GET ${partIIIPath('31C')} Bearer a-2',
     ]);
+    expect(readProgress(log), isTrue);
     expect(
       [
         for (final r in app.api.requests)

@@ -1,0 +1,649 @@
+[
+ {
+  "key": "article:330",
+  "body": {
+   "goal": "Understand reservation of seats for Scheduled Castes and Scheduled Tribes in the House of the People.",
+   "explanation": "Clause (1) reserves seats in the House of the People for the Scheduled Castes, for the Scheduled Tribes (other than those in the autonomous districts of Assam), and for the Scheduled Tribes in the autonomous districts of Assam. Clause (2) ties the number of reserved seats in each State or Union territory to population: as nearly as may be, the reserved share of that State's seats equals the Scheduled Castes' or Scheduled Tribes' share of its population. Clause (3) gives the Scheduled Tribes of Assam's autonomous districts at least their population share of Assam's seats. The Explanation says \"population\" means the last published census, but until figures for the first census taken after 2026 are published, it means the 2001 census.",
+   "who": [
+    "Scheduled Castes and Scheduled Tribes",
+    "Voters and candidates in reserved constituencies",
+    "Delimitation and election authorities"
+   ],
+   "conditions": [
+    "Seats are reserved in proportion to population, as nearly as may be.",
+    "Until the first census after 2026 is published, the 2001 census figures are used.",
+    "Article 334 sets the period for which these reservations last."
+   ],
+   "example": "Suppose Scheduled Castes are about one-sixth of a State's population. Then about one-sixth of that State's seats in the House of the People would be reserved for them.",
+   "connections": [
+    {
+     "ref": "article:334",
+     "why": "The period after which reservation ceases."
+    },
+    {
+     "ref": "article:330A",
+     "why": "Reservation for women within and beyond these seats."
+    },
+    {
+     "ref": "article:341",
+     "why": "Who are Scheduled Castes."
+    },
+    {
+     "ref": "article:342",
+     "why": "Who are Scheduled Tribes."
+    }
+   ],
+   "recap": "Seats in the House of the People are reserved for Scheduled Castes and Scheduled Tribes in proportion to their population."
+  },
+  "text_sha256": "098e5e523eb425984b5fa84b7d861309ace15c91427eba76dc18a0134ff11add"
+ },
+ {
+  "key": "article:330A",
+  "body": {
+   "goal": "Understand reservation of seats for women in the House of the People.",
+   "explanation": "Article 330A reserves seats for women in the House of the People. As nearly as may be, one-third of the seats reserved for Scheduled Castes and Scheduled Tribes under Article 330(2) are reserved for women of those communities. As nearly as may be, one-third of all seats filled by direct election are reserved for women, and that one-third includes the seats for Scheduled Caste and Scheduled Tribe women. Article 334A says when these provisions take effect and how long they last.",
+   "who": [
+    "Women candidates and voters",
+    "Women of the Scheduled Castes and Scheduled Tribes",
+    "Delimitation and election authorities"
+   ],
+   "conditions": [
+    "The one-third figures apply \"as nearly as may be\".",
+    "The overall one-third includes the seats for Scheduled Caste and Scheduled Tribe women.",
+    "The reservation takes effect and ends as provided in Article 334A."
+   ],
+   "example": "Suppose a State has 30 directly elected seats, 6 of them reserved for Scheduled Castes. About 2 of those 6 would be reserved for Scheduled Caste women, and about 10 of the 30 seats in all would be reserved for women, counting those 2.",
+   "connections": [
+    {
+     "ref": "article:330",
+     "why": "The Scheduled Caste and Scheduled Tribe seats within which women's seats are reserved."
+    },
+    {
+     "ref": "article:334A",
+     "why": "When the reservation takes effect and how long it lasts."
+    },
+    {
+     "ref": "article:332A",
+     "why": "The same rule for State Legislative Assemblies."
+    }
+   ],
+   "recap": "About one-third of directly elected seats in the House of the People, including one-third of the SC/ST reserved seats, are reserved for women."
+  },
+  "text_sha256": "113913430d75319f0bc753e3565c37e8e697de53ba43c0ecefd229f37b3341fa"
+ },
+ {
+  "key": "article:331",
+  "body": {
+   "goal": "Know the provision for nominating Anglo-Indian members to the House of the People.",
+   "explanation": "Article 331 allows the President, despite Article 81, to nominate up to two members of the Anglo-Indian community to the House of the People if the President thinks the community is not adequately represented. Article 334(b) sets a period of seventy years from the commencement of the Constitution after which provisions for this representation by nomination cease to have effect.",
+   "who": [
+    "The President",
+    "The Anglo-Indian community"
+   ],
+   "conditions": [
+    "The President must be of opinion that the community is not adequately represented.",
+    "No more than two members may be nominated.",
+    "Article 334 limits the period for which this provision has effect."
+   ],
+   "example": "Suppose, during the period this provision had effect, no Anglo-Indian had been elected to the House. The President could then have nominated up to two members of the community.",
+   "connections": [
+    {
+     "ref": "article:81",
+     "why": "Composition of the House of the People, which this Article overrode."
+    },
+    {
+     "ref": "article:334",
+     "why": "The seventy-year period for representation by nomination."
+    },
+    {
+     "ref": "article:366",
+     "why": "Defines \"Anglo-Indian\"."
+    }
+   ],
+   "recap": "The President could nominate up to two Anglo-Indians to the House of the People, for the period that Article 334 allows."
+  },
+  "text_sha256": "01c11ec0aa6130375b7e5ecd506eb087bea63dd1c746bca5bd3a5dca6b226f83"
+ },
+ {
+  "key": "article:332",
+  "body": {
+   "goal": "Understand reservation of seats for Scheduled Castes and Scheduled Tribes in State Legislative Assemblies.",
+   "explanation": "Article 332 reserves seats in every State Legislative Assembly for the Scheduled Castes and Scheduled Tribes (except the Scheduled Tribes of Assam's autonomous districts), and separately for the autonomous districts of Assam. The number reserved follows the communities' share of the State's population, as nearly as may be. Clauses (3A) and (3B) set special rules for Arunachal Pradesh, Meghalaya, Mizoram, Nagaland and Tripura until seats are readjusted on the first census after 2026. For Assam, an autonomous district's seats must be at least its population share; its constituencies must lie within the district; and only members of the district's Scheduled Tribes may be elected from them. The proviso keeps the existing representation in constituencies of the Bodoland Territorial Areas District.",
+   "who": [
+    "Scheduled Castes and Scheduled Tribes",
+    "Autonomous districts of Assam",
+    "The States named in clauses (3A) and (3B)"
+   ],
+   "conditions": [
+    "Reservation follows population, as nearly as may be.",
+    "Special rules for the named north-eastern States apply until the readjustment after the first census after 2026.",
+    "In Assam's autonomous district constituencies, only members of the district's Scheduled Tribes are eligible.",
+    "Article 334 sets the period for which these reservations last."
+   ],
+   "example": "Suppose Scheduled Tribes make up a quarter of a State's population. About a quarter of the seats in its Legislative Assembly would be reserved for them.",
+   "connections": [
+    {
+     "ref": "article:330",
+     "why": "The same principle for the House of the People."
+    },
+    {
+     "ref": "article:170",
+     "why": "Composition and readjustment of Assemblies."
+    },
+    {
+     "ref": "article:332A",
+     "why": "Reservation for women in Assemblies."
+    },
+    {
+     "ref": "article:334",
+     "why": "The period after which reservation ceases."
+    }
+   ],
+   "recap": "State Assemblies reserve seats for Scheduled Castes and Scheduled Tribes in proportion to population, with special rules for Assam and some north-eastern States."
+  },
+  "text_sha256": "6443c3c0dd2b3936b7f116714f424052ae40498673968d66c15845fdab6b7ad1"
+ },
+ {
+  "key": "article:332A",
+  "body": {
+   "goal": "Understand reservation of seats for women in State Legislative Assemblies.",
+   "explanation": "Article 332A reserves seats for women in the Legislative Assembly of every State. As nearly as may be, one-third of the seats reserved for Scheduled Castes and Scheduled Tribes under Article 332(3) are reserved for women of those communities. As nearly as may be, one-third of all directly elected seats in each Assembly are reserved for women, including those for Scheduled Caste and Scheduled Tribe women. Article 334A governs when this takes effect and how long it lasts.",
+   "who": [
+    "Women candidates and voters",
+    "Women of the Scheduled Castes and Scheduled Tribes",
+    "State Legislative Assemblies"
+   ],
+   "conditions": [
+    "The one-third figures apply \"as nearly as may be\".",
+    "The overall one-third includes the seats for Scheduled Caste and Scheduled Tribe women.",
+    "The reservation takes effect and ends as provided in Article 334A."
+   ],
+   "example": "Suppose an Assembly has 90 directly elected seats. About 30 of them would be reserved for women, including about one-third of the Scheduled Caste and Scheduled Tribe seats.",
+   "connections": [
+    {
+     "ref": "article:332",
+     "why": "The Scheduled Caste and Scheduled Tribe seats in Assemblies."
+    },
+    {
+     "ref": "article:334A",
+     "why": "When the reservation takes effect and how long it lasts."
+    },
+    {
+     "ref": "article:330A",
+     "why": "The same rule for the House of the People."
+    }
+   ],
+   "recap": "About one-third of directly elected seats in every State Assembly are reserved for women, including one-third of the SC/ST reserved seats."
+  },
+  "text_sha256": "ae9edd9b560d29b1ae43413722276ba39958607895cd02df3c0b9d073877524a"
+ },
+ {
+  "key": "article:333",
+  "body": {
+   "goal": "Know the provision for nominating an Anglo-Indian member to a State Legislative Assembly.",
+   "explanation": "Article 333 allows the Governor of a State, despite Article 170, to nominate one member of the Anglo-Indian community to the State's Legislative Assembly if the Governor thinks the community needs representation there and is not adequately represented. Article 334(b) sets a period of seventy years from the commencement of the Constitution after which provisions for this representation by nomination cease to have effect.",
+   "who": [
+    "The Governor of a State",
+    "The Anglo-Indian community"
+   ],
+   "conditions": [
+    "The Governor must be of opinion that the community needs representation and is not adequately represented.",
+    "Only one member may be nominated.",
+    "Article 334 limits the period for which this provision has effect."
+   ],
+   "example": "Suppose, during the period this provision had effect, a State had an Anglo-Indian community but no Anglo-Indian member in its Assembly. The Governor could have nominated one member of that community.",
+   "connections": [
+    {
+     "ref": "article:170",
+     "why": "Composition of Legislative Assemblies, which this Article overrode."
+    },
+    {
+     "ref": "article:334",
+     "why": "The seventy-year period for representation by nomination."
+    },
+    {
+     "ref": "article:331",
+     "why": "The equivalent provision for the House of the People."
+    }
+   ],
+   "recap": "A Governor could nominate one Anglo-Indian to the State Assembly, for the period that Article 334 allows."
+  },
+  "text_sha256": "4a08cbdab3be07aefe03894431f97e39e52b4cab822417fe6157f860448adf80"
+ },
+ {
+  "key": "article:334",
+  "body": {
+   "goal": "Know how long reservation of seats and Anglo-Indian nomination last.",
+   "explanation": "Article 334 puts time limits on two sets of provisions. Under clause (a), reservation of seats for Scheduled Castes and Scheduled Tribes in the House of the People and State Assemblies ceases to have effect eighty years from the commencement of the Constitution. Under clause (b), representation of the Anglo-Indian community by nomination ceases seventy years from the commencement. Article 394 fixes the commencement as 26 January 1950. The proviso protects members already sitting: their representation continues until the existing House or Assembly is dissolved.",
+   "who": [
+    "Scheduled Castes and Scheduled Tribes",
+    "The Anglo-Indian community",
+    "Members of the House of the People and State Assemblies"
+   ],
+   "conditions": [
+    "The period for clause (a) is eighty years from the commencement.",
+    "The period for clause (b) is seventy years from the commencement.",
+    "Sitting members are unaffected until the House or Assembly is dissolved."
+   ],
+   "example": "Suppose a nominated member was sitting in an Assembly when the seventy-year period ended. The proviso let that member continue until that Assembly was dissolved.",
+   "connections": [
+    {
+     "ref": "article:330",
+     "why": "Reservation in the House of the People."
+    },
+    {
+     "ref": "article:332",
+     "why": "Reservation in State Assemblies."
+    },
+    {
+     "ref": "article:331",
+     "why": "Anglo-Indian nomination to the House of the People."
+    },
+    {
+     "ref": "article:394",
+     "why": "Fixes the commencement of the Constitution."
+    }
+   ],
+   "recap": "SC/ST seat reservation lasts eighty years and Anglo-Indian nomination seventy years from the commencement, with sitting members protected until dissolution."
+  },
+  "text_sha256": "50dbda6f2b12e4238440f96457d3e388c201290172e04665c87dac42645e5d33"
+ },
+ {
+  "key": "article:334A",
+  "body": {
+   "goal": "Understand when reservation of seats for women takes effect and how long it lasts.",
+   "explanation": "Clause (1) says that the reservation of seats for women in the House of the People, State Assemblies and the Delhi Legislative Assembly comes into effect after a delimitation exercise is carried out for this purpose. That exercise follows the publication of figures for the first census taken after the Constitution (One Hundred and Sixth Amendment) Act, 2023 commenced. The reservation then ceases fifteen years from that commencement. Clause (2) lets the reserved seats continue until a date Parliament fixes by law, subject to Articles 239AA, 330A and 332A. Clause (3) says that seats reserved for women rotate after each later delimitation, as Parliament provides by law. Clause (4) protects existing representation until the House or Assembly then in existence is dissolved.",
+   "who": [
+    "Women candidates and voters",
+    "Parliament",
+    "Delimitation authorities",
+    "The House of the People, State Assemblies and the Delhi Assembly"
+   ],
+   "conditions": [
+    "The reservation needs a delimitation after the first census following the 2023 Amendment.",
+    "It ceases fifteen years after commencement, but Parliament may by law fix a later end date.",
+    "Rotation of reserved seats follows later delimitations as Parliament decides.",
+    "Sitting Houses are not affected until dissolved."
+   ],
+   "example": "Suppose the census figures are published and delimitation is completed. The next general election after that would be the first held with seats reserved for women.",
+   "connections": [
+    {
+     "ref": "article:330A",
+     "why": "Women's reservation in the House of the People."
+    },
+    {
+     "ref": "article:332A",
+     "why": "Women's reservation in State Assemblies."
+    },
+    {
+     "ref": "article:239AA",
+     "why": "Provisions for the Delhi Legislative Assembly."
+    }
+   ],
+   "recap": "Women's reservation starts after a census-based delimitation, lasts fifteen years unless Parliament extends it, and rotates after each delimitation."
+  },
+  "text_sha256": "5abd3f10ed646cf6d7d1d90d2d415da4e36b99267e2cb66a596198946bd5d8c9"
+ },
+ {
+  "key": "article:335",
+  "body": {
+   "goal": "Understand how the claims of Scheduled Castes and Scheduled Tribes are considered in public appointments.",
+   "explanation": "Article 335 requires that the claims of members of the Scheduled Castes and Scheduled Tribes be taken into consideration in appointments to Union and State services and posts, consistently with maintaining efficiency of administration. The proviso says this does not prevent provisions in their favour for relaxing qualifying marks, lowering standards of evaluation, or reservation in matters of promotion.",
+   "who": [
+    "Members of the Scheduled Castes and Scheduled Tribes",
+    "Union and State governments as employers"
+   ],
+   "conditions": [
+    "Their claims must be considered consistently with the efficiency of administration.",
+    "Relaxed marks, lowered evaluation standards and reservation in promotion are permitted by the proviso."
+   ],
+   "example": "Suppose a State fixes a lower qualifying mark for Scheduled Tribe candidates in a recruitment examination. The proviso to Article 335 allows such a relaxation.",
+   "connections": [
+    {
+     "ref": "article:16",
+     "why": "Equality of opportunity and reservation in public employment."
+    },
+    {
+     "ref": "article:320",
+     "why": "Public Service Commissions need not be consulted on giving effect to this Article."
+    }
+   ],
+   "recap": "SC/ST claims are considered in public appointments, consistently with efficiency, and relaxations or promotion reservations are allowed."
+  },
+  "text_sha256": "a50a2ea385b27cda4af026fa65450bce647658757634b4394ec521ce5c26e3c4"
+ },
+ {
+  "key": "article:336",
+  "body": {
+   "goal": "Know the temporary provision for Anglo-Indian appointments in certain services.",
+   "explanation": "Article 336 was a transitional provision. For the first two years after the Constitution began, Anglo-Indians were to be appointed to posts in the railway, customs, postal and telegraph services on the same basis as just before 15 August 1947. In each later two-year period, the number of posts reserved for them was to fall by about ten per cent. All such reservations ended ten years after the commencement. Clause (2) made clear that Anglo-Indians could still be appointed on merit to other or additional posts.",
+   "who": [
+    "The Anglo-Indian community",
+    "Railway, customs, postal and telegraph services of the Union"
+   ],
+   "conditions": [
+    "Reserved posts were to fall by about ten per cent every two years.",
+    "All reservations ended ten years after the commencement.",
+    "Appointment on merit to other posts was never barred."
+   ],
+   "example": "Suppose 100 posts were reserved in the first two-year period. In the next period, about 90 would have been reserved, and none after ten years.",
+   "connections": [
+    {
+     "ref": "article:366",
+     "why": "Defines \"Anglo-Indian\"."
+    },
+    {
+     "ref": "article:337",
+     "why": "The parallel provision for educational grants."
+    }
+   ],
+   "recap": "Anglo-Indian reservation in certain Union services reduced every two years and ended ten years after the commencement."
+  },
+  "text_sha256": "101abb5c29f7afed7625b24cf5517d9ff0149122682151e7ae087eab969203b9"
+ },
+ {
+  "key": "article:337",
+  "body": {
+   "goal": "Know the temporary provision for educational grants to the Anglo-Indian community.",
+   "explanation": "Article 337 was a transitional provision. For the first three financial years, the Union and each State were to make the same educational grants for the Anglo-Indian community as in the year ending 31 March 1948. In each later three-year period, the grants could be about ten per cent lower. Ten years after the commencement, such grants ended so far as they were a special concession. Throughout, an institution could receive a grant only if at least forty per cent of its annual admissions were open to members of other communities.",
+   "who": [
+    "The Anglo-Indian community",
+    "Educational institutions",
+    "The Union and the States"
+   ],
+   "conditions": [
+    "Grants could fall by about ten per cent every three years.",
+    "Special-concession grants ended ten years after the commencement.",
+    "A grant required at least forty per cent of annual admissions to be available to other communities."
+   ],
+   "example": "Suppose an Anglo-Indian school admitted only Anglo-Indian students. It could not receive a grant under this Article, because at least forty per cent of admissions had to be open to others.",
+   "connections": [
+    {
+     "ref": "article:336",
+     "why": "The parallel provision for services."
+    },
+    {
+     "ref": "article:30",
+     "why": "The right of minorities to establish and administer educational institutions."
+    }
+   ],
+   "recap": "Educational grants for Anglo-Indians continued for a transitional period, tapered down, and required forty per cent open admissions."
+  },
+  "text_sha256": "47e05050fff0be0ef15ea8cb715f7b77c4666ea5a31205fed26fe82ed2a2b20b"
+ },
+ {
+  "key": "article:338",
+  "body": {
+   "goal": "Understand the National Commission for Scheduled Castes.",
+   "explanation": "Article 338 sets up the National Commission for the Scheduled Castes, with a Chairperson, Vice-Chairperson and three other Members appointed by the President by warrant. The President sets their conditions of service by rule, subject to any law of Parliament. The Commission regulates its own procedure. Its duties are to investigate and monitor the safeguards for Scheduled Castes, inquire into complaints of deprivation of rights, advise on their socio-economic development, report to the President, and recommend measures. The President lays the reports before Parliament with an action-taken memorandum, and parts concerning a State go to its Legislature through the Governor. While investigating or inquiring, the Commission has the powers of a civil court. The Union and every State must consult it on all major policy matters affecting Scheduled Castes. Clause (10) says that references to the Scheduled Castes in this Article include the Anglo-Indian community.",
+   "who": [
+    "The National Commission for the Scheduled Castes",
+    "The President, Parliament, Governors and State Legislatures",
+    "Members of the Scheduled Castes"
+   ],
+   "conditions": [
+    "Reports must be laid with a memorandum explaining action taken and reasons for not accepting recommendations.",
+    "Civil court powers apply while investigating under clause (5)(a) or inquiring under clause (5)(b).",
+    "Governments must consult the Commission on major policy matters affecting Scheduled Castes."
+   ],
+   "example": "Suppose a person complains that a Scheduled Caste community was denied access to a public scheme. The Commission could inquire, summon witnesses with civil court powers, and report its findings.",
+   "connections": [
+    {
+     "ref": "article:338A",
+     "why": "The National Commission for Scheduled Tribes."
+    },
+    {
+     "ref": "article:338B",
+     "why": "The National Commission for Backward Classes."
+    },
+    {
+     "ref": "article:341",
+     "why": "Who are Scheduled Castes."
+    }
+   ],
+   "recap": "The National Commission for Scheduled Castes monitors their safeguards, inquires into complaints with civil court powers, and reports to the President."
+  },
+  "text_sha256": "44da653745f8707a45c0c726cc1d426c283dcb4098e990080c4396243d41b35f"
+ },
+ {
+  "key": "article:338A",
+  "body": {
+   "goal": "Understand the National Commission for Scheduled Tribes.",
+   "explanation": "Article 338A sets up the National Commission for the Scheduled Tribes, with a Chairperson, Vice-Chairperson and three other Members appointed by the President by warrant. The President sets their conditions of service by rule, subject to any law of Parliament. The Commission regulates its own procedure. It investigates and monitors safeguards for Scheduled Tribes, inquires into complaints, advises on their development, reports to the President, and recommends measures. Reports go to Parliament with an action-taken memorandum, and parts concerning a State go to its Legislature through the Governor. The Commission has the powers of a civil court while investigating or inquiring, and governments must consult it on major policy matters affecting Scheduled Tribes.",
+   "who": [
+    "The National Commission for the Scheduled Tribes",
+    "The President, Parliament, Governors and State Legislatures",
+    "Members of the Scheduled Tribes"
+   ],
+   "conditions": [
+    "Reports must be laid with a memorandum explaining action taken and reasons for not accepting recommendations.",
+    "Civil court powers apply while investigating or inquiring under clause (5)(a) or (b).",
+    "Governments must consult the Commission on major policy matters affecting Scheduled Tribes."
+   ],
+   "example": "Suppose a State plans a policy that would change how forest land used by tribal communities is managed. Clause (9) requires the State to consult the Commission first.",
+   "connections": [
+    {
+     "ref": "article:338",
+     "why": "The parallel Commission for Scheduled Castes."
+    },
+    {
+     "ref": "article:342",
+     "why": "Who are Scheduled Tribes."
+    },
+    {
+     "ref": "article:339",
+     "why": "Union control over Scheduled Areas and tribal welfare."
+    }
+   ],
+   "recap": "The National Commission for Scheduled Tribes monitors their safeguards, inquires with civil court powers, and must be consulted on major policies."
+  },
+  "text_sha256": "4507760f608eaf5d5fbd0dd084329cecb05e6a476abd5b2e64ae01f1e349d0c4"
+ },
+ {
+  "key": "article:338B",
+  "body": {
+   "goal": "Understand the National Commission for Backward Classes.",
+   "explanation": "Article 338B sets up the National Commission for Backward Classes for the socially and educationally backward classes. It has a Chairperson, Vice-Chairperson and three other Members appointed by the President by warrant, regulates its own procedure, and has duties like those of the Scheduled Castes and Scheduled Tribes Commissions: monitoring safeguards, inquiring into complaints, advising on development, reporting and recommending. Reports on State matters go to the State Government, which lays them before the Legislature. The Commission has civil court powers while investigating or inquiring, and governments must consult it on major policy matters affecting these classes. The proviso says this consultation duty does not apply to a State's own list made under Article 342A(3).",
+   "who": [
+    "The National Commission for Backward Classes",
+    "Socially and educationally backward classes",
+    "The President, Parliament, State Governments and Legislatures"
+   ],
+   "conditions": [
+    "Reports must be laid with a memorandum explaining action taken and reasons for not accepting recommendations.",
+    "Civil court powers apply while investigating or inquiring.",
+    "Consultation is not required for a State's own list under Article 342A(3)."
+   ],
+   "example": "Suppose a State prepares its own list of backward classes under Article 342A(3). The proviso means it need not consult the Commission on that list.",
+   "connections": [
+    {
+     "ref": "article:342A",
+     "why": "The Central List and State lists of backward classes."
+    },
+    {
+     "ref": "article:340",
+     "why": "Commissions to investigate conditions of backward classes."
+    },
+    {
+     "ref": "article:338",
+     "why": "The parallel Commission for Scheduled Castes."
+    }
+   ],
+   "recap": "The National Commission for Backward Classes monitors safeguards and advises governments, but need not be consulted on State lists under Article 342A(3)."
+  },
+  "text_sha256": "194e016c389ecc4c4729f473325e63e6cccbc3a8e3a44546fefedaf82caa3748"
+ },
+ {
+  "key": "article:339",
+  "body": {
+   "goal": "Understand Union control over Scheduled Areas and the welfare of Scheduled Tribes.",
+   "explanation": "Clause (1) lets the President at any time, and required the President ten years after the commencement, to appoint by order a Commission to report on the administration of Scheduled Areas and the welfare of Scheduled Tribes in the States. The order may define the Commission's composition, powers and procedure. Clause (2) extends the Union's executive power to giving directions to a State about drawing up and carrying out schemes that the direction specifies as essential for the welfare of the Scheduled Tribes in that State.",
+   "who": [
+    "The President",
+    "The Union Government",
+    "States with Scheduled Areas or Scheduled Tribes",
+    "Members of the Scheduled Tribes"
+   ],
+   "conditions": [
+    "A Commission had to be appointed at the end of ten years and may be appointed at any time.",
+    "Directions under clause (2) must concern schemes specified as essential for tribal welfare."
+   ],
+   "example": "Suppose the Union considers a nutrition scheme essential for tribal children in a State. Clause (2) lets it direct the State to draw up and carry out that scheme.",
+   "connections": [
+    {
+     "ref": "article:244",
+     "why": "Administration of Scheduled Areas and tribal areas."
+    },
+    {
+     "ref": "schedule:fifth",
+     "why": "Provisions on Scheduled Areas and Scheduled Tribes."
+    },
+    {
+     "ref": "article:338A",
+     "why": "The National Commission for Scheduled Tribes."
+    }
+   ],
+   "recap": "The President may appoint a Commission on Scheduled Areas and tribal welfare, and the Union may direct States on essential welfare schemes."
+  },
+  "text_sha256": "25b717e665da7273a0a685daafd3f11818b8c681dbc4f60d770f6a8a254b4b71"
+ },
+ {
+  "key": "article:340",
+  "body": {
+   "goal": "Understand the Commission that investigates the conditions of backward classes.",
+   "explanation": "Article 340 lets the President, by order, appoint a Commission of persons the President thinks fit to investigate the conditions of socially and educationally backward classes and the difficulties they face. The Commission recommends steps the Union or States should take, the grants to be made, and the conditions for those grants. It reports its findings and recommendations to the President, who must lay the report, with a memorandum on the action taken, before each House of Parliament.",
+   "who": [
+    "The President",
+    "The Commission appointed",
+    "Socially and educationally backward classes",
+    "Parliament"
+   ],
+   "conditions": [
+    "The appointing order defines the Commission's procedure.",
+    "The report must be laid before Parliament with an action-taken memorandum."
+   ],
+   "example": "Suppose the President wants a nationwide study of the difficulties faced by backward classes. Article 340 allows a Commission to be appointed to investigate and recommend measures.",
+   "connections": [
+    {
+     "ref": "article:338B",
+     "why": "The permanent National Commission for Backward Classes."
+    },
+    {
+     "ref": "article:15",
+     "why": "Special provisions for backward classes."
+    },
+    {
+     "ref": "article:16",
+     "why": "Reservation in public employment for backward classes."
+    }
+   ],
+   "recap": "The President may appoint a Commission to study backward classes and recommend measures, with its report laid before Parliament."
+  },
+  "text_sha256": "0c8197d2694b87d36c13def6e216c80bc26f12802bb9b3073a4ef37f498f4bcc"
+ },
+ {
+  "key": "article:341",
+  "body": {
+   "goal": "Understand how Scheduled Castes are identified.",
+   "explanation": "Clause (1) lets the President, by public notification, specify the castes, races or tribes, or parts of or groups within them, that are deemed Scheduled Castes for the purposes of the Constitution in relation to a State or Union territory. For a State, the President acts after consulting the Governor. Clause (2) allows only Parliament, by law, to include or exclude anyone from the list. Otherwise a notification cannot be varied by a later notification.",
+   "who": [
+    "The President",
+    "Governors",
+    "Parliament",
+    "Communities listed as Scheduled Castes"
+   ],
+   "conditions": [
+    "For a State, the Governor must be consulted.",
+    "The list is specified by public notification.",
+    "After notification, only a law of Parliament can change the list."
+   ],
+   "example": "Suppose a community wants to be added to a State's Scheduled Castes list after the notification is issued. Under clause (2), only Parliament can add it, by law.",
+   "connections": [
+    {
+     "ref": "article:342",
+     "why": "The equivalent provision for Scheduled Tribes."
+    },
+    {
+     "ref": "article:366",
+     "why": "Defines \"Scheduled Castes\" by reference to this Article."
+    },
+    {
+     "ref": "article:330",
+     "why": "Reservation of seats for Scheduled Castes."
+    }
+   ],
+   "recap": "The President notifies the Scheduled Castes for each State or Union territory, and only Parliament can later change the list."
+  },
+  "text_sha256": "4117071e166fce7711be4f4edde729dda7f70c700e81826741a03fa86a1e2cdc"
+ },
+ {
+  "key": "article:342",
+  "body": {
+   "goal": "Understand how Scheduled Tribes are identified.",
+   "explanation": "Clause (1) lets the President, by public notification, specify the tribes or tribal communities, or parts of or groups within them, that are deemed Scheduled Tribes for the purposes of the Constitution in relation to a State or Union territory. For a State, the President acts after consulting the Governor. Clause (2) allows only Parliament, by law, to include or exclude anyone from the list. Otherwise a notification cannot be varied by a later notification.",
+   "who": [
+    "The President",
+    "Governors",
+    "Parliament",
+    "Communities listed as Scheduled Tribes"
+   ],
+   "conditions": [
+    "For a State, the Governor must be consulted.",
+    "The list is specified by public notification.",
+    "After notification, only a law of Parliament can change the list."
+   ],
+   "example": "Suppose a tribal group is left out of a State's notified list. Only Parliament, by law, could include it.",
+   "connections": [
+    {
+     "ref": "article:341",
+     "why": "The equivalent provision for Scheduled Castes."
+    },
+    {
+     "ref": "article:366",
+     "why": "Defines \"Scheduled Tribes\" by reference to this Article."
+    },
+    {
+     "ref": "article:338A",
+     "why": "The National Commission for Scheduled Tribes."
+    }
+   ],
+   "recap": "The President notifies the Scheduled Tribes for each State or Union territory, and only Parliament can later change the list."
+  },
+  "text_sha256": "aa632282b2a2d570b939e577fdee7d75ff443b34fa165080d6bed697504bcbe3"
+ },
+ {
+  "key": "article:342A",
+  "body": {
+   "goal": "Understand the Central List and State lists of socially and educationally backward classes.",
+   "explanation": "Clause (1) lets the President, by public notification, specify the socially and educationally backward classes in the Central List for the purposes of the Central Government in relation to a State or Union territory. For a State, the President acts after consulting the Governor. Clause (2) allows only Parliament, by law, to include or exclude classes in the Central List. The Explanation defines the Central List as the list prepared and maintained by and for the Central Government. Clause (3) lets every State or Union territory, by law, prepare and maintain its own list for its own purposes, and the entries may differ from the Central List.",
+   "who": [
+    "The President and Governors",
+    "Parliament",
+    "States and Union territories",
+    "Socially and educationally backward classes"
+   ],
+   "conditions": [
+    "The Central List serves the purposes of the Central Government.",
+    "Only Parliament can change the Central List after notification.",
+    "Each State or Union territory may keep its own, different list by law."
+   ],
+   "example": "Suppose a community is in a State's own list but not in the Central List. It may benefit from State measures, while Central Government measures follow the Central List.",
+   "connections": [
+    {
+     "ref": "article:338B",
+     "why": "The National Commission for Backward Classes; its proviso refers to clause (3)."
+    },
+    {
+     "ref": "article:340",
+     "why": "Commissions to investigate backward classes."
+    },
+    {
+     "ref": "article:366",
+     "why": "Defines socially and educationally backward classes by reference to this Article."
+    }
+   ],
+   "recap": "The President notifies the Central List of backward classes, Parliament alone can change it, and States may keep their own lists."
+  },
+  "text_sha256": "14b3575c0c3449213fe872dd97d831d159e0b6eee056ae63986e9f3054beac36"
+ }
+]

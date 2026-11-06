@@ -1,0 +1,602 @@
+[
+ {
+  "key": "article:239",
+  "body": {
+   "goal": "Understand how Union territories are administered.",
+   "explanation": "Unless Parliament provides otherwise by law, every Union territory is administered by the President, acting to the extent the President thinks fit through an administrator the President appoints with a designation the President specifies (clause 1). The President may appoint a Governor of a State as administrator of an adjoining Union territory; that Governor then acts independently of the State's Council of Ministers (clause 2).",
+   "who": [
+    "The President",
+    "Administrators of Union territories",
+    "Governors appointed as administrators",
+    "Parliament"
+   ],
+   "conditions": [
+    "Subject to any different provision by Parliament's law.",
+    "A Governor-administrator acts independently of their State's Ministers."
+   ],
+   "example": "Suppose a Governor of a State is also made administrator of a neighbouring Union territory. In running the territory, the Governor does not act on the State Ministers' advice.",
+   "connections": [
+    {
+     "ref": "article:239AA",
+     "why": "Special provisions for Delhi."
+    },
+    {
+     "ref": "article:240",
+     "why": "Regulations for certain Union territories."
+    }
+   ],
+   "recap": "The President administers Union territories through appointed administrators, unless Parliament provides otherwise."
+  },
+  "text_sha256": "482306d692078bcde6d022271bc32b5c5b2e9aa48c6a0beeadeba095380ef72e"
+ },
+ {
+  "key": "article:239A",
+  "body": {
+   "goal": "Know that Parliament may create a legislature or council of ministers for Puducherry.",
+   "explanation": "Parliament may by law create for the Union territory of Puducherry a body, elected or partly nominated and partly elected, to function as a Legislature, or a Council of Ministers, or both, with the constitution, powers and functions the law specifies (clause 1). Such a law is not an amendment of the Constitution for Article 368, even if it amends the Constitution in effect (clause 2). A printed note records its application to the Union territory of Jammu and Kashmir.",
+   "who": [
+    "Parliament",
+    "The Union territory of Puducherry"
+   ],
+   "conditions": [
+    "Created by an ordinary law of Parliament.",
+    "Not an Article 368 amendment."
+   ],
+   "example": "Imagine Parliament passes a law giving Puducherry an elected legislature with defined powers. It does so under Article 239A, by ordinary law.",
+   "connections": [
+    {
+     "ref": "article:239B",
+     "why": "Ordinances for such a Union territory."
+    },
+    {
+     "ref": "article:368",
+     "why": "Not applicable to such laws."
+    }
+   ],
+   "recap": "Parliament may by ordinary law give Puducherry a legislature and/or council of ministers."
+  },
+  "text_sha256": "8a5017f0669c509cfe0019b455236060affc63145519e85fb50a9ab2ac325f8b"
+ },
+ {
+  "key": "article:239AA",
+  "body": {
+   "goal": "Learn the special constitutional arrangements for Delhi.",
+   "explanation": "From the Sixty-ninth Amendment, the Union territory of Delhi is the National Capital Territory of Delhi and its administrator is the Lieutenant Governor. It has a Legislative Assembly directly elected from territorial constituencies, with seats, reservations and functioning regulated by Parliament's law; the printed text also provides for reservation of seats for women. The Assembly may make laws on State List and Concurrent List matters except certain listed subjects (such as public order, police and land), subject to Parliament's laws. There is a Council of Ministers headed by a Chief Minister to aid and advise the Lieutenant Governor, except where the Lieutenant Governor must act in discretion; differences of opinion between the Lieutenant Governor and the Ministers are referred to the President. Read the full printed text for the detailed clauses.",
+   "who": [
+    "The National Capital Territory of Delhi",
+    "The Lieutenant Governor",
+    "The Legislative Assembly of Delhi",
+    "The Chief Minister and Council of Ministers",
+    "Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "Certain subjects are excluded from the Assembly's law-making.",
+    "Parliament's laws prevail in case of conflict.",
+    "Differences go to the President."
+   ],
+   "example": "Suppose the Lieutenant Governor and the Delhi Council of Ministers disagree on a matter. The text provides for the difference to be referred to the President.",
+   "connections": [
+    {
+     "ref": "article:239AB",
+     "why": "Failure of constitutional machinery in Delhi."
+    },
+    {
+     "ref": "article:239",
+     "why": "Administration of Union territories."
+    }
+   ],
+   "recap": "Delhi is the National Capital Territory with an elected Assembly and Council of Ministers, a Lieutenant Governor, and subjects reserved to the Union."
+  },
+  "text_sha256": "f0d8d3ec13a68f061436416445cc0685c7067260d9afb391b84c073946db17e4"
+ },
+ {
+  "key": "article:239AB",
+  "body": {
+   "goal": "Understand what happens if constitutional machinery fails in Delhi.",
+   "explanation": "If the President, on a report from the Lieutenant Governor or otherwise, is satisfied that Delhi's administration cannot be carried on under Article 239AA or laws made under it, or that it is necessary or expedient for proper administration, the President may by order suspend any provision of Article 239AA or of such laws, for the period and conditions specified in law, and make incidental provisions for administering the territory under Articles 239 and 239AA.",
+   "who": [
+    "The President",
+    "The Lieutenant Governor",
+    "The National Capital Territory of Delhi"
+   ],
+   "conditions": [
+    "The President must be satisfied of one of the two grounds."
+   ],
+   "example": "Imagine the Delhi administration cannot function under Article 239AA. The President may suspend its provisions under Article 239AB.",
+   "connections": [
+    {
+     "ref": "article:356",
+     "why": "The equivalent for States."
+    }
+   ],
+   "recap": "If Delhi's constitutional arrangements fail, the President may suspend Article 239AA's provisions."
+  },
+  "text_sha256": "1c1f7c59c3636305fb96d7023c0c179664baac1b4f1b0386ffafe17da8584f9c"
+ },
+ {
+  "key": "article:239B",
+  "body": {
+   "goal": "Know when the administrator of a Union territory with a legislature may make Ordinances.",
+   "explanation": "When the legislature of the Union territory of Puducherry is not in session and its administrator is satisfied that immediate action is needed, the administrator may promulgate Ordinances, but only after instructions from the President, and not while the legislature is dissolved or suspended (clause 1). Such an Ordinance is treated as an Act of that legislature, laid before it, and lapses six weeks after it reassembles unless disapproved earlier (clause 2). It is void so far as it makes a provision the legislature could not validly enact (clause 3).",
+   "who": [
+    "The administrator of Puducherry",
+    "The President",
+    "Puducherry's legislature"
+   ],
+   "conditions": [
+    "President's instructions are required.",
+    "Not during dissolution or suspension of the legislature."
+   ],
+   "example": "Suppose an urgent law is needed for Puducherry during a recess. The administrator may issue an Ordinance only after the President's instructions.",
+   "connections": [
+    {
+     "ref": "article:239A",
+     "why": "Puducherry's legislature."
+    },
+    {
+     "ref": "article:213",
+     "why": "The Governor's equivalent power."
+    }
+   ],
+   "recap": "Puducherry's administrator may issue Ordinances during recess, only on the President's instructions."
+  },
+  "text_sha256": "e04b33cfbe0900019ebba74e885ec36531aa4207c8925990eecf4bcefcff43a7"
+ },
+ {
+  "key": "article:240",
+  "body": {
+   "goal": "Understand the President's power to make regulations for certain Union territories.",
+   "explanation": "The President may make regulations for the peace, progress and good government of the Andaman and Nicobar Islands, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu, and Puducherry (clause 1) — but not for Puducherry while its legislature functions, except during its dissolution or suspension. A regulation may repeal or amend any Act of Parliament or other law applicable to the territory and has the force of an Act of Parliament (clause 2).",
+   "who": [
+    "The President",
+    "The listed Union territories"
+   ],
+   "conditions": [
+    "Puducherry: only when its legislature is not functioning."
+   ],
+   "example": "Imagine Lakshadweep needs a new rule on fishing permits. The President can make it by regulation under Article 240.",
+   "connections": [
+    {
+     "ref": "article:239",
+     "why": "Administration of Union territories."
+    }
+   ],
+   "recap": "The President may legislate by regulation for listed Union territories, with the force of an Act of Parliament."
+  },
+  "text_sha256": "1684c2e46b153aaa50badfa66c135bec80ea5acb10442f0fa157789eebb544f6"
+ },
+ {
+  "key": "article:241",
+  "body": {
+   "goal": "Know how High Courts are provided for Union territories.",
+   "explanation": "Parliament may by law constitute a High Court for a Union territory, or declare a court in it to be a High Court (clause 1). Chapter V of Part VI applies to such High Courts, with modifications Parliament provides (clause 2). High Courts that had jurisdiction over a Union territory before the Seventh Amendment continue it (clause 3), and Parliament keeps its power to extend or exclude a State High Court's jurisdiction (clause 4).",
+   "who": [
+    "Parliament",
+    "High Courts for Union territories"
+   ],
+   "conditions": [
+    "Established by Parliament's law."
+   ],
+   "example": "Suppose a Union territory has grown large enough to need its own High Court. Parliament may constitute one by law.",
+   "connections": [
+    {
+     "ref": "article:230",
+     "why": "Extension of State High Courts' jurisdiction."
+    },
+    {
+     "ref": "article:214",
+     "why": "High Courts for States."
+    }
+   ],
+   "recap": "Parliament may create High Courts for Union territories, governed by the High Court provisions of Part VI."
+  },
+  "text_sha256": "6e29651fa0a863bdab5ee8ac245ad2e1cc804c463d072b7a4b3e85233bfb1644"
+ },
+ {
+  "key": "article:243",
+  "body": {
+   "goal": "Know the key terms used in Part IX on Panchayats.",
+   "explanation": "Article 243 defines terms for Part IX: \"district\"; \"Gram Sabha\" (the persons on the electoral rolls for a village in a village-level Panchayat area); \"intermediate level\" (notified by the Governor); \"Panchayat\" (an institution of self-government for rural areas constituted under Article 243B); \"Panchayat area\"; \"population\" (as at the last census with published figures); and \"village\" (as notified by the Governor).",
+   "who": [
+    "Panchayats",
+    "Gram Sabhas",
+    "Governors, who notify levels and villages"
+   ],
+   "conditions": [
+    "Applies \"unless the context otherwise requires\"."
+   ],
+   "example": "Imagine someone asks who belongs to a Gram Sabha. Article 243(b) answers: the registered voters of the village.",
+   "connections": [
+    {
+     "ref": "article:243A",
+     "why": "The Gram Sabha's role."
+    },
+    {
+     "ref": "article:243B",
+     "why": "Constitution of Panchayats."
+    }
+   ],
+   "recap": "Article 243 defines Gram Sabha, Panchayat, intermediate level, village and other terms for Part IX."
+  },
+  "text_sha256": "9c12b65b45ae10fdfa5d50d17f71ebd2fb74c81b7860892fa2b21403b1abe00a"
+ },
+ {
+  "key": "article:243A",
+  "body": {
+   "goal": "Understand the Gram Sabha's role.",
+   "explanation": "A Gram Sabha may exercise such powers and perform such functions at village level as the State Legislature provides by law.",
+   "who": [
+    "Gram Sabhas",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Its powers come from State law."
+   ],
+   "example": "Suppose a State law lets the Gram Sabha approve the list of beneficiaries for a scheme. That is a function given under Article 243A.",
+   "connections": [
+    {
+     "ref": "article:243",
+     "why": "Definition of Gram Sabha."
+    }
+   ],
+   "recap": "The Gram Sabha's powers and functions are those State law gives it."
+  },
+  "text_sha256": "d119369c40693ead1010993cad3fd754f5ae188104b50736225306ddbc155ca7"
+ },
+ {
+  "key": "article:243B",
+  "body": {
+   "goal": "Know that Panchayats must be constituted at three levels.",
+   "explanation": "Every State must constitute Panchayats at the village, intermediate and district levels (clause 1), but a State with a population not exceeding twenty lakhs need not constitute intermediate-level Panchayats (clause 2).",
+   "who": [
+    "States",
+    "Panchayats"
+   ],
+   "conditions": [
+    "Small States (population up to twenty lakhs) may skip the intermediate level."
+   ],
+   "example": "Imagine a State of fifteen lakh people. It must have village and district Panchayats but may skip the intermediate level.",
+   "connections": [
+    {
+     "ref": "article:40",
+     "why": "The directive to organise village panchayats."
+    },
+    {
+     "ref": "article:243C",
+     "why": "Composition."
+    }
+   ],
+   "recap": "Panchayats exist at village, intermediate and district levels, the middle level optional for small States."
+  },
+  "text_sha256": "ebb0bc370322f4d51e3db94ebb15618aa230fee3c994ce0576d4aa3cd88bc73e"
+ },
+ {
+  "key": "article:243C",
+  "body": {
+   "goal": "Understand how Panchayats are composed.",
+   "explanation": "The State Legislature provides for the composition of Panchayats, keeping the ratio of population to elected seats, so far as practicable, the same throughout the State (clause 1). All seats are filled by direct election from territorial constituencies of roughly equal population (clause 2). The State may provide for representation of chairpersons of lower Panchayats and of MPs and MLAs in higher Panchayats (clause 3), and they may vote (clause 4). Chairpersons are elected as the State provides (clause 5).",
+   "who": [
+    "Panchayat members and chairpersons",
+    "State Legislatures",
+    "MPs and MLAs who may be represented"
+   ],
+   "conditions": [
+    "Direct election to all seats.",
+    "Equal population ratios so far as practicable."
+   ],
+   "example": "Suppose a State law lets village Panchayat chairpersons sit in the intermediate Panchayat. That representation is permitted by clause (3).",
+   "connections": [
+    {
+     "ref": "article:243D",
+     "why": "Reservation of seats."
+    }
+   ],
+   "recap": "Panchayats are directly elected from equal-population constituencies, with composition and chairpersons as State law provides."
+  },
+  "text_sha256": "0b176bc056f92781fafc044222d1e93ef4fc1ad5767679fdbfb4823c73fd73ce"
+ },
+ {
+  "key": "article:243D",
+  "body": {
+   "goal": "Know the reservation of seats and offices in Panchayats.",
+   "explanation": "Seats are reserved for the Scheduled Castes and Scheduled Tribes in every Panchayat in proportion to their population, which may be rotated among constituencies (clause 1). At least one-third of those reserved seats are for women of those communities (clause 2). At least one-third of all directly elected seats, including those, are reserved for women, by rotation (clause 3). Offices of chairpersons are reserved as State law provides, for SCs, STs and women (clause 4). The SC/ST reservation in clause (1) lasts as long as Article 334 provides (clause 5). States may also reserve for backward classes (clause 6).",
+   "who": [
+    "Scheduled Castes",
+    "Scheduled Tribes",
+    "Women",
+    "Backward classes",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Proportional to population for SCs and STs.",
+    "At least one-third for women.",
+    "Rotation among constituencies."
+   ],
+   "example": "Imagine a Panchayat of thirty seats. At least ten of them must be reserved for women, counting those reserved for SC and ST women.",
+   "connections": [
+    {
+     "ref": "article:243T",
+     "why": "The Municipal equivalent."
+    },
+    {
+     "ref": "article:334",
+     "why": "Duration of SC/ST reservation."
+    }
+   ],
+   "recap": "Panchayat seats and chairpersonships are reserved for SCs and STs by population and at least one-third for women."
+  },
+  "text_sha256": "00a207938f5758480970de780155beb8dff4c37ba334d6688000988ea6ef98cc"
+ },
+ {
+  "key": "article:243E",
+  "body": {
+   "goal": "Know how long Panchayats last and when elections must be held.",
+   "explanation": "Every Panchayat continues for five years from its first meeting unless dissolved sooner under law (clause 1). An amendment of law cannot dissolve a functioning Panchayat before its term ends (clause 2). Elections must be completed before the term expires, or within six months of a dissolution; but if less than six months would remain, no election is needed for that remainder (clause 3). A Panchayat formed after dissolution serves only the rest of the original term (clause 4).",
+   "who": [
+    "Panchayats",
+    "State Election Commissions",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Five-year term; elections before expiry or within six months of dissolution."
+   ],
+   "example": "Suppose a village Panchayat is dissolved two years into its term. A new one must be elected within six months and serves only the remaining period.",
+   "connections": [
+    {
+     "ref": "article:243K",
+     "why": "The State Election Commission."
+    }
+   ],
+   "recap": "Panchayats last five years; elections are due before expiry or within six months of dissolution."
+  },
+  "text_sha256": "f5c115abe249904f8ebd61fbe63213bb865dc81e99e129bcf5859ae186938469"
+ },
+ {
+  "key": "article:243F",
+  "body": {
+   "goal": "Know the disqualifications for Panchayat membership.",
+   "explanation": "A person is disqualified from Panchayat membership if disqualified by law for elections to the State Legislature — except that being under twenty-five is no bar once they are twenty-one — or if disqualified by State law (clause 1). Questions of disqualification go to the authority State law provides (clause 2).",
+   "who": [
+    "Panchayat candidates and members",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Minimum age effectively twenty-one."
+   ],
+   "example": "Imagine a twenty-two-year-old wishes to contest a Panchayat election. Being under twenty-five does not disqualify them.",
+   "connections": [
+    {
+     "ref": "article:191",
+     "why": "Disqualifications for State Legislatures."
+    }
+   ],
+   "recap": "Panchayat disqualifications follow State legislative ones (with age twenty-one) plus State law."
+  },
+  "text_sha256": "156bb6245af97271558f70edf3446096a131a65a08cba8063af3617be21abf5d"
+ },
+ {
+  "key": "article:243G",
+  "body": {
+   "goal": "Understand the powers that may be given to Panchayats.",
+   "explanation": "Subject to the Constitution, the State Legislature may by law endow Panchayats with powers and authority needed to function as institutions of self-government, including devolution of powers and responsibilities for preparing plans for economic development and social justice, and implementing schemes entrusted to them, including on matters in the Eleventh Schedule.",
+   "who": [
+    "Panchayats",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Powers come from State law, subject to conditions it specifies."
+   ],
+   "example": "Suppose a State law entrusts Panchayats with running drinking-water schemes. That is a devolution allowed by Article 243G.",
+   "connections": [
+    {
+     "ref": "schedule:eleventh",
+     "why": "Matters that may be devolved."
+    }
+   ],
+   "recap": "States may empower Panchayats as self-government institutions for planning and schemes, including Eleventh Schedule matters."
+  },
+  "text_sha256": "a69f0f46c4b76fed3b3dbc61e100354d195c685ae5adb69f4b86adc3bbe6eb6d"
+ },
+ {
+  "key": "article:243H",
+  "body": {
+   "goal": "Know how Panchayats can be funded.",
+   "explanation": "The State Legislature may by law authorise Panchayats to levy, collect and appropriate taxes, duties, tolls and fees; assign to them State-collected taxes; provide grants-in-aid from the State's Consolidated Fund; and constitute funds for their money.",
+   "who": [
+    "Panchayats",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "All within procedures and limits State law specifies."
+   ],
+   "example": "Imagine a State law allows village Panchayats to collect a fee for market stalls. That is authorised under Article 243H.",
+   "connections": [
+    {
+     "ref": "article:243I",
+     "why": "The State Finance Commission."
+    }
+   ],
+   "recap": "States may give Panchayats taxing powers, assigned revenues, grants and funds by law."
+  },
+  "text_sha256": "6abc3523e1baa91e9a0dcac2ccba3b5b171018bfaf2f39ae2204572ef9981de4"
+ },
+ {
+  "key": "article:243I",
+  "body": {
+   "goal": "Understand the State Finance Commission for Panchayats.",
+   "explanation": "The Governor must, within one year of the Seventy-third Amendment and then every fifth year, constitute a Finance Commission to review Panchayats' finances and recommend principles for sharing State taxes with Panchayats and among levels, taxes Panchayats may levy or receive, grants-in-aid, and measures to improve their finances (clause 1). The State Legislature provides for its composition and selection (clause 2), and the Governor lays its recommendations and the action taken before the Legislature (clause 4).",
+   "who": [
+    "The Governor",
+    "The State Finance Commission",
+    "Panchayats",
+    "The State Legislature"
+   ],
+   "conditions": [
+    "Constituted every fifth year."
+   ],
+   "example": "Suppose a State Finance Commission recommends a larger share of a State tax for Panchayats. The Governor lays it before the Legislature with the action taken.",
+   "connections": [
+    {
+     "ref": "article:243Y",
+     "why": "Also reviews municipal finances."
+    },
+    {
+     "ref": "article:280",
+     "why": "The Finance Commission of India."
+    }
+   ],
+   "recap": "Every five years a State Finance Commission reviews Panchayat finances and recommends revenue sharing and grants."
+  },
+  "text_sha256": "9dc70a2a4780aa6cf97bcad904f771d23a9744d4e9bff20dba89a5ccee4de89a"
+ },
+ {
+  "key": "article:243J",
+  "body": {
+   "goal": "Know how Panchayat accounts are kept and audited.",
+   "explanation": "The State Legislature may by law provide for the maintenance of accounts by Panchayats and the auditing of those accounts.",
+   "who": [
+    "Panchayats",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Provided by State law."
+   ],
+   "example": "Imagine a State law requires annual audits of every Panchayat's accounts. That is made under Article 243J.",
+   "connections": [
+    {
+     "ref": "article:243H",
+     "why": "Panchayat funds."
+    }
+   ],
+   "recap": "State law governs Panchayat accounts and their audit."
+  },
+  "text_sha256": "0e61ae9f0c14e3384cb305bf4902ad80e818ee599d35717ceb2d018c521c5542"
+ },
+ {
+  "key": "article:243K",
+  "body": {
+   "goal": "Understand who conducts Panchayat elections.",
+   "explanation": "Superintendence, direction and control of electoral rolls and all Panchayat elections vest in a State Election Commission headed by a State Election Commissioner appointed by the Governor (clause 1). Subject to State law, the Governor fixes service conditions and tenure by rule, but the Commissioner can be removed only like a High Court Judge and conditions cannot be varied to their disadvantage (clause 2). The Governor provides staff on request (clause 3), and the State Legislature may legislate on Panchayat elections (clause 4).",
+   "who": [
+    "The State Election Commission",
+    "The Governor",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Removal only like a High Court Judge."
+   ],
+   "example": "Suppose a State Government wants to replace a State Election Commissioner it disagrees with. It cannot remove them except as a High Court Judge may be removed.",
+   "connections": [
+    {
+     "ref": "article:243ZA",
+     "why": "Also conducts municipal elections."
+    },
+    {
+     "ref": "article:324",
+     "why": "The Election Commission of India."
+    }
+   ],
+   "recap": "An independent State Election Commission conducts Panchayat elections."
+  },
+  "text_sha256": "8a12b84d2dce8aea8bff6c03d64600197fd1e18e75ba64d51f8ebd8f45c60d17"
+ },
+ {
+  "key": "article:243L",
+  "body": {
+   "goal": "Know how Part IX applies to Union territories.",
+   "explanation": "Part IX applies to Union territories, reading \"Governor\" as the administrator under Article 239 and \"Legislature\" as the territory's Legislative Assembly where it has one; the President may by notification apply it with exceptions and modifications.",
+   "who": [
+    "Union territories",
+    "Administrators",
+    "The President"
+   ],
+   "conditions": [
+    "Subject to modifications the President notifies."
+   ],
+   "example": "Imagine a Union territory without an Assembly. Part IX applies to it with the administrator in the Governor's place.",
+   "connections": [
+    {
+     "ref": "article:239",
+     "why": "Administrators."
+    }
+   ],
+   "recap": "Part IX applies to Union territories, with administrators for Governors, subject to the President's modifications."
+  },
+  "text_sha256": "d9077aec039d19e56b7e0810312cafd6e918ded2c3c69aa2d6ec936cc5d80b0c"
+ },
+ {
+  "key": "article:243M",
+  "body": {
+   "goal": "Know which areas Part IX does not apply to.",
+   "explanation": "Part IX does not apply to Scheduled Areas and tribal areas under Article 244 (clause 1); to Nagaland, Meghalaya and Mizoram, or to hill areas of Manipur with District Councils (clause 2); and its district-level provisions do not apply to the hill areas of Darjeeling with the Darjeeling Gorkha Hill Council (clause 3). Further clauses deal with SC reservation in Arunachal Pradesh and allow States and Parliament to extend the Part to some excluded areas.",
+   "who": [
+    "Scheduled and tribal areas",
+    "The listed States and hill areas"
+   ],
+   "conditions": [
+    "Extension to excluded areas is possible as the Article provides."
+   ],
+   "example": "Suppose a district in a Sixth Schedule area. Part IX's Panchayat provisions do not apply there.",
+   "connections": [
+    {
+     "ref": "article:244",
+     "why": "Scheduled and tribal areas."
+    },
+    {
+     "ref": "schedule:sixth",
+     "why": "Tribal area administration."
+    }
+   ],
+   "recap": "Part IX excludes Scheduled and tribal areas, Nagaland, Meghalaya, Mizoram and certain hill areas."
+  },
+  "text_sha256": "232dc42e37b54f300f9aab64cd09b992e448ca22ea3c5d22b96f1a179b9ac370"
+ },
+ {
+  "key": "article:243N",
+  "body": {
+   "goal": "Understand the transition for earlier Panchayat laws.",
+   "explanation": "Pre-1992 Panchayat laws inconsistent with Part IX continued until amended or repealed, or for one year from the Seventy-third Amendment, whichever was earlier. Existing Panchayats continued until their terms ended unless dissolved by the State Legislature's resolution.",
+   "who": [
+    "State Legislatures",
+    "Panchayats existing in 1992"
+   ],
+   "conditions": [
+    "A one-year outer limit for inconsistent laws."
+   ],
+   "example": "Imagine a State's old Panchayat law conflicted with Part IX. It could continue only up to a year after the amendment came into force.",
+   "connections": [
+    {
+     "ref": "article:243ZF",
+     "why": "The Municipal equivalent."
+    }
+   ],
+   "recap": "Old inconsistent Panchayat laws lapsed within a year; existing Panchayats ran their terms."
+  },
+  "text_sha256": "3e76e78f6b80592b4157936e34657fc249e7572c02c0ecf92df03c592dfa131a"
+ },
+ {
+  "key": "article:243O",
+  "body": {
+   "goal": "Know the limits on court interference in Panchayat elections.",
+   "explanation": "Despite anything in the Constitution, laws on delimitation of constituencies or allotment of seats under Article 243K cannot be questioned in court, and a Panchayat election can be questioned only by an election petition before the authority and in the manner State law provides.",
+   "who": [
+    "Courts",
+    "Candidates and voters",
+    "State Legislatures"
+   ],
+   "conditions": [
+    "Elections are challenged only by election petition."
+   ],
+   "example": "Suppose a candidate wants to challenge a Panchayat election result. They must file an election petition as State law provides.",
+   "connections": [
+    {
+     "ref": "article:329",
+     "why": "The equivalent for parliamentary and State elections."
+    }
+   ],
+   "recap": "Delimitation laws are beyond court challenge; Panchayat elections are challenged only by election petition."
+  },
+  "text_sha256": "695f49f608d9c75669f977dde5225fd8c38b798095c8d64acebacccaf1458dc1"
+ }
+]

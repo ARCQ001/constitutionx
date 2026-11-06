@@ -46,11 +46,44 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<SessionTokens> cancelDeletion(
+    Credentials credentials, {
+    CancelToken? cancelToken,
+  }) async {
+    final Object? pair;
+    try {
+      pair = await _remote.cancelDeletion(
+        LoginRequest.from(credentials),
+        cancelToken: cancelToken,
+      );
+    } on DioException catch (error) {
+      throw appErrorFor(error) ?? const SignInCancelled();
+    }
+    try {
+      return SessionTokens.fromTokenPair(pair, receivedAt: _clock());
+    } on FormatException {
+      throw const AppError(AppErrorCode.internal);
+    }
+  }
+
+  @override
   Future<void> signOut(SessionTokens tokens) async {
     try {
       await _remote.logout(LogoutRequest(refreshToken: tokens.refreshToken));
     } on DioException catch (error) {
       // Logout is never cancelled, so the mapping always gives an error.
+      throw appErrorFor(error) ?? const AppError(AppErrorCode.internal);
+    }
+  }
+
+  @override
+  Future<void> discard(SessionTokens tokens) async {
+    try {
+      await _remote.logout(
+        LogoutRequest(refreshToken: tokens.refreshToken),
+        bearer: tokens.accessToken,
+      );
+    } on DioException catch (error) {
       throw appErrorFor(error) ?? const AppError(AppErrorCode.internal);
     }
   }

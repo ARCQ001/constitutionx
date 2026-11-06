@@ -56,6 +56,16 @@ dependencies:
   # Session tokens only, nothing else (REQ-FE-005; ADR 0011, K6).
   flutter_secure_storage: 11.2.0
 
+  # Local database: the offline content cache and pending event queue
+  # (section 8.1, section 31). drift_flutter opens SQLite on each platform;
+  # the SQLite library itself is bundled by package:sqlite3's build hooks.
+  drift: 2.34.4
+  drift_flutter: 0.3.1
+
+  # HLS video playback (section 8.1 "HLS-capable player package, pinned"; ExoPlayer on
+  # Android). Flutter team package; 2.11.1 (2026-03-10) is the newest that supports our Flutter SDK.
+  video_player: 2.11.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -67,6 +77,7 @@ dev_dependencies:
     sdk: flutter
 
   build_runner: 2.15.1
+  drift_dev: 2.34.0
   freezed: 3.2.5
   json_serializable: 6.14.1
 
@@ -87,6 +98,33 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/branding/emblem.png
+
+  # The Samvidhan type pair (SIL Open Font License, texts beside the files):
+  # Playfair Display for headings, Plus Jakarta Sans for everything else.
+  # Static weights cut from the variable fonts so each weight renders exactly.
+  fonts:
+    - family: Playfair Display
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlayfairDisplay-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/PlayfairDisplay-Bold.ttf
+          weight: 700
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:

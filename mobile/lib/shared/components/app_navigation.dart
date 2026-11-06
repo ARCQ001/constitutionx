@@ -7,6 +7,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 
@@ -43,24 +44,47 @@ class AppNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return NavigationBar(
-      selectedIndex: selectedIndex,
-      onDestinationSelected: onDestinationSelected,
-      backgroundColor: colors.surface,
-      indicatorColor: colors.primaryContainer,
-      // REQ-A11Y-004: labels always visible, never icon-only.
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-      destinations: [
-        for (final destination in destinations)
-          NavigationDestination(
-            icon: Icon(destination.icon, color: colors.onSurfaceVariant),
-            selectedIcon: Icon(
-              destination.selectedIcon,
-              color: colors.onPrimaryContainer,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: colors.hairline)),
+      ),
+      child: NavigationBar(
+        selectedIndex: selectedIndex,
+        onDestinationSelected: onDestinationSelected,
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: AppElevation.none,
+        // A thin saffron underline beneath the selected icon instead of a
+        // filled pill. It is a secondary cue: the filled icon, the bolder label and
+        // the semantic selected flag carry the state (REQ-A11Y-006).
+        indicatorColor: Colors.transparent,
+        indicatorShape: UnderlineInputBorder(
+          borderSide: BorderSide(color: colors.secondary, width: 2),
+        ),
+        // REQ-A11Y-004: labels always visible, never icon-only.
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppTypography.labelMedium.copyWith(
+                  color: colors.secondary,
+                  fontWeight: FontWeight.w700,
+                )
+              : AppTypography.labelMedium.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+        ),
+        destinations: [
+          for (final destination in destinations)
+            NavigationDestination(
+              icon: Icon(destination.icon, color: colors.onSurfaceVariant),
+              selectedIcon: Icon(
+                destination.selectedIcon,
+                color: colors.secondary,
+              ),
+              label: destination.label,
             ),
-            label: destination.label,
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -82,7 +106,9 @@ class AppTabBar extends StatelessWidget implements PreferredSizeWidget {
       controller: controller,
       labelColor: colors.primary,
       unselectedLabelColor: colors.onSurfaceVariant,
-      indicatorColor: colors.primary,
+      indicatorColor: colors.secondary,
+      indicatorWeight: 2,
+      dividerColor: colors.outline.withValues(alpha: AppOpacity.divider),
       labelStyle: AppTypography.labelLarge,
       unselectedLabelStyle: AppTypography.labelLarge,
       tabs: [for (final tab in tabs) Tab(text: tab)],

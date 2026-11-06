@@ -11,7 +11,8 @@
 /// The four states: Initial renders nothing and starts the load after the
 /// first frame, as the list does; Loading is a skeleton in the final layout;
 /// a retryable failure offers "Try again"; one that cannot be retried — an
-/// Article the server does not serve — offers "Back to Articles" (ADR 0007).
+/// Article the server does not serve — offers the way back to the screen
+/// beneath it, "Back to Articles" unless the route names another (ADR 0007).
 library;
 
 import 'package:flutter/material.dart';
@@ -25,15 +26,25 @@ import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_section_header.dart';
 import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/models/view_state.dart';
+import '../../constitution/presentation/ai_summary_section.dart';
+import '../../progress/domain/progress.dart';
+import '../../progress/presentation/progress_panel.dart';
 import '../application/article_detail_controller.dart';
 import '../domain/article_detail.dart';
 import 'official_text_view.dart';
 
 class ArticleDetailScreen extends ConsumerStatefulWidget {
-  const ArticleDetailScreen({required this.articleId, super.key});
+  const ArticleDetailScreen({
+    required this.articleId,
+    this.backLabel = 'Back to Articles',
+    super.key,
+  });
 
   /// From the route. Never rendered (REQ-UIX-002).
   final String articleId;
+
+  /// The way back when the Article cannot be shown: the screen beneath it.
+  final String backLabel;
 
   @override
   ConsumerState<ArticleDetailScreen> createState() =>
@@ -53,10 +64,10 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
       .read(articleDetailControllerProvider(widget.articleId).notifier)
       .load();
 
-  /// Back to the list, with its state and scroll position as the reader left
-  /// them. The route is a child of Articles, so the list is always beneath
-  /// it, even after a deep link.
-  void _backToArticles() => context.pop();
+  /// Back to the screen beneath, with its state and scroll position as the
+  /// reader left them. Each route to this screen is a child of the screen it
+  /// was opened from, so that screen is beneath it, even after a deep link.
+  void _back() => context.pop();
 
   @override
   Widget build(BuildContext context) {
@@ -81,8 +92,8 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
             AppErrorState(message: message, onRetry: _load),
           ViewError<ArticleDetail>(:final message) => AppErrorState(
             message: message,
-            onRetry: _backToArticles,
-            retryLabel: 'Back to Articles',
+            onRetry: _back,
+            retryLabel: widget.backLabel,
             retryIcon: Icons.arrow_back,
           ),
         },
@@ -138,6 +149,16 @@ class _ArticleDetailBody extends StatelessWidget {
                 color: colors.onSurfaceVariant,
               ),
             ),
+          const SizedBox(height: AppSpacing.lg),
+          // Only after a tap; the official text above is untouched.
+          if (officialText != null) ...[
+            AiSummarySection(articleId: article.id),
+            const SizedBox(height: AppSpacing.lg),
+          ],
+          ProgressPanel(
+            item: ContentKey(ProgressContent.article, article.id),
+            noun: 'Article',
+          ),
           const SizedBox(height: AppSpacing.lg),
           _Provenance(source: article.source),
         ],

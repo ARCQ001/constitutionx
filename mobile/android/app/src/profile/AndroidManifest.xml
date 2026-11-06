@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Local demo backend over plain HTTP, to 127.0.0.1 and 10.0.2.2 only
+         (res/xml/network_security_config.xml). Release has no such exception. -->
+    <application android:networkSecurityConfig="@xml/network_security_config" />
 </manifest>

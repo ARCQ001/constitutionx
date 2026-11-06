@@ -9,14 +9,27 @@
 /// A response is judged by its error envelope's `code`; one without a readable
 /// envelope (a proxy's page, an empty body) by its status. Codes this client
 /// has no entry for become [AppErrorCode.internal]. A connection that never
-/// reached the server is [AppErrorCode.offline]; a server too slow to answer is
+/// reached the server, or broke before any answer arrived (a socket error, or
+/// an idle keep-alive connection the server had already closed), is
+/// [AppErrorCode.offline]; a server too slow to answer is
 /// [AppErrorCode.upstreamUnavailable]. A request its caller cancelled is not an
 /// error the user should see, so it maps to nothing.
 library;
 
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../errors/app_error.dart';
+
+/// Whether [error] is a connection that broke before any answer arrived, so no
+/// server ever judged the request: refused, reset, or closed mid-request.
+bool isBrokenConnection(DioException error) => switch (error.type) {
+  DioExceptionType.connectionError => true,
+  DioExceptionType.unknown =>
+    error.error is SocketException || error.error is HttpException,
+  _ => false,
+};
 
 /// The [AppError] [error] stands for, or null when the caller cancelled it.
 AppError? appErrorFor(DioException error) {
@@ -29,6 +42,9 @@ AppError? appErrorFor(DioException error) {
     DioExceptionType.sendTimeout || DioExceptionType.receiveTimeout =>
       const AppError(AppErrorCode.upstreamUnavailable),
     DioExceptionType.badResponse => AppError(_forResponse(error.response)),
+    DioExceptionType.unknown when isBrokenConnection(error) => const AppError(
+      AppErrorCode.offline,
+    ),
     DioExceptionType.badCertificate ||
     DioExceptionType.transformTimeout ||
     DioExceptionType.unknown => const AppError(AppErrorCode.internal),
@@ -52,6 +68,13 @@ AppErrorCode _forCode(String code) => switch (code) {
   'AUTH_INVALID_CREDENTIALS' => AppErrorCode.invalidCredentials,
   'FORBIDDEN_ACCOUNT_DISABLED' => AppErrorCode.accountDisabled,
   'FORBIDDEN_ACCOUNT_DELETION_PENDING' => AppErrorCode.accountDeletionPending,
+  'CONFLICT_EMAIL_ALREADY_REGISTERED' => AppErrorCode.emailAlreadyRegistered,
+  'CONFLICT_INVALID_TRANSITION' => AppErrorCode.invalidTransition,
+  'CONFLICT_IDEMPOTENCY_KEY_REUSED' => AppErrorCode.idempotencyKeyReused,
+  'CONFLICT_QUIZ_CHANGED' => AppErrorCode.quizChanged,
+  'AI_INSUFFICIENT_EVIDENCE' => AppErrorCode.aiInsufficientEvidence,
+  'AI_CITATION_VALIDATION_FAILED' => AppErrorCode.aiCitationValidationFailed,
+  'AI_UPSTREAM_TIMEOUT' => AppErrorCode.aiUpstreamTimeout,
   'VALIDATION_FAILED' => AppErrorCode.validationFailed,
   'RATE_LIMITED' => AppErrorCode.rateLimited,
   'UPSTREAM_UNAVAILABLE' => AppErrorCode.upstreamUnavailable,

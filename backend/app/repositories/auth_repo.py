@@ -40,7 +40,7 @@ import uuid
 from collections.abc import Mapping
 from datetime import datetime
 
-from sqlalchemy import Integer, exists, literal, select, update
+from sqlalchemy import Integer, Select, exists, func, literal, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
@@ -59,6 +59,15 @@ REVOCATION_DEPTH_LIMIT = 50_000
 PROFILE_FIELDS = frozenset({"display_name", "timezone_offset_minutes"})
 
 
+def user_by_email(email: str, *, key_share: bool = False) -> Select[tuple[User]]:
+    """The statement reading the account using ``email``; with ``key_share``,
+    ``FOR KEY SHARE``. SQLAlchemy renders ``with_for_update(key_share=True)`` alone
+    as ``FOR NO KEY UPDATE``, which a deletion request's update would wait on;
+    ``read=True`` is what makes it the share lock."""
+    statement = select(User).where(User.email == email)
+    return statement.with_for_update(read=True, key_share=True) if key_share else statement
+
+
 class AuthRepository:
     """User and refresh-token queries, inside the caller's session and transaction."""
 
@@ -70,9 +79,17 @@ class AuthRepository:
         taken = await self._session.scalar(select(exists().where(User.email == email)))
         return bool(taken)
 
-    async def find_user_by_email(self, email: str) -> User | None:
-        """The account using ``email`` in any casing, or None."""
-        result = await self._session.execute(select(User).where(User.email == email))
+    async def find_user_by_email(self, email: str, *, key_share: bool = False) -> User | None:
+        """The account using ``email`` in any casing, or None.
+
+        With ``key_share`` the row is also locked ``FOR KEY SHARE`` until the
+        caller's transaction ends: a sign-in holds it from reading the account
+        to committing its session. That lock conflicts only with ``FOR UPDATE``
+        — taken by a restoration — so a restoration waits for every sign-in
+        already under way, while sign-ins, profile writes and deletion requests
+        (``FOR NO KEY UPDATE``) do not wait on each other.
+        """
+        result = await self._session.execute(user_by_email(email, key_share=key_share))
         return result.scalar_one_or_none()
 
     async def insert_user_unless_email_taken(
@@ -226,6 +243,47 @@ class AuthRepository:
                 deletion_requested_at=at,
                 purge_after=purge_after,
             )
+            .returning(User)
+            .execution_options(populate_existing=True)
+        )
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def latest_session_issue(self, user_id: uuid.UUID) -> datetime | None:
+        """When the account's most recent refresh token was issued, revoked or
+        not; None if it has none. Every access token is issued with a refresh
+        token, no later than it, so no access token of the account committed
+        so far was issued after this."""
+        return await self._session.scalar(
+            select(func.max(RefreshToken.issued_at)).where(RefreshToken.user_id == user_id)
+        )
+
+    async def lock_user(self, user_id: uuid.UUID) -> User | None:
+        """The account, read again and locked ``FOR UPDATE`` until the caller's
+        transaction ends; None if it is gone. A purge or another restoration
+        holding the lock is waited for, and what it left is what is returned."""
+        statement = (
+            select(User)
+            .where(User.id == user_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def cancel_deletion(self, user_id: uuid.UUID, now: datetime) -> User | None:
+        """Restore an account whose deletion is pending and whose ``purge_after``
+        is still after ``now`` (§47.1): status ``active``, both deletion times
+        cleared. Returns None, writing nothing, for any other account — already
+        active, disabled, past its deadline, or gone. The row stays locked until
+        the caller's transaction ends, so a purge that locks it first is waited
+        for, and the condition is checked again against what it left."""
+        statement = (
+            update(User)
+            .where(
+                User.id == user_id,
+                User.status == UserStatus.DELETION_REQUESTED,
+                User.purge_after > now,
+            )
+            .values(status=UserStatus.ACTIVE, deletion_requested_at=None, purge_after=None)
             .returning(User)
             .execution_options(populate_existing=True)
         )

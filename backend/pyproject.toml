@@ -1,7 +1,7 @@
 [project]
 name = "constitutionx-backend"
 version = "0.1.0"
-description = "ConstitutionX backend — FastAPI. See docs/purpose.md (CX-SPEC v3.1)."
+description = "ConstitutionX backend — FastAPI. See docs/purpose.md (CX-SPEC v3.5)."
 requires-python = ">=3.12"
 
 # Versions resolved and verified at implementation time (REQ-AGT-014, §0.6).
@@ -22,6 +22,21 @@ dependencies = [
   "argon2-cffi==25.1.0",
   "PyJWT==2.15.0",
   "redis==8.1.0",
+  # ADR 0016/0017: Gemini (generation + embeddings), Chroma (vector store; owner decision
+  # 2026-10-18 replacing Pinecone) and LangGraph, imported only under app/ai/ (REQ-AI-003,
+  # REQ-RAG-006). Each pinned to a release at least two weeks old when chosen; the LangGraph
+  # family is pinned with it. Chroma's telemetry is switched off in code and its default
+  # embedding function is never used.
+  "google-genai==2.28.0",
+  "chromadb==1.5.9",
+  "langgraph==1.2.12",
+  "langchain-core==1.6.6",
+  "langgraph-checkpoint==4.2.0",
+  "langgraph-prebuilt==1.1.0",
+  "langgraph-sdk==0.4.5",
+  # Runtime PDF extraction for user documents only, in app/workers/user_documents/
+  # (REQ-ING-009, v3.5); the authoritative pipeline keeps using it from scripts/.
+  "pdfminer.six==20260107",
 ]
 
 [project.optional-dependencies]
@@ -32,9 +47,6 @@ dev = [
   "httpx==0.28.1",
   "ruff==0.16.6",
   "mypy==2.3.1",
-  # Script-only PDF text extraction (REQ-ING-008, ADR 0012 OA13): imported by
-  # backend/scripts/part_iii/ alone, never by app/. Not a runtime dependency.
-  "pdfminer.six==20260107",
 ]
 
 [build-system]
@@ -73,7 +85,7 @@ ignore = [
 # The config loader prints its failure to stderr before exiting (REQ-ENV-004);
 # there is no logger configured at that point in startup.
 "app/core/config.py" = ["T201"]
-"tests/**" = ["S101", "ARG001"]
+"tests/**" = ["S101", "ARG001", "ARG002"]  # fakes match the real signatures
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10  # REQ-ARCH-003

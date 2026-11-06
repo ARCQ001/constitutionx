@@ -12,8 +12,15 @@ library;
 import 'package:flutter/material.dart';
 
 abstract final class AppTypography {
+  /// The Samvidhan pair, bundled (assets/fonts): Playfair Display for display
+  /// and headline roles, Plus Jakarta Sans for titles, body and labels.
+  /// Devanagari falls back to the system's Noto faces at the same size.
+  static const String serif = 'Playfair Display';
+  static const String sans = 'Plus Jakarta Sans';
+
   /// Line heights are multipliers, per REQ-UIX-011's >= 1.4 floor for body.
   static const TextStyle displayLarge = TextStyle(
+    fontFamily: serif,
     fontSize: 34,
     height: 1.24,
     fontWeight: FontWeight.w700,
@@ -21,6 +28,7 @@ abstract final class AppTypography {
   );
 
   static const TextStyle headlineLarge = TextStyle(
+    fontFamily: serif,
     fontSize: 28,
     height: 1.29,
     fontWeight: FontWeight.w700,
@@ -28,31 +36,36 @@ abstract final class AppTypography {
   );
 
   static const TextStyle headlineMedium = TextStyle(
+    fontFamily: serif,
     fontSize: 24,
     height: 1.33,
     fontWeight: FontWeight.w600,
   );
 
   static const TextStyle titleLarge = TextStyle(
-    fontSize: 20,
+    fontFamily: sans,
+    fontSize: 19,
     height: 1.40,
     fontWeight: FontWeight.w600,
   );
 
   static const TextStyle titleMedium = TextStyle(
-    fontSize: 17,
+    fontFamily: sans,
+    fontSize: 16,
     height: 1.41,
     fontWeight: FontWeight.w600,
   );
 
   /// The reading style for constitutional prose: generous leading, normal weight.
   static const TextStyle bodyLarge = TextStyle(
+    fontFamily: sans,
     fontSize: 16,
     height: 1.55,
     fontWeight: FontWeight.w400,
   );
 
   static const TextStyle bodyMedium = TextStyle(
+    fontFamily: sans,
     fontSize: 15,
     height: 1.50,
     fontWeight: FontWeight.w400,
@@ -60,12 +73,14 @@ abstract final class AppTypography {
 
   /// The smallest permitted body size — REQ-UIX-011 floor.
   static const TextStyle bodySmall = TextStyle(
+    fontFamily: sans,
     fontSize: 14,
     height: 1.43,
     fontWeight: FontWeight.w400,
   );
 
   static const TextStyle labelLarge = TextStyle(
+    fontFamily: sans,
     fontSize: 15,
     height: 1.40,
     fontWeight: FontWeight.w600,
@@ -73,6 +88,7 @@ abstract final class AppTypography {
   );
 
   static const TextStyle labelMedium = TextStyle(
+    fontFamily: sans,
     fontSize: 13,
     height: 1.40,
     fontWeight: FontWeight.w600,
@@ -81,10 +97,21 @@ abstract final class AppTypography {
 
   /// Metadata and overlines. Not for sentences — REQ-UIX-011 keeps prose >= 14.
   static const TextStyle labelSmall = TextStyle(
+    fontFamily: sans,
     fontSize: 12,
     height: 1.40,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.4,
+  );
+
+  /// Small uppercase, letter-spaced section label ("CONTINUE LEARNING").
+  /// Callers pass the text already in upper case; it is metadata, not prose.
+  static const TextStyle overline = TextStyle(
+    fontFamily: sans,
+    fontSize: 12,
+    height: 1.40,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.6,
   );
 
   /// Assembles the Material text theme from the scale above.

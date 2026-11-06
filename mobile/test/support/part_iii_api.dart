@@ -10,6 +10,7 @@
 // in, the router, and pumping a bounded number of frames while a skeleton's
 // shimmer keeps `pumpAndSettle` from ever settling.
 
+import 'package:constitutionx/core/cache/app_database.dart';
 import 'package:constitutionx/features/articles/data/articles_remote_data_source.dart';
 import 'package:constitutionx/features/articles/presentation/articles_screen.dart';
 import 'package:constitutionx/shared/components/app_button.dart';
@@ -102,8 +103,15 @@ Future<FakeAuthApp> startPartIIIApp(
   bool signedIn = true,
   List<String>? log,
   void Function(FakeApiAdapter api)? script,
+  String access = 'access-1',
+  AppDatabase? database,
 }) async {
-  final app = await FakeAuthApp.start(signedIn: signedIn, log: log);
+  final app = await FakeAuthApp.start(
+    signedIn: signedIn,
+    log: log,
+    access: access,
+    database: database,
+  );
   scriptPartIII(app.api);
   script?.call(app.api);
   await tester.pumpWidget(app.widget);

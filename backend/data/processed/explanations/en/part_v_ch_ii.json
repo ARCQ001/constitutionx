@@ -1,0 +1,1250 @@
+[
+ {
+  "key": "article:79",
+  "body": {
+   "goal": "Know what Parliament consists of.",
+   "explanation": "Parliament consists of the President and two Houses: the Council of States (Rajya Sabha) and the House of the People (Lok Sabha). The President is part of Parliament because a Bill becomes law only with the President's assent.",
+   "who": [
+    "The President",
+    "The Council of States",
+    "The House of the People"
+   ],
+   "conditions": [
+    "The President is a constituent part, though not a member of either House (Article 59)."
+   ],
+   "example": "Suppose a Bill has passed both Houses. It is not yet an Act of Parliament until the President, also part of Parliament, assents under Article 111.",
+   "connections": [
+    {
+     "ref": "article:80",
+     "why": "Composition of the Council of States."
+    },
+    {
+     "ref": "article:81",
+     "why": "Composition of the House of the People."
+    },
+    {
+     "ref": "article:111",
+     "why": "Assent to Bills."
+    },
+    {
+     "ref": "article:59",
+     "why": "The President may not be a member of either House."
+    }
+   ],
+   "recap": "Parliament is the President plus the Council of States and the House of the People."
+  },
+  "text_sha256": "98a4ab78ad5870d41d2e169b445f57d94dc4afd08229fc04881615dd5c5336c8"
+ },
+ {
+  "key": "article:80",
+  "body": {
+   "goal": "Learn how the Council of States is made up.",
+   "explanation": "The Council of States has twelve members nominated by the President and not more than 238 representatives of the States and Union territories (clause 1). Seats are allocated as the Fourth Schedule provides (clause 2). Nominated members have special knowledge or practical experience in literature, science, art and social service (clause 3). State representatives are elected by the elected members of the State Legislative Assembly by proportional representation through the single transferable vote (clause 4). Union territory representatives are chosen as Parliament's law prescribes (clause 5).",
+   "who": [
+    "The President, who nominates twelve members",
+    "Elected MLAs, who elect State representatives",
+    "Parliament, for Union territory representatives"
+   ],
+   "conditions": [
+    "At most 238 representatives plus twelve nominated members.",
+    "Seat allocation follows the Fourth Schedule."
+   ],
+   "example": "Imagine a State is allotted ten seats in the Fourth Schedule. Its elected MLAs choose those ten representatives by single transferable vote.",
+   "connections": [
+    {
+     "ref": "schedule:fourth",
+     "why": "Allocation of seats among States and Union territories."
+    },
+    {
+     "ref": "article:83",
+     "why": "The Council is not dissolved; a third retire every two years."
+    }
+   ],
+   "recap": "Up to 238 indirectly elected representatives of States and Union territories, plus twelve members nominated by the President for their expertise."
+  },
+  "text_sha256": "0fe2955434b62ee7cad2e8e59dd99b690c62b0b39160fcea497938fc202b68d1"
+ },
+ {
+  "key": "article:81",
+  "body": {
+   "goal": "Learn how the House of the People is made up and how seats relate to population.",
+   "explanation": "Subject to Article 331, the House of the People has not more than 530 members directly elected from territorial constituencies in the States and not more than 20 representing Union territories as Parliament provides (clause 1). Seats are allotted so that the ratio of seats to population is, so far as practicable, the same for all States, and constituencies within a State have, so far as practicable, the same population per seat; the first rule does not apply to a State whose population does not exceed six million (clause 2). \"Population\" refers to the census figures set out in clause (3) and its provisos.",
+   "who": [
+    "Voters in territorial constituencies",
+    "States and Union territories",
+    "Parliament"
+   ],
+   "conditions": [
+    "Upper limits of 530 State members and 20 Union territory members.",
+    "Equal population ratios \"so far as practicable\"; small States excepted from the State-level rule.",
+    "Population is reckoned by the census specified in clause (3)."
+   ],
+   "example": "Suppose two States differ greatly in population. Under clause (2)(a) the larger State gets proportionately more seats, as far as practicable.",
+   "connections": [
+    {
+     "ref": "article:82",
+     "why": "Readjustment after each census."
+    },
+    {
+     "ref": "article:330",
+     "why": "Reservation of seats for Scheduled Castes and Scheduled Tribes."
+    },
+    {
+     "ref": "article:326",
+     "why": "Elections on the basis of adult suffrage."
+    }
+   ],
+   "recap": "Up to 530 members from State constituencies and 20 from Union territories, with seats tied to population as far as practicable."
+  },
+  "text_sha256": "7cb872dcdd84970c0c1734327578ea4ef51aae2c529522d246cae8c94abc3864"
+ },
+ {
+  "key": "article:82",
+  "body": {
+   "goal": "Understand readjustment of seats and constituencies after a census, and its present freeze.",
+   "explanation": "After each census, the allocation of House of the People seats to States and the division of States into constituencies are readjusted by the authority and in the manner Parliament determines by law. Readjustment does not affect the existing House until its dissolution, takes effect from a date the President specifies, and elections may meanwhile be held on old constituencies. Until figures for the first census taken after the year 2026 are published, it is not necessary to readjust the allocation of seats to States as based on the 1971 census, or constituencies as readjusted on the 2001 census.",
+   "who": [
+    "Parliament",
+    "The readjustment authority Parliament establishes",
+    "The President"
+   ],
+   "conditions": [
+    "No effect on the sitting House until dissolution.",
+    "Allocation to States stays on the 1971 basis, and constituencies on the 2001 basis, until the first post-2026 census figures are published."
+   ],
+   "example": "Imagine a State's population grows fast. Its number of seats in the House of the People still remains on the 1971 basis until the figures of the first census after 2026 are published.",
+   "connections": [
+    {
+     "ref": "article:81",
+     "why": "The population basis for seats."
+    },
+    {
+     "ref": "article:170",
+     "why": "The equivalent for State Assemblies."
+    }
+   ],
+   "recap": "Seats and constituencies are readjusted after censuses as Parliament provides, but the State allocation is frozen on 1971 figures (constituencies on 2001) until the first post-2026 census is published."
+  },
+  "text_sha256": "a1456afde96517e46df70240c9b5273d496fa97286683ecc5755de27b7dd42e3"
+ },
+ {
+  "key": "article:83",
+  "body": {
+   "goal": "Know how long each House lasts.",
+   "explanation": "The Council of States is never dissolved; about one-third of its members retire as soon as may be after every second year, as Parliament provides by law (clause 1). The House of the People continues for five years from its first meeting unless dissolved sooner; the end of five years operates as dissolution (clause 2). During a Proclamation of Emergency Parliament may extend that period by law, by up to one year at a time, and never beyond six months after the Proclamation ends.",
+   "who": [
+    "The Council of States",
+    "The House of the People",
+    "Parliament"
+   ],
+   "conditions": [
+    "Extension only while a Proclamation of Emergency is in operation.",
+    "One year at a time; no more than six months after the Emergency ends."
+   ],
+   "example": "Suppose a House of the People first met five years ago and there is no Emergency. It stands dissolved at the end of the five years.",
+   "connections": [
+    {
+     "ref": "article:85",
+     "why": "The President may dissolve the House earlier."
+    },
+    {
+     "ref": "article:352",
+     "why": "Proclamation of Emergency."
+    }
+   ],
+   "recap": "Council of States is permanent, a third retiring every two years; House of the People lasts five years, extendable only during an Emergency within strict limits."
+  },
+  "text_sha256": "a33bdf5c5d8cd713b36e818ed9a310b5daaed2210c80f84a0af30dd2c83c8db1"
+ },
+ {
+  "key": "article:84",
+  "body": {
+   "goal": "Learn the qualifications for becoming a member of Parliament.",
+   "explanation": "To be chosen for Parliament, a person must be a citizen of India and make and subscribe, before a person authorised by the Election Commission, the oath or affirmation in the Third Schedule; be at least thirty for the Council of States or twenty-five for the House of the People; and have any other qualifications Parliament's law prescribes.",
+   "who": [
+    "Candidates for Parliament",
+    "The Election Commission",
+    "Parliament"
+   ],
+   "conditions": [
+    "Citizenship and the Third Schedule oath or affirmation.",
+    "Age thirty (Council) or twenty-five (House).",
+    "Other qualifications by law."
+   ],
+   "example": "Imagine a twenty-six-year-old citizen wishes to stand for election. They can contest for the House of the People but not yet for the Council of States.",
+   "connections": [
+    {
+     "ref": "article:102",
+     "why": "Disqualifications."
+    },
+    {
+     "ref": "schedule:third",
+     "why": "The form of oath or affirmation."
+    }
+   ],
+   "recap": "Citizen, takes the prescribed oath, at least thirty (Council of States) or twenty-five (House of the People), and meets other legal qualifications."
+  },
+  "text_sha256": "7ae50d6dfa02265812ff37a5678c26082ce1862144509133064e1cd2f218deb4"
+ },
+ {
+  "key": "article:85",
+  "body": {
+   "goal": "Know who summons, prorogues and dissolves Parliament.",
+   "explanation": "The President summons each House to meet at such time and place as the President thinks fit, but six months must not pass between its last sitting in one session and its first sitting in the next (clause 1). The President may prorogue the Houses or either House, and may dissolve the House of the People (clause 2).",
+   "who": [
+    "The President",
+    "Both Houses"
+   ],
+   "conditions": [
+    "No gap of more than six months between sessions.",
+    "Only the House of the People can be dissolved.",
+    "The President acts on ministerial advice (Article 74)."
+   ],
+   "example": "Suppose a session ended in March. The next session must begin before the end of September.",
+   "connections": [
+    {
+     "ref": "article:83",
+     "why": "Duration of the Houses."
+    },
+    {
+     "ref": "article:74",
+     "why": "Advice of the Council of Ministers."
+    },
+    {
+     "ref": "article:174",
+     "why": "The equivalent for State Legislatures."
+    }
+   ],
+   "recap": "The President summons and prorogues the Houses, with no more than six months between sessions, and may dissolve the House of the People."
+  },
+  "text_sha256": "6d414971f9344d96526c46537cb27ac29c7f14348a39403e27535f50a01225cd"
+ },
+ {
+  "key": "article:86",
+  "body": {
+   "goal": "Understand the President's right to address and send messages to Parliament.",
+   "explanation": "The President may address either House or both together and require members to attend (clause 1). The President may send messages to either House about a pending Bill or otherwise, and the House must consider any matter the message requires with all convenient despatch (clause 2).",
+   "who": [
+    "The President",
+    "Both Houses and their members"
+   ],
+   "conditions": [
+    "A House must consider matters in a message \"with all convenient despatch\"."
+   ],
+   "example": "Imagine the President sends a message asking a House to consider a pending Bill. The House must take it up promptly.",
+   "connections": [
+    {
+     "ref": "article:87",
+     "why": "The special address each year."
+    }
+   ],
+   "recap": "The President may address and send messages to the Houses, which must consider the matters raised promptly."
+  },
+  "text_sha256": "716d2167f091e8bc9c01eeb92cff4b030501d2f2e303d05903975e90e79e822e"
+ },
+ {
+  "key": "article:87",
+  "body": {
+   "goal": "Know when the President must address both Houses together.",
+   "explanation": "At the start of the first session after each general election to the House of the People, and at the start of the first session each year, the President addresses both Houses assembled together and informs Parliament of the causes of its summons (clause 1). The rules of each House provide time for discussing matters in the address (clause 2).",
+   "who": [
+    "The President",
+    "Both Houses"
+   ],
+   "conditions": [
+    "Required after each general election and at the first session of each year."
+   ],
+   "example": "Suppose a new House of the People has just been elected. Its first session opens with the President's address to both Houses together.",
+   "connections": [
+    {
+     "ref": "article:86",
+     "why": "The general right to address."
+    },
+    {
+     "ref": "article:176",
+     "why": "The Governor's equivalent address."
+    }
+   ],
+   "recap": "The President addresses both Houses at the first session after a general election and at the first session of every year."
+  },
+  "text_sha256": "512052ed54f5fb864c80c9715729afcefd9c878989cc254a45a3b79c37efd7e6"
+ },
+ {
+  "key": "article:88",
+  "body": {
+   "goal": "Understand the right of Ministers and the Attorney-General to take part in either House.",
+   "explanation": "Every Minister and the Attorney-General may speak in and take part in the proceedings of either House, a joint sitting, and any parliamentary committee of which they are named members, but this Article does not entitle them to vote.",
+   "who": [
+    "Ministers",
+    "The Attorney-General"
+   ],
+   "conditions": [
+    "No vote by virtue of this Article; a Minister votes only in the House of which they are a member."
+   ],
+   "example": "Imagine a Minister who is a member of the House of the People. Under Article 88 they can answer a debate in the Council of States, but cannot vote there.",
+   "connections": [
+    {
+     "ref": "article:76",
+     "why": "The Attorney-General's office."
+    },
+    {
+     "ref": "article:105",
+     "why": "Privileges extend to such persons (clause 4)."
+    }
+   ],
+   "recap": "Ministers and the Attorney-General can speak in either House and its committees, but this does not give them a vote."
+  },
+  "text_sha256": "a90db726cbd18019481b652d320c815be670e4a25b0ae12f0febb1b645e84ea5"
+ },
+ {
+  "key": "article:89",
+  "body": {
+   "goal": "Know who presides over the Council of States.",
+   "explanation": "The Vice-President of India is ex officio Chairman of the Council of States (clause 1). The Council chooses one of its members as Deputy Chairman as soon as may be, and chooses another whenever the office falls vacant (clause 2).",
+   "who": [
+    "The Vice-President as Chairman",
+    "The Deputy Chairman",
+    "Members of the Council of States"
+   ],
+   "conditions": [
+    "The Chairman is not chosen by the Council; the Deputy Chairman is."
+   ],
+   "example": "Suppose the Deputy Chairman resigns. The Council must choose another of its members as Deputy Chairman.",
+   "connections": [
+    {
+     "ref": "article:64",
+     "why": "The Vice-President as Chairman."
+    },
+    {
+     "ref": "article:90",
+     "why": "Leaving office as Deputy Chairman."
+    }
+   ],
+   "recap": "The Vice-President chairs the Council of States; the Council elects a Deputy Chairman from its members."
+  },
+  "text_sha256": "8ccef9558a5b81d5b45da0051ce7e860b54353781d57f1690c26d4ca49288a1f"
+ },
+ {
+  "key": "article:90",
+  "body": {
+   "goal": "Know how the Deputy Chairman leaves office.",
+   "explanation": "The Deputy Chairman vacates office on ceasing to be a member of the Council; may resign by writing to the Chairman; and may be removed by a resolution passed by a majority of all the then members of the Council, moved after at least fourteen days' notice.",
+   "who": [
+    "The Deputy Chairman",
+    "The Chairman",
+    "Members of the Council of States"
+   ],
+   "conditions": [
+    "Removal needs a majority of all then members and fourteen days' notice."
+   ],
+   "example": "Imagine members want to remove the Deputy Chairman. They must give fourteen days' notice and win a majority of all members of the Council.",
+   "connections": [
+    {
+     "ref": "article:92",
+     "why": "The Deputy Chairman does not preside while removal is considered."
+    }
+   ],
+   "recap": "Deputy Chairman leaves by ceasing membership, resigning to the Chairman, or removal by a majority of all members after fourteen days' notice."
+  },
+  "text_sha256": "635866b3e7ebf413845b4b24721628cc77469fd7dc6b6e6b4ef338969a973ebe"
+ },
+ {
+  "key": "article:91",
+  "body": {
+   "goal": "Know who acts for the Chairman of the Council of States.",
+   "explanation": "While the Chairman's office is vacant, or the Vice-President is acting as or discharging the functions of President, the Deputy Chairman performs the Chairman's duties, or, if that office is also vacant, a member appointed by the President (clause 1). When the Chairman is absent from a sitting, the Deputy Chairman acts, or if absent, a person determined by the rules, or failing that a person the Council determines (clause 2).",
+   "who": [
+    "The Deputy Chairman",
+    "A member appointed by the President",
+    "Persons named under the rules"
+   ],
+   "conditions": [
+    "Clause (1) covers vacancy or acting as President; clause (2) covers absence from a sitting."
+   ],
+   "example": "Suppose the Vice-President is discharging the President's functions. The Deputy Chairman performs the Chairman's duties meanwhile.",
+   "connections": [
+    {
+     "ref": "article:65",
+     "why": "When the Vice-President acts as President."
+    }
+   ],
+   "recap": "The Deputy Chairman, or another person as provided, performs or acts in the Chairman's role when the Chairman cannot."
+  },
+  "text_sha256": "91fb2e9b85edacd88ebda4688eb34e8f2eddb1d0fe95a9a8b3c01aefb50d255a"
+ },
+ {
+  "key": "article:92",
+  "body": {
+   "goal": "Understand who presides when the removal of the Chairman (Vice-President) or Deputy Chairman is being considered.",
+   "explanation": "While a resolution to remove the Vice-President is under consideration, the Chairman does not preside, though present; likewise the Deputy Chairman during a resolution for his own removal; Article 91(2) then decides who presides (clause 1). During a resolution to remove the Vice-President, the Chairman may speak and take part but, despite Article 100, may not vote at all on it or on any other matter during those proceedings (clause 2).",
+   "who": [
+    "The Chairman",
+    "The Deputy Chairman",
+    "Members of the Council of States"
+   ],
+   "conditions": [
+    "The Chairman may speak but not vote during his own removal proceedings."
+   ],
+   "example": "Imagine a resolution to remove the Vice-President is debated. Someone else presides, and the Vice-President may speak but cannot vote.",
+   "connections": [
+    {
+     "ref": "article:67",
+     "why": "Removal of the Vice-President."
+    },
+    {
+     "ref": "article:96",
+     "why": "The parallel rule for the Speaker."
+    }
+   ],
+   "recap": "A presiding officer facing a removal resolution does not preside; the Chairman may speak but not vote in those proceedings."
+  },
+  "text_sha256": "c3aff1c7046e430c9c154edce8f0b366c104d584abe56575f37dd81fc4b3d846"
+ },
+ {
+  "key": "article:93",
+  "body": {
+   "goal": "Know how the Speaker and Deputy Speaker are chosen.",
+   "explanation": "The House of the People chooses two of its members as Speaker and Deputy Speaker as soon as may be, and chooses again whenever either office falls vacant.",
+   "who": [
+    "Members of the House of the People",
+    "The Speaker",
+    "The Deputy Speaker"
+   ],
+   "conditions": [
+    "Both must be members of the House."
+   ],
+   "example": "Suppose a newly elected House meets. It chooses its Speaker and Deputy Speaker from among its members.",
+   "connections": [
+    {
+     "ref": "article:94",
+     "why": "Leaving office."
+    },
+    {
+     "ref": "article:178",
+     "why": "The equivalent in State Assemblies."
+    }
+   ],
+   "recap": "The House of the People elects its Speaker and Deputy Speaker from its members."
+  },
+  "text_sha256": "8b52d4ea1b6b81562302945744d367f21c90a315fc433b750ad1220fc3efce53"
+ },
+ {
+  "key": "article:94",
+  "body": {
+   "goal": "Know how the Speaker and Deputy Speaker leave office.",
+   "explanation": "Each vacates office on ceasing to be a member of the House; may resign by writing (the Speaker to the Deputy Speaker, the Deputy Speaker to the Speaker); and may be removed by a resolution passed by a majority of all the then members, moved after at least fourteen days' notice. When the House is dissolved, the Speaker does not vacate office until immediately before the first meeting of the new House.",
+   "who": [
+    "The Speaker",
+    "The Deputy Speaker",
+    "Members of the House of the People"
+   ],
+   "conditions": [
+    "Removal needs a majority of all then members and fourteen days' notice.",
+    "The Speaker continues through a dissolution until the new House first meets."
+   ],
+   "example": "Imagine the House of the People is dissolved for an election. The Speaker remains Speaker until just before the new House's first meeting.",
+   "connections": [
+    {
+     "ref": "article:96",
+     "why": "Who presides during removal proceedings."
+    }
+   ],
+   "recap": "Speaker and Deputy Speaker leave by ceasing membership, resigning to each other, or removal by a majority of all members after notice; the Speaker continues through dissolution."
+  },
+  "text_sha256": "524ede9b5d2afc15cb9496686539ae11343eb49ff79d2c76aa77db3c7b29bf7e"
+ },
+ {
+  "key": "article:95",
+  "body": {
+   "goal": "Know who acts for the Speaker.",
+   "explanation": "While the Speaker's office is vacant, the Deputy Speaker performs its duties, or, if that office is also vacant, a member appointed by the President (clause 1). When the Speaker is absent from a sitting, the Deputy Speaker acts, or if absent, a person determined by the rules, or failing that a person the House determines (clause 2).",
+   "who": [
+    "The Deputy Speaker",
+    "A member appointed by the President",
+    "Persons named under the rules"
+   ],
+   "conditions": [
+    "Clause (1) covers vacancy; clause (2) covers absence from a sitting."
+   ],
+   "example": "Suppose both the Speaker and Deputy Speaker offices are vacant. The President appoints a member to perform the Speaker's duties.",
+   "connections": [
+    {
+     "ref": "article:93",
+     "why": "Choosing the Speaker."
+    }
+   ],
+   "recap": "The Deputy Speaker, or another person as provided, performs or acts in the Speaker's role when the Speaker cannot."
+  },
+  "text_sha256": "e8eb27937db1b1c890b588bd92cd42bd2126b92d13731fc63ab0b1d30d8c4b39"
+ },
+ {
+  "key": "article:96",
+  "body": {
+   "goal": "Understand who presides when the Speaker's or Deputy Speaker's removal is considered.",
+   "explanation": "While a resolution to remove the Speaker (or Deputy Speaker) is under consideration, that officer does not preside, though present, and Article 95(2) decides who presides (clause 1). The Speaker may speak and take part, and, despite Article 100, may vote only in the first instance on the resolution or other matters during those proceedings, but not in the case of an equality of votes (clause 2).",
+   "who": [
+    "The Speaker",
+    "The Deputy Speaker",
+    "Members of the House of the People"
+   ],
+   "conditions": [
+    "The Speaker gets an ordinary vote but no casting vote in these proceedings."
+   ],
+   "example": "Imagine a motion to remove the Speaker is debated. The Speaker does not preside, may speak and cast an ordinary vote, but has no casting vote if the votes are tied.",
+   "connections": [
+    {
+     "ref": "article:92",
+     "why": "Compare the Chairman, who cannot vote at all."
+    },
+    {
+     "ref": "article:100",
+     "why": "The normal rule on voting and casting votes."
+    }
+   ],
+   "recap": "A Speaker facing removal does not preside, may speak and vote in the first instance, but has no casting vote."
+  },
+  "text_sha256": "473927783c9273455b9920505003c0b332b26bc880baa2f45100295767d899e1"
+ },
+ {
+  "key": "article:97",
+  "body": {
+   "goal": "Know how the presiding officers' salaries are fixed.",
+   "explanation": "The Chairman and Deputy Chairman of the Council of States and the Speaker and Deputy Speaker of the House of the People are paid the salaries and allowances Parliament fixes by law, and until then those in the Second Schedule.",
+   "who": [
+    "Chairman, Deputy Chairman, Speaker and Deputy Speaker",
+    "Parliament"
+   ],
+   "conditions": [
+    "Fixed by Parliament's law; the Second Schedule applies until then."
+   ],
+   "example": "Suppose Parliament passes a law revising these salaries. That law, not the Second Schedule, then governs.",
+   "connections": [
+    {
+     "ref": "schedule:second",
+     "why": "Salaries until Parliament legislates."
+    },
+    {
+     "ref": "article:112",
+     "why": "These salaries are charged on the Consolidated Fund."
+    }
+   ],
+   "recap": "Presiding officers' salaries are fixed by Parliament by law, the Second Schedule applying until then."
+  },
+  "text_sha256": "1be16334e81eaab7bd3357e8b50e1df54b98310716aba9e27e30223073aa1581"
+ },
+ {
+  "key": "article:98",
+  "body": {
+   "goal": "Understand the separate secretariats of the two Houses.",
+   "explanation": "Each House has separate secretarial staff, though common posts may be created (clause 1). Parliament may by law regulate their recruitment and conditions of service (clause 2). Until then, the President may make rules after consulting the Speaker or the Chairman, subject to any later law (clause 3).",
+   "who": [
+    "Secretarial staff of each House",
+    "Parliament",
+    "The President",
+    "The Speaker and the Chairman"
+   ],
+   "conditions": [
+    "The President's rules apply until Parliament legislates and are subject to that law."
+   ],
+   "example": "Imagine the Lok Sabha Secretariat recruits staff. Its recruitment is governed by Parliament's law or, until then, by rules the President makes after consulting the Speaker.",
+   "connections": [
+    {
+     "ref": "article:187",
+     "why": "The equivalent for State Legislatures."
+    }
+   ],
+   "recap": "Each House has its own secretariat, regulated by Parliament's law or meanwhile by rules made by the President after consulting the presiding officer."
+  },
+  "text_sha256": "eec1bf88af50377ddc158807fbdad3a3dade86b694424860256ad3e1d00a857b"
+ },
+ {
+  "key": "article:99",
+  "body": {
+   "goal": "Know that members take an oath or affirmation before taking their seats.",
+   "explanation": "Every member of either House, before taking the seat, makes and subscribes before the President or a person the President appoints an oath or affirmation in the form set out in the Third Schedule.",
+   "who": [
+    "Members of both Houses",
+    "The President or the person appointed"
+   ],
+   "conditions": [
+    "Required before taking the seat; sitting or voting without it attracts a penalty under Article 104."
+   ],
+   "example": "Suppose a newly elected member wants to vote on the first day. They must first make the oath or affirmation in the Third Schedule form.",
+   "connections": [
+    {
+     "ref": "schedule:third",
+     "why": "The form of the oath."
+    },
+    {
+     "ref": "article:104",
+     "why": "Penalty for sitting before taking the oath."
+    }
+   ],
+   "recap": "Members must make the Third Schedule oath or affirmation before taking their seats."
+  },
+  "text_sha256": "b7af255f595d12f31a716e01df8e52b2c2f2f38c1c22a4f09772d0f535065d0b"
+ },
+ {
+  "key": "article:100",
+  "body": {
+   "goal": "Understand voting, vacancies and quorum in Parliament.",
+   "explanation": "Unless the Constitution says otherwise, questions are decided by a majority of members present and voting, excluding the presiding officer, who has a casting vote only when votes are equal (clause 1). A House can act despite vacancies, and proceedings remain valid even if someone not entitled sat or voted (clause 2). Until Parliament provides otherwise, the quorum is one-tenth of the total members of the House (clause 3); without a quorum the presiding officer must adjourn or suspend the meeting (clause 4).",
+   "who": [
+    "Members of both Houses",
+    "Presiding officers"
+   ],
+   "conditions": [
+    "Special majorities apply where the Constitution requires them.",
+    "Quorum: one-tenth of total membership until Parliament provides otherwise."
+   ],
+   "example": "Imagine a vote ties exactly. The Speaker, who did not vote at first, then casts the deciding vote.",
+   "connections": [
+    {
+     "ref": "article:108",
+     "why": "Voting at a joint sitting."
+    },
+    {
+     "ref": "article:368",
+     "why": "Amendments need special majorities."
+    }
+   ],
+   "recap": "Simple majority of those present and voting, casting vote for the presiding officer, valid despite vacancies, quorum one-tenth."
+  },
+  "text_sha256": "c34b51159006ab34bf012910a2673443d6c57e937d52747fef935220cc424b0a"
+ },
+ {
+  "key": "article:101",
+  "body": {
+   "goal": "Know when a member's seat becomes vacant.",
+   "explanation": "No one may be a member of both Houses; Parliament provides by law for vacating one seat (clause 1). No one may be a member of both Parliament and a State Legislature; if chosen to both, the parliamentary seat becomes vacant after the period in the President's rules unless the State seat is resigned first (clause 2). A seat becomes vacant if the member becomes disqualified under Article 102, or resigns in writing to the Chairman or Speaker and the resignation is accepted (clause 3); the presiding officer must not accept a resignation found not to be voluntary or genuine. A seat may be declared vacant if a member is absent without permission for sixty days (clause 4).",
+   "who": [
+    "Members of Parliament",
+    "The Chairman and the Speaker",
+    "Parliament",
+    "The President"
+   ],
+   "conditions": [
+    "Resignation takes effect on acceptance.",
+    "Acceptance only if the resignation is voluntary and genuine.",
+    "Sixty days' absence without permission may lead to the seat being declared vacant."
+   ],
+   "example": "Suppose a member submits a resignation under pressure. If the Speaker, after inquiry, is satisfied it is not voluntary, the Speaker must not accept it.",
+   "connections": [
+    {
+     "ref": "article:102",
+     "why": "Disqualifications."
+    },
+    {
+     "ref": "article:190",
+     "why": "The equivalent for State Legislatures."
+    }
+   ],
+   "recap": "No double membership; seats fall vacant on disqualification, an accepted genuine resignation, or prolonged unexcused absence."
+  },
+  "text_sha256": "19422b535e4f005ebce25ddd679dc8cc2291284a8fb75d0a8a19f53193e7f0f1"
+ },
+ {
+  "key": "article:102",
+  "body": {
+   "goal": "Learn the grounds of disqualification from Parliament.",
+   "explanation": "A person is disqualified from being chosen as, or being, a member if they hold an office of profit under the Union or a State Government (other than one Parliament has by law declared not to disqualify); are of unsound mind and so declared by a competent court; are an undischarged insolvent; are not a citizen, have voluntarily acquired foreign citizenship or acknowledge allegiance to a foreign State; or are disqualified by Parliament's law (clause 1). Being a Union or State Minister is not an office of profit for this purpose. A person disqualified under the Tenth Schedule (defection) is also disqualified (clause 2).",
+   "who": [
+    "Candidates and members of Parliament",
+    "Parliament, which can exempt offices and add disqualifications"
+   ],
+   "conditions": [
+    "Ministers are not treated as holding an office of profit.",
+    "Defection disqualifications come from the Tenth Schedule."
+   ],
+   "example": "Imagine a member is declared an insolvent by a court and has not been discharged. Clause (1)(c) disqualifies them from continuing as a member.",
+   "connections": [
+    {
+     "ref": "article:103",
+     "why": "Who decides disqualification questions."
+    },
+    {
+     "ref": "schedule:tenth",
+     "why": "Disqualification on ground of defection."
+    }
+   ],
+   "recap": "Office of profit, unsoundness of mind, insolvency, lack of or foreign citizenship, statutory grounds, and defection disqualify."
+  },
+  "text_sha256": "9e512ddaa82a6307de665a9402c9bd206c06714a4c3757a28a4090401cebcf07"
+ },
+ {
+  "key": "article:103",
+  "body": {
+   "goal": "Know who decides questions about disqualification of members.",
+   "explanation": "If a question arises whether a member has become subject to a disqualification under Article 102(1), it is referred to the President, whose decision is final (clause 1). Before deciding, the President must obtain the Election Commission's opinion and act according to it (clause 2).",
+   "who": [
+    "The President",
+    "The Election Commission",
+    "Members of Parliament"
+   ],
+   "conditions": [
+    "Covers Article 102(1) grounds; defection under the Tenth Schedule is decided under that Schedule.",
+    "The President acts according to the Election Commission's opinion."
+   ],
+   "example": "Suppose a member is said to have taken up a government office of profit. The question goes to the President, who decides as the Election Commission advises.",
+   "connections": [
+    {
+     "ref": "article:102",
+     "why": "The grounds of disqualification."
+    },
+    {
+     "ref": "schedule:tenth",
+     "why": "Defection questions are decided differently."
+    }
+   ],
+   "recap": "The President finally decides Article 102(1) disqualification questions, acting on the Election Commission's opinion."
+  },
+  "text_sha256": "dbb2f596356020a34af4195f31b6d83670bc7984916ddc5de235622d53289577"
+ },
+ {
+  "key": "article:104",
+  "body": {
+   "goal": "Know the penalty for sitting or voting improperly.",
+   "explanation": "A person who sits or votes as a member before taking the oath under Article 99, or knowing they are not qualified, are disqualified, or are prohibited by Parliament's law, is liable to a penalty of five hundred rupees for each day, recoverable as a debt due to the Union.",
+   "who": [
+    "Persons sitting or voting as members of Parliament"
+   ],
+   "conditions": [
+    "The penalty is per day of sitting or voting.",
+    "For qualification or disqualification, it applies where the person knows."
+   ],
+   "example": "Imagine someone votes in the House for three days before taking the oath. They are liable to five hundred rupees for each of those days.",
+   "connections": [
+    {
+     "ref": "article:99",
+     "why": "The oath requirement."
+    },
+    {
+     "ref": "article:102",
+     "why": "Disqualifications."
+    }
+   ],
+   "recap": "Sitting or voting without the oath, or knowingly while unqualified or disqualified, costs five hundred rupees a day, recoverable by the Union."
+  },
+  "text_sha256": "357e849271c17cbcfd0b0e6c10f06da5071d1f3680e9a5a74e7ca398ef7fec02"
+ },
+ {
+  "key": "article:105",
+  "body": {
+   "goal": "Understand the privileges of Parliament and its members, especially freedom of speech.",
+   "explanation": "Subject to the Constitution and Parliament's rules, there is freedom of speech in Parliament (clause 1). No member is liable in any court for anything said or any vote given in Parliament or its committees, and no one is liable for a publication made by or under the authority of a House (clause 2). Other powers, privileges and immunities are as Parliament defines by law, and until then those existing just before section 15 of the Forty-fourth Amendment came into force (clause 3). These apply also to others who have a right to speak in a House, such as Ministers who are not members and the Attorney-General (clause 4).",
+   "who": [
+    "Members of Parliament",
+    "Parliamentary committees",
+    "Ministers and the Attorney-General when they take part",
+    "Publishers acting under a House's authority"
+   ],
+   "conditions": [
+    "Freedom of speech is subject to the Constitution and the rules of procedure.",
+    "Immunity covers what is said or voted in Parliament or its committees."
+   ],
+   "example": "Suppose a member makes a statement in a debate that someone considers defamatory. Clause (2) protects the member from court proceedings for what was said in Parliament.",
+   "connections": [
+    {
+     "ref": "article:121",
+     "why": "No discussion of judges' conduct except on a removal motion."
+    },
+    {
+     "ref": "article:194",
+     "why": "The equivalent for State Legislatures."
+    }
+   ],
+   "recap": "Free speech in Parliament, immunity from courts for speeches, votes and authorised publications, and other privileges as defined by law."
+  },
+  "text_sha256": "430dd13c6f8630fe81dea75cda0244228b3bab3dd48704d7f64c95e2bdc66f5c"
+ },
+ {
+  "key": "article:106",
+  "body": {
+   "goal": "Know how members' salaries are fixed.",
+   "explanation": "Members of both Houses receive the salaries and allowances Parliament determines by law, and until then the allowances that applied to members of the Constituent Assembly of the Dominion of India.",
+   "who": [
+    "Members of Parliament",
+    "Parliament"
+   ],
+   "conditions": [
+    "Determined by Parliament's law."
+   ],
+   "example": "Imagine Parliament amends the law on members' allowances. Members are then paid according to that amended law.",
+   "connections": [
+    {
+     "ref": "article:195",
+     "why": "The equivalent for State Legislatures."
+    }
+   ],
+   "recap": "MPs' salaries and allowances are set by Parliament by law."
+  },
+  "text_sha256": "d08e4106dbe76ff812ac38e76e8a3cba39aef572e397345768f6909167f641f6"
+ },
+ {
+  "key": "article:107",
+  "body": {
+   "goal": "Understand how Bills are introduced, passed, and when they lapse.",
+   "explanation": "Except for Money Bills and certain financial Bills, a Bill may originate in either House (clause 1). A Bill is passed only when both Houses agree to it, with or without agreed amendments, subject to joint sittings and Money Bill procedure (clause 2). Prorogation does not make a pending Bill lapse (clause 3). A Bill pending in the Council of States and not passed by the House of the People does not lapse on dissolution of the House of the People (clause 4). A Bill pending in the House of the People, or passed by it and pending in the Council of States, lapses on dissolution, subject to Article 108 (clause 5).",
+   "who": [
+    "Both Houses of Parliament",
+    "Members and Ministers introducing Bills"
+   ],
+   "conditions": [
+    "Money Bills and certain financial Bills cannot originate in the Council of States.",
+    "Lapse rules differ by where the Bill is pending."
+   ],
+   "example": "Suppose the House of the People passes a Bill which is pending in the Council of States when the House is dissolved. Unless a joint sitting was already notified, the Bill lapses.",
+   "connections": [
+    {
+     "ref": "article:108",
+     "why": "Joint sittings to resolve deadlocks."
+    },
+    {
+     "ref": "article:109",
+     "why": "Money Bill procedure."
+    },
+    {
+     "ref": "article:117",
+     "why": "Financial Bills."
+    }
+   ],
+   "recap": "Bills may start in either House (money matters excepted), need both Houses' agreement, survive prorogation, and sometimes lapse on dissolution."
+  },
+  "text_sha256": "4542b9ef082ac3657c9729a4813eb50f3fd9f6b90f3e26de00efecdeb8332da3"
+ },
+ {
+  "key": "article:108",
+  "body": {
+   "goal": "Learn how deadlocks between the Houses on ordinary Bills are resolved.",
+   "explanation": "If one House rejects a Bill passed by the other, the Houses finally disagree on amendments, or more than six months pass without the other House passing it, the President may notify an intention to summon a joint sitting, unless the Bill has lapsed by dissolution; this does not apply to Money Bills (clause 1). Periods of prorogation or adjournment of more than four consecutive days are not counted in the six months (clause 2). After notification neither House proceeds further, and the President may summon the joint sitting (clause 3). At the joint sitting the Bill is passed if agreed to by a majority of the total members of both Houses present and voting, with only limited amendments allowed (clauses 4 and 5).",
+   "who": [
+    "Both Houses",
+    "The President"
+   ],
+   "conditions": [
+    "Not available for Money Bills.",
+    "Not available once a Bill has lapsed by dissolution.",
+    "Six-month count excludes long prorogations and adjournments."
+   ],
+   "example": "Imagine the Council of States rejects a Bill the House of the People passed. The President may summon a joint sitting where members of both Houses vote together.",
+   "connections": [
+    {
+     "ref": "article:107",
+     "why": "Ordinary passage of Bills."
+    },
+    {
+     "ref": "article:118",
+     "why": "The Speaker presides at joint sittings."
+    },
+    {
+     "ref": "article:368",
+     "why": "Constitutional amendments follow their own procedure."
+    }
+   ],
+   "recap": "A rejected, disputed or delayed ordinary Bill can be decided at a joint sitting summoned by the President; not for Money Bills."
+  },
+  "text_sha256": "f77aed47a7148946a58e9bc067401ca343d980fac45982a97841ba2ab6bd6b65"
+ },
+ {
+  "key": "article:109",
+  "body": {
+   "goal": "Understand the special procedure for Money Bills.",
+   "explanation": "A Money Bill cannot be introduced in the Council of States (clause 1). After the House of the People passes it, the Council of States must return it with recommendations within fourteen days, and the House of the People may accept or reject any of them (clause 2). Accepted recommendations become part of the Bill; if none is accepted, the Bill stands as the House of the People passed it (clauses 3 and 4). If not returned within fourteen days, it is deemed passed by both Houses in the form the House of the People passed it (clause 5).",
+   "who": [
+    "The House of the People",
+    "The Council of States"
+   ],
+   "conditions": [
+    "The Council of States can only recommend, within fourteen days.",
+    "The House of the People decides on the recommendations."
+   ],
+   "example": "Suppose the Council of States suggests changes to a Money Bill. The House of the People may reject all of them, and the Bill is then treated as passed in its original form.",
+   "connections": [
+    {
+     "ref": "article:110",
+     "why": "What a Money Bill is."
+    },
+    {
+     "ref": "article:117",
+     "why": "Other financial Bills."
+    }
+   ],
+   "recap": "Money Bills start in the House of the People; the Council of States may only recommend within fourteen days; the House of the People has the final say."
+  },
+  "text_sha256": "16889b94983c6b9118bb5ca39e8c65573b15cbcb669143f1d2b84ffc4ad8e9eb"
+ },
+ {
+  "key": "article:110",
+  "body": {
+   "goal": "Know what makes a Bill a Money Bill and who decides.",
+   "explanation": "A Bill is a Money Bill if it contains only provisions on: taxes; government borrowing or guarantees and financial obligations; custody of, and payments into or out of, the Consolidated Fund or Contingency Fund of India; appropriation from the Consolidated Fund; charging expenditure on it; receipt of money into the Consolidated Fund or public account, or audit of Union or State accounts; and incidental matters (clause 1). Fines, licence fees, fees for services and local taxes do not alone make a Bill a Money Bill (clause 2). If a question arises, the Speaker's decision is final (clause 3), and the Speaker certifies a Money Bill when it is sent to the Council of States and to the President (clause 4).",
+   "who": [
+    "The Speaker of the House of the People",
+    "Both Houses",
+    "The President"
+   ],
+   "conditions": [
+    "\"Only\" these matters.",
+    "The Speaker's decision is final and certified on the Bill."
+   ],
+   "example": "Imagine a Bill that changes income tax rates and nothing else. It deals only with taxation and so is a Money Bill.",
+   "connections": [
+    {
+     "ref": "article:109",
+     "why": "The Money Bill procedure."
+    },
+    {
+     "ref": "article:117",
+     "why": "Financial Bills that are not Money Bills."
+    },
+    {
+     "ref": "article:199",
+     "why": "The State equivalent."
+    }
+   ],
+   "recap": "A Money Bill deals only with taxes, borrowing, the Consolidated and Contingency Funds, appropriation and related matters; the Speaker decides finally."
+  },
+  "text_sha256": "a1045750393fd9e707543933b4a14005e26203c0ee3866c0fff9422b8c0d5d65"
+ },
+ {
+  "key": "article:111",
+  "body": {
+   "goal": "Understand the President's assent to Bills.",
+   "explanation": "A Bill passed by both Houses is presented to the President, who declares assent or withholds it. For a Bill that is not a Money Bill, the President may, as soon as possible, return it with a message asking the Houses to reconsider it or particular provisions and to consider recommended amendments; if the Houses pass it again, with or without amendment, the President must not withhold assent.",
+   "who": [
+    "The President",
+    "Both Houses"
+   ],
+   "conditions": [
+    "Money Bills cannot be returned for reconsideration.",
+    "After reconsideration and re-passing, assent cannot be withheld."
+   ],
+   "example": "Suppose the President returns a Bill asking Parliament to reconsider one clause. If both Houses pass it again unchanged, the President must assent.",
+   "connections": [
+    {
+     "ref": "article:79",
+     "why": "The President as part of Parliament."
+    },
+    {
+     "ref": "article:200",
+     "why": "Assent to State Bills by the Governor."
+    }
+   ],
+   "recap": "The President assents or withholds assent; may once return a non-Money Bill for reconsideration, but must assent if it is passed again."
+  },
+  "text_sha256": "83c00fe86394db10900f2111ea483138df193be10b962e3cfc347add13c06876"
+ },
+ {
+  "key": "article:112",
+  "body": {
+   "goal": "Learn about the annual financial statement (the Union budget).",
+   "explanation": "For every financial year the President causes a statement of the Government of India's estimated receipts and expenditure — the annual financial statement — to be laid before both Houses (clause 1). It shows separately expenditure \"charged\" on the Consolidated Fund and other expenditure, and distinguishes revenue expenditure from other expenditure (clause 2). Clause (3) lists charged expenditure, including the President's emoluments, the salaries of the Chairman, Deputy Chairman, Speaker and Deputy Speaker, debt charges, the salaries and pensions of Supreme Court Judges, and other items listed there.",
+   "who": [
+    "The President",
+    "Both Houses",
+    "The Government of India"
+   ],
+   "conditions": [
+    "Charged expenditure is shown separately and is not voted (Article 113).",
+    "Revenue expenditure is distinguished from other expenditure."
+   ],
+   "example": "Imagine the annual budget is presented. It is the annual financial statement under Article 112, laid before both Houses.",
+   "connections": [
+    {
+     "ref": "article:113",
+     "why": "Voting on the estimates."
+    },
+    {
+     "ref": "article:202",
+     "why": "The State budget."
+    }
+   ],
+   "recap": "Every year the Union's estimated receipts and spending are laid before Parliament, separating charged from voted expenditure."
+  },
+  "text_sha256": "456266a8685aa158df6e9afa69ebe24971546fb99ee66360c468982233fe9084"
+ },
+ {
+  "key": "article:113",
+  "body": {
+   "goal": "Understand how Parliament deals with the estimates.",
+   "explanation": "Estimates of expenditure charged on the Consolidated Fund are not put to the vote, though either House may discuss them (clause 1). Other expenditure is presented as demands for grants to the House of the People, which may assent, refuse, or assent with a reduction (clause 2). No demand for a grant is made except on the President's recommendation (clause 3).",
+   "who": [
+    "The House of the People",
+    "The Council of States (discussion only)",
+    "The President"
+   ],
+   "conditions": [
+    "Charged expenditure: discussed, not voted.",
+    "Only the House of the People votes demands for grants.",
+    "Demands need the President's recommendation."
+   ],
+   "example": "Suppose the House of the People wishes to cut a ministry's demand for a grant. It may assent subject to a reduction of the amount.",
+   "connections": [
+    {
+     "ref": "article:112",
+     "why": "The annual financial statement."
+    },
+    {
+     "ref": "article:114",
+     "why": "The Appropriation Bill that follows."
+    }
+   ],
+   "recap": "Charged spending is discussed but not voted; other spending is voted by the House of the People as demands for grants, on the President's recommendation."
+  },
+  "text_sha256": "96c116d4a969dfc5a2bbdac2cf6a180490423c550bcc0cb1828c8ff175925e9c"
+ },
+ {
+  "key": "article:114",
+  "body": {
+   "goal": "Understand Appropriation Bills and the rule that no money is withdrawn without law.",
+   "explanation": "After grants are made, a Bill is introduced to appropriate from the Consolidated Fund the money for those grants and for charged expenditure, not exceeding the amounts in the statement (clause 1). No amendment may vary the amount or destination of a grant or the amount of charged expenditure; the presiding officer's decision on admissibility is final (clause 2). Subject to Articles 115 and 116, no money is withdrawn from the Consolidated Fund except under appropriation made by law under this Article (clause 3).",
+   "who": [
+    "Both Houses",
+    "The presiding officer",
+    "The Government of India"
+   ],
+   "conditions": [
+    "Amendments cannot change grant amounts or destinations.",
+    "Withdrawals need an appropriation law, save under Articles 115 and 116."
+   ],
+   "example": "Imagine a ministry wants to spend money the House of the People has granted. It still needs the Appropriation Act before money can be withdrawn from the Consolidated Fund.",
+   "connections": [
+    {
+     "ref": "article:113",
+     "why": "Grants voted by the House of the People."
+    },
+    {
+     "ref": "article:266",
+     "why": "The Consolidated Fund of India."
+    }
+   ],
+   "recap": "An Appropriation Act authorises withdrawal of granted and charged sums; no money leaves the Consolidated Fund without such a law."
+  },
+  "text_sha256": "97daedf4708326e037baf22786ada2bf88c4f69d738806437a6e792ada0ed5af"
+ },
+ {
+  "key": "article:115",
+  "body": {
+   "goal": "Know how extra spending during the year is authorised.",
+   "explanation": "If the amount authorised for a service is insufficient for the year, or a need arises for spending on a new service not in the annual statement, the President causes another statement of estimated spending to be laid before both Houses; if more than the granted amount has been spent, a demand for the excess is presented to the House of the People (clause 1). The procedure of Articles 112 to 114 then applies to these (clause 2).",
+   "who": [
+    "The President",
+    "Both Houses",
+    "The House of the People"
+   ],
+   "conditions": [
+    "Covers insufficient grants, new services, and excess spending.",
+    "The same procedure as for the annual budget applies."
+   ],
+   "example": "Suppose a disaster requires extra relief spending mid-year. A supplementary statement is laid before Parliament under Article 115.",
+   "connections": [
+    {
+     "ref": "article:114",
+     "why": "Appropriation by law."
+    },
+    {
+     "ref": "article:116",
+     "why": "Votes on account and of credit."
+    }
+   ],
+   "recap": "Supplementary, additional and excess spending is authorised by further statements or demands following the budget procedure."
+  },
+  "text_sha256": "262c8997a26a8b55e2356d72f3128e8fe7e7bfcb5afc8f5fc8dd1a0b27960252"
+ },
+ {
+  "key": "article:116",
+  "body": {
+   "goal": "Understand votes on account, votes of credit and exceptional grants.",
+   "explanation": "The House of the People may make a grant in advance for part of a year pending the full budget procedure (vote on account); a grant for an unexpected demand which, because of its size or indefinite character, cannot be detailed (vote of credit); and an exceptional grant outside the current service of any year. Parliament may by law authorise withdrawals for these purposes (clause 1). Articles 113 and 114 apply to them (clause 2).",
+   "who": [
+    "The House of the People",
+    "Parliament"
+   ],
+   "conditions": [
+    "Each kind of grant still needs a law authorising withdrawal."
+   ],
+   "example": "Imagine the full budget cannot be passed before the financial year starts. A vote on account lets the government spend for the first few months meanwhile.",
+   "connections": [
+    {
+     "ref": "article:113",
+     "why": "Demands for grants."
+    },
+    {
+     "ref": "article:114",
+     "why": "Appropriation by law."
+    }
+   ],
+   "recap": "Advance grants, grants for undefined urgent needs, and exceptional grants may be made by the House of the People and authorised by law."
+  },
+  "text_sha256": "3ff1cd4d981dddf4db7ad725c9be1c9102f08b28b057ca0d36d2e03f5e6049b4"
+ },
+ {
+  "key": "article:117",
+  "body": {
+   "goal": "Know the special rules for financial Bills that are not Money Bills.",
+   "explanation": "A Bill or amendment on any matter in Article 110(1)(a) to (f) may be introduced or moved only on the President's recommendation and cannot be introduced in the Council of States, though an amendment reducing or abolishing a tax needs no recommendation (clause 1). Fines, fees and local taxes do not alone bring a Bill within this rule (clause 2). A Bill that would involve spending from the Consolidated Fund cannot be passed by either House unless the President has recommended its consideration to that House (clause 3).",
+   "who": [
+    "The President",
+    "Both Houses",
+    "Members moving Bills or amendments"
+   ],
+   "conditions": [
+    "The President's recommendation is needed, except for amendments reducing or abolishing a tax.",
+    "Clause (3) applies to Bills involving expenditure from the Consolidated Fund."
+   ],
+   "example": "Suppose a member's Bill would create a new scheme funded from the Consolidated Fund. It cannot be passed unless the President recommends its consideration.",
+   "connections": [
+    {
+     "ref": "article:110",
+     "why": "The matters that trigger this rule."
+    },
+    {
+     "ref": "article:109",
+     "why": "Money Bills."
+    }
+   ],
+   "recap": "Bills on money matters need the President's recommendation and cannot start in the Council of States; spending Bills need a recommendation to be considered."
+  },
+  "text_sha256": "ba40bbdbb295e883198c3962820e04efd0c12e7c5a97120d1c81d8764fe7137a"
+ },
+ {
+  "key": "article:118",
+  "body": {
+   "goal": "Understand how the Houses make their rules of procedure.",
+   "explanation": "Each House may make rules regulating its procedure and conduct of business, subject to the Constitution (clause 1). Until then, the pre-Constitution rules of the Dominion Legislature applied with modifications by the Chairman or Speaker (clause 2). The President, after consulting the Chairman and Speaker, may make rules for joint sittings and communications between the Houses (clause 3). The Speaker presides at a joint sitting, or in the Speaker's absence a person determined by those rules (clause 4).",
+   "who": [
+    "Each House",
+    "The President",
+    "The Chairman and the Speaker"
+   ],
+   "conditions": [
+    "Rules must be consistent with the Constitution.",
+    "Joint sitting rules are made by the President after consultation."
+   ],
+   "example": "Imagine a joint sitting is held on a Bill. The Speaker of the House of the People presides over it.",
+   "connections": [
+    {
+     "ref": "article:108",
+     "why": "Joint sittings."
+    },
+    {
+     "ref": "article:119",
+     "why": "Law on financial business prevails over rules."
+    }
+   ],
+   "recap": "Each House makes its own procedural rules; the President makes joint-sitting rules; the Speaker presides at joint sittings."
+  },
+  "text_sha256": "06b8d13f38e8f9466c5a2d5ab1a163b55caa4d911f08260d2c46e2b4021446cf"
+ },
+ {
+  "key": "article:119",
+  "body": {
+   "goal": "Know that Parliament may regulate financial procedure by law.",
+   "explanation": "For timely completion of financial business, Parliament may by law regulate the procedure and conduct of business of each House on financial matters and Appropriation Bills. Where such a law conflicts with a House's rules, the law prevails.",
+   "who": [
+    "Parliament",
+    "Each House"
+   ],
+   "conditions": [
+    "Limited to financial matters and Appropriation Bills.",
+    "The law prevails over inconsistent rules."
+   ],
+   "example": "Suppose Parliament passes a law setting deadlines for voting on demands for grants. It overrides any conflicting rule of a House.",
+   "connections": [
+    {
+     "ref": "article:118",
+     "why": "Rules of procedure."
+    }
+   ],
+   "recap": "Parliament may by law regulate financial procedure in each House, overriding inconsistent rules."
+  },
+  "text_sha256": "ddd1d1d9f3eb05c34792ec73fb34e10c4a0a7de0a155418b1dae1504e50fb3ee"
+ },
+ {
+  "key": "article:120",
+  "body": {
+   "goal": "Know the languages used in Parliament.",
+   "explanation": "Despite Part XVII but subject to Article 348, business in Parliament is transacted in Hindi or English, and the presiding officer may let a member who cannot adequately express themselves in either address the House in their mother-tongue (clause 1). Unless Parliament provided otherwise, after fifteen years from commencement the words \"or in English\" were to be read as omitted (clause 2).",
+   "who": [
+    "Members of Parliament",
+    "Presiding officers",
+    "Parliament"
+   ],
+   "conditions": [
+    "A member may use the mother-tongue with the presiding officer's permission.",
+    "Clause (2) applies unless Parliament by law otherwise provides."
+   ],
+   "example": "Imagine a member more comfortable in their own regional language. The Speaker may permit them to speak in it.",
+   "connections": [
+    {
+     "ref": "article:343",
+     "why": "The official language of the Union."
+    },
+    {
+     "ref": "article:348",
+     "why": "Language of laws and courts."
+    },
+    {
+     "ref": "article:210",
+     "why": "The equivalent for State Legislatures."
+    }
+   ],
+   "recap": "Parliament works in Hindi or English, with permission to speak in one's mother-tongue."
+  },
+  "text_sha256": "8e865c8f9e01239604da9faaa3f2308106652508dd7bc49fc22e30b15d607db6"
+ },
+ {
+  "key": "article:121",
+  "body": {
+   "goal": "Understand the restriction on discussing judges' conduct in Parliament.",
+   "explanation": "No discussion may take place in Parliament on the conduct of any Judge of the Supreme Court or a High Court in discharging duties, except on a motion for presenting an address to the President praying for the Judge's removal.",
+   "who": [
+    "Members of Parliament",
+    "Judges of the Supreme Court and High Courts"
+   ],
+   "conditions": [
+    "The only exception is a removal motion under the Constitution."
+   ],
+   "example": "Suppose a member wants to criticise how a High Court Judge handled a hearing. Such a discussion is not allowed unless there is a removal motion.",
+   "connections": [
+    {
+     "ref": "article:124",
+     "why": "Removal of Supreme Court Judges."
+    },
+    {
+     "ref": "article:211",
+     "why": "The State equivalent."
+    }
+   ],
+   "recap": "Parliament may not discuss judges' official conduct except on a motion for their removal."
+  },
+  "text_sha256": "6432ff4dd4bebb7e7ff797458a3ea6c009d84b280e02b5081bbf2e4d98aa7b71"
+ },
+ {
+  "key": "article:122",
+  "body": {
+   "goal": "Know that courts do not inquire into Parliament's internal procedure.",
+   "explanation": "The validity of proceedings in Parliament cannot be questioned on the ground of an alleged irregularity of procedure (clause 1). Officers and members with powers to regulate procedure, conduct business or maintain order are not subject to any court's jurisdiction for exercising those powers (clause 2).",
+   "who": [
+    "Courts",
+    "Presiding officers and other officers or members regulating procedure"
+   ],
+   "conditions": [
+    "The bar concerns irregularity of procedure."
+   ],
+   "example": "Imagine a Bill was passed after a procedural lapse in how a vote was counted. Under clause (1) its validity cannot be questioned on that ground alone.",
+   "connections": [
+    {
+     "ref": "article:105",
+     "why": "Privileges of Parliament."
+    },
+    {
+     "ref": "article:212",
+     "why": "The State equivalent."
+    }
+   ],
+   "recap": "Courts cannot question Parliament's proceedings for procedural irregularity, nor the officers who regulate them."
+  },
+  "text_sha256": "6786f25e912e8d140d682fa064afe00e7dad4ff602eae7c37fa8dc11510e59d3"
+ }
+]

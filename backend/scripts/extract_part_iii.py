@@ -6,10 +6,11 @@ Run from ``backend/`` with the PDF wherever it is kept — it is never committed
     python -m scripts.extract_part_iii --pdf <path to constitution_of_india.pdf>
     python -m scripts.extract_part_iii --pdf <path> --verify
 
-The first form writes ``data/processed/part_iii_articles.jsonl`` and the
-``part_iii_articles`` entry of ``data/processed/manifest.json``. ``--verify``
-writes nothing: it extracts again and compares the bytes with the committed
-files.
+The first form writes ``data/processed/part_iii_articles.jsonl``, the Learn
+module records ``data/processed/learn_modules.jsonl`` (ADR 0013, P4), and their
+``part_iii_articles`` and ``learn_modules`` entries of
+``data/processed/manifest.json``. ``--verify`` writes nothing: it extracts again
+and compares the bytes with the committed files and entries.
 
 Exit status: 0 done (or identical); 1 ``--verify`` found a difference; 2 the
 file is not the approved PDF, or its pages are not as the extractor expects —
@@ -29,12 +30,15 @@ from pathlib import Path
 from scripts.part_iii.pages import ExtractionError
 from scripts.part_iii.pdf import SourceMismatchError
 from scripts.part_iii.pipeline import (
+    LEARN_MANIFEST_KEY,
+    LEARN_OUTPUT_NAME,
     MANIFEST_KEY,
     MANIFEST_NAME,
     OUTPUT_NAME,
     extract,
     manifest_bytes,
     serialise,
+    serialise_modules,
 )
 from scripts.part_iii.render import RenderError
 
@@ -56,18 +60,18 @@ def _existing_manifest(path: Path) -> dict[str, object]:
     return loaded if isinstance(loaded, dict) else {}
 
 
-def _verify(out_dir: Path, jsonl: bytes, entry: dict[str, object]) -> int:
-    committed_jsonl = (
-        (out_dir / OUTPUT_NAME).read_bytes() if (out_dir / OUTPUT_NAME).exists() else b""
-    )
-    committed_entry = _existing_manifest(out_dir / MANIFEST_NAME).get(MANIFEST_KEY)
-    same_jsonl = committed_jsonl == jsonl
-    same_entry = committed_entry == json.loads(json.dumps(entry))
-    sys.stdout.write(f"{OUTPUT_NAME}: {'identical' if same_jsonl else 'DIFFERENT'}\n")
-    sys.stdout.write(
-        f"{MANIFEST_NAME} [{MANIFEST_KEY}]: {'identical' if same_entry else 'DIFFERENT'}\n"
-    )
-    return 0 if same_jsonl and same_entry else 1
+def _verify(out_dir: Path, outputs: dict[str, tuple[str, bytes, dict[str, object]]]) -> int:
+    """Compare each output file and its manifest entry with what is committed."""
+    manifest = _existing_manifest(out_dir / MANIFEST_NAME)
+    same = True
+    for name, (key, jsonl, entry) in outputs.items():
+        committed_jsonl = (out_dir / name).read_bytes() if (out_dir / name).exists() else b""
+        same_jsonl = committed_jsonl == jsonl
+        same_entry = manifest.get(key) == json.loads(json.dumps(entry))
+        sys.stdout.write(f"{name}: {'identical' if same_jsonl else 'DIFFERENT'}\n")
+        sys.stdout.write(f"{MANIFEST_NAME} [{key}]: {'identical' if same_entry else 'DIFFERENT'}\n")
+        same = same and same_jsonl and same_entry
+    return 0 if same else 1
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -81,17 +85,28 @@ def main(argv: Sequence[str] | None = None) -> int:
         sys.stderr.write(f"Extraction failed, nothing written: {error}\n")
         return 2
     jsonl, entry = serialise(digest, extraction)
+    learn_jsonl, learn_entry = serialise_modules(digest, extraction, jsonl)
     if args.verify:
-        return _verify(args.out_dir, jsonl, entry)
+        return _verify(
+            args.out_dir,
+            {
+                OUTPUT_NAME: (MANIFEST_KEY, jsonl, entry),
+                LEARN_OUTPUT_NAME: (LEARN_MANIFEST_KEY, learn_jsonl, learn_entry),
+            },
+        )
     manifest_path = args.out_dir / MANIFEST_NAME
-    manifest = manifest_bytes(_existing_manifest(manifest_path), entry)
+    manifest = manifest_bytes(
+        _existing_manifest(manifest_path), entry, {LEARN_MANIFEST_KEY: learn_entry}
+    )
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / OUTPUT_NAME).write_bytes(jsonl)
+    (args.out_dir / LEARN_OUTPUT_NAME).write_bytes(learn_jsonl)
     manifest_path.write_bytes(manifest)
     sys.stdout.write(
         f"source sha256 {digest} verified; {len(extraction.records)} records, "
         f"{len(extraction.anomalies)} anomalies listed for review; output sha256 "
-        f"{hashlib.sha256(jsonl).hexdigest()}\n"
+        f"{hashlib.sha256(jsonl).hexdigest()}; {len(extraction.modules)} Learn modules, "
+        f"output sha256 {hashlib.sha256(learn_jsonl).hexdigest()}\n"
     )
     return 0
 

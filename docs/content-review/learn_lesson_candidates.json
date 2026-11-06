@@ -1,0 +1,239 @@
+{
+  "format": 1,
+  "status": "draft — unreviewed; drafted by an AI agent; nothing here is approved, loaded or served",
+  "lessons": [
+    {
+      "lesson_key": "lesson-right-to-freedom",
+      "origin": "ai_generated",
+      "module_order_index": 3,
+      "module_title": "Right to Freedom",
+      "version": "1",
+      "objective": "Explain, in plain language, what Articles 19, 20, 21, 21A and 22 protect, who each protection is for, and where the Constitution itself allows limits.",
+      "sections": [
+        {
+          "heading": "Article 19 — six freedoms of citizens, each with its own limits",
+          "paragraphs": [
+            "Article 19(1) gives all citizens these rights:"
+          ],
+          "points": [
+            "(a) freedom of speech and expression;",
+            "(b) to assemble peaceably and without arms;",
+            "(c) to form associations or unions or co-operative societies;",
+            "(d) to move freely throughout the territory of India;",
+            "(e) to reside and settle in any part of the territory of India;",
+            "(g) to practise any profession, or to carry on any occupation, trade or business.",
+            "Sub-clause (f) is shown as omitted."
+          ],
+          "quotes": [
+            "All citizens shall have the right"
+          ],
+          "references": [
+            {
+              "article_number": "19",
+              "clause": "(1)",
+              "pdf_page": 40,
+              "printed_page": 9,
+              "pdf_page_end": 41,
+              "printed_page_end": 10
+            }
+          ]
+        },
+        {
+          "heading": "Article 19 — the limits differ by freedom",
+          "paragraphs": [
+            "These freedoms are not absolute. A law may impose reasonable restrictions, but the grounds differ from one freedom to another, and each is set out in its own clause:",
+            "A ground listed for one freedom is not thereby a ground for another."
+          ],
+          "points": [
+            "Speech and expression (clause 2): the sovereignty and integrity of India, the security of the State, friendly relations with foreign States, public order, decency or morality, or in relation to contempt of court, defamation or incitement to an offence.",
+            "Assembly (clause 3): the sovereignty and integrity of India or public order.",
+            "Associations, unions and co-operative societies (clause 4): the sovereignty and integrity of India, public order or morality.",
+            "Movement and residence (clause 5): the interests of the general public or the protection of the interests of any Scheduled Tribe.",
+            "Profession, occupation, trade or business (clause 6): the interests of the general public. Clause (6) also leaves room for laws on the professional or technical qualifications needed, and for trade, business, industry or service carried on by the State or a corporation it owns or controls."
+          ],
+          "quotes": [
+            "reasonable restrictions",
+            "either in the interests of the general public or for the protection of the interests of any Scheduled Tribe"
+          ],
+          "references": [
+            {
+              "article_number": "19",
+              "clause": "(2)",
+              "pdf_page": 41,
+              "printed_page": 10
+            },
+            {
+              "article_number": "19",
+              "clause": "(3)",
+              "pdf_page": 41,
+              "printed_page": 10
+            },
+            {
+              "article_number": "19",
+              "clause": "(4)",
+              "pdf_page": 41,
+              "printed_page": 10
+            },
+            {
+              "article_number": "19",
+              "clause": "(5)",
+              "pdf_page": 41,
+              "printed_page": 10
+            },
+            {
+              "article_number": "19",
+              "clause": "(6)",
+              "pdf_page": 42,
+              "printed_page": 11
+            }
+          ]
+        },
+        {
+          "heading": "Article 20 — protection in respect of conviction for offences",
+          "paragraphs": [
+            "Article 20 protects every person, not only citizens:"
+          ],
+          "points": [
+            "No one can be convicted of an offence except for breaking a law in force when the act was done, or be given a heavier penalty than that law then allowed (clause 1).",
+            "No one can be prosecuted and punished for the same offence more than once (clause 2).",
+            "No one accused of an offence can be compelled to be a witness against himself (clause 3)."
+          ],
+          "quotes": [
+            "No person shall be prosecuted and punished for the same offence more than once",
+            "compelled to be a witness against himself"
+          ],
+          "references": [
+            {
+              "article_number": "20",
+              "clause": null,
+              "pdf_page": 42,
+              "printed_page": 11
+            }
+          ]
+        },
+        {
+          "heading": "Article 21 — life and personal liberty",
+          "paragraphs": [
+            "No person shall be deprived of life or personal liberty except according to procedure established by law.",
+            "It applies to every person. It does not forbid all deprivation of liberty: it requires that any deprivation follow a procedure established by law."
+          ],
+          "quotes": [
+            "No person shall be deprived of his life or personal liberty except according to procedure established by law"
+          ],
+          "references": [
+            {
+              "article_number": "21",
+              "clause": null,
+              "pdf_page": 42,
+              "printed_page": 11
+            }
+          ]
+        },
+        {
+          "heading": "Article 21A — right to education",
+          "paragraphs": [
+            "The State must provide free and compulsory education to all children aged six to fourteen years, in the manner the State determines by law."
+          ],
+          "amendment_notes": [
+            "This edition records that Article 21A was inserted by the Constitution (Eighty-sixth Amendment) Act, 2002, with effect from 1 April 2010."
+          ],
+          "quotes": [
+            "free and compulsory education to all children of the age of six to fourteen years"
+          ],
+          "references": [
+            {
+              "article_number": "21A",
+              "clause": null,
+              "pdf_page": 42,
+              "printed_page": 11
+            }
+          ]
+        },
+        {
+          "heading": "Article 22 — arrest: clauses (1) to (3)",
+          "paragraphs": [
+            "Clauses (1) and (2) protect a person who is arrested:"
+          ],
+          "points": [
+            "A person who is arrested must be told, as soon as may be, the grounds for the arrest, and may not be denied the right to consult, and to be defended by, a legal practitioner of their choice (clause 1).",
+            "A person arrested and detained in custody must be produced before the nearest magistrate within twenty-four hours of the arrest, not counting the time needed for the journey from the place of arrest to the magistrate's court, and may not be held beyond that period without a magistrate's authority (clause 2).",
+            "Clauses (1) and (2) do not apply to a person who is for the time being an enemy alien, or to a person arrested or detained under a law providing for preventive detention (clause 3)."
+          ],
+          "quotes": [
+            "as soon as may be, of the grounds for such arrest",
+            "within a period of twenty-four hours of such arrest"
+          ],
+          "references": [
+            {
+              "article_number": "22",
+              "clause": "(1)",
+              "pdf_page": 42,
+              "printed_page": 11
+            },
+            {
+              "article_number": "22",
+              "clause": "(2)",
+              "pdf_page": 43,
+              "printed_page": 12
+            },
+            {
+              "article_number": "22",
+              "clause": "(3)",
+              "pdf_page": 43,
+              "printed_page": 12
+            }
+          ]
+        },
+        {
+          "heading": "Article 22 — preventive detention: clauses (4) to (7)",
+          "paragraphs": [
+            "Clauses (4) to (7) set out separate rules for preventive detention:"
+          ],
+          "points": [
+            "A preventive-detention law may not authorise detention for longer than three months unless either an Advisory Board, made up of persons who are, or have been, or are qualified to be appointed as, Judges of a High Court, has reported before the three months expire that there is in its opinion sufficient cause for the detention (even then, not beyond any maximum period Parliament prescribes under clause (7)(b)); or the person is detained under a law made by Parliament under clause (7)(a) and (b) (clause 4).",
+            "The authority making a detention order must, as soon as may be, tell the person the grounds on which the order was made and give them the earliest opportunity of making a representation against the order (clause 5).",
+            "Clause (6) qualifies clause (5): the authority is not required to disclose facts which it considers to be against the public interest to disclose.",
+            "Clause (7) lets Parliament prescribe by law when a person may be detained for longer than three months without an Advisory Board's opinion, the maximum period of detention, and the procedure an Advisory Board follows."
+          ],
+          "amendment_notes": [
+            "This edition records in footnotes that the Constitution (Forty-fourth Amendment) Act, 1978 is to substitute clause (4) (two months, with an Advisory Board constituted on the recommendation of the Chief Justice of the appropriate High Court) and to change clause (7), each with its date of commencement shown as yet to be notified."
+          ],
+          "quotes": [
+            "for a longer period than three months unless",
+            "afford him the earliest opportunity of making a representation against the order",
+            "to disclose facts which such authority considers to be against the public interest to disclose"
+          ],
+          "references": [
+            {
+              "article_number": "22",
+              "clause": "(4)",
+              "pdf_page": 43,
+              "printed_page": 12,
+              "pdf_page_end": 44,
+              "printed_page_end": 13
+            },
+            {
+              "article_number": "22",
+              "clause": "(5)",
+              "pdf_page": 44,
+              "printed_page": 13
+            },
+            {
+              "article_number": "22",
+              "clause": "(6)",
+              "pdf_page": 44,
+              "printed_page": 13
+            },
+            {
+              "article_number": "22",
+              "clause": "(7)",
+              "pdf_page": 44,
+              "printed_page": 13
+            }
+          ]
+        }
+      ],
+      "note": "Source: The Constitution of India, Government of India, Ministry of Law and Justice, Legislative Department, edition as on 1 May 2026. A plain-language summary for learning, not legal advice. Amendment footnotes are described only as recorded in that edition; their current commencement status has not been separately verified."
+    }
+  ]
+}

@@ -24,10 +24,15 @@ from app.core.errors import AppError, ErrorCode
 from app.core.identifiers import HashPurpose, IdentifierHasher
 from app.core.rate_limit import (
     _SCRIPT,
+    AI_DOCUMENT,
+    AI_TEACHER,
     CONTENT_READ,
     LOGIN,
+    PROGRESS_WRITE,
+    QUIZ_ATTEMPT,
     REFRESH,
     REGISTER,
+    ROLE_PLAY_DECISION,
     UNKNOWN_PEER,
     RateLimiter,
     Window,
@@ -83,6 +88,17 @@ def test_the_groups_are_exactly_section_9_6() -> None:
         "content_read",
         HashPurpose.RL_CONTENT_READ,
         (Window(300, 60),),
+    )
+    # Spec v3.4 §9.6 (ADR 0014): the two write groups.
+    assert (PROGRESS_WRITE.name, PROGRESS_WRITE.purpose, PROGRESS_WRITE.windows) == (
+        "progress_write",
+        HashPurpose.RL_PROGRESS_WRITE,
+        (Window(120, 60), Window(1_000, 3_600)),
+    )
+    assert (QUIZ_ATTEMPT.name, QUIZ_ATTEMPT.purpose, QUIZ_ATTEMPT.windows) == (
+        "quiz_attempt",
+        HashPurpose.RL_QUIZ_ATTEMPT,
+        (Window(20, 60), Window(120, 3_600)),
     )
 
 
@@ -422,7 +438,28 @@ async def test_disabled_mode_never_calls_redis(settings: Settings) -> None:
     assert driver.calls == []
 
 
-def test_the_limiter_exposes_only_the_four_checks() -> None:
+def test_the_limiter_exposes_only_the_ten_checks() -> None:
     public: dict[str, Any] = {k: v for k, v in vars(RateLimiter).items() if not k.startswith("_")}
 
-    assert set(public) == {"check_login", "check_register", "check_refresh", "check_content_read"}
+    assert set(public) == {
+        "check_login",
+        "check_register",
+        "check_refresh",
+        "check_content_read",
+        "check_progress_write",
+        "check_quiz_attempt",
+        "check_role_play_decision",  # ADR 0015, §9.6
+        "check_ai_teacher",  # ADR 0016, §9.6
+        "check_ai_document",  # ADR 0016, §9.6 v3.5
+        "check_scenario",  # §9.6 Scenario Engine 15/hour
+    }
+
+
+def test_role_play_decisions_are_60_per_hour_per_user() -> None:
+    # §9.6 "Role-play decisions | 60/hour | user".
+    assert ROLE_PLAY_DECISION.windows == (Window(60, 3_600),)
+
+
+def test_ai_teacher_and_document_limits_follow_section_9_6() -> None:
+    assert AI_TEACHER.windows == (Window(20, 3_600), Window(200, 86_400))
+    assert AI_DOCUMENT.windows == (Window(5, 86_400),)

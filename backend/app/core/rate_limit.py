@@ -2,13 +2,17 @@
 (D1, D2, D3, D18, B12, C6); Stage 4 decisions S4-D3 to S4-D5, S4-D8 to S4-D10;
 ADR 0012 (the content-read group).
 
-Four groups, counted per subject in Redis only, never in process memory, so
+Six groups, counted per subject in Redis only, never in process memory, so
 every worker shares the same counts:
 
 - login: 5 per 60 s and 20 per 3,600 s, per socket-peer IP + casefolded email;
 - register: 3 per 3,600 s, per socket-peer IP;
 - refresh: 30 per 3,600 s, per verified refresh-token ``sub``;
-- content_read: 300 per 60 s, per authenticated user (§9.6 "Content reads").
+- content_read: 300 per 60 s, per authenticated user (§9.6 "Content reads");
+- progress_write: 120 per 60 s and 1,000 per 3,600 s, per authenticated user
+  (``POST /progress/events``, spec v3.4 §9.6, ADR 0014);
+- quiz_attempt: 20 per 60 s and 120 per 3,600 s, per authenticated user
+  (``POST /quizzes/{id}/attempts``, spec v3.4 §9.6, ADR 0014).
 
 A subject reaches Redis only as ``IdentifierHasher.digest(rl:<group>, ...)``, so
 no raw IP, email or user id is ever stored. Each window is a sorted set
@@ -78,6 +82,20 @@ LOGIN = RateLimitGroup("login", HashPurpose.RL_LOGIN, (Window(5, 60), Window(20,
 REGISTER = RateLimitGroup("register", HashPurpose.RL_REGISTER, (Window(3, 3_600),))
 REFRESH = RateLimitGroup("refresh", HashPurpose.RL_REFRESH, (Window(30, 3_600),))
 CONTENT_READ = RateLimitGroup("content_read", HashPurpose.RL_CONTENT_READ, (Window(300, 60),))
+PROGRESS_WRITE = RateLimitGroup(
+    "progress_write", HashPurpose.RL_PROGRESS_WRITE, (Window(120, 60), Window(1_000, 3_600))
+)
+QUIZ_ATTEMPT = RateLimitGroup(
+    "quiz_attempt", HashPurpose.RL_QUIZ_ATTEMPT, (Window(20, 60), Window(120, 3_600))
+)
+ROLE_PLAY_DECISION = RateLimitGroup(
+    "role_play_decision", HashPurpose.RL_ROLE_PLAY_DECISION, (Window(60, 3_600),)
+)
+AI_TEACHER = RateLimitGroup(
+    "ai_teacher", HashPurpose.RL_AI_TEACHER, (Window(20, 3_600), Window(200, 86_400))
+)
+AI_DOCUMENT = RateLimitGroup("ai_document", HashPurpose.RL_AI_DOCUMENT, (Window(5, 86_400),))
+SCENARIO = RateLimitGroup("scenario", HashPurpose.RL_SCENARIO, (Window(15, 3_600),))
 
 # KEYS[i] is window i's sorted set. ARGV[1] is now (ms), ARGV[2] this request's
 # entry id (S4-D10), and ARGV[1 + 2i], ARGV[2 + 2i] window i's limit and length
@@ -215,7 +233,7 @@ def _now_ms() -> int:
 
 
 class RateLimiter:
-    """The four §9.6 checks. Each returns if the request may go on and raises 429 if not.
+    """The six §9.6 checks. Each returns if the request may go on and raises 429 if not.
 
     A check records its decision for the response headers (C6) before it
     returns or raises, so a later 4xx carries them too.
@@ -246,6 +264,31 @@ class RateLimiter:
     async def check_content_read(self, user_id: uuid.UUID) -> None:
         """Per user: after bearer authentication, before the content query (ADR 0012)."""
         await self._check(CONTENT_READ, str(user_id))
+
+    async def check_progress_write(self, user_id: uuid.UUID) -> None:
+        """Per user: after authentication and validation, before any idempotency lookup,
+        so a replayed key counts like any other request (ADR 0014)."""
+        await self._check(PROGRESS_WRITE, str(user_id))
+
+    async def check_quiz_attempt(self, user_id: uuid.UUID) -> None:
+        """Per user: after authentication and validation, before any idempotency lookup."""
+        await self._check(QUIZ_ATTEMPT, str(user_id))
+
+    async def check_role_play_decision(self, user_id: uuid.UUID) -> None:
+        """Per user, 60 per hour (§9.6): before any idempotency lookup, so replays count."""
+        await self._check(ROLE_PLAY_DECISION, str(user_id))
+
+    async def check_ai_teacher(self, user_id: uuid.UUID) -> None:
+        """Per user, 20 per hour and 200 per day (§9.6), before any model call."""
+        await self._check(AI_TEACHER, str(user_id))
+
+    async def check_ai_document(self, user_id: uuid.UUID) -> None:
+        """Per user, 5 uploads per day (§9.6 v3.5), before the body is read into Redis."""
+        await self._check(AI_DOCUMENT, str(user_id))
+
+    async def check_scenario(self, user_id: uuid.UUID) -> None:
+        """Per user, 15 per hour (§9.6 "Scenario Engine"), before any model call."""
+        await self._check(SCENARIO, str(user_id))
 
     async def _check(self, group: RateLimitGroup, subject: str) -> None:
         if not self._enabled:

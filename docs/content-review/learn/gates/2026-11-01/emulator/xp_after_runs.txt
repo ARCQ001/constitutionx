@@ -1,0 +1,10 @@
+database: constitutionx_demo
+xp events for the synthetic account: 6
+  article_explored | activity article:e43ac7bc-8b42-4902-88f8-29eec838de68 | 5 XP | 2026-10-17 04:37
+  article_explored | activity article:0433cd38-f58d-4a94-ab74-c82a9e29bdc8 | 5 XP | 2026-10-17 04:57
+  article_explored | activity article:11390196-556b-41cf-aac2-c52632846db5 | 5 XP | 2026-10-18 05:47
+  article_explored | activity article:81382208-5a3a-456b-90d3-e8ce72c23f0c | 5 XP | 2026-10-18 06:25
+  role_play_completed | activity role_play_scenario:f8199634-3b1d-40b5-b8a3-2204a157b984 | 15 XP | 2026-10-31 14:59
+  role_play_completed | activity role_play_scenario:d611c14f-2550-49e0-9093-a0abd9061379 | 15 XP | 2026-10-31 17:26
+scenario ids: {'f8199634': 'An arrest at the station', '78ec881f': 'Water from the village well', 'a302fe7e': 'An arrest at the station', 'ed4531d0': 'Water from the village well', 'd611c14f': 'First weeks as Prime Minister'}
+role play sessions (completed/total): [('An arrest at the station', 7, 7), ('First weeks as Prime Minister', 3, 3)]

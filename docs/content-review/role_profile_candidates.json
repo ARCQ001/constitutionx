@@ -1,0 +1,3165 @@
+{
+ "format": 1,
+ "status": "draft — unreviewed; drafted by an AI agent; nothing here is approved, loaded or served",
+ "profiles": [
+  {
+   "role_key": "role-prime-minister",
+   "origin": "ai_generated",
+   "name": "Prime Minister",
+   "description": "Heads the Council of Ministers, which aids and advises the President. Much that is associated with the Prime Minister is done by the Council of Ministers collectively, or by the President on advice; this profile keeps those apart.",
+   "constitutional_basis": "Articles 74, 75 and 78 of the Constitution (Part V, Chapter I), read with Articles 53 and 77.",
+   "version": "2",
+   "powers_and_responsibilities": [
+    {
+     "title": "Heads the Council of Ministers",
+     "description": "The Constitution provides for a Council of Ministers with the Prime Minister at its head, to aid and advise the President.",
+     "holder": "individual_office",
+     "quotes": [
+      "There shall be a Council of Ministers with the Prime Minister at the head to aid and advise the President"
+     ],
+     "references": [
+      {
+       "article_number": "74",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "Advises the President on appointing the other Ministers",
+     "description": "The other Ministers are appointed by the President on the Prime Minister's advice.",
+     "holder": "individual_office",
+     "quotes": [
+      "the other Ministers shall be appointed by the President on the advice of the Prime Minister"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "Must keep the President informed",
+     "description": "It is the Prime Minister's duty to communicate to the President all decisions of the Council of Ministers on the administration of the Union's affairs and proposals for legislation, and to furnish related information the President calls for. These are duties, not discretionary powers.",
+     "holder": "individual_office",
+     "quotes": [
+      "to communicate to the President all decisions of the Council of Ministers relating to the administration of the affairs of the Union and proposals for legislation",
+      "to furnish such information relating to the administration of the affairs of the Union and proposals for legislation as the President may call for"
+     ],
+     "references": [
+      {
+       "article_number": "78",
+       "clause": "(a), (b)",
+       "pdf_page": 67,
+       "printed_page": 36
+      }
+     ],
+     "kind": "responsibility"
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "The Council of Ministers may not exceed fifteen per cent of the House of the People",
+     "description": "The total number of Ministers, including the Prime Minister, may not exceed fifteen per cent of the total number of members of the House of the People. This edition records clause (1A) as inserted by the Constitution (Ninety-first Amendment) Act, 2003, with effect from 1 January 2004.",
+     "holder": "constitution",
+     "quotes": [
+      "The total number of Ministers, including the Prime Minister, in the Council of Ministers shall not exceed fifteen per cent. of the total number of members of the House of the People."
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(1A)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A member disqualified under the Tenth Schedule cannot be appointed a Minister for that period",
+     "description": "A member of either House who belongs to a political party and is disqualified under paragraph 2 of the Tenth Schedule is also disqualified from appointment as a Minister, from the date of disqualification until the date their term as a member would have expired, or until they are declared elected in an earlier election to either House, whichever is earlier.",
+     "holder": "constitution",
+     "quotes": [
+      "shall also be disqualified to be appointed as a Minister under clause (1)"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(1B)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A Minister who is not a member of Parliament for six consecutive months ceases to be a Minister",
+     "description": "A Minister who, for any period of six consecutive months, is not a member of either House of Parliament ceases to be a Minister when that period ends. So a non-member can be appointed, but stops being a Minister at the end of six consecutive months if still not a member. The clause says “A Minister”; it does not separately name the Prime Minister.",
+     "holder": "constitution",
+     "quotes": [
+      "A Minister who for any period of six consecutive months is not a member of either House of Parliament shall at the expiration of that period cease to be a Minister."
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(5)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    },
+    {
+     "title": "Ministers hold office during the President's pleasure",
+     "description": "The Ministers hold office during the pleasure of the President.",
+     "holder": "president",
+     "quotes": [
+      "The Ministers shall hold office during the pleasure of the President."
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(2)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "Answerable to the House of the People, collectively",
+     "description": "The Council of Ministers, which the Prime Minister heads, is collectively responsible to the House of the People.",
+     "holder": "parliament",
+     "quotes": [
+      "The Council of Ministers shall be collectively responsible to the House of the People."
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(3)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Appointing a Minister",
+     "description": "The Prime Minister advises; the appointment itself is the President's.",
+     "holder": "president",
+     "requires": "appointment by the President, on the Prime Minister's advice",
+     "quotes": [
+      "the other Ministers shall be appointed by the President on the advice of the Prime Minister"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "A Minister taking office",
+     "description": "Before a Minister enters upon office, the President administers the oaths of office and of secrecy in the forms set out in the Third Schedule.",
+     "holder": "president",
+     "requires": "the oaths of office and of secrecy, administered by the President (Third Schedule forms)",
+     "quotes": [
+      "Before a Minister enters upon his office, the President shall administer to him the oaths of office and of secrecy"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(4)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "Taking executive action and allocating business",
+     "description": "All executive action of the Government of India is expressed to be taken in the President's name, and the President makes the rules for transacting the Government's business and allocating it among Ministers. Those rules are not part of this source and have not been reviewed here.",
+     "holder": "president",
+     "requires": "action in the President's name, under the business rules the President makes",
+     "quotes": [
+      "All executive action of the Government of India shall be expressed to be taken in the name of the President.",
+      "The President shall make rules for the more convenient transaction of the business of the Government of India, and for the allocation among Ministers of the said business."
+     ],
+     "references": [
+      {
+       "article_number": "77",
+       "clause": "(1), (3)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    },
+    {
+     "title": "Advice the President sends back",
+     "description": "The President may require the Council of Ministers to reconsider its advice, and acts in accordance with the advice given after reconsideration. This edition records the proviso as inserted by the Constitution (Forty-fourth Amendment) Act, 1978, with effect from 20 June 1979.",
+     "holder": "council_of_ministers",
+     "requires": "reconsideration by the Council of Ministers, if the President requires it",
+     "quotes": [
+      "the President may require the Council of Ministers to reconsider such advice",
+      "the President shall act in accordance with the advice tendered after such reconsideration"
+     ],
+     "references": [
+      {
+       "article_number": "74",
+       "clause": "(1) proviso",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "A decision taken by one Minister alone",
+     "description": "If the President so requires, the Prime Minister must submit for the Council of Ministers' consideration any matter decided by a Minister but not considered by the Council.",
+     "holder": "council_of_ministers",
+     "requires": "consideration by the Council of Ministers, if the President requires it",
+     "quotes": [
+      "if the President so requires, to submit for the consideration of the Council of Ministers any matter on which a decision has been taken by a Minister but which has not been considered by the Council"
+     ],
+     "references": [
+      {
+       "article_number": "78",
+       "clause": "(c)",
+       "pdf_page": 67,
+       "printed_page": 36
+      }
+     ]
+    },
+    {
+     "title": "Ministers' salaries and allowances",
+     "description": "Ministers' salaries and allowances are what Parliament determines by law (until then, as in the Second Schedule).",
+     "holder": "parliament",
+     "requires": "a law made by Parliament",
+     "quotes": [
+      "The salaries and allowances of Ministers shall be such as Parliament may from time to time by law determine"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(6)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ]
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Prime Minister (individual office)",
+     "description": "Heads the Council of Ministers, advises on appointing the other Ministers, and owes the President the duties in Article 78. The Prime Minister is appointed by the President.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Prime Minister shall be appointed by the President",
+      "It shall be the duty of the Prime Minister"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      },
+      {
+       "article_number": "78",
+       "clause": null,
+       "pdf_page": 67,
+       "printed_page": 36
+      }
+     ]
+    },
+    {
+     "title": "The Council of Ministers (collective)",
+     "description": "Aids and advises the President, and is collectively responsible to the House of the People. Whether, and what, advice was tendered to the President may not be inquired into in any court.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "collectively responsible to the House of the People",
+      "shall not be inquired into in any court"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(3)",
+       "pdf_page": 65,
+       "printed_page": 34
+      },
+      {
+       "article_number": "74",
+       "clause": "(2)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "The executive power of the Union is vested in the President, exercised directly or through subordinate officers in accordance with the Constitution. In exercising functions, the President acts in accordance with the Council of Ministers' advice.",
+     "holder": "president",
+     "quotes": [
+      "The executive power of the Union shall be vested in the President and shall be exercised by him either directly or through officers subordinate to him in accordance with this Constitution.",
+      "act in accordance with such advice"
+     ],
+     "references": [
+      {
+       "article_number": "53",
+       "clause": "(1)",
+       "pdf_page": 57,
+       "printed_page": 26
+      },
+      {
+       "article_number": "74",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "Parliament",
+     "description": "Fixes Ministers' salaries by law, holds the Council of Ministers responsible through the House of the People, and may by law confer functions on authorities other than the President.",
+     "holder": "parliament",
+     "quotes": [
+      "prevent Parliament from conferring by law functions on authorities other than the President"
+     ],
+     "references": [
+      {
+       "article_number": "53",
+       "clause": "(3)(b)",
+       "pdf_page": 57,
+       "printed_page": 26
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "How a Prime Minister is chosen, confidence votes and dissolution of the House of the People rest on other Articles and on conventions not in this source; they are not summarised.",
+    "The rules the President makes under Article 77(3) (on transacting and allocating government business) are not in this source and have not been reviewed.",
+    "Emergency, ordinance and financial powers exercised on advice (for example Articles 123, 352 and 112–117) are outside this profile until those Articles are extracted and reviewed."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026; Part V Articles from the unreviewed Part V extraction. This PDF prints no page numbers: references give the PDF page, and the reference page (PDF page − 31, the Part III convention) is derived, not printed. Amendment footnotes are described only as recorded in that edition. A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-president-of-india",
+   "origin": "ai_generated",
+   "name": "President of India",
+   "description": "The Head of the Union, in whom the executive power of the Union is vested. Most of the President's functions are exercised in accordance with the advice of the Council of Ministers headed by the Prime Minister; this profile keeps the office, the Council of Ministers and Parliament apart.",
+   "constitutional_basis": "Articles 52, 53 and 74 of the Constitution (Part V, Chapter I), read with Articles 72, 75, 85, 111, 123, 352 and 361.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Executive power of the Union is vested in the President",
+     "description": "The executive power of the Union is vested in the President and is exercised directly or through subordinate officers, in accordance with the Constitution.",
+     "holder": "individual_office",
+     "quotes": [
+      "The executive power of the Union shall be vested in the President and shall be exercised by him either directly or through officers subordinate to him in accordance with this Constitution."
+     ],
+     "references": [
+      {
+       "article_number": "53",
+       "clause": "(1)",
+       "pdf_page": 57,
+       "printed_page": 26
+      }
+     ]
+    },
+    {
+     "title": "Declares assent to Bills, withholds it, or returns a Bill once",
+     "description": "A Bill passed by both Houses is presented to the President, who declares assent or that assent is withheld. A Bill that is not a Money Bill may be returned as soon as possible with a message asking the Houses to reconsider it. Under Article 74(1) the President acts in accordance with the Council of Ministers' advice in exercising these functions.",
+     "holder": "president",
+     "quotes": [
+      "the President shall declare either that he assents to the Bill, or that he withholds assent therefrom",
+      "return the Bill if it is not a Money Bill to the Houses with a message requesting that they will reconsider the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": null,
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ]
+    },
+    {
+     "title": "Promulgates Ordinances when Parliament is not in session",
+     "description": "Except when both Houses are in session, the President may promulgate an Ordinance if satisfied that circumstances make immediate action necessary. The satisfaction is exercised in accordance with the Council of Ministers' advice (Article 74(1)).",
+     "holder": "president",
+     "quotes": [
+      "except when both Houses of Parliament are in session, the President is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(1)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ]
+    },
+    {
+     "title": "Grants pardons and suspends, remits or commutes sentences in the listed cases",
+     "description": "The President may grant pardons and other relief in cases of Court Martial sentences, offences against laws on matters to which the Union's executive power extends, and all death sentences. The power is exercised in accordance with the Council of Ministers' advice (Article 74(1)).",
+     "holder": "president",
+     "quotes": [
+      "The President shall have the power to grant pardons, reprieves, respites or remissions of punishment",
+      "in all cases where the sentence is a sentence of death"
+     ],
+     "references": [
+      {
+       "article_number": "72",
+       "clause": "(1)",
+       "pdf_page": 63,
+       "printed_page": 32,
+       "pdf_page_end": 64,
+       "printed_page_end": 33
+      }
+     ]
+    },
+    {
+     "title": "Summons and prorogues the Houses and dissolves the House of the People",
+     "description": "The President summons each House to meet, prorogues the Houses or either House, and may dissolve the House of the People, acting in accordance with the Council of Ministers' advice (Article 74(1)).",
+     "holder": "president",
+     "quotes": [
+      "The President shall from time to time summon each House of Parliament to meet at such time and place as he thinks fit",
+      "dissolve the House of the People"
+     ],
+     "references": [
+      {
+       "article_number": "85",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ]
+    },
+    {
+     "title": "Appoints the Prime Minister, and the other Ministers on the Prime Minister's advice",
+     "description": "The Prime Minister is appointed by the President; the other Ministers are appointed by the President on the Prime Minister's advice.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Prime Minister shall be appointed by the President and the other Ministers shall be appointed by the President on the advice of the Prime Minister"
+     ],
+     "references": [
+      {
+       "article_number": "75",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "Acts in accordance with the Council of Ministers' advice; one reconsideration",
+     "description": "In exercising functions the President acts in accordance with the advice of the Council of Ministers. The President may require the Council to reconsider its advice, and then acts in accordance with the advice given after reconsideration.",
+     "holder": "constitution",
+     "quotes": [
+      "who shall, in the exercise of his functions, act in accordance with such advice",
+      "the President shall act in accordance with the advice tendered after such reconsideration"
+     ],
+     "references": [
+      {
+       "article_number": "74",
+       "clause": "(1)",
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "No Proclamation of Emergency without the Union Cabinet's written decision",
+     "description": "The President may not issue, or vary, a Proclamation of Emergency unless the Union Cabinet's decision that it may be issued has been communicated to the President in writing.",
+     "holder": "constitution",
+     "quotes": [
+      "The President shall not issue a Proclamation under clause (1) or a Proclamation varying such Proclamation unless the decision of the Union Cabinet (that is to say, the Council consisting of the Prime Minister and other Ministers of Cabinet rank appointed under article 75) that such a Proclamation may be issued has been communicated to him in writing"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(3)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A returned Bill passed again cannot have assent withheld",
+     "description": "If a returned Bill is passed again by the Houses, with or without amendment, and presented for assent, the President shall not withhold assent. A Money Bill cannot be returned at all.",
+     "holder": "constitution",
+     "quotes": [
+      "if the Bill is passed again by the Houses with or without amendment and presented to the President for assent, the President shall not withhold assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": null,
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Ordinances are temporary and cannot go beyond Parliament's competence",
+     "description": "An Ordinance ceases to operate six weeks after Parliament reassembles (sooner if both Houses pass disapproving resolutions), and is void so far as it makes a provision Parliament could not enact.",
+     "holder": "constitution",
+     "quotes": [
+      "shall cease to operate at the expiration of six weeks from the reassembly of Parliament",
+      "If and so far as an Ordinance under this article makes any provision which Parliament would not under this Constitution be competent to enact, it shall be void"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2), (3)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ]
+    },
+    {
+     "title": "Six months may not pass between sessions",
+     "description": "When summoning the Houses, six months shall not intervene between the last sitting in one session and the first sitting in the next.",
+     "holder": "constitution",
+     "quotes": [
+      "but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session"
+     ],
+     "references": [
+      {
+       "article_number": "85",
+       "clause": "(1)",
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Issuing a Proclamation of Emergency",
+     "description": "The Proclamation needs the Union Cabinet's decision in writing first; it must then be laid before each House and ceases after one month unless both Houses approve it by resolution.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "unless the decision of the Union Cabinet (that is to say, the Council consisting of the Prime Minister and other Ministers of Cabinet rank appointed under article 75) that such a Proclamation may be issued has been communicated to him in writing"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(3)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ],
+     "requires": "the Union Cabinet's decision, communicated to the President in writing"
+    },
+    {
+     "title": "Keeping a Proclamation of Emergency in force",
+     "description": "Every Proclamation is laid before each House and ceases to operate after one month unless approved by resolutions of both Houses.",
+     "holder": "parliament",
+     "quotes": [
+      "Every Proclamation issued under this article shall be laid before each House of Parliament and shall, except where it is a Proclamation revoking a previous Proclamation, cease to operate at the expiration of one month unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "352",
+       "clause": "(4)",
+       "pdf_page": 239,
+       "printed_page": 208
+      }
+     ],
+     "requires": "approval by resolutions of both Houses of Parliament within one month"
+    },
+    {
+     "title": "An Ordinance continuing after Parliament reassembles",
+     "description": "Every Ordinance is laid before both Houses; it ceases six weeks after reassembly, or earlier on disapproving resolutions of both Houses. Lasting law needs an Act of Parliament.",
+     "holder": "parliament",
+     "quotes": [
+      "shall be laid before both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ],
+     "requires": "laying before both Houses; continuing law needs an Act of Parliament"
+    },
+    {
+     "title": "A Bill the President returns",
+     "description": "When the President returns a Bill, the Houses reconsider it; the outcome then depends on whether they pass it again.",
+     "holder": "parliament",
+     "quotes": [
+      "the Houses shall reconsider the Bill accordingly"
+     ],
+     "references": [
+      {
+       "article_number": "111",
+       "clause": null,
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "requires": "reconsideration by both Houses of Parliament"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The President (individual office)",
+     "description": "Holds the Union's executive power and is not answerable to any court for the exercise of the powers and duties of the office (with the provisos in Article 361).",
+     "holder": "individual_office",
+     "quotes": [
+      "shall not be answerable to any court for the exercise and performance of the powers and duties of his office"
+     ],
+     "references": [
+      {
+       "article_number": "361",
+       "clause": "(1)",
+       "pdf_page": 250,
+       "printed_page": 219
+      }
+     ]
+    },
+    {
+     "title": "The Council of Ministers (collective)",
+     "description": "Aids and advises the President; whether, and what, advice was tendered may not be inquired into in any court.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "There shall be a Council of Ministers with the Prime Minister at the head to aid and advise the President",
+      "The question whether any, and if so what, advice was tendered by Ministers to the President shall not be inquired into in any court"
+     ],
+     "references": [
+      {
+       "article_number": "74",
+       "clause": null,
+       "pdf_page": 65,
+       "printed_page": 34
+      }
+     ]
+    },
+    {
+     "title": "Parliament",
+     "description": "Reconsiders returned Bills, can end an Ordinance by disapproving resolutions of both Houses, and decides whether a Proclamation of Emergency continues.",
+     "holder": "parliament",
+     "quotes": [
+      "resolutions disapproving it are passed by both Houses"
+     ],
+     "references": [
+      {
+       "article_number": "123",
+       "clause": "(2)",
+       "pdf_page": 87,
+       "printed_page": 56,
+       "pdf_page_end": 88,
+       "printed_page_end": 57
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "Election, term, impeachment and removal of the President (Articles 54 to 62)",
+    "Financial emergency and Proclamations under Article 356 (other than as the Governor profile describes)",
+    "Court decisions and conventions on how the President acts on advice",
+    "The President's powers in respect of Union territories and Scheduled Areas"
+   ],
+   "source_note": "Quotes are checked verbatim against the cited Articles in the approved extraction (The Constitution of India [As on 1st May, 2026]). Where an Article runs over more than one page the reference gives the Article's whole page range, because the approved PDF is not in the repository and the page of each clause was not checked visually. For Article 352 the extraction records a single reference page, so its clauses cite the Article's first PDF page."
+  },
+  {
+   "role_key": "role-governor-of-a-state",
+   "origin": "ai_generated",
+   "name": "Governor of a State",
+   "description": "The head of a State, appointed by the President, in whom the executive power of the State is vested. The Governor acts with the aid and advice of the State Council of Ministers headed by the Chief Minister, except where the Constitution requires action in the Governor's discretion.",
+   "constitutional_basis": "Articles 153, 154, 155, 156 and 163 of the Constitution (Part VI, Chapter II), read with Articles 161, 164, 174, 200, 201, 213 and 356.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Executive power of the State is vested in the Governor",
+     "description": "The executive power of the State is vested in the Governor and is exercised directly or through subordinate officers, in accordance with the Constitution.",
+     "holder": "individual_office",
+     "quotes": [
+      "The executive power of the State shall be vested in the Governor and shall be exercised by him either directly or through officers subordinate to him in accordance with this Constitution."
+     ],
+     "references": [
+      {
+       "article_number": "154",
+       "clause": "(1)",
+       "pdf_page": 101,
+       "printed_page": 70
+      }
+     ]
+    },
+    {
+     "title": "Assents to, withholds assent from, returns or reserves State Bills",
+     "description": "A Bill passed by the State Legislature is presented to the Governor, who declares assent, withholds assent, or reserves it for the President's consideration. A Bill that is not a Money Bill may be returned once with a message.",
+     "holder": "individual_office",
+     "quotes": [
+      "the Governor shall declare either that he assents to the Bill or that he withholds assent therefrom or that he reserves the Bill for the consideration of the President",
+      "return the Bill if it is not a Money Bill together with a message requesting that the House or Houses will reconsider the Bill"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ]
+    },
+    {
+     "title": "Promulgates Ordinances when the Legislature is not in session",
+     "description": "Except when the Legislative Assembly (and any Legislative Council) is in session, the Governor may promulgate an Ordinance if satisfied that immediate action is necessary.",
+     "holder": "individual_office",
+     "quotes": [
+      "the Governor is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances as the circumstances appear to him to require"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ]
+    },
+    {
+     "title": "Appoints the Chief Minister, and the other Ministers on the Chief Minister's advice",
+     "description": "The Chief Minister is appointed by the Governor; the other Ministers are appointed by the Governor on the Chief Minister's advice, and hold office during the Governor's pleasure.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Chief Minister shall be appointed by the Governor and the other Ministers shall be appointed by the Governor on the advice of the Chief Minister"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "Summons and prorogues the Legislature and dissolves the Legislative Assembly",
+     "description": "The Governor summons the House or Houses, prorogues them, and may dissolve the Legislative Assembly.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit",
+      "dissolve the Legislative Assembly"
+     ],
+     "references": [
+      {
+       "article_number": "174",
+       "clause": null,
+       "pdf_page": 111,
+       "printed_page": 80
+      }
+     ]
+    },
+    {
+     "title": "Grants pardons for offences against State laws",
+     "description": "The Governor may grant pardons and suspend, remit or commute sentences for offences against laws on matters to which the State's executive power extends.",
+     "holder": "individual_office",
+     "quotes": [
+      "The Governor of a State shall have the power to grant pardons, reprieves, respites or remissions of punishment or to suspend, remit or commute the sentence of any person convicted of any offence against any law relating to a matter to which the executive power of the State extends"
+     ],
+     "references": [
+      {
+       "article_number": "161",
+       "clause": null,
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "May report to the President on the State's constitutional machinery",
+     "description": "Article 356(1) lets the President act on a report from the Governor (or otherwise). Sending a report is the Governor's part; the satisfaction and any Proclamation are the President's.",
+     "holder": "individual_office",
+     "quotes": [
+      "on receipt of a report from the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(1)",
+       "pdf_page": 242,
+       "printed_page": 211,
+       "pdf_page_end": 245,
+       "printed_page_end": 214
+      }
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "Acts on the Council of Ministers' aid and advice, save where discretion is required",
+     "description": "The Council of Ministers aids and advises the Governor in exercising functions, except in so far as the Constitution requires the Governor to act in discretion. Disagreeing with advice is not, by itself, such a requirement.",
+     "holder": "constitution",
+     "quotes": [
+      "to aid and advise the Governor in the exercise of his functions, except in so far as he is by or under this Constitution required to exercise his functions or any of them in his discretion"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "Must reserve a Bill that would endanger the High Court's position",
+     "description": "The Governor shall not assent to, but shall reserve for the President, a Bill that in the Governor's opinion would so derogate from the High Court's powers as to endanger its constitutional position.",
+     "holder": "constitution",
+     "quotes": [
+      "the Governor shall not assent to, but shall reserve for the consideration of the President, any Bill which in the opinion of the Governor would, if it became law, so derogate from the powers of the High Court as to endanger the position which that Court is by this Constitution designed to fill"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A returned Bill passed again cannot have assent withheld",
+     "description": "If a Bill the Governor returned is passed again, with or without amendment, the Governor shall not withhold assent.",
+     "holder": "constitution",
+     "quotes": [
+      "if the Bill is passed again by the House or Houses with or without amendment and presented to the Governor for assent, the Governor shall not withhold assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Certain Ordinances need the President's instructions",
+     "description": "The Governor shall not, without the President's instructions, promulgate an Ordinance whose provisions would in a Bill have needed the President's previous sanction, or reservation, or the President's assent to be valid.",
+     "holder": "constitution",
+     "quotes": [
+      "the Governor shall not, without instructions from the President, promulgate any such Ordinance if"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Ordinances lapse six weeks after the Legislature reassembles",
+     "description": "Every Ordinance is laid before the Legislature and ceases six weeks after it reassembles, or earlier on a disapproving resolution.",
+     "holder": "constitution",
+     "quotes": [
+      "shall cease to operate at the expiration of six weeks from the reassembly of the Legislature"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(2)",
+       "pdf_page": 129,
+       "printed_page": 98,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ]
+    },
+    {
+     "title": "Holds office during the President's pleasure",
+     "description": "The Governor holds office during the pleasure of the President.",
+     "holder": "president",
+     "quotes": [
+      "The Governor shall hold office during the pleasure of the President."
+     ],
+     "references": [
+      {
+       "article_number": "156",
+       "clause": "(1)",
+       "pdf_page": 101,
+       "printed_page": 70
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "A Bill reserved for the President",
+     "description": "Once reserved, the President declares assent or withholds it; for a non-Money Bill the President may direct the Governor to return it, and if re-passed it goes again to the President.",
+     "holder": "president",
+     "quotes": [
+      "When a Bill is reserved by a Governor for the consideration of the President, the President shall declare either that he assents to the Bill or that he withholds assent therefrom"
+     ],
+     "references": [
+      {
+       "article_number": "201",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91,
+       "pdf_page_end": 123,
+       "printed_page_end": 92
+      }
+     ],
+     "requires": "the President's assent or withholding of assent"
+    },
+    {
+     "title": "An Ordinance needing the President's instructions",
+     "description": "Where Article 213(1)(a) to (c) applies, the Governor may promulgate only on the President's instructions.",
+     "holder": "president",
+     "quotes": [
+      "without instructions from the President"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ],
+     "requires": "instructions from the President"
+    },
+    {
+     "title": "A Proclamation under Article 356",
+     "description": "Only the President, if satisfied that the State's government cannot be carried on in accordance with the Constitution, may issue the Proclamation; it ceases after two months unless both Houses of Parliament approve it.",
+     "holder": "president",
+     "quotes": [
+      "the President may by Proclamation",
+      "cease to operate at the expiration of two months unless before the expiration of that period it has been approved by resolutions of both Houses of Parliament"
+     ],
+     "references": [
+      {
+       "article_number": "356",
+       "clause": "(1), (3)",
+       "pdf_page": 242,
+       "printed_page": 211,
+       "pdf_page_end": 245,
+       "printed_page_end": 214
+      }
+     ],
+     "requires": "the President's satisfaction and Proclamation; approval by both Houses of Parliament within two months"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Governor (individual office)",
+     "description": "Where a question arises whether a matter is one for the Governor's discretion, the Governor's decision is final, and the validity of the act cannot be questioned on that ground.",
+     "holder": "individual_office",
+     "quotes": [
+      "the decision of the Governor in his discretion shall be final"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(2)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "The State Council of Ministers (collective)",
+     "description": "Aids and advises the Governor, with the Chief Minister at its head; the advice tendered may not be inquired into in any court.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "There shall be a Council of Ministers with the Chief Minister at the head to aid and advise the Governor",
+      "advice was tendered by Ministers to the Governor shall not be inquired into in any court"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": null,
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Appoints the Governor by warrant under hand and seal, and decides on Bills the Governor reserves.",
+     "holder": "president",
+     "quotes": [
+      "The Governor of a State shall be appointed by the President by warrant under his hand and seal."
+     ],
+     "references": [
+      {
+       "article_number": "155",
+       "clause": null,
+       "pdf_page": 101,
+       "printed_page": 70
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "Qualifications, oath, conditions of office and emoluments of the Governor (Articles 157 to 159)",
+    "Special responsibilities of Governors of particular States (for example Article 371 and its variants)",
+    "Scheduled Areas and the Fifth and Sixth Schedules",
+    "Court decisions and conventions on the scope of the Governor's discretion"
+   ],
+   "source_note": "Quotes are checked verbatim against the cited Articles in the approved extraction (The Constitution of India [As on 1st May, 2026]). Where an Article runs over more than one page the reference gives the Article's whole page range, because the approved PDF is not in the repository and the page of each clause was not checked visually."
+  },
+  {
+   "role_key": "role-chief-minister-of-a-state",
+   "origin": "ai_generated",
+   "name": "Chief Minister of a State",
+   "description": "Heads the State Council of Ministers, which aids and advises the Governor. Appointments, Ordinances, assent and executive action in the Governor's name belong to the Governor; collective responsibility to the Legislative Assembly belongs to the Council of Ministers; this profile keeps them apart.",
+   "constitutional_basis": "Articles 163, 164 and 167 of the Constitution (Part VI, Chapter II), read with Articles 166, 174, 200 and 213.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Heads the State Council of Ministers",
+     "description": "The Constitution provides for a Council of Ministers with the Chief Minister at its head, to aid and advise the Governor.",
+     "holder": "individual_office",
+     "quotes": [
+      "There shall be a Council of Ministers with the Chief Minister at the head to aid and advise the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "163",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72
+      }
+     ]
+    },
+    {
+     "title": "Advises the Governor on appointing the other Ministers",
+     "description": "The other Ministers are appointed by the Governor on the Chief Minister's advice.",
+     "holder": "individual_office",
+     "quotes": [
+      "the other Ministers shall be appointed by the Governor on the advice of the Chief Minister"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "Must communicate the Council's decisions to the Governor",
+     "description": "It is the Chief Minister's duty to communicate to the Governor all decisions of the Council of Ministers on the State's administration and proposals for legislation.",
+     "holder": "individual_office",
+     "quotes": [
+      "to communicate to the Governor of the State all decisions of the Council of Ministers relating to the administration of the affairs of the State and proposals for legislation;"
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": "(a)",
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Must furnish information the Governor calls for",
+     "description": "It is the Chief Minister's duty to furnish information on the State's administration and proposals for legislation that the Governor calls for.",
+     "holder": "individual_office",
+     "quotes": [
+      "to furnish such information relating to the administration of the affairs of the State and proposals for legislation as the Governor may call for"
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": "(b)",
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Must submit a Minister's own decision to the Council if the Governor requires",
+     "description": "If the Governor so requires, the Chief Minister must submit for the Council's consideration a matter a Minister decided that the Council has not considered.",
+     "holder": "individual_office",
+     "quotes": [
+      "if the Governor so requires, to submit for the consideration of the Council of Ministers any matter on which a decision has been taken by a Minister but which has not been considered by the Council."
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": "(c)",
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ],
+     "kind": "responsibility"
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "The Council of Ministers may not exceed fifteen per cent of the Legislative Assembly",
+     "description": "The total number of Ministers, including the Chief Minister, may not exceed fifteen per cent of the total membership of the State's Legislative Assembly.",
+     "holder": "constitution",
+     "quotes": [
+      "The total number of Ministers, including the Chief Minister, in the Council of Ministers in a State shall not exceed fifteen per cent. of the total number of members of the Legislative Assembly of that State"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1A)",
+       "pdf_page": 104,
+       "printed_page": 73,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "No fewer than twelve Ministers",
+     "description": "The number of Ministers, including the Chief Minister, shall not be less than twelve.",
+     "holder": "constitution",
+     "quotes": [
+      "the number of Ministers, including the Chief Minister in a State shall not be less than twelve"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1A)",
+       "pdf_page": 104,
+       "printed_page": 73,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "A member disqualified under the Tenth Schedule cannot be appointed a Minister for that period",
+     "description": "A legislator disqualified under paragraph 2 of the Tenth Schedule is also disqualified from appointment as a Minister until the end of the term or until declared elected again, whichever is earlier.",
+     "holder": "constitution",
+     "quotes": [
+      "shall also be disqualified to be appointed as a Minister under clause (1)"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1B)",
+       "pdf_page": 104,
+       "printed_page": 73,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "A Minister not a member of the Legislature for six consecutive months ceases to be a Minister",
+     "description": "A non-member may be appointed, but ceases to be a Minister at the end of six consecutive months without membership of the State Legislature.",
+     "holder": "constitution",
+     "quotes": [
+      "A Minister who for any period of six consecutive months is not a member of the Legislature of the State shall at the expiration of that period cease to be a Minister."
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(4)",
+       "pdf_page": 105,
+       "printed_page": 74,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "Ministers hold office during the Governor's pleasure",
+     "description": "The Ministers, the Chief Minister included, hold office during the pleasure of the Governor.",
+     "holder": "constitution",
+     "quotes": [
+      "the Ministers shall hold office during the pleasure of the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Appointing a Minister (the Governor's act)",
+     "description": "The Chief Minister advises; the appointment is the Governor's, and before a Minister enters office the Governor administers the oaths of office and secrecy.",
+     "holder": "constitution",
+     "quotes": [
+      "Before a Minister enters upon his office, the Governor shall administer to him the oaths of office and of secrecy"
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(1), (3)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ],
+     "requires": "appointment by the Governor on the Chief Minister's advice, and the oaths administered by the Governor"
+    },
+    {
+     "title": "Making an Ordinance (the Governor's act)",
+     "description": "An Ordinance is promulgated by the Governor while the Legislature is not in session; some need the President's instructions.",
+     "holder": "constitution",
+     "quotes": [
+      "the Governor is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances"
+     ],
+     "references": [
+      {
+       "article_number": "213",
+       "clause": "(1)",
+       "pdf_page": 128,
+       "printed_page": 97,
+       "pdf_page_end": 129,
+       "printed_page_end": 98
+      }
+     ],
+     "requires": "promulgation by the Governor (and, in the Article 213(1)(a) to (c) cases, the President's instructions)"
+    },
+    {
+     "title": "A Bill becoming law (the Governor's act)",
+     "description": "A Bill passed by the Legislature becomes law only through the Governor's assent, or the President's if the Governor reserves it.",
+     "holder": "constitution",
+     "quotes": [
+      "it shall be presented to the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "200",
+       "clause": null,
+       "pdf_page": 122,
+       "printed_page": 91
+      }
+     ],
+     "requires": "the Governor's assent, or the President's assent if the Bill is reserved"
+    },
+    {
+     "title": "Executive action of the State Government",
+     "description": "All executive action of the State Government is expressed to be taken in the Governor's name; business is allocated among Ministers under rules the Governor makes.",
+     "holder": "constitution",
+     "quotes": [
+      "All executive action of the Government of a State shall be expressed to be taken in the name of the Governor."
+     ],
+     "references": [
+      {
+       "article_number": "166",
+       "clause": "(1)",
+       "pdf_page": 105,
+       "printed_page": 74,
+       "pdf_page_end": 106,
+       "printed_page_end": 75
+      }
+     ],
+     "requires": "action expressed in the Governor's name, under the Governor's business rules"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Chief Minister (individual office)",
+     "description": "Heads the Council of Ministers, advises on appointing the other Ministers, and owes the Governor the duties in Article 167. The Chief Minister is appointed by the Governor.",
+     "holder": "individual_office",
+     "quotes": [
+      "It shall be the duty of the Chief Minister of each State"
+     ],
+     "references": [
+      {
+       "article_number": "167",
+       "clause": null,
+       "pdf_page": 106,
+       "printed_page": 75
+      }
+     ]
+    },
+    {
+     "title": "The State Council of Ministers (collective)",
+     "description": "Is collectively responsible to the Legislative Assembly of the State.",
+     "holder": "council_of_ministers",
+     "quotes": [
+      "The Council of Ministers shall be collectively responsible to the Legislative Assembly of the State."
+     ],
+     "references": [
+      {
+       "article_number": "164",
+       "clause": "(2)",
+       "pdf_page": 103,
+       "printed_page": 72,
+       "pdf_page_end": 105,
+       "printed_page_end": 74
+      }
+     ]
+    },
+    {
+     "title": "The Governor",
+     "description": "Appoints the Chief Minister and the other Ministers, summons the Legislature, and holds the State's executive power.",
+     "holder": "constitution",
+     "quotes": [
+      "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit"
+     ],
+     "references": [
+      {
+       "article_number": "174",
+       "clause": "(1)",
+       "pdf_page": 111,
+       "printed_page": 80
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "Conventions and court decisions on the Chief Minister's selection and on floor tests",
+    "The Minister in charge of tribal welfare in the States named in Article 164(1)",
+    "Ministers' salaries (Article 164(5)) and the Third Schedule oath forms",
+    "The Governor's business rules, which are not part of this source"
+   ],
+   "source_note": "Quotes are checked verbatim against the cited Articles in the approved extraction (The Constitution of India [As on 1st May, 2026]). Where an Article runs over more than one page the reference gives the Article's whole page range, because the approved PDF is not in the repository and the page of each clause was not checked visually. The profile vocabulary has no separate holder value for the Governor; items that belong to the Governor are marked 'constitution' (an act the Constitution assigns to another office) and name the Governor in their title and description, so the Chief Minister is never credited with them."
+  },
+  {
+   "role_key": "role-speaker-lok-sabha",
+   "origin": "ai_generated",
+   "name": "Speaker of the Lok Sabha",
+   "description": "The presiding officer of the House of the People (Lok Sabha), chosen by the House from among its members. The Speaker presides, holds a casting vote, decides finally whether a Bill is a Money Bill and certifies it, and presides at joint sittings; the House, not the Speaker, chooses and can remove the Speaker.",
+   "constitutional_basis": "Articles 93 to 96 and 100 (Part V, Chapter II), with Articles 108, 110 and 118(4) on joint sittings and Money Bills.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Casting vote on a tie",
+     "description": "The Speaker (or person acting as Speaker) does not vote in the first instance, but has and exercises a casting vote when votes are equal.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "shall not vote in the first instance, but shall have and exercise a casting vote in the case of an equality of votes"
+     ]
+    },
+    {
+     "title": "Final decision on whether a Bill is a Money Bill",
+     "description": "If a question arises whether a Bill is a Money Bill, the Speaker's decision on it is final.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "110",
+       "clause": "(3)",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "quotes": [
+      "If any question arises whether a Bill is a Money Bill or not, the decision of the Speaker of the House of the People thereon shall be final."
+     ]
+    },
+    {
+     "title": "Signs the Money Bill certificate",
+     "description": "Every Money Bill, when sent to the Council of States and when presented to the President for assent, must carry the Speaker's signed certificate that it is a Money Bill.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "110",
+       "clause": "(4)",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "quotes": [
+      "the certificate of the Speaker of the House of the People signed by him that it is a Money Bill"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Adjourn or suspend when there is no quorum",
+     "description": "If at any time during a meeting there is no quorum, the Speaker (or person acting as such) must either adjourn the House or suspend the meeting until there is a quorum.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(4)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "it shall be the duty of the Chairman or Speaker, or person acting as such, either to adjourn the House or to suspend the meeting until there is a quorum"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Presides at a joint sitting",
+     "description": "At a joint sitting of the two Houses the Speaker presides (or, in the Speaker's absence, the person the joint-sitting rules determine). The person presiding decides finally which amendments are admissible under Article 108(4).",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "118",
+       "clause": "(4)",
+       "pdf_page": 86,
+       "printed_page": 55
+      },
+      {
+       "article_number": "108",
+       "clause": "(4), proviso",
+       "pdf_page": 80,
+       "printed_page": 49
+      }
+     ],
+     "quotes": [
+      "At a joint sitting of the two Houses the Speaker of the House of the People",
+      "the decision of the person presiding as to the amendments which are admissible under this clause shall be final"
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "No vote in the first instance",
+     "description": "Questions are decided by a majority of members present and voting other than the Speaker; the Speaker votes only to break a tie.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "other than the Speaker or person acting as Chairman or Speaker"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "May not preside over the resolution for the Speaker's own removal",
+     "description": "While a resolution to remove the Speaker is under consideration, the Speaker, though present, does not preside.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "96",
+       "clause": "(1)",
+       "pdf_page": 74,
+       "printed_page": 43
+      }
+     ],
+     "quotes": [
+      "shall not, though he is present, preside"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "No casting vote on the removal resolution",
+     "description": "During proceedings on the Speaker's removal, the Speaker may speak and vote in the first instance, but has no vote in the case of an equality of votes.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "96",
+       "clause": "(2)",
+       "pdf_page": 74,
+       "printed_page": 43
+      }
+     ],
+     "quotes": [
+      "be entitled to vote only in the first instance on such resolution or on any other matter during such proceedings but not in the case of an equality of votes"
+     ]
+    },
+    {
+     "title": "Vacates office on ceasing to be a member",
+     "description": "A Speaker who ceases to be a member of the House of the People vacates the office.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "94",
+       "clause": "(a)",
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "shall vacate his office if he ceases to be a member of the House of the People"
+     ]
+    },
+    {
+     "title": "Fines and fees alone do not make a Money Bill",
+     "description": "A Bill is not a Money Bill only because it provides for fines or other pecuniary penalties, or for licence fees or fees for services.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "110",
+       "clause": "(2)",
+       "pdf_page": 82,
+       "printed_page": 51
+      }
+     ],
+     "quotes": [
+      "A Bill shall not be deemed to be a Money Bill by reason only that it provides for the imposition of fines or other pecuniary penalties"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Removal needs a resolution of the House",
+     "description": "The Speaker can be removed only by a resolution of the House passed by a majority of all the then members, moved after at least fourteen days' notice.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "94",
+       "clause": "(c)",
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "may be removed from his office by a resolution of the House of the People passed by a majority of all the then members of the House",
+      "at least fourteen days’ notice has been given of the intention to move the resolution"
+     ],
+     "requires": "a resolution of the House of the People passed by a majority of all its then members, after at least fourteen days' notice"
+    },
+    {
+     "title": "A joint sitting is the President's to notify and summon",
+     "description": "The Speaker presides at a joint sitting, but only the President notifies the intention to summon the Houses and summons them; the procedure does not apply to a Money Bill.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "108",
+       "clause": "(1)",
+       "pdf_page": 79,
+       "printed_page": 48
+      }
+     ],
+     "quotes": [
+      "notify to the Houses by message if they are sitting or by public notification if they are not sitting, his intention to summon them to meet in a joint sitting",
+      "Provided that nothing in this clause shall apply to a Money Bill."
+     ],
+     "requires": "the President's notification and summons under Article 108"
+    },
+    {
+     "title": "When both offices are vacant",
+     "description": "If the offices of Speaker and Deputy Speaker are both vacant, the Speaker's duties are performed by a member of the House whom the President appoints for the purpose.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "95",
+       "clause": "(1)",
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "by such member of the House of the People as the President may appoint for the purpose"
+     ],
+     "requires": "appointment by the President of a member of the House to perform the duties"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Speaker (individual office)",
+     "description": "Presides, gives the casting vote, decides and certifies Money Bills, keeps the quorum rule and presides at joint sittings.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "100",
+       "clause": "(1)",
+       "pdf_page": 75,
+       "printed_page": 44
+      }
+     ],
+     "quotes": [
+      "shall have and exercise a casting vote in the case of an equality of votes"
+     ]
+    },
+    {
+     "title": "The House of the People",
+     "description": "The House chooses the Speaker from among its members and can remove the Speaker by resolution.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "93",
+       "clause": null,
+       "pdf_page": 73,
+       "printed_page": 42
+      }
+     ],
+     "quotes": [
+      "The House of the People shall, as soon as may be, choose two members of the House to be respectively Speaker and Deputy Speaker thereof"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "The President, not the Speaker, notifies and summons a joint sitting.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "108",
+       "clause": "(3)",
+       "pdf_page": 79,
+       "printed_page": 48
+      }
+     ],
+     "quotes": [
+      "the President may at any time after the date of his notification summon the Houses to meet in a joint sitting"
+     ]
+    }
+   ],
+   "not_covered": [
+    "Paragraph 6 of the Tenth Schedule (the Speaker deciding disqualification on ground of defection) is not available as a citable record in the committed extraction, so it is not summarised or used.",
+    "The Lok Sabha Rules of Procedure and conventions on the Speaker's conduct are not part of this source.",
+    "The Deputy Speaker's own role is described only where it replaces the Speaker (Articles 95 and 96)."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-chief-election-commissioner",
+   "origin": "ai_generated",
+   "name": "Chief Election Commissioner",
+   "description": "A member, and when other Election Commissioners are appointed the Chairman, of the Election Commission. Superintendence, direction and control of elections is vested in the Commission as a body, not in the Chief Election Commissioner alone; the CEC has a protected tenure and is the only person on whose recommendation another Election Commissioner can be removed.",
+   "constitutional_basis": "Article 324 (Part XV), read with Articles 325, 326, 327 and 329.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Chairs the Election Commission",
+     "description": "When any other Election Commissioner is appointed, the Chief Election Commissioner acts as Chairman of the Commission.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(3)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "When any other Election Commissioner is so appointed the Chief Election Commissioner shall act as the Chairman of the Election Commission."
+     ]
+    },
+    {
+     "title": "Recommendation needed to remove another Commissioner",
+     "description": "Another Election Commissioner or a Regional Commissioner cannot be removed except on the recommendation of the Chief Election Commissioner.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(5)",
+       "pdf_page": 218,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "any other Election Commissioner or a Regional Commissioner shall not be removed from office except on the recommendation of the Chief Election Commissioner"
+     ]
+    },
+    {
+     "title": "Can ask for staff",
+     "description": "When the Election Commission requests it, the President or the Governor of a State must make available the staff needed for the Commission's functions under clause (1).",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(6)",
+       "pdf_page": 218,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "shall, when so requested by the Election Commission, make available to the Election Commission or to a Regional Commissioner such staff as may be necessary"
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "One general roll; no exclusion on religion, race, caste or sex",
+     "description": "There is one general electoral roll for every territorial constituency, and no one is ineligible for it, or may claim a special roll, on grounds only of religion, race, caste or sex.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "325",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "There shall be one general electoral roll for every territorial constituency",
+      "on grounds only of religion, race, caste, sex or any of them"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Adult suffrage",
+     "description": "Elections to the House of the People and State Legislative Assemblies are on adult suffrage: a citizen aged at least eighteen on the date fixed by law, not otherwise disqualified on the grounds the Article lists, is entitled to be registered.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "326",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "shall be on the basis of adult suffrage",
+      "every person who is a citizen of India and who is not less than eighteen years of age"
+     ]
+    },
+    {
+     "title": "Elections challenged only by election petition",
+     "description": "No election to Parliament or a State Legislature may be called in question except by an election petition to the authority, and in the manner, provided by law.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "329",
+       "clause": "(b)",
+       "pdf_page": 219,
+       "printed_page": 188
+      }
+     ],
+     "quotes": [
+      "no election to either House of Parliament or to the House or either House of the Legislature of a State shall be called in question except by an election petition"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "The Commission's field is the elections named in Article 324(1)",
+     "description": "Article 324(1) vests in the Commission the rolls for, and conduct of, elections to Parliament, State Legislatures and the offices of President and Vice-President; other elections are not covered by that clause.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(1)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "all elections to Parliament and to the Legislature of every State and of elections to the offices of President and Vice-President held under this Constitution"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Appointment and number of Commissioners",
+     "description": "The President fixes the number of other Election Commissioners and appoints the CEC and the other Commissioners, subject to any law Parliament makes.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(2)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "such number of other Election Commissioners, if any, as the President may from time to time fix",
+      "subject to the provisions of any law made in that behalf by Parliament, be made by the President"
+     ],
+     "requires": "appointment by the President, subject to any law made by Parliament"
+    },
+    {
+     "title": "Regional Commissioners",
+     "description": "Before general elections the President may appoint Regional Commissioners, after consultation with the Election Commission.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(4)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "the President may also appoint after consultation with the Election Commission such Regional Commissioners as he may consider necessary"
+     ],
+     "requires": "appointment by the President after consulting the Election Commission"
+    },
+    {
+     "title": "Election law is Parliament's",
+     "description": "Parliament may by law provide for all matters relating to elections to Parliament and State Legislatures, including electoral rolls and delimitation.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "327",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "Parliament may from time to time by law make provision with respect to all matters relating to, or in connection with, elections"
+     ],
+     "requires": "a law made by Parliament"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Chief Election Commissioner (individual office)",
+     "description": "Removable only in like manner and on the like grounds as a Judge of the Supreme Court; conditions of service cannot be varied to the CEC's disadvantage after appointment.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(5)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "the Chief Election Commissioner shall not be removed from his office except in like manner and on the like grounds as a Judge of the Supreme Court"
+     ]
+    },
+    {
+     "title": "The Election Commission (the body)",
+     "description": "Superintendence, direction and control of rolls and elections is vested by the Constitution in the Commission, which consists of the CEC and any other Election Commissioners.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(1)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "shall be vested in a Commission (referred to in this Constitution as the Election Commission)"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Makes the appointments and, subject to Parliament's law, determines conditions of service by rule.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "324",
+       "clause": "(5)",
+       "pdf_page": 217,
+       "printed_page": 186
+      }
+     ],
+     "quotes": [
+      "the conditions of service and tenure of office of the Election Commissioners and the Regional Commissioners shall be such as the President may by rule determine"
+     ]
+    },
+    {
+     "title": "Parliament",
+     "description": "Makes the law on elections within the Constitution.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "327",
+       "clause": null,
+       "pdf_page": 218,
+       "printed_page": 187
+      }
+     ],
+     "quotes": [
+      "including the preparation of electoral rolls, the delimitation of constituencies"
+     ]
+    }
+   ],
+   "not_covered": [
+    "Article 324 runs over PDF pages 217–218 but the extraction maps only page 217 to a reference page; every Article 324 reference therefore gives PDF page 217, where the Article begins.",
+    "The Representation of the People Acts and any law under Article 324(2) on appointments are not in this source.",
+    "Article 328 (State Legislatures' election laws) is not used."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-comptroller-auditor-general",
+   "origin": "ai_generated",
+   "name": "Comptroller and Auditor-General of India",
+   "description": "The constitutional auditor of the accounts of the Union and the States. The CAG audits and reports; the President and Governors lay the reports before the legislatures, Parliament prescribes the CAG's duties by law, and the President prescribes the form of accounts on the CAG's advice.",
+   "constitutional_basis": "Articles 148 to 151 (Part V, Chapter V).",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Duties and powers over accounts",
+     "description": "The CAG performs the duties and exercises the powers over the accounts of the Union, the States and any other authority or body that are prescribed by or under a law made by Parliament.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "149",
+       "clause": null,
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "shall perform such duties and exercise such powers in relation to the accounts of the Union and of the States and of any other authority or body as may be prescribed by or under any law made by Parliament"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Advises on the form of accounts",
+     "description": "The form in which Union and State accounts are kept is prescribed by the President on the CAG's advice.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "150",
+       "clause": null,
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "in such form as the President may, on the advice of the Comptroller and Auditor-General of India, prescribe"
+     ]
+    },
+    {
+     "title": "Submits audit reports",
+     "description": "Reports on Union accounts go to the President; reports on a State's accounts go to that State's Governor.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "151",
+       "clause": "(1), (2)",
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "shall be submitted to the President",
+      "shall be submitted to the Governor"
+     ],
+     "kind": "responsibility"
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "No further government office",
+     "description": "After ceasing to hold office the CAG is not eligible for further office under the Government of India or of any State.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(4)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall not be eligible for further office either under the Government of India or under the Government of any State after he has ceased to hold his office"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Salary and service rights protected",
+     "description": "The CAG's salary and rights to leave, pension and age of retirement cannot be varied to the CAG's disadvantage after appointment.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(3)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "neither the salary of a Comptroller and Auditor-General nor his rights in respect of leave of absence, pension or age of retirement shall be varied to his disadvantage after his appointment"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Removal only as for a Supreme Court Judge",
+     "description": "The CAG can be removed only in like manner and on the like grounds as a Judge of the Supreme Court.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall only be removed from office in like manner and on the like grounds as a Judge of the Supreme Court"
+     ]
+    },
+    {
+     "title": "Oath before entering office",
+     "description": "Before entering office the CAG must make and subscribe an oath or affirmation before the President or a person the President appoints.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(2)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "before he enters upon his office, make and subscribe before the President, or some person appointed in that behalf by him, an oath or affirmation"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Laying reports before the legislature",
+     "description": "The President causes Union audit reports to be laid before each House of Parliament; the Governor causes State reports to be laid before the State Legislature.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "151",
+       "clause": "(1)",
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "who shall cause them to be laid before each House of Parliament"
+     ],
+     "requires": "the President (Union reports) or the Governor (State reports) to cause them to be laid"
+    },
+    {
+     "title": "Prescribing the form of accounts",
+     "description": "The form of accounts is the President's to prescribe, on the CAG's advice.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "150",
+       "clause": null,
+       "pdf_page": 100,
+       "printed_page": 69
+      }
+     ],
+     "quotes": [
+      "the President may, on the advice of the Comptroller and Auditor-General of India, prescribe"
+     ],
+     "requires": "prescription by the President on the CAG's advice"
+    },
+    {
+     "title": "Service rules for the Audit and Accounts Department",
+     "description": "Conditions of service in the Indian Audit and Accounts Department and the CAG's administrative powers are prescribed by rules the President makes after consulting the CAG, subject to the Constitution and Parliament's law.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(5)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall be such as may be prescribed by rules made by the President after consultation with the Comptroller and Auditor-General"
+     ],
+     "requires": "rules made by the President after consultation with the CAG"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The CAG (individual office)",
+     "description": "Audits, advises on the form of accounts and submits reports.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "There shall be a Comptroller and Auditor-General of India"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Appoints the CAG by warrant under hand and seal.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(1)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "who shall be appointed by the President by warrant under his hand and seal"
+     ]
+    },
+    {
+     "title": "Parliament",
+     "description": "Determines the CAG's salary and conditions of service by law, and prescribes the CAG's duties by law.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(3)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall be such as may be determined by Parliament by law"
+     ]
+    },
+    {
+     "title": "Charged on the Consolidated Fund",
+     "description": "The administrative expenses of the CAG's office, including salaries, allowances and pensions, are charged on the Consolidated Fund of India.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "148",
+       "clause": "(6)",
+       "pdf_page": 99,
+       "printed_page": 68
+      }
+     ],
+     "quotes": [
+      "shall be charged upon the Consolidated Fund of India"
+     ]
+    }
+   ],
+   "not_covered": [
+    "The Comptroller and Auditor-General's (Duties, Powers and Conditions of Service) Act and the Second and Third Schedules are not summarised.",
+    "What Parliament or a State Legislature does with an audit report after it is laid is not covered."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-attorney-general",
+   "origin": "ai_generated",
+   "name": "Attorney-General for India",
+   "description": "The Government of India's chief legal adviser, appointed by the President and holding office during the President's pleasure. The Attorney-General advises and performs legal duties referred or assigned by the President, has a right of audience in all courts in India, and may speak in Parliament but has no vote there by virtue of Article 88.",
+   "constitutional_basis": "Article 76 (Part V, Chapter I) and Article 88 (Part V, Chapter II).",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Advises the Government of India",
+     "description": "The Attorney-General's duty is to advise the Government of India on legal matters, and to perform other duties of a legal character, referred or assigned by the President, and to discharge functions conferred by the Constitution or any other law.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(2)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "It shall be the duty of the Attorney-General to give advice to the Government of India upon such legal matters"
+     ],
+     "kind": "responsibility"
+    },
+    {
+     "title": "Right of audience in all courts",
+     "description": "In performing those duties the Attorney-General has a right of audience in all courts in the territory of India.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(3)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "In the performance of his duties the Attorney-General shall have right of audience in all courts in the territory of India."
+     ]
+    },
+    {
+     "title": "May speak in Parliament",
+     "description": "The Attorney-General may speak in and take part in the proceedings of either House, any joint sitting, and any parliamentary committee of which the Attorney-General is named a member.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "shall have the right to speak in, and otherwise to take part in the proceedings of, either House, any joint sitting of the Houses, and any committee of Parliament of which he may be named a member"
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "No vote by virtue of Article 88",
+     "description": "The right to take part in Parliament does not carry a vote.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "but shall not by virtue of this article be entitled to vote"
+     ],
+     "kind": "prohibited"
+    },
+    {
+     "title": "Holds office during the President's pleasure",
+     "description": "Unlike the CAG or the Chief Election Commissioner, the Attorney-General has no protected tenure: the office is held during the President's pleasure.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(4)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "The Attorney-General shall hold office during the pleasure of the President"
+     ]
+    },
+    {
+     "title": "Committees only where named",
+     "description": "The Article 88 right in a committee extends only to a committee of which the Attorney-General is named a member.",
+     "holder": "constitution",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "any committee of Parliament of which he may be named a member"
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Appointment",
+     "description": "The President appoints as Attorney-General a person qualified to be appointed a Judge of the Supreme Court.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(1)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "The President shall appoint a person who is qualified to be appointed a Judge of the Supreme Court to be Attorney-General for India."
+     ],
+     "requires": "appointment by the President of a person qualified to be a Supreme Court Judge"
+    },
+    {
+     "title": "Matters to advise on are referred by the President",
+     "description": "The legal matters and other legal duties are those referred or assigned by the President.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(2)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "as may from time to time be referred or assigned to him by the President"
+     ],
+     "requires": "reference or assignment by the President"
+    },
+    {
+     "title": "Remuneration",
+     "description": "The Attorney-General receives the remuneration the President determines.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(4)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "shall receive such remuneration as the President may determine"
+     ],
+     "requires": "determination by the President"
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Attorney-General (individual office)",
+     "description": "Advises, performs assigned legal duties, appears in courts and speaks in Parliament without a vote.",
+     "holder": "individual_office",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(3)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "shall have right of audience in all courts in the territory of India"
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Appoints, refers matters, fixes remuneration and holds the pleasure on which the office depends.",
+     "holder": "president",
+     "references": [
+      {
+       "article_number": "76",
+       "clause": "(4)",
+       "pdf_page": 66,
+       "printed_page": 35
+      }
+     ],
+     "quotes": [
+      "shall hold office during the pleasure of the President"
+     ]
+    },
+    {
+     "title": "Parliament's members",
+     "description": "Votes in the Houses are cast by members; the Attorney-General's Article 88 right excludes voting.",
+     "holder": "parliament",
+     "references": [
+      {
+       "article_number": "88",
+       "clause": null,
+       "pdf_page": 71,
+       "printed_page": 40
+      }
+     ],
+     "quotes": [
+      "shall not by virtue of this article be entitled to vote"
+     ]
+    }
+   ],
+   "not_covered": [
+    "Whether the Attorney-General may take private briefs is not set out in Article 76; terms of engagement beyond remuneration are not in this source.",
+    "The Solicitor-General and Additional Solicitors-General are not constitutional offices in this source and are not covered."
+   ],
+   "source_note": "The Constitution of India, Legislative Department edition as on 1 May 2026, from the committed whole-text extraction. This PDF prints no page numbers: references give the PDF page, and the reference page is derived, not printed. Where an Article runs over two PDF pages, the page given is the one the clause is judged to fall on (or the Article's first page). A learning summary, not legal advice."
+  },
+  {
+   "role_key": "role-sarpanch-gram-panchayat",
+   "origin": "ai_generated",
+   "name": "Sarpanch of a Gram Panchayat (illustrative)",
+   "description": "An illustrative profile of the Chairperson of a Panchayat at the village level, commonly called the Sarpanch. Part IX of the Constitution does not list personal powers of the Sarpanch: the Panchayat's powers, taxes, funds, audit and the Gram Sabha's functions all come from the law the State Legislature makes, and elections belong to the State Election Commission. This profile keeps those apart.",
+   "constitutional_basis": "Part IX of the Constitution, Articles 243A, 243C, 243D, 243E, 243F, 243G, 243H, 243J and 243K.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "The Panchayat's powers come from State law",
+     "description": "The State Legislature may, by law, endow Panchayats with the powers and authority needed to function as institutions of self-government, including devolving the preparation of plans and the implementation of schemes (including Eleventh Schedule matters), subject to the conditions that law specifies. The power belongs to the Panchayat as State law shapes it, not to the Sarpanch personally.",
+     "holder": "constitution",
+     "quotes": [
+      "the Legislature of a State may, by law, endow the Panchayats with such powers and authority as may be necessary to enable them to function as institutions of self-government"
+     ],
+     "references": [
+      {
+       "article_number": "243G",
+       "clause": null,
+       "pdf_page": 154,
+       "printed_page": 123
+      }
+     ]
+    },
+    {
+     "title": "The Gram Sabha's functions are set by State law",
+     "description": "A Gram Sabha may exercise the powers and perform the functions at village level that the State Legislature provides by law.",
+     "holder": "constitution",
+     "quotes": [
+      "A Gram Sabha may exercise such powers and perform such functions at the village level as the Legislature of a State may, by law, provide."
+     ],
+     "references": [
+      {
+       "article_number": "243A",
+       "clause": null,
+       "pdf_page": 150,
+       "printed_page": 119
+      }
+     ]
+    },
+    {
+     "title": "Taxes, fees and funds only as State law authorises",
+     "description": "A Panchayat may levy, collect and appropriate taxes, duties, tolls and fees only as the State law authorises, by its procedure and within its limits; assigned State taxes, grants-in-aid and Panchayat Funds likewise follow the law.",
+     "holder": "constitution",
+     "quotes": [
+      "authorise a Panchayat to levy, collect and appropriate such taxes, duties, tolls and fees in accordance with such procedure and subject to such limits"
+     ],
+     "references": [
+      {
+       "article_number": "243H",
+       "clause": "(a)",
+       "pdf_page": 154,
+       "printed_page": 123
+      }
+     ]
+    },
+    {
+     "title": "Keep accounts for audit as State law provides",
+     "description": "The State Legislature may by law provide for the maintenance of accounts by Panchayats and the auditing of those accounts; a Panchayat keeps and produces its accounts under that law.",
+     "holder": "constitution",
+     "kind": "responsibility",
+     "quotes": [
+      "make provisions with respect to the maintenance of accounts by the Panchayats and the auditing of such accounts"
+     ],
+     "references": [
+      {
+       "article_number": "243J",
+       "clause": null,
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "Five years and no longer",
+     "description": "Every Panchayat, unless sooner dissolved under law, continues for five years from the date appointed for its first meeting and no longer. A Panchayat cannot extend its own term.",
+     "holder": "constitution",
+     "kind": "prohibited",
+     "quotes": [
+      "shall continue for five years from the date appointed for its first meeting and no longer"
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(1)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    },
+    {
+     "title": "An amended law cannot cut short a functioning Panchayat",
+     "description": "No amendment of a law in force can dissolve a Panchayat functioning immediately before the amendment until its five-year duration expires.",
+     "holder": "constitution",
+     "quotes": [
+      "No amendment of any law for the time being in force shall have the effect of causing dissolution of a Panchayat"
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(2)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    },
+    {
+     "title": "Reserved seats and rotation are constitutional requirements",
+     "description": "Seats are reserved for the Scheduled Castes and Scheduled Tribes in proportion to population, and not less than one-third of directly elected seats for women (counting SC and ST women); such seats may be allotted by rotation. A Panchayat cannot undo these.",
+     "holder": "constitution",
+     "quotes": [
+      "Not less than one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election in every Panchayat shall be reserved for women and such seats may be allotted by rotation to different constituencies in a Panchayat"
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(3)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "title": "Disqualification questions are not decided by the Sarpanch",
+     "description": "Whether a member has become disqualified is referred to the authority, and decided in the manner, that the State law provides.",
+     "holder": "constitution",
+     "kind": "prohibited",
+     "quotes": [
+      "the question shall be referred for the decision of such authority and in such manner as the Legislature of a State may, by law, provide"
+     ],
+     "references": [
+      {
+       "article_number": "243F",
+       "clause": "(2)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Conducting Panchayat elections",
+     "description": "The preparation of electoral rolls and the conduct of all Panchayat elections are vested in the State Election Commission, whose State Election Commissioner the Governor appoints.",
+     "holder": "constitution",
+     "requires": "the State Election Commission",
+     "quotes": [
+      "The superintendence, direction and control of the preparation of electoral rolls for, and the conduct of, all elections to the Panchayats shall be vested in a State Election Commission"
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(1)",
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    },
+    {
+     "title": "A new tax, toll or fee",
+     "description": "A levy not authorised by the State law needs that law first; the Panchayat's own resolution is not enough.",
+     "holder": "constitution",
+     "requires": "a law made by the State Legislature authorising the levy",
+     "quotes": [
+      "The Legislature of a State may, by law,—"
+     ],
+     "references": [
+      {
+       "article_number": "243H",
+       "clause": null,
+       "pdf_page": 154,
+       "printed_page": 123
+      }
+     ]
+    },
+    {
+     "title": "Reservation for backward classes",
+     "description": "Part IX does not prevent the State Legislature from providing reservation of seats or of Chairpersons' offices for backward classes; the provision is the Legislature's to make.",
+     "holder": "constitution",
+     "requires": "a provision made by the State Legislature",
+     "quotes": [
+      "Nothing in this Part shall prevent the Legislature of a State from making any provision for reservation of seats"
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(6)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "title": "Election after a dissolution",
+     "description": "An election to constitute a Panchayat must be completed before its duration expires, or within six months of a dissolution (unless less than six months of the term would remain).",
+     "holder": "constitution",
+     "requires": "an election conducted under the State Election Commission within the period",
+     "quotes": [
+      "before the expiration of a period of six months from the date of its dissolution"
+     ],
+     "references": [
+      {
+       "article_number": "243E",
+       "clause": "(3)",
+       "pdf_page": 153,
+       "printed_page": 122
+      }
+     ]
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Sarpanch (individual office)",
+     "description": "The Chairperson of the village Panchayat. The office itself may be reserved for the Scheduled Castes, the Scheduled Tribes and women in the manner State law provides, allotted by rotation.",
+     "holder": "individual_office",
+     "quotes": [
+      "The offices of the Chairpersons in the Panchayats at the village or any other level shall be reserved"
+     ],
+     "references": [
+      {
+       "article_number": "243D",
+       "clause": "(4)",
+       "pdf_page": 152,
+       "printed_page": 121
+      }
+     ]
+    },
+    {
+     "title": "The State Legislature",
+     "description": "Makes the laws on the Panchayat's composition, powers, taxes, funds, audit and the Gram Sabha's functions.",
+     "holder": "constitution",
+     "quotes": [
+      "the Legislature of a State may, by law, make provisions with respect to the composition of Panchayats"
+     ],
+     "references": [
+      {
+       "article_number": "243C",
+       "clause": "(1)",
+       "pdf_page": 150,
+       "printed_page": 119
+      }
+     ]
+    },
+    {
+     "title": "The State Election Commission",
+     "description": "Superintends, directs and controls the electoral rolls and the conduct of Panchayat elections.",
+     "holder": "constitution",
+     "quotes": [
+      "consisting of a State Election Commissioner to be appointed by the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "243K",
+       "clause": "(1)",
+       "pdf_page": 155,
+       "printed_page": 124
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "The Sarpanch's actual powers and duties, which come from each State's Panchayat law (not part of this source).",
+    "Article 243C(2) to (5), including the Chairperson's right to vote and the manner of electing the village Chairperson: this edition's extraction records Article 243C on printed page 119 only, so those clauses (PDF page 151) are not cited here.",
+    "State Finance Commissions (Article 243I), Union territories and excluded areas (Articles 243L and 243M)."
+   ],
+   "source_note": "Agent-prepared under the owner's standing authorization of 1 Nov 2026; quotes checked verbatim against the approved text; not verified until reviewed. The profile format has no separate holder value for the State Legislature, the Governor, the State Election Commission or a High Court as a court; such items use the holder \"constitution\" and name the actual authority in the description."
+  },
+  {
+   "role_key": "role-chairperson-municipality",
+   "origin": "ai_generated",
+   "name": "Chairperson of a Municipality (illustrative)",
+   "description": "An illustrative profile of the Chairperson of a Municipality (a Nagar Panchayat, Municipal Council or Municipal Corporation). Part IXA does not list the Chairperson's personal powers: how the Chairperson is elected, the Municipality's and committees' powers, taxes and funds come from State law; Wards Committees, reservation and duration are fixed by the Constitution; elections belong to the State Election Commission.",
+   "constitutional_basis": "Part IXA of the Constitution, Articles 243Q, 243R, 243S, 243T, 243U, 243W, 243X, 243Z and 243ZA.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "The Municipality's powers come from State law",
+     "description": "The State Legislature may, by law, endow Municipalities with powers needed to function as institutions of self-government, including devolving plans and schemes (including Twelfth Schedule matters) subject to the conditions it specifies.",
+     "holder": "constitution",
+     "quotes": [
+      "the Municipalities with such powers and authority as may be necessary to enable them to function as institutions of self-government"
+     ],
+     "references": [
+      {
+       "article_number": "243W",
+       "clause": "(a)",
+       "pdf_page": 162,
+       "printed_page": 131
+      }
+     ]
+    },
+    {
+     "title": "Committees' powers come from State law",
+     "description": "Committees, including Wards Committees, have the powers State law endows them with to carry out the responsibilities conferred on them.",
+     "holder": "constitution",
+     "quotes": [
+      "the Committees with such powers and authority as may be necessary to enable them to carry out the responsibilities conferred upon them"
+     ],
+     "references": [
+      {
+       "article_number": "243W",
+       "clause": "(b)",
+       "pdf_page": 162,
+       "printed_page": 131
+      }
+     ]
+    },
+    {
+     "title": "Taxes and fees only as State law authorises",
+     "description": "A Municipality levies, collects and appropriates taxes, duties, tolls and fees only as State law authorises, by its procedure and within its limits.",
+     "holder": "constitution",
+     "quotes": [
+      "authorise a Municipality to levy, collect and appropriate such taxes, duties, tolls and fees in accordance with such procedure and subject to such limits"
+     ],
+     "references": [
+      {
+       "article_number": "243X",
+       "clause": "(a)",
+       "pdf_page": 162,
+       "printed_page": 131
+      }
+     ]
+    },
+    {
+     "title": "Keep accounts for audit as State law provides",
+     "description": "The State Legislature may by law provide for the maintenance of accounts by Municipalities and their audit.",
+     "holder": "constitution",
+     "kind": "responsibility",
+     "quotes": [
+      "make provisions with respect to the maintenance of accounts by the Municipalities and the auditing of such accounts"
+     ],
+     "references": [
+      {
+       "article_number": "243Z",
+       "clause": null,
+       "pdf_page": 163,
+       "printed_page": 132
+      }
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "Wards Committees are mandatory at three lakh or more",
+     "description": "Wards Committees, of one or more wards, must be constituted within a Municipality having a population of three lakhs or more.",
+     "holder": "constitution",
+     "quotes": [
+      "There shall be constituted Wards Committees, consisting of one or more wards, within the territorial area of a Municipality having a population of three lakhs or more"
+     ],
+     "references": [
+      {
+       "article_number": "243S",
+       "clause": "(1)",
+       "pdf_page": 160,
+       "printed_page": 129
+      }
+     ]
+    },
+    {
+     "title": "Nominated experts do not vote",
+     "description": "Persons with special knowledge or experience in municipal administration whom State law adds to a Municipality have no right to vote in its meetings.",
+     "holder": "constitution",
+     "kind": "prohibited",
+     "quotes": [
+      "the persons referred to in paragraph (i) shall not have the right to vote in the meetings of the Municipality"
+     ],
+     "references": [
+      {
+       "article_number": "243R",
+       "clause": "(2)(a)(i), proviso",
+       "pdf_page": 159,
+       "printed_page": 128
+      }
+     ]
+    },
+    {
+     "title": "Five years and no longer; a hearing before dissolution",
+     "description": "A Municipality continues for five years from its first meeting and no longer unless sooner dissolved under law, and must be given a reasonable opportunity of being heard before dissolution.",
+     "holder": "constitution",
+     "quotes": [
+      "shall continue for five years from the date appointed for its first meeting and no longer",
+      "Provided that a Municipality shall be given a reasonable opportunity of being heard before its dissolution."
+     ],
+     "references": [
+      {
+       "article_number": "243U",
+       "clause": "(1)",
+       "pdf_page": 161,
+       "printed_page": 130
+      }
+     ]
+    },
+    {
+     "title": "Reserved seats for women",
+     "description": "Not less than one-third of directly elected seats (counting SC and ST women) are reserved for women, and may be allotted by rotation.",
+     "holder": "constitution",
+     "quotes": [
+      "Not less than one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election in every Municipality shall be reserved for women and such seats may be allotted by rotation to different constituencies in a Municipality"
+     ],
+     "references": [
+      {
+       "article_number": "243T",
+       "clause": "(3)",
+       "pdf_page": 160,
+       "printed_page": 129
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "How the Chairperson is elected",
+     "description": "The manner of electing the Chairperson of a Municipality is what State law provides.",
+     "holder": "constitution",
+     "requires": "a law made by the State Legislature",
+     "quotes": [
+      "the manner of election of the Chairperson of a Municipality"
+     ],
+     "references": [
+      {
+       "article_number": "243R",
+       "clause": "(2)(b)",
+       "pdf_page": 159,
+       "printed_page": 128
+      }
+     ]
+    },
+    {
+     "title": "Composition of Wards Committees and other committees",
+     "description": "The composition, territorial area and manner of filling seats of a Wards Committee, and any additional committees, are for State law.",
+     "holder": "constitution",
+     "requires": "a law made by the State Legislature",
+     "quotes": [
+      "the composition and the territorial area of a Wards Committee"
+     ],
+     "references": [
+      {
+       "article_number": "243S",
+       "clause": "(2)",
+       "pdf_page": 160,
+       "printed_page": 129
+      }
+     ]
+    },
+    {
+     "title": "Municipal elections",
+     "description": "Electoral rolls and the conduct of all Municipal elections are vested in the State Election Commission referred to in Article 243K.",
+     "holder": "constitution",
+     "requires": "the State Election Commission",
+     "quotes": [
+      "shall be vested in the State Election Commission referred to in article 243K"
+     ],
+     "references": [
+      {
+       "article_number": "243ZA",
+       "clause": "(1)",
+       "pdf_page": 164,
+       "printed_page": 133
+      }
+     ]
+    },
+    {
+     "title": "Withdrawing money from Municipal Funds",
+     "description": "Funds for moneys received by or on behalf of Municipalities, and withdrawals from them, are as specified in State law.",
+     "holder": "constitution",
+     "requires": "the procedure specified in the State law",
+     "quotes": [
+      "provide for constitution of such Funds for crediting all moneys received"
+     ],
+     "references": [
+      {
+       "article_number": "243X",
+       "clause": "(d)",
+       "pdf_page": 163,
+       "printed_page": 132
+      }
+     ]
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Chairperson (individual office)",
+     "description": "Elected in the manner State law provides; the office may be reserved for the Scheduled Castes, the Scheduled Tribes and women as State law provides.",
+     "holder": "individual_office",
+     "quotes": [
+      "The offices of Chairpersons in the Municipalities shall be reserved for the Scheduled Castes, the Scheduled Tribes and women"
+     ],
+     "references": [
+      {
+       "article_number": "243T",
+       "clause": "(4)",
+       "pdf_page": 161,
+       "printed_page": 130
+      }
+     ]
+    },
+    {
+     "title": "A Wards Committee's Chairperson",
+     "description": "Where a Wards Committee has one ward, the member representing that ward is its Chairperson; with two or more wards, one of those members elected by the Committee's members.",
+     "holder": "constitution",
+     "quotes": [
+      "one ward, the member representing that ward in the Municipality"
+     ],
+     "references": [
+      {
+       "article_number": "243S",
+       "clause": "(4)",
+       "pdf_page": 160,
+       "printed_page": 129
+      }
+     ]
+    },
+    {
+     "title": "The State Legislature and the Governor",
+     "description": "The State Legislature makes the laws on powers, taxes, funds, committees and the Chairperson's election; the Governor specifies by public notification what counts as a transitional, smaller or larger urban area.",
+     "holder": "constitution",
+     "quotes": [
+      "a Municipal Corporation for a larger urban area"
+     ],
+     "references": [
+      {
+       "article_number": "243Q",
+       "clause": "(1)",
+       "pdf_page": 158,
+       "printed_page": 127
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "The Chairperson's actual powers and duties under each State's Municipal law (not part of this source).",
+    "Article 243Q(1) proviso and 243Q(2) (industrial townships; the Governor's notification of areas): this edition's extraction records Article 243Q on printed page 127 only, so those parts (PDF page 159) are not cited.",
+    "Disqualifications (243V), State Finance Commission review (243Y), Metropolitan and District Planning Committees (243ZD, 243ZE)."
+   ],
+   "source_note": "Agent-prepared under the owner's standing authorization of 1 Nov 2026; quotes checked verbatim against the approved text; not verified until reviewed. The profile format has no separate holder value for the State Legislature, the Governor, the State Election Commission or a High Court as a court; such items use the holder \"constitution\" and name the actual authority in the description."
+  },
+  {
+   "role_key": "role-chief-justice-high-court",
+   "origin": "ai_generated",
+   "name": "Chief Justice of a High Court",
+   "description": "Heads a High Court. The Constitution gives the Chief Justice personally the appointment of the Court's officers and servants and rules on their service conditions (some needing the Governor's approval). The writ, superintendence, transfer and control powers belong to the High Court as a court; an acting Chief Justice is appointed by the President.",
+   "constitutional_basis": "Part VI, Chapter V of the Constitution: Articles 215, 216, 223, 225, 226, 227, 228, 229 and 235.",
+   "version": "1",
+   "powers_and_responsibilities": [
+    {
+     "title": "Appoints the Court's officers and servants",
+     "description": "Appointments of officers and servants of a High Court are made by the Chief Justice, or by another Judge or officer of the Court whom the Chief Justice directs.",
+     "holder": "individual_office",
+     "quotes": [
+      "Appointments of officers and servants of a High Court shall be made by the Chief Justice of the Court or such other Judge or officer of the Court as he may direct"
+     ],
+     "references": [
+      {
+       "article_number": "229",
+       "clause": "(1)",
+       "pdf_page": 138,
+       "printed_page": 107
+      }
+     ]
+    },
+    {
+     "title": "Makes rules on their conditions of service",
+     "description": "Subject to any State law, the conditions of service of the Court's officers and servants are prescribed by rules made by the Chief Justice or a Judge or officer he authorises.",
+     "holder": "individual_office",
+     "quotes": [
+      "shall be such as may be prescribed by rules made by the Chief Justice of the Court"
+     ],
+     "references": [
+      {
+       "article_number": "229",
+       "clause": "(2)",
+       "pdf_page": 138,
+       "printed_page": 107
+      }
+     ]
+    },
+    {
+     "title": "The High Court's writ power",
+     "description": "Every High Court may issue directions, orders or writs, including habeas corpus, mandamus, prohibition, quo warranto and certiorari, to enforce Part III rights and for any other purpose. This belongs to the Court, not to the Chief Justice personally.",
+     "holder": "constitution",
+     "quotes": [
+      "for the enforcement of any of the rights conferred by Part III and for any other purpose"
+     ],
+     "references": [
+      {
+       "article_number": "226",
+       "clause": "(1)",
+       "pdf_page": 135,
+       "printed_page": 104
+      }
+     ]
+    },
+    {
+     "title": "Superintendence over subordinate courts and tribunals",
+     "description": "Every High Court has superintendence over all courts and tribunals in its territories.",
+     "holder": "constitution",
+     "quotes": [
+      "Every High Court shall have superintendence over all courts and tribunals throughout the territories in relation to which it exercises jurisdiction"
+     ],
+     "references": [
+      {
+       "article_number": "227",
+       "clause": "(1)",
+       "pdf_page": 136,
+       "printed_page": 105
+      }
+     ]
+    }
+   ],
+   "limits_and_prohibited": [
+    {
+     "title": "No superintendence over Armed Forces courts",
+     "description": "Article 227 confers no superintendence over a court or tribunal constituted under a law relating to the Armed Forces.",
+     "holder": "constitution",
+     "kind": "prohibited",
+     "quotes": [
+      "Nothing in this article shall be deemed to confer on a High Court powers of superintendence over any court or tribunal constituted by or under any law relating to the Armed Forces"
+     ],
+     "references": [
+      {
+       "article_number": "227",
+       "clause": "(4)",
+       "pdf_page": 137,
+       "printed_page": 106
+      }
+     ]
+    },
+    {
+     "title": "An ex parte interim order must be dealt with in two weeks",
+     "description": "Where an interim order was made without copies or a hearing and the affected party applies to vacate it, the Court must dispose of the application within two weeks, or the order stands vacated.",
+     "holder": "constitution",
+     "quotes": [
+      "the High Court shall dispose of the application within a period of two weeks"
+     ],
+     "references": [
+      {
+       "article_number": "226",
+       "clause": "(3)",
+       "pdf_page": 136,
+       "printed_page": 105
+      }
+     ]
+    },
+    {
+     "title": "Outsiders may need Public Service Commission consultation",
+     "description": "The Governor may by rule require that, in specified cases, no one not already attached to the Court is appointed to an office connected with it except after consulting the State Public Service Commission.",
+     "holder": "constitution",
+     "quotes": [
+      "no person not already attached to the Court shall be appointed to any office connected with the Court save after consultation with the State Public Service Commission"
+     ],
+     "references": [
+      {
+       "article_number": "229",
+       "clause": "(1)",
+       "pdf_page": 138,
+       "printed_page": 107
+      }
+     ]
+    },
+    {
+     "title": "Fees form part of the Consolidated Fund",
+     "description": "The Court's administrative expenses, including staff salaries, allowances and pensions, are charged on the State's Consolidated Fund, and fees taken by the Court form part of that Fund.",
+     "holder": "constitution",
+     "quotes": [
+      "any fees or other moneys taken by the Court shall form part of that Fund"
+     ],
+     "references": [
+      {
+       "article_number": "229",
+       "clause": "(3)",
+       "pdf_page": 138,
+       "printed_page": 107
+      }
+     ]
+    }
+   ],
+   "requires_other_authority": [
+    {
+     "title": "Service rules on salaries, allowances, leave or pensions",
+     "description": "Rules under Article 229(2), so far as they relate to salaries, allowances, leave or pensions, require the Governor's approval.",
+     "holder": "constitution",
+     "requires": "the approval of the Governor of the State",
+     "quotes": [
+      "so far as they relate to salaries, allowances, leave or pensions, require the approval of the Governor of the State"
+     ],
+     "references": [
+      {
+       "article_number": "229",
+       "clause": "(2)",
+       "pdf_page": 138,
+       "printed_page": 107
+      }
+     ]
+    },
+    {
+     "title": "Rules, forms and fee tables for subordinate courts",
+     "description": "Rules, forms and tables made by the High Court for subordinate courts must be consistent with law and require the Governor's previous approval.",
+     "holder": "constitution",
+     "requires": "the previous approval of the Governor",
+     "quotes": [
+      "shall not be inconsistent with the provision of any law for the time being in force, and shall require the previous approval of the Governor"
+     ],
+     "references": [
+      {
+       "article_number": "227",
+       "clause": "(3), proviso",
+       "pdf_page": 137,
+       "printed_page": 106
+      }
+     ]
+    },
+    {
+     "title": "An acting Chief Justice",
+     "description": "When the office is vacant or the Chief Justice is unable to perform its duties, they are performed by such one of the other Judges as the President appoints.",
+     "holder": "president",
+     "requires": "appointment by the President of one of the other Judges",
+     "quotes": [
+      "the duties of the office shall be performed by such one of the other Judges of the Court as the President may appoint for the purpose"
+     ],
+     "references": [
+      {
+       "article_number": "223",
+       "clause": null,
+       "pdf_page": 133,
+       "printed_page": 102
+      }
+     ]
+    }
+   ],
+   "individual_and_collective": [
+    {
+     "title": "The Chief Justice (individual office)",
+     "description": "Appoints the Court's officers and servants and makes their service rules, directly or through a Judge or officer he directs or authorises.",
+     "holder": "individual_office",
+     "quotes": [
+      "Appointments of officers and servants of a High Court shall be made by the Chief Justice"
+     ],
+     "references": [
+      {
+       "article_number": "229",
+       "clause": "(1)",
+       "pdf_page": 138,
+       "printed_page": 107
+      }
+     ]
+    },
+    {
+     "title": "The High Court (as a court)",
+     "description": "A court of record with power to punish for contempt of itself; holds the writ, superintendence and case-transfer powers, and control over district and subordinate courts.",
+     "holder": "constitution",
+     "quotes": [
+      "Every High Court shall be a court of record and shall have all the powers of such a court including the power to punish for contempt of itself"
+     ],
+     "references": [
+      {
+       "article_number": "215",
+       "clause": null,
+       "pdf_page": 130,
+       "printed_page": 99
+      }
+     ]
+    },
+    {
+     "title": "The President",
+     "description": "Appoints the Court's other Judges as the President deems necessary, and appoints an acting Chief Justice.",
+     "holder": "president",
+     "quotes": [
+      "Every High Court shall consist of a Chief Justice and such other Judges as the President may from time to time deem it necessary to appoint"
+     ],
+     "references": [
+      {
+       "article_number": "216",
+       "clause": null,
+       "pdf_page": 130,
+       "printed_page": 99
+      }
+     ]
+    }
+   ],
+   "not_covered": [
+    "Appointment, transfer and removal of Judges (Articles 217, 222, 224) and retired Judges sitting (Article 224A): this edition's text of those Articles refers to the National Judicial Appointments Commission; how that text stands after later judicial decisions is not part of this source, so they are not used here.",
+    "Article 226(2) (cause of action) and the High Court's rules of court under Article 225 beyond what Article 225 states."
+   ],
+   "source_note": "Agent-prepared under the owner's standing authorization of 1 Nov 2026; quotes checked verbatim against the approved text; not verified until reviewed. The profile format has no separate holder value for the State Legislature, the Governor, the State Election Commission or a High Court as a court; such items use the holder \"constitution\" and name the actual authority in the description."
+  }
+ ]
+}

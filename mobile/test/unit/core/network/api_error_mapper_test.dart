@@ -1,6 +1,8 @@
 // Error mapping and the client catalog — section 34 (REQ-ERR-001, REQ-ERR-002,
 // REQ-ERR-003); ADR 0011 (K2 mobile catalog); Stage 9 decision S9-D5.
 
+import 'dart:io';
+
 import 'package:constitutionx/core/errors/app_error.dart';
 import 'package:constitutionx/core/network/api_error_mapper.dart';
 import 'package:dio/dio.dart';
@@ -26,8 +28,15 @@ void main() {
       'AUTH_TOKEN_INVALID': AppErrorCode.authSessionExpired,
       'AUTH_INVALID_CREDENTIALS': AppErrorCode.invalidCredentials,
       'FORBIDDEN_ACCOUNT_DISABLED': AppErrorCode.accountDisabled,
+      // A step not available now, such as cancelling a deletion twice.
+      'CONFLICT_INVALID_TRANSITION': AppErrorCode.invalidTransition,
+      // Registration's answer for a registered email (K3).
+      'CONFLICT_EMAIL_ALREADY_REGISTERED': AppErrorCode.emailAlreadyRegistered,
       'FORBIDDEN_ACCOUNT_DELETION_PENDING': AppErrorCode.accountDeletionPending,
       'VALIDATION_FAILED': AppErrorCode.validationFailed,
+      // Spec v3.4: the two write conflicts.
+      'CONFLICT_IDEMPOTENCY_KEY_REUSED': AppErrorCode.idempotencyKeyReused,
+      'CONFLICT_QUIZ_CHANGED': AppErrorCode.quizChanged,
       'RATE_LIMITED': AppErrorCode.rateLimited,
       'UPSTREAM_UNAVAILABLE': AppErrorCode.upstreamUnavailable,
       'RESOURCE_NOT_FOUND': AppErrorCode.notFound,
@@ -39,8 +48,6 @@ void main() {
       'INTERNAL_ERROR': AppErrorCode.internal,
       // No client entry: internal (K2's rule for unknown codes).
       'FORBIDDEN_NOT_PERMITTED': AppErrorCode.internal,
-      'CONFLICT_EMAIL_ALREADY_REGISTERED': AppErrorCode.internal,
-      'CONFLICT_INVALID_TRANSITION': AppErrorCode.internal,
       'METHOD_NOT_ALLOWED': AppErrorCode.internal,
       'A_CODE_FROM_THE_FUTURE': AppErrorCode.internal,
     };
@@ -85,6 +92,35 @@ void main() {
       final noResponse = _of(DioExceptionType.badResponse);
       expect(appErrorFor(noResponse), const AppError(AppErrorCode.internal));
     });
+  });
+
+  test('a connection that broke before any answer is offline, so a screen '
+      'can fall back to its device copy; any other unknown failure is '
+      'internal', () {
+    DioException unknown(Object cause) => DioException(
+      requestOptions: _request,
+      type: DioExceptionType.unknown,
+      error: cause,
+    );
+    expect(
+      appErrorFor(unknown(const SocketException('Connection reset by peer'))),
+      const AppError(AppErrorCode.offline),
+    );
+    expect(
+      appErrorFor(
+        unknown(
+          const HttpException(
+            'Connection closed before full header was '
+            'received',
+          ),
+        ),
+      ),
+      const AppError(AppErrorCode.offline),
+    );
+    expect(
+      appErrorFor(unknown(const FormatException('bad'))),
+      const AppError(AppErrorCode.internal),
+    );
   });
 
   test(
@@ -163,7 +199,11 @@ void main() {
         'Your session expired. Please sign in again.',
         false,
       ),
-      AppErrorCode.offline: ("You're offline. Showing saved content.", true),
+      // Interim: no offline cache exists, so nothing claims saved content.
+      AppErrorCode.offline: (
+        "You're offline. Connect to the internet and try again.",
+        true,
+      ),
       AppErrorCode.notFound: (
         "We couldn't find what you were looking for.",
         false,
@@ -177,8 +217,49 @@ void main() {
         "This account is scheduled for deletion and can't be used.",
         false,
       ),
+      AppErrorCode.emailAlreadyRegistered: (
+        'An account with this email already exists.',
+        true,
+      ),
+      AppErrorCode.invalidTransition: (
+        "That option isn't available at this step.",
+        false,
+      ),
       AppErrorCode.validationFailed: (
         "Some of the information sent isn't valid.",
+        true,
+      ),
+      // Spec v3.4 section 34, verbatim; neither is fixed by sending again.
+      AppErrorCode.idempotencyKeyReused: (
+        'This request key was already used for a different request.',
+        false,
+      ),
+      AppErrorCode.quizChanged: (
+        'This quiz has changed. Reload it before submitting.',
+        false,
+      ),
+      // Spec v3.5 section 34 (ADR 0016), verbatim; asking again can succeed.
+      AppErrorCode.aiInsufficientEvidence: (
+        "I couldn't find enough source material to answer that reliably.",
+        true,
+      ),
+      AppErrorCode.aiCitationValidationFailed: (
+        "I couldn't verify sources for that answer, so I'm not showing it.",
+        true,
+      ),
+      AppErrorCode.aiUpstreamTimeout: (
+        'The AI Teacher took too long to answer. Please try again.',
+        true,
+      ),
+      // The client's own (REQ-CACHE-010): signing in again can succeed.
+      AppErrorCode.accountSwitchCancelled: (
+        "You weren't signed in. The other account's updates are still on "
+            'this device.',
+        true,
+      ),
+      AppErrorCode.localDataCleanupFailed: (
+        "This device couldn't remove the other account's saved updates, so "
+            "you weren't signed in. Please try again.",
         true,
       ),
     };

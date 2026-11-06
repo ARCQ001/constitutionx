@@ -1,0 +1,6 @@
+Learn outline: 624 entries {'preamble': 1, 'part': 26, 'article': 506, 'subheading': 39, 'chapter': 23, 'schedule': 12, 'schedule_part': 14, 'appendix': 3} | with an explanation: 498
+Learn offline pack: 2.91 MB | articles 506 | units 118 | explanations 498 | structured layouts 11
+Scenario Engine situations: 2 ['Arrested and held at a police station', 'Prime Minister: forming and running the Council of Ministers']
+Role Play scenarios: 3 ['Water from the village well', 'An arrest at the station', 'First weeks as Prime Minister']
+Role Play roles: 3 ['Head of a village council (illustrative)', 'Officer in charge of a police station (illustrative)', 'Prime Minister']
+Amendment Acts served: 200 0

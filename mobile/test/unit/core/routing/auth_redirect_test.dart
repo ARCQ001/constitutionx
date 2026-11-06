@@ -16,8 +16,13 @@ const _signedIn = AuthState.signedIn();
 const _locations = [
   AppRoutes.articles,
   AppRoutes.signIn,
+  AppRoutes.register,
   AppRoutes.gallery,
+  AppRoutes.learn,
+  AppRoutes.profile,
+  AppRoutes.deleteAccount,
   '/articles/fixture-1',
+  '/learn/module-7/articles/fixture-31A',
   '/unknown',
 ];
 
@@ -26,11 +31,21 @@ void main() {
     final debug = {
       (_signedOut, AppRoutes.articles): AppRoutes.signIn,
       (_signedOut, AppRoutes.signIn): null,
+      (_signedOut, AppRoutes.register): null, // registration is public
+      (_signedOut, AppRoutes.learn): AppRoutes.signIn,
+      (_signedOut, AppRoutes.profile): AppRoutes.signIn,
+      (_signedOut, AppRoutes.deleteAccount): AppRoutes.signIn,
+      (_signedOut, '/learn/module-7/articles/fixture-31A'): AppRoutes.signIn,
       (_signedOut, AppRoutes.gallery): null, // public in debug builds
       (_signedOut, '/articles/fixture-1'): AppRoutes.signIn, // deep link
       (_signedOut, '/unknown'): AppRoutes.signIn,
       (_signedIn, AppRoutes.articles): null,
       (_signedIn, AppRoutes.signIn): AppRoutes.articles,
+      (_signedIn, AppRoutes.register): AppRoutes.articles,
+      (_signedIn, AppRoutes.learn): null,
+      (_signedIn, AppRoutes.profile): null,
+      (_signedIn, AppRoutes.deleteAccount): null,
+      (_signedIn, '/learn/module-7/articles/fixture-31A'): null,
       (_signedIn, AppRoutes.gallery): null,
       (_signedIn, '/articles/fixture-1'): null,
       (_signedIn, '/unknown'): null,
@@ -50,6 +65,10 @@ void main() {
       );
       expect(authRedirect(_signedIn, AppRoutes.gallery, debug: false), isNull);
       expect(authRedirect(_signedOut, AppRoutes.signIn, debug: false), isNull);
+      expect(
+        authRedirect(_signedOut, AppRoutes.register, debug: false),
+        isNull,
+      );
     });
   });
 
