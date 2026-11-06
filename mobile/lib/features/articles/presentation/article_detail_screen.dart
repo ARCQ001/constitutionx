@@ -26,6 +26,7 @@ import '../../../shared/components/app_error_state.dart';
 import '../../../shared/components/app_section_header.dart';
 import '../../../shared/components/app_skeleton.dart';
 import '../../../shared/models/view_state.dart';
+import '../../constitution/presentation/ai_summary_section.dart';
 import '../../progress/domain/progress.dart';
 import '../../progress/presentation/progress_panel.dart';
 import '../application/article_detail_controller.dart';
@@ -149,6 +150,11 @@ class _ArticleDetailBody extends StatelessWidget {
               ),
             ),
           const SizedBox(height: AppSpacing.lg),
+          // Only after a tap; the official text above is untouched.
+          if (officialText != null) ...[
+            AiSummarySection(articleId: article.id),
+            const SizedBox(height: AppSpacing.lg),
+          ],
           ProgressPanel(
             item: ContentKey(ProgressContent.article, article.id),
             noun: 'Article',

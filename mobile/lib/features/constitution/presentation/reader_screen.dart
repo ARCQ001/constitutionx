@@ -252,7 +252,10 @@ class _ReaderBody extends ConsumerWidget {
         const SizedBox(height: AppSpacing.lg),
         _ExplanationSection(article: article),
         const SizedBox(height: AppSpacing.lg),
-        AiSummarySection(article: article),
+        AiSummarySection(
+          articleId: article.id,
+          hasExplanation: article.hasExplanation,
+        ),
         if (article.related.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           const AppSectionHeader(

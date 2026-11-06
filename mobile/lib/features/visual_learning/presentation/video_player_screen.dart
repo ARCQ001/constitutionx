@@ -360,7 +360,7 @@ class _VideoPlayerScreenState extends ConsumerState<VideoPlayerScreen>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        AspectRatio(
+        _Framed(
           aspectRatio: ready ? value!.aspectRatio : 16 / 9,
           child: ColoredBox(
             color: Colors.black,
@@ -530,4 +530,26 @@ class _TranscriptLine extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The video at its own shape, never taller than 55% of the screen: a portrait
+/// (9:16) short is letterboxed in black so the controls below stay visible.
+class _Framed extends StatelessWidget {
+  const _Framed({required this.aspectRatio, required this.child});
+
+  final double aspectRatio;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+    ),
+    child: ColoredBox(
+      color: Colors.black,
+      child: Center(
+        child: AspectRatio(aspectRatio: aspectRatio, child: child),
+      ),
+    ),
+  );
 }

@@ -19,21 +19,28 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../application/constitution_controllers.dart';
 import '../domain/article_summary.dart';
-import '../domain/constitution.dart';
 import 'reading_chrome.dart';
 
 class AiSummarySection extends ConsumerWidget {
-  const AiSummarySection({required this.article, super.key});
+  const AiSummarySection({
+    required this.articleId,
+    this.hasExplanation = false,
+    super.key,
+  });
 
-  final ArticleReading article;
+  /// The Article's id; the server summarises its canonical text.
+  final String articleId;
+
+  /// Whether a reviewed explanation is shown on the same screen.
+  final bool hasExplanation;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = AppColors.of(context);
     final theme = Theme.of(context).textTheme;
     final language = ref.watch(summaryLanguageProvider);
-    final state = ref.watch(articleSummaryProvider(article.id));
-    final controller = ref.read(articleSummaryProvider(article.id).notifier);
+    final state = ref.watch(articleSummaryProvider(articleId));
+    final controller = ref.read(articleSummaryProvider(articleId).notifier);
     void generate() => unawaited(controller.generate(language));
     return ReadingCard(
       child: Column(
@@ -106,7 +113,7 @@ class AiSummarySection extends ConsumerWidget {
             ),
             SummaryFailed(:final error) => _Failure(
               error: error,
-              hasExplanation: article.hasExplanation,
+              hasExplanation: hasExplanation,
               onRetry: generate,
             ),
           },

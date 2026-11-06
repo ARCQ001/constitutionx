@@ -398,13 +398,23 @@ class SummaryLanguageSetting extends Notifier<SummaryLanguage> {
   }
 
   Future<void> _restore() async {
-    final saved = await ref.read(constitutionStoreProvider).summaryLanguage();
-    if (ref.mounted && saved != null) state = SummaryLanguage.fromCode(saved);
+    try {
+      final saved = await ref.read(constitutionStoreProvider).summaryLanguage();
+      if (ref.mounted && saved != null) state = SummaryLanguage.fromCode(saved);
+    } on Object {
+      // No device store (or it failed): keep English; the reader still works.
+    }
   }
 
   Future<void> choose(SummaryLanguage language) async {
     state = language;
-    await ref.read(constitutionStoreProvider).setSummaryLanguage(language.code);
+    try {
+      await ref
+          .read(constitutionStoreProvider)
+          .setSummaryLanguage(language.code);
+    } on Object {
+      // Not remembered on this device; the choice still applies now.
+    }
   }
 }
 

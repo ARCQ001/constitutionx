@@ -95,3 +95,6 @@ backend/data/media/
 
 # Operator-supplied source videos (large media stays out of Git)
 /docs/local-video-input/
+
+# ---------------------------------------------------------------- personal
+research_paper/
